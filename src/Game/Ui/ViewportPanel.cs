@@ -334,6 +334,11 @@ public partial class ViewportPanel : SubViewportContainer
         GD.Print($"[MAP] 地形已生成: {terrain.Width}x{terrain.Height} 角点, {_mapSize.X * _mapSize.Y:0} tile, 水面 y={_waterY:0.0}, 疫病角点={blight}, 斜坡角点={ramp}, 水域角点={wet}");
     }
 
+    public void UnloadMap()
+    {
+        ClearMap();
+    }
+
     private void ClearMap()
     {
         if (_mapRoot != null)
@@ -370,7 +375,7 @@ public partial class ViewportPanel : SubViewportContainer
 
     private void RegisterShadedMaterial(ShaderMaterial material)
     {
-        material.SetShaderParameter("lighting_enabled", _lighting);
+        ApplySceneLightingUniforms(material, _lighting);
         _shadedMaterials.Add(material);
     }
 
@@ -379,9 +384,17 @@ public partial class ViewportPanel : SubViewportContainer
         _lighting = on;
         foreach (ShaderMaterial material in _shadedMaterials)
         {
-            material.SetShaderParameter("lighting_enabled", on);
+            ApplySceneLightingUniforms(material, on);
         }
         GD.Print($"[VIEW] 光照={(on ? "开" : "关")}");
+    }
+
+    private static void ApplySceneLightingUniforms(ShaderMaterial material, bool enabled)
+    {
+        material.SetShaderParameter("war3_scene_direction", CliffLightDirection);
+        material.SetShaderParameter("war3_scene_color", enabled ? new Vector3(0.65f, 0.65f, 0.65f) : Vector3.Zero);
+        material.SetShaderParameter("war3_scene_ambient", enabled ? new Vector3(0.45f, 0.45f, 0.45f) : Vector3.One);
+        material.SetShaderParameter("water_lighting", enabled);
     }
 
     public void SetUnitsVisible(bool visible)
@@ -1537,6 +1550,7 @@ public partial class ViewportPanel : SubViewportContainer
         {
             material.SetShaderParameter("water_texture", water.Texture);
         }
+        RegisterShadedMaterial(material);
         _waterMaterial = material;
         _waterFrameCount = Mathf.Max(1, water.FrameCount);
         _waterFrameRate = Mathf.Max(1, water.FrameRate);

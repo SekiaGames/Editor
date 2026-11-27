@@ -105,6 +105,17 @@ public sealed class W3iInfo
 
     public bool Missing { get; private set; }
 
+    private int _extra28;
+    private int _extra31a;
+    private int _extra31b;
+    private int _extra32a;
+    private int _extra32b;
+    private int _extra33;
+    private bool _hasMinimapTga;
+    private bool _hasPlayersSection;
+    private bool _hasForcesSection;
+    private byte[] _trailingBytes = Array.Empty<byte>();
+
     public bool IsMelee => (Flags & MeleeMapFlag) != 0;
     public bool UsesCustomForces => (Flags & CustomForcesFlag) != 0;
     public bool HasFixedPlayerSettings => (Flags & FixedPlayerSettingsFlag) != 0;
@@ -190,26 +201,30 @@ public sealed class W3iInfo
 
         if (info.FormatVersion >= 28)
         {
-            reader.I32();
+            info._extra28 = reader.I32();
         }
         if (info.FormatVersion >= 31)
         {
-            reader.I32();
-            reader.I32();
+            info._extra31a = reader.I32();
+            info._extra31b = reader.I32();
         }
         if (info.FormatVersion >= 32)
         {
-            reader.I32();
-            reader.I32();
+            info._extra32a = reader.I32();
+            info._extra32b = reader.I32();
         }
         if (info.FormatVersion >= 33)
         {
-            reader.I32();
+            info._extra33 = reader.I32();
         }
 
         ReadMinimap(reader, info);
         ReadPlayers(reader, info);
         ReadForces(reader, info);
+        if (reader.Remaining > 0)
+        {
+            info._trailingBytes = reader.Bytes(reader.Remaining);
+        }
         return info;
     }
 
@@ -250,6 +265,7 @@ public sealed class W3iInfo
             && path.EndsWith(".tga", StringComparison.OrdinalIgnoreCase)
             && reader.Remaining >= 8)
         {
+            info._hasMinimapTga = true;
             info.MinimapTgaPath = path;
             info.MinimapTgaWidth = reader.I32();
             info.MinimapTgaHeight = reader.I32();
@@ -264,6 +280,7 @@ public sealed class W3iInfo
         {
             return;
         }
+        info._hasPlayersSection = true;
         int count = reader.Count(32);
         for (int i = 0; i < count; i++)
         {
@@ -293,6 +310,7 @@ public sealed class W3iInfo
         {
             return;
         }
+        info._hasForcesSection = true;
         int count = reader.Count(32);
         for (int i = 0; i < count; i++)
         {
@@ -344,8 +362,151 @@ public sealed class W3iInfo
         return ExtractStringId(Parse(w3i).NameRef);
     }
 
+    public void SetNameRef(string name)
+    {
+        NameRef = name ?? "";
+    }
+
     public byte[] ToBytes()
     {
-        throw new NotSupportedException("war3map.w3i 写入尚未实现");
+        var writer = new W3xBinaryWriter();
+        writer.I32(FormatVersion);
+        writer.I32(SaveCount);
+        writer.I32(EditorVersion);
+        if (HasGameVersion)
+        {
+            writer.I32(GameMajor);
+            writer.I32(GameMinor);
+            writer.I32(GamePatch);
+            writer.I32(GameBuild);
+        }
+
+        writer.NullString(NameRef);
+        writer.NullString(AuthorRef);
+        writer.NullString(DescriptionRef);
+        writer.NullString(PlayersRef);
+
+        for (int i = 0; i < 8; i++)
+        {
+            writer.F32(i < CameraBounds.Length ? CameraBounds[i] : 0f);
+        }
+        for (int i = 0; i < 4; i++)
+        {
+            writer.I32(i < CameraBoundsComplements.Length ? CameraBoundsComplements[i] : 0);
+        }
+
+        writer.I32(PlayableWidth);
+        writer.I32(PlayableHeight);
+        writer.I32(Flags);
+        writer.U8((byte)Tileset);
+        writer.I32(CampaignBackground);
+
+        if (FormatVersion > 24)
+        {
+            writer.NullString(LoadingScreenModel);
+        }
+        writer.NullString(LoadingScreenText);
+        writer.NullString(LoadingScreenTitle);
+        writer.NullString(LoadingScreenSubtitle);
+
+        writer.I32(GameDataSet);
+        if (FormatVersion > 24)
+        {
+            writer.NullString(PrologueScreenModel);
+        }
+        writer.NullString(PrologueText);
+        writer.NullString(PrologueTitle);
+        writer.NullString(PrologueSubtitle);
+
+        if (FormatVersion > 24)
+        {
+            writer.I32(Environment.UseTerrainFog ? 1 : 0);
+            writer.F32(Environment.FogHeightStart);
+            writer.F32(Environment.FogHeightEnd);
+            writer.F32(Environment.FogDensity);
+            byte[] fogColor = Environment.FogColorBgra;
+            if (fogColor != null && fogColor.Length >= 4)
+            {
+                writer.Bytes(fogColor.AsSpan(0, 4).ToArray());
+            }
+            else
+            {
+                writer.Skip(4);
+            }
+            writer.FourCc(Environment.GlobalWeather);
+            writer.NullString(Environment.SoundEnvironment);
+            writer.U8((byte)Environment.LightEnvTileset);
+            byte[] waterColor = Environment.WaterVertexColorBgra;
+            if (waterColor != null && waterColor.Length >= 4)
+            {
+                writer.Bytes(waterColor.AsSpan(0, 4).ToArray());
+            }
+            else
+            {
+                writer.Skip(4);
+            }
+        }
+
+        if (FormatVersion >= 28)
+        {
+            writer.I32(_extra28);
+        }
+        if (FormatVersion >= 31)
+        {
+            writer.I32(_extra31a);
+            writer.I32(_extra31b);
+        }
+        if (FormatVersion >= 32)
+        {
+            writer.I32(_extra32a);
+            writer.I32(_extra32b);
+        }
+        if (FormatVersion >= 33)
+        {
+            writer.I32(_extra33);
+        }
+
+        if (_hasMinimapTga)
+        {
+            writer.NullString(MinimapTgaPath);
+            writer.I32(MinimapTgaWidth);
+            writer.I32(MinimapTgaHeight);
+        }
+
+        if (_hasPlayersSection || Players.Count > 0)
+        {
+            writer.I32(Players.Count);
+            foreach (W3iPlayer player in Players)
+            {
+                writer.I32(player.Id);
+                writer.I32(player.Controller);
+                writer.I32(player.Race);
+                writer.I32(player.Flags);
+                writer.NullString(player.Name);
+                writer.F32(player.StartX);
+                writer.F32(player.StartY);
+                writer.I32(player.AllyLow);
+                writer.I32(player.AllyHigh);
+                if (FormatVersion >= 31)
+                {
+                    writer.I32(player.EnemyLow);
+                    writer.I32(player.EnemyHigh);
+                }
+            }
+        }
+
+        if (_hasForcesSection || Forces.Count > 0)
+        {
+            writer.I32(Forces.Count);
+            foreach (W3iForce force in Forces)
+            {
+                writer.I32(force.Flags);
+                writer.U32(force.PlayerMask);
+                writer.NullString(force.Name);
+            }
+        }
+
+        writer.Bytes(_trailingBytes);
+        return writer.ToArray();
     }
 }

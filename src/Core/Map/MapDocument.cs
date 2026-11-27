@@ -1,9 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Text;
-using System.Text.RegularExpressions;
-using WorldEdit.Core.Formats.Mpq;
 using WorldEdit.Core.Formats.W3x;
 
 namespace WorldEdit.Core.Map;
@@ -13,139 +10,37 @@ public sealed class MapDocument
     public sealed class Entry
     {
         public string Name;
-        public uint NameA;
-        public uint NameB;
         public byte[] Data;
-        public bool Compress;
     }
 
     public string SourcePath { get; private set; }
+    public GmapManifest Manifest { get; private set; }
     public List<Entry> Entries { get; } = new();
     public W3eTerrain Terrain { get; private set; }
     public W3iInfo Info { get; private set; }
-
     public W3oUnits Units { get; private set; }
-
     public W3oDoodads Doodads { get; private set; }
-
     public W3mPathing Pathing { get; private set; }
-
     public Dictionary<string, W3xObjectData> ObjectData { get; } = new(StringComparer.OrdinalIgnoreCase);
-
     public W3xImports Imports { get; private set; }
-
     public string MapName { get; private set; }
-
-    public byte[] Header { get; private set; }
-
     public List<string> Warnings { get; } = new();
-
-    private static readonly string[] StandardMapFileNames =
-    {
-        "war3map.w3e", "war3map.w3i", "war3map.wts", "war3map.wpm", "war3map.doo",
-        "war3mapUnits.doo", "war3map.j", "scripts\\war3map.j", "war3map.lua", "scripts\\war3map.lua",
-        "war3map.imp", "war3map.w3u", "war3map.w3d", "war3map.w3a", "war3map.w3q",
-        "war3map.w3t", "war3map.w3b", "war3map.w3h", "war3map.w3r", "war3map.w3c",
-        "war3map.w3s", "war3map.wtg", "war3map.wct", "war3map.shd", "war3map.mmp",
-        "war3mapMap.tga", "war3mapPreview.tga", "war3mapMap.blp", "war3mapSkin.txt",
-        "war3mapMisc.txt", "war3mapExtra.txt",
-    };
 
     public static MapDocument Load(string path)
     {
-        var document = new MapDocument { SourcePath = path };
-        document.Header = MpqArchive.ReadMapHeader(path);
-        using var archive = MpqArchive.Open(path);
-        archive.LoadListFile();
-        archive.ResolveUnnamedBlocks();
-
-        var byIndex = new Dictionary<int, string>();
-        foreach (var pair in archive.KnownNames)
+        GmapArchive.LoadedPackage package = GmapArchive.Read(path);
+        var document = new MapDocument
         {
-            byIndex[pair.Value] = pair.Key;
-        }
-        ResolveStandardNames(archive, byIndex);
+            SourcePath = Path.GetFullPath(path),
+            Manifest = package.Manifest,
+        };
 
-        int unnamed = 0;
-        for (int i = 0; i < archive.Blocks.Count; i++)
+        foreach (var item in package.Entries)
         {
-            string name = byIndex.TryGetValue(i, out string known) ? known : null;
-            if (name == null && (archive.Blocks[i].Flags & 0x00010000) != 0)
-            {
-                unnamed++;
-                continue;
-            }
-            byte[] data;
-            try
-            {
-                data = archive.ReadBlock(i, name);
-            }
-            catch (Exception e)
-            {
-                document.Warnings.Add($"{name ?? $"#{i}"}: {e.Message}");
-                continue;
-            }
-            if (data == null)
-            {
-                continue;
-            }
-            if (!archive.TryGetNameHashes(i, out uint nameA, out uint nameB))
-            {
-                continue;
-            }
             document.Entries.Add(new Entry
             {
-                Name = name,
-                NameA = nameA,
-                NameB = nameB,
-                Data = data,
-                Compress = (archive.Blocks[i].Flags & 0x00000200) != 0,
-            });
-        }
-
-        document.Build();
-        if (unnamed > 0)
-        {
-            document.Warnings.Add($"{unnamed} 个加密块没有任何文件名记录，已跳过（被清理过 listfile 的地图属正常现象）");
-        }
-        return document;
-    }
-
-    private static void ResolveStandardNames(MpqArchive archive, Dictionary<int, string> byIndex)
-    {
-        var known = new HashSet<string>(byIndex.Values, StringComparer.OrdinalIgnoreCase);
-        foreach (string name in StandardMapFileNames)
-        {
-            if (known.Contains(name))
-            {
-                continue;
-            }
-            int index = archive.Find(name);
-            if (index < 0)
-            {
-                continue;
-            }
-            byIndex[index] = name;
-            known.Add(name);
-        }
-    }
-
-    public static MapDocument LoadDirectory(string directory)
-    {
-        if (!Directory.Exists(directory))
-        {
-            throw new DirectoryNotFoundException($"目录不存在: {directory}");
-        }
-
-        var document = new MapDocument { SourcePath = directory };
-        foreach (string file in Directory.GetFiles(directory, "*", SearchOption.AllDirectories))
-        {
-            string name = Path.GetRelativePath(directory, file).Replace('\\', '/');
-            document.Entries.Add(new Entry
-            {
-                Name = name,
-                Data = File.ReadAllBytes(file),
-                Compress = false,
+                Name = item.Name,
+                Data = item.Data,
             });
         }
 
@@ -166,7 +61,7 @@ public sealed class MapDocument
         Info = w3i != null ? W3iInfo.Parse(w3i) : W3iInfo.CreateMissing();
         if (w3i == null)
         {
-            Warnings.Add("地图缺少 war3map.w3i，按默认值处理（被清理过 listfile 的地图可能出现）");
+            Warnings.Add("地图缺少 war3map.w3i，按默认值处理");
         }
         Terrain = W3eTerrain.Parse(w3e);
         LoadObjectData();
@@ -214,9 +109,9 @@ public sealed class MapDocument
         string resolved = wts != null ? Info.ResolveName(WtsDocument.Parse(wts)) : Info.NameRef;
         if (string.IsNullOrWhiteSpace(resolved) || resolved.StartsWith("TRIGSTR_", StringComparison.OrdinalIgnoreCase))
         {
-            resolved = HeaderName(Header) ?? resolved;
+            resolved = Manifest?.Name;
         }
-        MapName = resolved;
+        MapName = resolved ?? Path.GetFileNameWithoutExtension(SourcePath);
     }
 
     private void LoadObjectData()
@@ -288,23 +183,10 @@ public sealed class MapDocument
         return id;
     }
 
-    private static string HeaderName(byte[] header)
-    {
-        if (header == null || header.Length < 16)
-        {
-            return null;
-        }
-        int end = 8;
-        while (end < header.Length && header[end] != 0)
-        {
-            end++;
-        }
-        return end > 8 ? Encoding.UTF8.GetString(header, 8, end - 8) : null;
-    }
-
     public void Release()
     {
         Entries.Clear();
+        Manifest = null;
         Terrain = null;
         Info = null;
         Units = null;
@@ -312,7 +194,9 @@ public sealed class MapDocument
         Pathing = null;
         Imports = null;
         ObjectData.Clear();
-        Header = null;
+        Warnings.Clear();
+        MapName = null;
+        SourcePath = null;
     }
 
     public byte[] Find(string name)
@@ -327,7 +211,7 @@ public sealed class MapDocument
         return null;
     }
 
-    private void Replace(string name, byte[] data)
+    public void Replace(string name, byte[] data)
     {
         foreach (var entry in Entries)
         {
@@ -340,102 +224,112 @@ public sealed class MapDocument
         Entries.Add(new Entry
         {
             Name = name,
-            NameA = MpqCrypto.Hash(name, MpqCrypto.HashNameA),
-            NameB = MpqCrypto.Hash(name, MpqCrypto.HashNameB),
             Data = data,
-            Compress = true,
         });
-    }
-
-    private void EnsureListFileComplete()
-    {
-        var missing = new List<string>();
-        foreach (var entry in Entries)
-        {
-            if (entry.Name != null && !entry.Name.StartsWith("_Locales", StringComparison.OrdinalIgnoreCase))
-            {
-                missing.Add(entry.Name);
-            }
-        }
-
-        var existing = Find("(listfile)");
-        string text = existing != null ? Encoding.UTF8.GetString(existing) : string.Empty;
-        var known = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        foreach (string line in text.Split('\n'))
-        {
-            known.Add(line.Trim('\r', ' ', '\0'));
-        }
-
-        var builder = new StringBuilder(text);
-        if (builder.Length > 0 && builder[^1] != '\n')
-        {
-            builder.Append("\r\n");
-        }
-        bool added = false;
-        foreach (string name in missing)
-        {
-            if (known.Contains(name))
-            {
-                continue;
-            }
-            builder.Append(name).Append("\r\n");
-            added = true;
-        }
-
-        if (added || existing == null)
-        {
-            Replace("(listfile)", Encoding.UTF8.GetBytes(builder.ToString()));
-        }
     }
 
     public void SetMapName(string name)
     {
         int stringId = W3iInfo.ExtractStringId(Info.NameRef);
-        if (stringId < 0)
+        bool updatedWts = false;
+        if (stringId >= 0)
         {
-            throw new InvalidOperationException($"w3i 里的地图名不是 TRIGSTR 引用：{Info.NameRef}");
+            foreach (var entry in Entries)
+            {
+                if (entry.Name == null || !entry.Name.EndsWith("war3map.wts", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+                var strings = WtsDocument.Parse(entry.Data);
+                if (strings.Get(stringId) == null)
+                {
+                    continue;
+                }
+                strings.Set(stringId, name);
+                entry.Data = strings.ToBytes();
+                updatedWts = true;
+            }
         }
 
-        bool changed = false;
-        foreach (var entry in Entries)
+        if (!updatedWts && Info != null && !Info.Missing)
         {
-            if (entry.Name == null || !entry.Name.EndsWith("war3map.wts", StringComparison.OrdinalIgnoreCase))
-            {
-                continue;
-            }
-            var strings = WtsDocument.Parse(entry.Data);
-            if (strings.Get(stringId) == null)
-            {
-                continue;
-            }
-            strings.Set(stringId, name);
-            entry.Data = strings.ToBytes();
-            changed = true;
+            Info.SetNameRef(name);
+            Replace("war3map.w3i", Info.ToBytes());
+        }
+        else if (!updatedWts)
+        {
+            throw new InvalidOperationException("没有可修改的地图名称字段");
         }
 
-        if (!changed)
+        if (Manifest != null)
         {
-            throw new InvalidOperationException("没有可修改的 war3map.wts");
+            Manifest.Name = name;
         }
         MapName = name;
     }
 
     public void Save(string path)
     {
-        EnsureListFileComplete();
+        SyncEntriesFromMemory();
 
-        var writer = new MpqWriter();
+        string target = Path.GetFullPath(path);
+        var manifest = Manifest ?? new GmapManifest();
+        manifest.Format = 2;
+        manifest.Generator = "WorldEditor";
+        manifest.Name = string.IsNullOrWhiteSpace(MapName) ? Path.GetFileNameWithoutExtension(target) : MapName;
+        manifest.Source = Path.GetFileName(target);
+        if (Terrain != null)
+        {
+            manifest.Tileset = Terrain.Tileset.ToString();
+            manifest.Width = Terrain.Width;
+            manifest.Height = Terrain.Height;
+            manifest.OffsetX = Terrain.OffsetX;
+            manifest.OffsetY = Terrain.OffsetY;
+        }
+        Manifest = manifest;
+
+        var payload = new List<(string Name, byte[] Data)>(Entries.Count);
         foreach (var entry in Entries)
         {
-            if (entry.Name != null)
+            if (!string.IsNullOrEmpty(entry.Name) && entry.Data != null)
             {
-                writer.Add(entry.Name, entry.Data, entry.Compress);
-            }
-            else
-            {
-                writer.AddHashed(entry.NameA, entry.NameB, entry.Data, entry.Compress);
+                payload.Add((entry.Name, entry.Data));
             }
         }
-        writer.Write(path, Header);
+
+        GmapArchive.Write(target, manifest, payload);
+        SourcePath = target;
+    }
+
+    private void SyncEntriesFromMemory()
+    {
+        if (Info != null && !Info.Missing)
+        {
+            Replace("war3map.w3i", Info.ToBytes());
+        }
+        if (Terrain != null)
+        {
+            Replace("war3map.w3e", Terrain.ToBytes());
+        }
+        if (Units != null)
+        {
+            Replace("war3mapUnits.doo", Units.ToBytes());
+        }
+        if (Doodads != null)
+        {
+            Replace("war3map.doo", Doodads.ToBytes());
+        }
+        if (Pathing != null)
+        {
+            Replace("war3map.wpm", Pathing.ToBytes());
+        }
+        if (Imports != null)
+        {
+            Replace(W3xImports.FileName, Imports.ToBytes());
+        }
+        foreach (var pair in ObjectData)
+        {
+            Replace(pair.Key, pair.Value.ToBytes());
+        }
     }
 }

@@ -68,6 +68,21 @@ public sealed class W3mPathing
 
     public byte[] ToBytes()
     {
-        throw new NotSupportedException("war3map.wpm 写入尚未实现");
+        var writer = new W3xBinaryWriter();
+        writer.FourCc("MP3W");
+        writer.I32(Version);
+        writer.I32(Width);
+        writer.I32(Height);
+        int expected = Width * Height;
+        if (Cells.Length >= expected)
+        {
+            writer.Bytes(Cells.AsSpan(0, expected).ToArray());
+        }
+        else
+        {
+            writer.Bytes(Cells);
+            writer.Skip(expected - Cells.Length);
+        }
+        return writer.ToArray();
     }
 }

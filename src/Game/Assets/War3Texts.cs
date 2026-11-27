@@ -1,14 +1,12 @@
 using Godot;
 using System;
 using System.Collections.Generic;
-using System.Text.Json;
+using GeneratedText = WorldEditor.Game.Generated.TextTables;
 
 namespace WorldEdit.Assets.Generated;
 
 public static class War3Texts
 {
-    private const string Root = "res://extract/Texts/";
-
     private static readonly Dictionary<string, IReadOnlyDictionary<string, string>> Cache =
         new(StringComparer.OrdinalIgnoreCase);
 
@@ -24,47 +22,64 @@ public static class War3Texts
         return map;
     }
 
+    public static bool TryGet(string table, string key, out string value)
+    {
+        value = null;
+        IReadOnlyDictionary<string, string> map = Get(table);
+        if (map.TryGetValue(key, out value))
+        {
+            return true;
+        }
+        foreach (KeyValuePair<string, string> pair in map)
+        {
+            int dot = pair.Key.LastIndexOf('.');
+            string tail = dot >= 0 ? pair.Key[(dot + 1)..] : pair.Key;
+            if (!tail.Equals(key, StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+            value = pair.Value;
+            return true;
+        }
+        return false;
+    }
+
     public static IReadOnlyList<string> Names()
     {
-        var names = new List<string>();
-        foreach (string file in DirAccess.GetFilesAt(Root))
-        {
-            if (file.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
-            {
-                names.Add(file[..^5]);
-            }
-        }
+        var names = new List<string>(GeneratedText.All.Keys);
         names.Sort(StringComparer.Ordinal);
         return names;
     }
 
     private static IReadOnlyDictionary<string, string> Load(string name)
     {
-        string path = Root + name + ".json";
-        using Godot.FileAccess file = Godot.FileAccess.Open(path, Godot.FileAccess.ModeFlags.Read);
-        if (file == null)
+        string key = name;
+        if (!GeneratedText.All.ContainsKey(key))
         {
-            GD.PushError($"[TEXT] 打不开 {path}：先跑 --text-export，或确认解压树已生成");
-            return new Dictionary<string, string>();
+            string match = null;
+            foreach (string candidate in GeneratedText.All.Keys)
+            {
+                if (!candidate.EndsWith(name, StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+                match = candidate;
+                break;
+            }
+            if (match == null)
+            {
+                GD.PushError($"[TEXT] 生成的文本表里找不到 {name}");
+                return new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            }
+            key = match;
         }
 
-        try
+        var source = GeneratedText.All[key];
+        var map = new Dictionary<string, string>(source.Keys.Length, StringComparer.OrdinalIgnoreCase);
+        for (int i = 0; i < source.Keys.Length; i++)
         {
-            using JsonDocument document = JsonDocument.Parse(file.GetAsText());
-            var map = new Dictionary<string, string>(StringComparer.Ordinal);
-            if (document.RootElement.TryGetProperty("keys", out JsonElement keys))
-            {
-                foreach (JsonProperty pair in keys.EnumerateObject())
-                {
-                    map[pair.Name] = pair.Value.GetString() ?? "";
-                }
-            }
-            return map;
+            map[source.Keys[i]] = source.Values[i];
         }
-        catch (Exception error)
-        {
-            GD.PushError($"[TEXT] 解析 {path} 失败: {error.Message}");
-            return new Dictionary<string, string>();
-        }
+        return map;
     }
 }

@@ -532,15 +532,20 @@ public partial class Main : Control
 
     private void OpenMapFile(string path)
     {
+        string resolvedPath = Core.Tools.CliPath.Resolve(path);
+        _view.UnloadMap();
+        _minimap.ClearMap();
+        _currentMap?.Release();
+        _currentMap = null;
+        ApplyMapName(null);
+        GC.Collect();
+
         try
         {
-
-            MapDocument document = Directory.Exists(path) ? MapDocument.LoadDirectory(path) : MapDocument.Load(path);
-            MapDocument previous = _currentMap;
+            MapDocument document = MapDocument.Load(resolvedPath);
             _currentMap = document;
             _view.LoadMap(document);
 
-            previous?.Release();
             if (document.Terrain != null)
             {
                 _minimap.LoadMap(document.Terrain);
@@ -549,11 +554,11 @@ public partial class Main : Control
             string name = document.MapName;
             if (string.IsNullOrWhiteSpace(name))
             {
-                name = Path.GetFileNameWithoutExtension(path);
+                name = Path.GetFileNameWithoutExtension(resolvedPath);
             }
             ApplyMapName(name);
 
-            GD.Print($"[MAP] 打开 {path} 名称='{name}' 文件数={document.Entries.Count} 尺寸={document.Terrain?.Width}x{document.Terrain?.Height}");
+            GD.Print($"[MAP] 打开 {resolvedPath} 名称='{name}' 文件数={document.Entries.Count} 尺寸={document.Terrain?.Width}x{document.Terrain?.Height}");
             foreach (string warning in document.Warnings)
             {
                 GD.PushWarning($"[MAP] 条目未能载入 {warning}");
@@ -570,7 +575,9 @@ public partial class Main : Control
         }
         catch (Exception e)
         {
-            GD.PushError($"[MAP] 打开失败 {path}: {e.GetType().Name} {e.Message}");
+            _currentMap?.Release();
+            _currentMap = null;
+            GD.PushError($"[MAP] 打开失败 {resolvedPath}: {e.GetType().Name} {e.Message}");
             ShowToast($"打开失败：{e.Message}");
         }
     }
@@ -631,11 +638,11 @@ public partial class Main : Control
             Exclusive = false,
             Theme = UiTheme.Build(),
         };
-        dialog.AddFilter("*.w3m,*.w3x", "War3 地图");
+        dialog.AddFilter("*.gmap", "War3 地图 (*.gmap)");
 
+        string gmapDir = Assets.ExternalAssets.GmapDir;
         string documents = OS.GetSystemDir(OS.SystemDir.Documents);
-        string maps = Path.Combine(documents, "Warcraft III", "Maps");
-        dialog.CurrentDir = Directory.Exists(maps) ? maps : documents;
+        dialog.CurrentDir = Directory.Exists(gmapDir) ? gmapDir : documents;
 
         dialog.FileSelected += path =>
         {
@@ -657,6 +664,11 @@ public partial class Main : Control
 
         if (saveAs)
         {
+            string defaultDir = Path.GetDirectoryName(_currentMap.SourcePath);
+            if (string.IsNullOrEmpty(defaultDir) || !Directory.Exists(defaultDir))
+            {
+                defaultDir = Assets.ExternalAssets.GmapDir;
+            }
             var dialog = new FileDialog
             {
                 FileMode = FileDialog.FileModeEnum.SaveFile,
@@ -666,12 +678,14 @@ public partial class Main : Control
                 UseNativeDialog = false,
                 Exclusive = false,
                 Theme = UiTheme.Build(),
+                CurrentDir = Directory.Exists(defaultDir) ? defaultDir : OS.GetSystemDir(OS.SystemDir.Documents),
                 CurrentFile = Path.GetFileName(_currentMap.SourcePath),
             };
-            dialog.AddFilter("*.w3m,*.w3x", "War3 地图");
+            dialog.AddFilter("*.gmap", "War3 地图 (*.gmap)");
             dialog.FileSelected += path =>
             {
-                WriteMap(path);
+                string output = path.EndsWith(".gmap", StringComparison.OrdinalIgnoreCase) ? path : path + ".gmap";
+                WriteMap(output);
                 dialog.QueueFree();
             };
             dialog.Canceled += () => dialog.QueueFree();
@@ -1124,7 +1138,6 @@ public partial class Main : Control
             }
             else if (a.StartsWith("--game-dir="))
             {
-                WorldEdit.Assets.War3Assets.SetGameRoot(a.Substring("--game-dir=".Length));
             }
             else if (a.StartsWith("--shot-diff="))
             {

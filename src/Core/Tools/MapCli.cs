@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Security.Cryptography;
-using WorldEdit.Core.Formats.Mpq;
 using WorldEdit.Core.Formats.W3x;
 using WorldEdit.Core.Map;
 
@@ -12,7 +11,7 @@ public static class MapCli
 {
     public static void Report(string path)
     {
-        var document = MapDocument.Load(path);
+        var document = MapDocument.Load(CliPath.Resolve(path));
         Console.WriteLine($"[MAP] 文件 {path}");
         Console.WriteLine($"[MAP] 名称='{document.MapName}' 条目={document.Entries.Count} 源={document.SourcePath}");
 
@@ -25,6 +24,7 @@ public static class MapCli
         {
             Console.WriteLine($"[WARN] {warning}");
         }
+        document.Release();
     }
 
     private static void W3xInfoLines(MapDocument document)
@@ -154,7 +154,9 @@ public static class MapCli
 
     public static void SaveAs(string source, string target, string newName)
     {
-        var document = MapDocument.Load(source);
+        string sourcePath = CliPath.Resolve(source);
+        string targetPath = CliPath.ResolveOutput(target);
+        var document = MapDocument.Load(sourcePath);
         Console.WriteLine($"[MAP] 载入 {document.Entries.Count} 个文件, 名称='{document.MapName}', 尺寸={document.Terrain.Width}x{document.Terrain.Height}");
 
         var before = new Dictionary<string, string>();
@@ -163,11 +165,15 @@ public static class MapCli
             before[Key(entry)] = Md5(entry.Data);
         }
 
-        document.SetMapName(newName);
-        document.Save(target);
-        Console.WriteLine($"[MAP] 已写入 {target} ({new FileInfo(target).Length} bytes)");
+        if (!string.IsNullOrWhiteSpace(newName))
+        {
+            document.SetMapName(newName);
+        }
+        document.Save(targetPath);
+        document.Release();
+        Console.WriteLine($"[MAP] 已写入 {targetPath} ({new FileInfo(targetPath).Length} bytes)");
 
-        var reloaded = MapDocument.Load(target);
+        var reloaded = MapDocument.Load(targetPath);
         Console.WriteLine($"[MAP] 重新打开: 名称='{reloaded.MapName}', 文件数={reloaded.Entries.Count}");
 
         int same = 0;
@@ -187,11 +193,12 @@ public static class MapCli
             }
         }
         Console.WriteLine($"[MAP] 逐文件比对: 相同 {same}, 变化 {diff}");
+        reloaded.Release();
     }
 
     private static string Key(MapDocument.Entry entry)
     {
-        return entry.Name ?? $"#{entry.NameA:X8}";
+        return entry.Name;
     }
 
     private static string Md5(byte[] data)

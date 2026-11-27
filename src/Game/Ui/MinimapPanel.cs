@@ -59,6 +59,15 @@ public partial class MinimapPanel : PanelContainer
         _view.TextureNormal = BuildFromTerrain(terrain, _tiles);
     }
 
+    public void ClearMap()
+    {
+        if (_view == null)
+        {
+            return;
+        }
+        _view.TextureNormal = BuildPlaceholder();
+    }
+
     public static Texture2D BuildFromTerrain(W3eTerrain terrain, TerrainTileSet tiles)
     {
         int tilesX = terrain.Width - 1;

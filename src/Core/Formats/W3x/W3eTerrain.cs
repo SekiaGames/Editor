@@ -139,6 +139,39 @@ public sealed class W3eTerrain
 
     public byte[] ToBytes()
     {
-        throw new NotSupportedException("war3map.w3e 写入尚未实现");
+        var writer = new W3xBinaryWriter();
+        writer.FourCc("W3E!");
+        writer.I32(Version);
+        writer.U8((byte)Tileset);
+        writer.I32(HasCustomTileset ? 1 : 0);
+
+        writer.I32(GroundTextures.Count);
+        foreach (string tile in GroundTextures)
+        {
+            writer.FourCc(tile);
+        }
+
+        writer.I32(CliffTextures.Count);
+        foreach (string cliff in CliffTextures)
+        {
+            writer.FourCc(cliff);
+        }
+
+        writer.I32(Width);
+        writer.I32(Height);
+        writer.F32(OffsetX);
+        writer.F32(OffsetY);
+
+        int count = Width * Height;
+        for (int i = 0; i < count; i++)
+        {
+            Corner corner = i < Corners.Length ? Corners[i] : default;
+            writer.U16(corner.Height);
+            writer.U16(corner.WaterAndEdge);
+            writer.U8(corner.TextureFlags);
+            writer.U8(corner.Variation);
+            writer.U8(corner.Misc);
+        }
+        return writer.ToArray();
     }
 }

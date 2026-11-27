@@ -20,9 +20,7 @@ public static class MapSceneExporter
 
     public static void Export(string mapPath, string scenePath)
     {
-        MapDocument document = DirAccess.DirExistsAbsolute(mapPath)
-            ? MapDocument.LoadDirectory(mapPath)
-            : MapDocument.Load(mapPath);
+        MapDocument document = MapDocument.Load(mapPath);
 
         W3eTerrain terrain = document.Terrain;
         if (terrain == null)

@@ -5,6 +5,12 @@
     <RootNamespace>WorldEdit</RootNamespace>
     <Nullable>disable</Nullable>
     <LangVersion>latest</LangVersion>
-    
   </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../Launcher/Generated/SlkTables.g.cs" Link="Generated/SlkTables.g.cs" />
+    <Compile Include="../Launcher/Generated/TextTables.g.cs" Link="Generated/TextTables.g.cs" />
+    <Compile Include="../Launcher/Generated/Tables/**/*.cs" Link="Generated/Tables/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../Launcher/Generated/Texts/**/*.cs" Link="Generated/Texts/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
 </Project>

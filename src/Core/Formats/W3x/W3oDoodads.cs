@@ -20,6 +20,7 @@ public sealed class DoodadPlacement
     public byte Flags;
     public byte Life;
     public int ItemTablePointer = -1;
+    public int ItemSetCount;
     public int CreationNumber;
 
     public bool Hidden => (Flags & 0x03) == 0;
@@ -31,8 +32,8 @@ public sealed class DoodadPlacement
 
 public sealed class W3oDoodads
 {
-    public int Version { get; private set; }
-    public int SubVersion { get; private set; }
+    public int Version { get; private set; } = 8;
+    public int SubVersion { get; private set; } = 11;
     public int DeclaredCount { get; private set; }
     public int Stride { get; private set; }
     public int Trailing { get; private set; }
@@ -56,6 +57,11 @@ public sealed class W3oDoodads
         };
         if (result.DeclaredCount <= 0 || result.DeclaredCount > 200000)
         {
+            if (data.Length > 16)
+            {
+                result.Trailing = data.Length - 16;
+                result.TrailingBytes = data.AsSpan(16).ToArray();
+            }
             return result;
         }
 
@@ -92,6 +98,7 @@ public sealed class W3oDoodads
                 if (result.Stride >= 50)
                 {
                     entry.ItemTablePointer = ReadI32(data, at + 38);
+                    entry.ItemSetCount = ReadI32(data, at + 42);
                 }
                 entry.CreationNumber = result.Version >= 8 ? ReadI32(data, at + 46) : ReadI32(data, at + 38);
             }
@@ -128,6 +135,47 @@ public sealed class W3oDoodads
 
     public byte[] ToBytes()
     {
-        throw new NotSupportedException("war3map.doo 写入尚未实现");
+        int stride = Stride > 0 ? Stride : (Version >= 8 ? 50 : 42);
+        var writer = new W3xBinaryWriter();
+        writer.FourCc("W3do");
+        writer.I32(Version);
+        writer.I32(SubVersion);
+        writer.I32(Entries.Count);
+
+        foreach (DoodadPlacement entry in Entries)
+        {
+            writer.FourCc(entry.Id);
+            writer.U32(entry.Variation);
+            writer.F32(entry.X);
+            writer.F32(entry.Y);
+            writer.F32(entry.Z);
+            writer.F32(entry.Angle);
+            if (stride >= 42)
+            {
+                writer.F32(entry.ScaleX);
+                writer.F32(entry.ScaleY);
+                writer.F32(entry.ScaleZ);
+                writer.U8(entry.Flags);
+                writer.U8(entry.Life);
+                if (stride >= 50)
+                {
+                    writer.I32(entry.ItemTablePointer);
+                    writer.I32(entry.ItemSetCount);
+                    writer.I32(entry.CreationNumber);
+                }
+                else
+                {
+                    writer.I32(entry.CreationNumber);
+                }
+            }
+            else
+            {
+                writer.U8(entry.Flags);
+                writer.U8(entry.Life);
+            }
+        }
+
+        writer.Bytes(TrailingBytes);
+        return writer.ToArray();
     }
 }

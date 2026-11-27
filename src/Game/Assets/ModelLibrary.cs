@@ -8,41 +8,28 @@ public static class ModelLibrary
 {
     public const string Root = War3Assets.ConvertedRoot;
 
+    private static readonly Dictionary<string, Dictionary<string, string>> DirCache =
+        new(StringComparer.OrdinalIgnoreCase);
+    private static readonly Dictionary<string, string> SceneCache =
+        new(StringComparer.OrdinalIgnoreCase);
+
     public static string Find(string name)
     {
-        string key = Normalize(name);
-        if (string.IsNullOrEmpty(key))
+        if (string.IsNullOrWhiteSpace(name))
         {
             return null;
         }
-
-        foreach (string extension in new[] { ".tscn", ".glb" })
+        if (SceneCache.TryGetValue(name, out string cached))
         {
-            string guessed = CapitalizePath(key, extension);
-            if (ResourceLoader.Exists(guessed) || FileAccess.FileExists(guessed))
-            {
-                return ResolvePath(key, extension) ?? guessed;
-            }
+            return cached;
         }
 
-        foreach (string extension in new[] { ".tscn", ".glb" })
-        {
-            string direct = Root + key + extension;
-            if (ResourceLoader.Exists(direct) || FileAccess.FileExists(direct))
-            {
-                return ResolvePath(key, extension) ?? direct;
-            }
-        }
-
-        foreach (string extension in new[] { ".tscn", ".glb" })
-        {
-            string resolved = ResolvePath(key, extension);
-            if (resolved != null)
-            {
-                return resolved;
-            }
-        }
-        return null;
+        string key = Normalize(name);
+        string result = string.IsNullOrEmpty(key)
+            ? null
+            : ResourceFile(key, ".tscn") ?? ResourceFile(key, ".glb");
+        SceneCache[name] = result;
+        return result;
     }
 
     public static bool Exists(string name)
@@ -57,20 +44,7 @@ public static class ModelLibrary
         {
             return null;
         }
-
-        string direct = Root + key + ".png";
-        if (ResourceLoader.Exists(direct) || FileAccess.FileExists(direct))
-        {
-            return direct;
-        }
-
-        string guessed = CapitalizePath(key, ".png");
-        if (ResourceLoader.Exists(guessed) || FileAccess.FileExists(guessed))
-        {
-            return guessed;
-        }
-
-        return ResolvePath(key, ".png");
+        return ResourceFile(key, ".png") ?? ResourceFile(name.Replace('\\', '/').Trim('/'), ".png");
     }
 
     public static int ApplyMissingMaterials(Node root, string scenePath)
@@ -97,9 +71,10 @@ public static class ModelLibrary
             string entry = access.GetNext();
             while (!string.IsNullOrEmpty(entry))
             {
-                if (!access.CurrentIsDir() && entry.EndsWith(".tres", StringComparison.OrdinalIgnoreCase))
+                string logical = LogicalName(entry);
+                if (!access.CurrentIsDir() && logical.EndsWith(".tres", StringComparison.OrdinalIgnoreCase))
                 {
-                    files.Add(materialsDirectory + "/" + entry);
+                    files.Add(materialsDirectory + "/" + logical);
                 }
                 entry = access.GetNext();
             }
@@ -140,84 +115,88 @@ public static class ModelLibrary
         return applied;
     }
 
-    private static string Normalize(string name)
+    private static string ResourceFile(string relative, string extension)
     {
-        string key = name.Replace('\\', '/').TrimStart('/');
-        if (key.EndsWith(".mdx", StringComparison.OrdinalIgnoreCase)
-            || key.EndsWith(".glb", StringComparison.OrdinalIgnoreCase)
-            || key.EndsWith(".tscn", StringComparison.OrdinalIgnoreCase)
-            || key.EndsWith(".blp", StringComparison.OrdinalIgnoreCase)
-            || key.EndsWith(".png", StringComparison.OrdinalIgnoreCase))
-        {
-            key = key[..^4];
-        }
-        return key;
-    }
-
-    private static string CapitalizePath(string key, string extension)
-    {
-        string[] parts = key.Split('/');
-        var builder = new System.Text.StringBuilder(Root.TrimEnd('/'));
-        for (int i = 0; i < parts.Length; i++)
-        {
-            string segment = parts[i];
-            if (segment.Length > 0 && char.IsLower(segment[0]))
-            {
-                segment = char.ToUpperInvariant(segment[0]) + segment[1..];
-            }
-            builder.Append('/');
-            builder.Append(i == parts.Length - 1 ? segment + extension : segment);
-        }
-        return builder.ToString();
-    }
-
-    private static string ResolvePath(string key, string extension)
-    {
-        string[] parts = key.Split('/');
-        string current = Root.TrimEnd('/');
-        for (int i = 0; i < parts.Length - 1; i++)
-        {
-            string directory = MatchEntry(current, parts[i], false);
-            if (directory == null)
-            {
-                return null;
-            }
-            current += "/" + directory;
-        }
-
-        string file = MatchEntry(current, parts[^1] + extension, true);
-        return file == null ? null : current + "/" + file;
-    }
-
-    private static string MatchEntry(string directory, string want, bool isFile)
-    {
-        string exact = directory + "/" + want;
-        bool hit = isFile ? FileAccess.FileExists(exact) : DirAccess.DirExistsAbsolute(exact);
-        if (hit)
-        {
-            return want;
-        }
-
-        using DirAccess access = DirAccess.Open(directory);
-        if (access == null)
+        if (string.IsNullOrWhiteSpace(relative))
         {
             return null;
         }
 
-        access.ListDirBegin();
-        string name = access.GetNext();
-        while (!string.IsNullOrEmpty(name))
+        string[] segments = relative.Replace('\\', '/').Trim('/').Split('/', StringSplitOptions.RemoveEmptyEntries);
+        if (segments.Length == 0)
         {
-
-            string real = name.EndsWith(".remap", StringComparison.OrdinalIgnoreCase) ? name[..^6] : name;
-            if (real != "." && real != ".." && string.Equals(real, want, StringComparison.OrdinalIgnoreCase))
-            {
-                access.ListDirEnd();
-                return real;
-            }
-            name = access.GetNext();
+            return null;
         }
-        access.ListDirEnd();
-        return null;
+
+        string directory = Root.TrimEnd('/');
+        for (int i = 0; i < segments.Length - 1; i++)
+        {
+            string match = MatchDir(directory, segments[i]);
+            if (match == null)
+            {
+                return null;
+            }
+            directory += "/" + match;
+        }
+
+        string file = segments[^1];
+        string actual = MatchFile(directory, file + extension);
+        return actual == null ? null : directory + "/" + actual;
+    }
+
+    private static Dictionary<string, string> Listing(string directory)
+    {
+        if (DirCache.TryGetValue(directory, out Dictionary<string, string> cached))
+        {
+            return cached;
+        }
+
+        var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        using DirAccess dir = DirAccess.Open(directory);
+        if (dir != null)
+        {
+            foreach (string name in dir.GetDirectories())
+            {
+                map["dir:" + name] = name;
+            }
+            foreach (string name in dir.GetFiles())
+            {
+                string logical = LogicalName(name);
+                map["file:" + logical] = logical;
+            }
+        }
+        DirCache[directory] = map;
+        return map;
+    }
+
+    private static string LogicalName(string name)
+    {
+        if (name.EndsWith(".remap", StringComparison.OrdinalIgnoreCase))
+        {
+            return name[..^6];
+        }
+        if (name.EndsWith(".import", StringComparison.OrdinalIgnoreCase))
+        {
+            return name[..^7];
+        }
+        return name;
+    }
+
+    private static string MatchDir(string directory, string segment)
+    {
+        return Listing(directory).TryGetValue("dir:" + segment, out string actual) ? actual : null;
+    }
+
+    private static string MatchFile(string directory, string name)
+    {
+        return Listing(directory).TryGetValue("file:" + name, out string actual) ? actual : null;
+    }
+
+    private static string Normalize(string name)
+    {
+        string key = name.Replace('\\', '/').Trim('/');
+        int slash = key.LastIndexOf('/');
+        int dot = key.LastIndexOf('.');
+        return dot > slash && dot > 0 ? key[..dot] : key;
     }
 }

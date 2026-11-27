@@ -156,7 +156,7 @@ public partial class Ribbon : TabContainer
         var newMap = W.Big("新建地图", "new32x32", "新建空白地图（打桩）", false);
         newMap.Pressed += () => Stub.Fire("file.new");
 
-        var open = W.Big("打开地图", "open32x32", "打开 .w3m / .w3x，把内容读进内存", false);
+        var open = W.Big("打开地图", "open32x32", "打开 .gmap，把内容读进内存", false);
         open.Pressed += () => Stub.Fire("file.open");
 
         var save = W.Big("保存地图", "save32x32", "Ctrl+S", false);

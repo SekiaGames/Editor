@@ -1,15 +1,13 @@
 using Godot;
 using System;
 using System.Collections.Generic;
-using System.Text.Json;
 using WorldEdit.Core.Formats.Slk;
+using GeneratedSlk = WorldEditor.Game.Generated.SlkTables;
 
 namespace WorldEdit.Assets.Generated;
 
 public static class War3Tables
 {
-    private const string Root = "res://extract/Tables/";
-
     private static readonly Dictionary<string, SlkTable> Cache = new(StringComparer.OrdinalIgnoreCase);
 
     public static SlkTable Get(string name)
@@ -24,90 +22,60 @@ public static class War3Tables
         return table;
     }
 
+    public static bool Has(string name) => GeneratedSlk.All.ContainsKey(name);
+
     public static IReadOnlyList<string> Names()
     {
-        var names = new List<string>();
-        foreach (string file in DirAccess.GetFilesAt(Root))
-        {
-            if (file.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
-            {
-                names.Add(file[..^5]);
-            }
-        }
+        var names = new List<string>(GeneratedSlk.All.Keys);
         names.Sort(StringComparer.Ordinal);
         return names;
     }
 
     private static SlkTable Load(string name)
     {
-        string path = Root + name + ".json";
-        using Godot.FileAccess file = Godot.FileAccess.Open(path, Godot.FileAccess.ModeFlags.Read);
-        if (file == null)
+        string key = name;
+        if (!GeneratedSlk.All.ContainsKey(key))
         {
-            GD.PushError($"[TABLE] 打不开 {path}：先跑 --table-export，或确认解压树已生成");
-            return SlkTable.FromRows(Array.Empty<string>(), Array.Empty<string[]>());
-        }
-
-        try
-        {
-            return Parse(name, file.GetAsText());
-        }
-        catch (Exception error)
-        {
-            GD.PushError($"[TABLE] 解析 {path} 失败: {error.Message}");
-            return SlkTable.FromRows(Array.Empty<string>(), Array.Empty<string[]>());
-        }
-    }
-
-    private static SlkTable Parse(string name, string json)
-    {
-        using JsonDocument document = JsonDocument.Parse(json);
-        JsonElement root = document.RootElement;
-
-        var columns = new List<string>();
-        if (root.TryGetProperty("columns", out JsonElement columnArray))
-        {
-            foreach (JsonElement column in columnArray.EnumerateArray())
+            string match = null;
+            foreach (string candidate in GeneratedSlk.All.Keys)
             {
-                columns.Add(column.GetString() ?? "");
-            }
-        }
-
-        var rows = new List<string[]>();
-        if (root.TryGetProperty("rows", out JsonElement rowArray))
-        {
-            foreach (JsonElement row in rowArray.EnumerateArray())
-            {
-                var cells = new string[row.GetArrayLength()];
-                int index = 0;
-                foreach (JsonElement cell in row.EnumerateArray())
+                if (!candidate.EndsWith(name, StringComparison.OrdinalIgnoreCase))
                 {
-                    cells[index++] = cell.GetString() ?? "";
+                    continue;
                 }
-                rows.Add(cells);
+                match = candidate;
+                break;
             }
+            if (match == null)
+            {
+                GD.PushError($"[TABLE] 生成的表里找不到 {name}");
+                return SlkTable.FromRows(Array.Empty<string>(), Array.Empty<string[]>());
+            }
+            key = match;
         }
 
-        if (columns.Count == 0)
+        var source = GeneratedSlk.All[key];
+        var rows = new List<string[]>(source.Rows.Length);
+        foreach (string row in source.Rows)
         {
-            GD.PushWarning($"[TABLE] {name}.json 没有列定义");
+            rows.Add(row.Length == 0 ? Array.Empty<string>() : row.Split('\t'));
         }
-        return SlkTable.FromRows(columns.ToArray(), rows.ToArray());
+        return SlkTable.FromRows(source.Columns, rows.ToArray());
     }
 
-    public static SlkTable Terrain() => Get("Terrain");
+    public static SlkTable Terrain() => Get("TerrainArtTerrain");
 
-    public static SlkTable CliffTypes() => Get("CliffTypes");
+    public static SlkTable CliffTypes() => Get("TerrainArtCliffTypes");
 
-    public static SlkTable Water() => Get("Water");
+    public static SlkTable Water() => Get("TerrainArtWater");
 
-    public static SlkTable UnitData() => Get("UnitData");
+    public static SlkTable UnitData() => Get("UnitsUnitData");
 
-    public static SlkTable UnitUI() => Get("UnitUI");
+    public static SlkTable UnitUI() => Get("UnitsunitUI");
 
-    public static SlkTable ItemData() => Get("ItemData");
+    public static SlkTable ItemData() => Get("UnitsItemData");
 
-    public static SlkTable Doodads() => Get("Doodads");
+    public static SlkTable Doodads() => Get("DoodadsDoodads");
 
-    public static SlkTable DestructableData() => Get("DestructableData");
+    public static SlkTable DestructableData() => Get("UnitsDestructableData");
 }

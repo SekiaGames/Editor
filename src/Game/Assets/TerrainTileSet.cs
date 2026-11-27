@@ -10,24 +10,29 @@ public sealed class TerrainTileSet
 
     public const string BlightId = "@blight";
 
-    private static string _blightPath = "TerrainArt/Blight/Ashen_Blight.blp";
+    private const string DefaultBlightPath = "TerrainArt/Blight/Ashen_Blight.blp";
+    private static string _blightPath = DefaultBlightPath;
 
     public static void SetBlightTileset(char tileset)
     {
-        _blightPath = tileset switch
+        if (!Generated.War3Texts.TryGet("UIWorldEditData", "TileSets." + char.ToUpperInvariant(tileset), out string line))
         {
-            'A' => "TerrainArt/Blight/Ashen_Blight.blp",
-            'B' => "TerrainArt/Blight/Barrens_Blight.blp",
-            'D' => "TerrainArt/Blight/Cave_Blight.blp",
-            'F' => "TerrainArt/Blight/Felwood_Blight.blp",
-            'G' => "TerrainArt/Blight/G_Blight.blp",
-            'L' => "TerrainArt/Blight/Lords_Blight.blp",
-            'N' => "TerrainArt/Blight/North_Blight.blp",
-            'X' => "TerrainArt/Blight/Village_Blight.blp",
-            'Y' => "TerrainArt/Blight/VillageFall_Blight.blp",
-            'Z' => "TerrainArt/Blight/Lordf_Blight.blp",
-            _ => "TerrainArt/Blight/Ashen_Blight.blp",
-        };
+            _blightPath = DefaultBlightPath;
+            return;
+        }
+        string[] parts = line.Split(',');
+        if (parts.Length < 2)
+        {
+            _blightPath = DefaultBlightPath;
+            return;
+        }
+        string path = parts[1].Trim().Replace('\\', '/');
+        if (path.Length == 0)
+        {
+            _blightPath = DefaultBlightPath;
+            return;
+        }
+        _blightPath = path.EndsWith(".blp", StringComparison.OrdinalIgnoreCase) ? path : path + ".blp";
     }
 
     private static SlkTable _slk;

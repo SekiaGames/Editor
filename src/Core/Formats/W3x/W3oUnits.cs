@@ -236,6 +236,102 @@ public sealed class W3oUnits
 
     public byte[] ToBytes()
     {
-        throw new NotSupportedException("war3mapUnits.doo 写入尚未实现");
+        var writer = new W3xBinaryWriter();
+        writer.FourCc("W3do");
+        writer.I32(Version);
+        writer.I32(SubVersion);
+        writer.I32(Entries.Count);
+
+        foreach (UnitPlacement entry in Entries)
+        {
+            writer.FourCc(entry.Id);
+            writer.U32(entry.Variation);
+            writer.F32(entry.X);
+            writer.F32(entry.Y);
+            writer.F32(entry.Z);
+            writer.F32(entry.Angle);
+            writer.F32(entry.ScaleX);
+            writer.F32(entry.ScaleY);
+            writer.F32(entry.ScaleZ);
+            if (HasSkinId)
+            {
+                writer.FourCc(string.IsNullOrEmpty(entry.SkinId) ? entry.Id : entry.SkinId);
+            }
+            writer.U8(entry.Flags);
+            writer.U32(entry.Player);
+            writer.U8(entry.Unknown1);
+            writer.U8(entry.Unknown2);
+            writer.I32(entry.Hitpoints);
+            writer.I32(entry.Mana);
+            if (Version > 7)
+            {
+                writer.I32(entry.DroppedItemTable);
+            }
+
+            writer.I32(entry.DroppedItemSets.Count);
+            foreach (UnitItemDropSet dropSet in entry.DroppedItemSets)
+            {
+                writer.I32(dropSet.Items.Count);
+                foreach (UnitItemDrop drop in dropSet.Items)
+                {
+                    writer.FourCc(drop.ItemId);
+                    writer.I32(drop.Chance);
+                }
+            }
+
+            writer.I32(entry.Gold);
+            writer.F32(entry.TargetAcquisition);
+            writer.I32(entry.HeroLevel);
+            if (Version > 7)
+            {
+                writer.I32(entry.HeroStrength);
+                writer.I32(entry.HeroAgility);
+                writer.I32(entry.HeroIntelligence);
+            }
+
+            writer.I32(entry.Inventory.Count);
+            foreach (UnitInventoryItem item in entry.Inventory)
+            {
+                writer.I32(item.Slot);
+                writer.FourCc(item.ItemId);
+            }
+
+            writer.I32(entry.Abilities.Count);
+            foreach (UnitAbilityModification ability in entry.Abilities)
+            {
+                writer.FourCc(ability.AbilityId);
+                writer.I32(ability.ActiveForAutocast ? 1 : 0);
+                writer.I32(ability.Level);
+            }
+
+            writer.I32(entry.RandomMode);
+            switch (entry.RandomMode)
+            {
+                case 0:
+                    writer.U8((byte)(entry.RandomLevel & 0xFF));
+                    writer.U8((byte)((entry.RandomLevel >> 8) & 0xFF));
+                    writer.U8((byte)((entry.RandomLevel >> 16) & 0xFF));
+                    writer.U8((byte)(entry.RandomClass & 0xFF));
+                    break;
+                case 1:
+                    writer.U32(entry.RandomTable);
+                    writer.U32(entry.RandomColumn);
+                    break;
+                case 2:
+                    writer.I32(entry.RandomChoices.Count);
+                    foreach (UnitItemDrop choice in entry.RandomChoices)
+                    {
+                        writer.FourCc(choice.ItemId);
+                        writer.I32(choice.Chance);
+                    }
+                    break;
+            }
+
+            writer.I32(entry.CustomTeamColor);
+            writer.I32(entry.Waygate);
+            writer.I32(entry.CreationNumber);
+        }
+
+        return writer.ToArray();
     }
 }

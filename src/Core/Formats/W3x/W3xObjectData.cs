@@ -209,6 +209,71 @@ public sealed class W3xObjectData
 
     public byte[] ToBytes()
     {
-        throw new NotSupportedException($"{FileName} 写入尚未实现");
+        var writer = new W3xBinaryWriter();
+        writer.I32(Version);
+        WriteSet(writer, OriginalObjects);
+        WriteSet(writer, CustomObjects);
+        writer.Bytes(TrailingBytes);
+        return writer.ToArray();
+    }
+
+    private void WriteSet(W3xBinaryWriter writer, List<W3xObjectDefinition> source)
+    {
+        writer.I32(source.Count);
+        foreach (W3xObjectDefinition definition in source)
+        {
+            writer.FourCc(definition.BaseId);
+            writer.FourCc(definition.NewId);
+            if (Version == 3)
+            {
+                int flagCount = definition.FlagsBytes.Length / 4;
+                writer.I32(flagCount);
+                writer.Bytes(definition.FlagsBytes);
+            }
+
+            writer.I32(definition.Modifications.Count);
+            foreach (W3xObjectModification modification in definition.Modifications)
+            {
+                writer.FourCc(modification.FieldId);
+                writer.I32(modification.Type);
+                if (Extended)
+                {
+                    writer.I32(modification.Level);
+                    writer.I32(modification.DataPointer);
+                }
+                if (modification.Type == 3)
+                {
+                    if (modification.ValueBytes.Length > 0 && modification.ValueBytes[^1] == 0)
+                    {
+                        writer.Bytes(modification.ValueBytes);
+                    }
+                    else
+                    {
+                        writer.NullStringBytes(modification.ValueBytes);
+                    }
+                }
+                else
+                {
+                    if (modification.ValueBytes.Length >= 4)
+                    {
+                        writer.Bytes(modification.ValueBytes.AsSpan(0, 4).ToArray());
+                    }
+                    else
+                    {
+                        writer.Bytes(modification.ValueBytes);
+                        writer.Skip(4 - modification.ValueBytes.Length);
+                    }
+                }
+                if (modification.EndToken.Length >= 4)
+                {
+                    writer.Bytes(modification.EndToken.AsSpan(0, 4).ToArray());
+                }
+                else
+                {
+                    writer.Bytes(modification.EndToken);
+                    writer.Skip(4 - modification.EndToken.Length);
+                }
+            }
+        }
     }
 }
