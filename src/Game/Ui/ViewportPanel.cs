@@ -200,16 +200,6 @@ public partial class ViewportPanel : SubViewportContainer
         };
         var we = new WorldEnvironment { Environment = env };
         _vp.AddChild(we);
-
-        var sun = new DirectionalLight3D
-        {
-            LightEnergy = 1.45f,
-            LightColor = Color.FromHtml("ffe9c8"),
-            RotationDegrees = new Vector3(-51, -38, 0),
-            ShadowEnabled = true,
-            DirectionalShadowMaxDistance = 4000f,
-        };
-        _vp.AddChild(sun);
     }
 
     public MapWorldBuilder World => _world;
