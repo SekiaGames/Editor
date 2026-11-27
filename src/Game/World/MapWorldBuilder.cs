@@ -23,6 +23,7 @@ public sealed partial class MapWorldBuilder
 
     public TerrainShadowMap Shadows { get; private set; }
 
+
     public Node3D Build(W3eTerrain terrain, Color waterBaseColor, FogSettings fog,
         IReadOnlyList<DoodadShadow> shadows = null, byte[] bakedShadow = null)
     {
@@ -36,9 +37,6 @@ public sealed partial class MapWorldBuilder
         BuildWater(terrain, waterBaseColor, fog);
         MapVoidRenderer.TryCreate(Root, terrain,
             (x, z) => Mathf.Max(HeightAt(terrain, 0f - x, z), WaterHeightAt(terrain, 0f - x, z)));
-        new ShorelineWaveRenderer(Root, terrain,
-            War3TerrainConfig.Current?.WaterFor(terrain.Tileset, waterBaseColor)
-                ?? War3WaterConfig.Load(terrain.Tileset, waterBaseColor));
         Shadows = new TerrainShadowMap(terrain, TerrainMaterial, shadows, CliffMaterial, bakedShadow);
         return Root;
     }
@@ -197,6 +195,12 @@ public sealed partial class MapWorldBuilder
     public void SetWaterLighting(bool lighting)
     {
         _waterMaterial?.SetShaderParameter("water_lighting", lighting);
+    }
+
+    public void SetShadowEnabled(bool enabled)
+    {
+        TerrainMaterial?.SetShaderParameter("shadow_enabled", enabled);
+        CliffMaterial?.SetShaderParameter("shadow_enabled", enabled);
     }
 
     public void RebuildAll()

@@ -166,6 +166,26 @@ public partial class Main : Control
             _view.SetDoodadsVisible(on);
             ShowToast(on ? "显示装饰物" : "隐藏装饰物");
         };
+        _ribbon.ParticlesToggled += on =>
+        {
+            _view.SetParticlesVisible(on);
+            ShowToast(on ? "显示粒子" : "隐藏粒子");
+        };
+        _ribbon.WaterToggled += on =>
+        {
+            _view.SetWaterVisible(on);
+            ShowToast(on ? "显示水面" : "隐藏水面");
+        };
+        _ribbon.VoidToggled += on =>
+        {
+            _view.SetVoidVisible(on);
+            ShowToast(on ? "显示地图裙边" : "隐藏地图裙边");
+        };
+        _ribbon.ShadowToggled += on =>
+        {
+            _view.SetShadowVisible(on);
+            ShowToast(on ? "显示地形阴影" : "隐藏地形阴影");
+        };
         _ribbon.PathingToggled += (layer, on) =>
         {
             _view.SetPathingVisible(layer, on);
@@ -177,6 +197,10 @@ public partial class Main : Control
         viewWrap.AddChild(_view);
         _ribbon.SetUnitsToggle(_view.UnitsVisible);
         _ribbon.SetDoodadsToggle(_view.DoodadsVisible);
+        _ribbon.SetParticlesToggle(_view.ParticlesVisible);
+        _ribbon.SetWaterToggle(_view.WaterVisible);
+        _ribbon.SetVoidToggle(_view.VoidVisible);
+        _ribbon.SetShadowToggle(_view.ShadowVisible);
         _ribbon.SetPathingToggle(PathingLayer.Ground, _view.PathingVisible(PathingLayer.Ground));
         _ribbon.SetPathingToggle(PathingLayer.Building, _view.PathingVisible(PathingLayer.Building));
         _ribbon.SetPathingToggle(PathingLayer.Flying, _view.PathingVisible(PathingLayer.Flying));

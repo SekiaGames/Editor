@@ -13,6 +13,10 @@ public partial class Ribbon : TabContainer
 
     public event Action<bool> UnitsToggled;
     public event Action<bool> DoodadsToggled;
+    public event Action<bool> ParticlesToggled;
+    public event Action<bool> WaterToggled;
+    public event Action<bool> VoidToggled;
+    public event Action<bool> ShadowToggled;
 
     public event Action<PathingLayer, bool> PathingToggled;
     public event Action<bool> BrushToggled;
@@ -20,6 +24,10 @@ public partial class Ribbon : TabContainer
 
     private Button _unitsToggle;
     private Button _doodadsToggle;
+    private Button _particlesToggle;
+    private Button _waterToggle;
+    private Button _voidToggle;
+    private Button _shadowToggle;
     private Button _pathingGroundToggle;
     private Button _pathingBuildingToggle;
     private Button _pathingFlyingToggle;
@@ -127,6 +135,26 @@ public partial class Ribbon : TabContainer
         _doodadsToggle?.SetPressedNoSignal(on);
     }
 
+    public void SetParticlesToggle(bool on)
+    {
+        _particlesToggle?.SetPressedNoSignal(on);
+    }
+
+    public void SetWaterToggle(bool on)
+    {
+        _waterToggle?.SetPressedNoSignal(on);
+    }
+
+    public void SetVoidToggle(bool on)
+    {
+        _voidToggle?.SetPressedNoSignal(on);
+    }
+
+    public void SetShadowToggle(bool on)
+    {
+        _shadowToggle?.SetPressedNoSignal(on);
+    }
+
     public void SetPathingToggle(PathingLayer layer, bool on)
     {
         Button target = layer switch
@@ -204,6 +232,18 @@ public partial class Ribbon : TabContainer
         var doodads = Toggle("装饰物", "doodads32x32", "显示装饰物 (D)", true);
         doodads.Toggled += on => DoodadsToggled?.Invoke(on);
         _doodadsToggle = doodads;
+        var particles = Toggle("粒子", "doodads32x32", "3D 粒子特效", true);
+        particles.Toggled += on => ParticlesToggled?.Invoke(on);
+        _particlesToggle = particles;
+        var water = Toggle("水面", "water32x32", "水面渲染", true);
+        water.Toggled += on => WaterToggled?.Invoke(on);
+        _waterToggle = water;
+        var voidLayer = Toggle("裙边", "rock32x32", "地图外裙边", true);
+        voidLayer.Toggled += on => VoidToggled?.Invoke(on);
+        _voidToggle = voidLayer;
+        var shadow = Toggle("阴影", "lighting32x32", "地形烘焙阴影", true);
+        shadow.Toggled += on => ShadowToggled?.Invoke(on);
+        _shadowToggle = shadow;
         var pathingGround = Toggle("地面", "pathing32x32", "寻路：地面通行 (P)", false);
         pathingGround.Toggled += on => PathingToggled?.Invoke(PathingLayer.Ground, on);
         _pathingGroundToggle = pathingGround;
@@ -236,6 +276,7 @@ public partial class Ribbon : TabContainer
         resetCam.Pressed += () => Stub.Fire("view.reset_camera");
 
         row.AddChild(W.Section("可见", units, doodads, brush, lighting, wire, debug, minimap));
+        row.AddChild(W.Section("特效", particles, water, voidLayer, shadow));
         row.AddChild(W.Section("寻路", pathingGround, pathingBuilding, pathingFlying));
         row.AddChild(W.VSep());
         row.AddChild(W.Section("相机", switchCam, resetCam));

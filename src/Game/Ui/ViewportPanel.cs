@@ -40,6 +40,10 @@ public partial class ViewportPanel : SubViewportContainer
 
     public bool UnitsVisible => _unitsVisible;
     public bool DoodadsVisible => _doodadsVisible;
+    public bool ParticlesVisible => _particlesVisible;
+    public bool WaterVisible => _waterVisible;
+    public bool VoidVisible => _voidVisible;
+    public bool ShadowVisible => _shadowVisible;
     public bool PathingVisible(PathingLayer layer) => (_pathingLayers & layer) != 0;
     public bool BrushVisible => _brushVisible;
     public bool Wireframe => _wireframe;
@@ -69,6 +73,10 @@ public partial class ViewportPanel : SubViewportContainer
     private MapWorldBuilder _world;
     private SceneLighting _sceneLighting;
     private bool _lighting = true;
+    private bool _particlesVisible = Array.IndexOf(OS.GetCmdlineUserArgs(), "--no-particles") < 0;
+    private bool _waterVisible = Array.IndexOf(OS.GetCmdlineUserArgs(), "--no-water") < 0;
+    private bool _voidVisible = Array.IndexOf(OS.GetCmdlineUserArgs(), "--no-void") < 0;
+    private bool _shadowVisible = Array.IndexOf(OS.GetCmdlineUserArgs(), "--no-shadow") < 0;
     private readonly Dictionary<(int X, int Y), MeshInstance3D> _pathingChunks = new();
 
     public const float HiveWeFov = 50.705f;
@@ -231,6 +239,7 @@ public partial class ViewportPanel : SubViewportContainer
 
         BuildMapUnits(_mapRoot, terrain, document.Units);
         BuildMapDoodads(_mapRoot, terrain, document.Doodads);
+        ApplyExtraVisibility();
 
         _sceneLighting = SceneLighting.Load(
             SceneLighting.ResolveTileset(document.Info?.Environment?.LightEnvTileset ?? 'A', terrain.Tileset), 8f);
@@ -367,6 +376,78 @@ public partial class ViewportPanel : SubViewportContainer
             _doodadsRoot.Visible = visible;
         }
         GD.Print($"[VIEW] 装饰物={(visible ? "显示" : "隐藏")}（{_doodadsRoot?.GetChildCount() ?? 0} 个）");
+    }
+
+    public void SetParticlesVisible(bool visible)
+    {
+        _particlesVisible = visible;
+        if (_mapRoot != null)
+        {
+            SetParticlesEnabled(_mapRoot, visible);
+        }
+        GD.Print($"[VIEW] 粒子={(visible ? "显示" : "隐藏")}");
+    }
+
+    public void SetWaterVisible(bool visible)
+    {
+        _waterVisible = visible;
+        SetChildrenVisibility("MapWater_", visible);
+        GD.Print($"[VIEW] 水面={(visible ? "显示" : "隐藏")}");
+    }
+
+    public void SetVoidVisible(bool visible)
+    {
+        _voidVisible = visible;
+        SetChildrenVisibility("MapVoid", visible);
+        GD.Print($"[VIEW] 地图裙边={(visible ? "显示" : "隐藏")}");
+    }
+
+    public void SetShadowVisible(bool visible)
+    {
+        _shadowVisible = visible;
+        _world?.SetShadowEnabled(visible);
+        GD.Print($"[VIEW] 地形阴影={(visible ? "显示" : "隐藏")}");
+    }
+
+    private void ApplyExtraVisibility()
+    {
+        SetParticlesVisible(_particlesVisible);
+        SetWaterVisible(_waterVisible);
+        SetVoidVisible(_voidVisible);
+        SetShadowVisible(_shadowVisible);
+    }
+
+    private void SetChildrenVisibility(string namePrefix, bool visible)
+    {
+        if (_mapRoot == null || !IsInstanceValid(_mapRoot))
+        {
+            return;
+        }
+        foreach (Node child in _mapRoot.GetChildren())
+        {
+            if (child is Node3D node3D && child.Name.ToString().StartsWith(namePrefix, StringComparison.Ordinal))
+            {
+                node3D.Visible = visible;
+            }
+        }
+    }
+
+    private static void SetParticlesEnabled(Node node, bool enabled)
+    {
+        if (node is GpuParticles3D gpu)
+        {
+            gpu.Emitting = enabled;
+            gpu.Visible = enabled;
+        }
+        else if (node is CpuParticles3D cpu)
+        {
+            cpu.Emitting = enabled;
+            cpu.Visible = enabled;
+        }
+        foreach (Node child in node.GetChildren())
+        {
+            SetParticlesEnabled(child, enabled);
+        }
     }
 
     public void SetPathingVisible(PathingLayer layer, bool visible)
@@ -819,8 +900,7 @@ public partial class ViewportPanel : SubViewportContainer
             foreach (Node child in root.GetChildren())
             {
                 if (child.Name.ToString().StartsWith("MapWater", StringComparison.Ordinal)
-                    || child.Name.ToString().StartsWith("MapVoid", StringComparison.Ordinal)
-                    || child.Name.ToString().StartsWith("Shoreline", StringComparison.Ordinal))
+                    || child.Name.ToString().StartsWith("MapVoid", StringComparison.Ordinal))
                 {
                     child.ProcessMode = ProcessModeEnum.Disabled;
                     if (child is Node3D node3D)
@@ -1110,6 +1190,10 @@ public partial class ViewportPanel : SubViewportContainer
     public override void _Process(double delta)
     {
         _world?.TickWater(delta);
+        if (OS.GetEnvironment("EDITOR_CAM_RISE") == "1" && _terrain != null)
+        {
+            SetTargetHeight(TargetHeight + 40f);
+        }
 
         var local = GetLocalMousePosition();
         var rect = new Rect2(Vector2.Zero, Size);

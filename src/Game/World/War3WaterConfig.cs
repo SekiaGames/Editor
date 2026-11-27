@@ -12,16 +12,6 @@ public sealed class War3WaterConfig
 {
 
     public float HeightOffset { get; private set; }
-    public float WavesDepth { get; private set; } = 25f / 128f;
-    public string ShoreDirectory { get; private set; } = "";
-    public string StraightFile { get; private set; } = "";
-    public int StraightVariations { get; private set; } = 1;
-    public string OutsideCornerFile { get; private set; } = "";
-    public int OutsideCornerVariations { get; private set; } = 1;
-    public string InsideCornerFile { get; private set; } = "";
-    public int InsideCornerVariations { get; private set; } = 1;
-    public bool ShowCliffWaves { get; private set; } = true;
-    public bool ShowRollingWaves { get; private set; } = true;
     public int FrameCount { get; private set; }
     public int FrameRate { get; private set; }
     public int FrameOffset { get; private set; }
@@ -71,14 +61,6 @@ public sealed class War3WaterConfig
     public War3WaterConfig WithBaseColor(Color baseColor) => new War3WaterConfig
     {
         HeightOffset = HeightOffset,
-        WavesDepth = WavesDepth,
-        ShoreDirectory = ShoreDirectory,
-        StraightFile = StraightFile,
-        StraightVariations = StraightVariations,
-        OutsideCornerFile = OutsideCornerFile,
-        OutsideCornerVariations = OutsideCornerVariations,
-        InsideCornerFile = InsideCornerFile,
-        InsideCornerVariations = InsideCornerVariations,
         FrameCount = FrameCount,
         FrameRate = FrameRate,
         FrameOffset = FrameOffset,
@@ -119,14 +101,6 @@ public sealed class War3WaterConfig
             _deepMinRaw = ReadColor(table, row, "Dmin"),
             _deepMaxRaw = ReadColor(table, row, "Dmax"),
             HeightOffset = table.GetFloat(row, "height"),
-            WavesDepth = ReadMiscFloat("Water.WavesDepth", 25f) / 128f,
-            ShoreDirectory = (table.Get(row, "shoreDir") ?? "").Replace('\\', '/').Trim('/'),
-            StraightFile = table.Get(row, "shoreSFile") ?? "",
-            StraightVariations = Mathf.Max(1, table.GetInt(row, "shoreSVar", 1)),
-            OutsideCornerFile = table.Get(row, "shoreOCFile") ?? "",
-            OutsideCornerVariations = Mathf.Max(1, table.GetInt(row, "shoreOCVar", 1)),
-            InsideCornerFile = table.Get(row, "shoreICFile") ?? "",
-            InsideCornerVariations = Mathf.Max(1, table.GetInt(row, "shoreICVar", 1)),
             FrameCount = Mathf.Max(0, table.GetInt(row, "numTex")),
             FrameRate = Mathf.Max(1, table.GetInt(row, "texRate")),
             FrameOffset = table.GetInt(row, "texOffset"),

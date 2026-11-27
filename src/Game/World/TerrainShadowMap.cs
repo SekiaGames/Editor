@@ -66,7 +66,7 @@ public sealed class TerrainShadowMap
         }
         material.SetShaderParameter("shadow_map", _texture);
         material.SetShaderParameter("shadow_scale",
-            new Vector2(1f / (_columns * TexelWorldSize), 1f / (_rows * TexelWorldSize)));
+            new Vector2(-1f / (_columns * TexelWorldSize), 1f / (_rows * TexelWorldSize)));
         material.SetShaderParameter("shadow_strength", 1f);
         material.SetShaderParameter("shadow_enabled", true);
     }
