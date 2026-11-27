@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using WorldEdit.Assets;
 using WorldEdit.Core.Formats.W3x;
 using WorldEdit.Core.Map;
+using WorldEdit.World;
 
 namespace WorldEdit;
 
@@ -63,19 +64,12 @@ public partial class ViewportPanel : SubViewportContainer
     private bool _brushVisible = true;
     private bool _wireframe = Array.IndexOf(OS.GetCmdlineUserArgs(), "--wireframe") >= 0;
 
-    private bool[,] _cliffTransitions;
     private Vector2 _mapSize = new Vector2(Cells, Cells);
-    private float _waterY = WaterLevel;
     private W3eTerrain _terrain;
-    private ShaderMaterial _waterMaterial;
-    private int _waterFrameCount = 1;
-    private int _waterFrameRate = 1;
-    private float _waterElapsed;
-    private GroundTextureArray _groundLayers;
-    private List<string> _groundOrder = new();
-
-    private readonly List<ShaderMaterial> _shadedMaterials = new();
+    private MapWorldBuilder _world;
+    private SceneLighting _sceneLighting;
     private bool _lighting = true;
+    private readonly Dictionary<(int X, int Y), MeshInstance3D> _pathingChunks = new();
 
     public const float HiveWeFov = 50.705f;
 
@@ -140,7 +134,10 @@ public partial class ViewportPanel : SubViewportContainer
     public void MoveTargetToTile(Vector2 tile)
     {
         Vector2 world = MapToWorld(tile);
-        _target = new Vector3(world.X, _target.Y, world.Y);
+        float height = _terrain != null
+            ? MapWorldBuilder.PickHeightAt(_terrain, world.X, world.Y)
+            : _target.Y;
+        _target = new Vector3(world.X, height, world.Y);
         ClampTarget();
         UpdateCamera();
     }
@@ -148,18 +145,6 @@ public partial class ViewportPanel : SubViewportContainer
     public Image CaptureView()
     {
         return _vp.GetTexture().GetImage();
-    }
-
-    private Node3D _placeholder;
-
-    private Node3D PlaceholderRoot()
-    {
-        if (_placeholder == null)
-        {
-            _placeholder = new Node3D { Name = "Placeholder" };
-            _vp.AddChild(_placeholder);
-        }
-        return _placeholder;
     }
 
     public override void _Ready()
@@ -174,22 +159,12 @@ public partial class ViewportPanel : SubViewportContainer
         AddChild(_vp);
 
         BuildEnvironment();
-        BuildTerrain();
-        BuildWater();
         BuildRing();
         if (_wireframe)
         {
             SetWireframe(true);
         }
         UpdateCamera();
-    }
-
-    public static float HeightAt(float x, float z)
-    {
-        float h = 26f * Mathf.Sin(x * 0.0016f) * Mathf.Cos(z * 0.0014f)
-                  + 13f * Mathf.Sin((x + z) * 0.0027f)
-                  + 8f * Mathf.Cos(x * 0.0043f - z * 0.0037f);
-        return h + 30f;
     }
 
     public static string BackgroundHtml { get; private set; } = "000000";
@@ -237,64 +212,13 @@ public partial class ViewportPanel : SubViewportContainer
         _vp.AddChild(sun);
     }
 
-    private void BuildTerrain()
-    {
-        var shader = GD.Load<Shader>("res://assets/shaders/terrain_mock.gdshader");
-        var mat = new ShaderMaterial { Shader = shader };
+    public MapWorldBuilder World => _world;
 
-        var st = new SurfaceTool();
-        st.Begin(Mesh.PrimitiveType.Triangles);
-
-        for (int z = 0; z < Cells; z++)
-        {
-            for (int x = 0; x < Cells; x++)
-            {
-
-                Vector3 p00 = ToWorld(new Vector3(x * CellSize, HeightAt(x * CellSize, z * CellSize), z * CellSize));
-                Vector3 p10 = ToWorld(new Vector3((x + 1) * CellSize, HeightAt((x + 1) * CellSize, z * CellSize), z * CellSize));
-                Vector3 p01 = ToWorld(new Vector3(x * CellSize, HeightAt(x * CellSize, (z + 1) * CellSize), (z + 1) * CellSize));
-                Vector3 p11 = ToWorld(new Vector3((x + 1) * CellSize, HeightAt((x + 1) * CellSize, (z + 1) * CellSize), (z + 1) * CellSize));
-
-                st.AddVertex(p00);
-                st.AddVertex(p11);
-                st.AddVertex(p01);
-                st.AddVertex(p00);
-                st.AddVertex(p10);
-                st.AddVertex(p11);
-            }
-        }
-
-        st.GenerateNormals();
-        var mesh = st.Commit();
-
-        var mi = new MeshInstance3D { Mesh = mesh, MaterialOverride = mat, Name = "MockTerrain" };
-        PlaceholderRoot().AddChild(mi);
-    }
-
-    private void BuildWater()
-    {
-        var shader = GD.Load<Shader>("res://assets/shaders/water_mock.gdshader");
-        var mat = new ShaderMaterial { Shader = shader };
-        var plane = new PlaneMesh
-        {
-            Size = new Vector2(Cells * CellSize * 1.6f, Cells * CellSize * 1.6f),
-            SubdivideWidth = 1,
-            SubdivideDepth = 1,
-        };
-        var mi = new MeshInstance3D
-        {
-            Mesh = plane,
-            MaterialOverride = mat,
-            Position = new Vector3(-Cells * CellSize * 0.5f, WaterLevel, Cells * CellSize * 0.5f),
-            Name = "MockWater",
-        };
-        PlaceholderRoot().AddChild(mi);
-    }
+    public W3eTerrain Terrain => _terrain;
 
     public void LoadMap(MapDocument document)
     {
         W3eTerrain terrain = document.Terrain;
-        _terrain = terrain;
         if (terrain == null)
         {
             GD.PushWarning("[MAP] 地图里没有 war3map.w3e，无法显示地形");
@@ -303,20 +227,25 @@ public partial class ViewportPanel : SubViewportContainer
 
         ClearMap();
         _terrain = terrain;
-
-        var root = new Node3D { Name = "MapRoot" };
-        _vp.AddChild(root);
-        _mapRoot = root;
         _mapSize = new Vector2(terrain.Width - 1, terrain.Height - 1);
 
-        bool[,] covered = BuildMapCliffs(root, terrain);
-        BuildMapTerrain(root, terrain, covered);
-        if (Array.IndexOf(OS.GetCmdlineUserArgs(), "--no-water") < 0)
-        {
-            BuildMapWater(root, terrain);
-        }
-        BuildMapUnits(root, terrain, document.Units);
-        BuildMapDoodads(root, terrain, document.Doodads);
+        FogSettings fog = FogSettings.FromW3i(document.Info);
+        FogSettings.SetCurrent(fog);
+        Color waterBase = War3WaterConfig.MapBaseColor(document.Info);
+        List<DoodadShadow> shadows = CollectDoodadShadows(document.Doodads);
+        byte[] bakedShadow = document.Find("war3map.shd");
+
+        _world = new MapWorldBuilder();
+        _mapRoot = _world.Build(terrain, waterBase, fog, shadows, bakedShadow);
+        _vp.AddChild(_mapRoot);
+
+        BuildMapUnits(_mapRoot, terrain, document.Units);
+        BuildMapDoodads(_mapRoot, terrain, document.Doodads);
+
+        _sceneLighting = SceneLighting.Load(
+            SceneLighting.ResolveTileset(document.Info?.Environment?.LightEnvTileset ?? 'A', terrain.Tileset), 8f);
+        ApplySceneLighting();
+
         _pathing = document.Pathing;
         if (_pathingLayers != PathingLayer.None)
         {
@@ -325,13 +254,14 @@ public partial class ViewportPanel : SubViewportContainer
         FrameCamera(terrain);
 
         int blight = 0, ramp = 0, wet = 0;
-        foreach (W3eTerrain.Corner c in terrain.Corners)
+        foreach (W3eTerrain.Corner corner in terrain.Corners)
         {
-            if (c.Blight) blight++;
-            if (c.Ramp) ramp++;
-            if (c.HasWater) wet++;
+            if (corner.Blight) blight++;
+            if (corner.Ramp) ramp++;
+            if (corner.HasWater) wet++;
         }
-        GD.Print($"[MAP] 地形已生成: {terrain.Width}x{terrain.Height} 角点, {_mapSize.X * _mapSize.Y:0} tile, 水面 y={_waterY:0.0}, 疫病角点={blight}, 斜坡角点={ramp}, 水域角点={wet}");
+        GD.Print($"[MAP] 地形已生成: {terrain.Width}x{terrain.Height} 角点, {_mapSize.X * _mapSize.Y:0} tile, "
+            + $"水面 y={_world.WaterY:0.0}, 疫病角点={blight}, 斜坡角点={ramp}, 水域角点={wet}");
     }
 
     public void UnloadMap()
@@ -343,58 +273,90 @@ public partial class ViewportPanel : SubViewportContainer
     {
         if (_mapRoot != null)
         {
-
             _vp.RemoveChild(_mapRoot);
             _mapRoot.QueueFree();
             _mapRoot = null;
         }
 
-        if (_placeholder != null)
-        {
-            _vp.RemoveChild(_placeholder);
-            _placeholder.QueueFree();
-            _placeholder = null;
-        }
-
         _terrain = null;
+        _world = null;
+        _sceneLighting = null;
         _unitsRoot = null;
         _doodadsRoot = null;
         _pathingRoot = null;
         _pathing = null;
         _pathingMaterial = null;
-        _groundLayers = null;
-        _groundOrder.Clear();
-        _shadedMaterials.Clear();
-        _waterMaterial = null;
-        _waterFrameCount = 1;
-        _waterFrameRate = 1;
-        _waterElapsed = 0f;
-        _waterY = WaterLevel;
+        _pathingChunks.Clear();
         _mapSize = new Vector2(Cells, Cells);
     }
 
-    private void RegisterShadedMaterial(ShaderMaterial material)
+    private void ApplySceneLighting()
     {
-        ApplySceneLightingUniforms(material, _lighting);
-        _shadedMaterials.Add(material);
+        if (_mapRoot == null)
+        {
+            return;
+        }
+        if (_lighting && _sceneLighting != null)
+        {
+            SceneLightRig.Apply(_mapRoot, _sceneLighting.Terrain, _sceneLighting.Units);
+        }
+        else
+        {
+            SceneLight neutral = new SceneLight(new Vector3(-0.3f, 0.3f, 0.25f).Normalized(),
+                Vector3.Zero, 0f, Vector3.One, 1f);
+            SceneLightRig.ForEachMaterial(_mapRoot, material => SceneLightRig.Write(material, neutral));
+        }
+        if (_world != null)
+        {
+            _world.SetWaterLighting(_lighting);
+        }
     }
 
     public void SetLighting(bool on)
     {
         _lighting = on;
-        foreach (ShaderMaterial material in _shadedMaterials)
-        {
-            ApplySceneLightingUniforms(material, on);
-        }
+        ApplySceneLighting();
         GD.Print($"[VIEW] 光照={(on ? "开" : "关")}");
     }
 
-    private static void ApplySceneLightingUniforms(ShaderMaterial material, bool enabled)
+    private List<DoodadShadow> CollectDoodadShadows(W3oDoodads doodads)
     {
-        material.SetShaderParameter("war3_scene_direction", CliffLightDirection);
-        material.SetShaderParameter("war3_scene_color", enabled ? new Vector3(0.65f, 0.65f, 0.65f) : Vector3.Zero);
-        material.SetShaderParameter("war3_scene_ambient", enabled ? new Vector3(0.45f, 0.45f, 0.45f) : Vector3.One);
-        material.SetShaderParameter("water_lighting", enabled);
+        var shadows = new List<DoodadShadow>();
+        if (doodads == null || _terrain == null)
+        {
+            return shadows;
+        }
+        foreach (DoodadPlacement entry in doodads.Entries)
+        {
+            if (entry.Hidden || entry.Dead)
+            {
+                continue;
+            }
+            DoodadDefinition definition = DoodadMeshLibrary.Describe(entry.Id);
+            if (string.IsNullOrEmpty(definition?.Shadow))
+            {
+                continue;
+            }
+            Vector3 position = new Vector3(
+                -(entry.X - _terrain.OffsetX),
+                entry.Z,
+                entry.Y - _terrain.OffsetY);
+            shadows.Add(new DoodadShadow(definition.Shadow, position));
+        }
+        return shadows;
+    }
+
+    public void RebuildRegion(Rect2I tiles)
+    {
+        if (_world == null)
+        {
+            return;
+        }
+        _world.RebuildTerrainRegion(tiles);
+        if (_pathing != null && _pathingLayers != PathingLayer.None)
+        {
+            RebuildPathingChunks(tiles);
+        }
     }
 
     public void SetUnitsVisible(bool visible)
@@ -500,359 +462,6 @@ public partial class ViewportPanel : SubViewportContainer
         }
         GD.Print($"[VIEW] 线框={(visible ? "开" : "关")}");
     }
-
-    private void BuildMapTerrain(Node3D root, W3eTerrain terrain, bool[,] covered)
-    {
-        TerrainTileSet.SetBlightTileset(terrain.Tileset);
-
-        var order = new List<string>();
-        if (terrain.FixedGroundOrder != null)
-        {
-
-            order.AddRange(terrain.FixedGroundOrder);
-        }
-        else
-        {
-            var used = new HashSet<string>();
-            foreach (W3eTerrain.Corner corner in terrain.Corners)
-            {
-                int id = corner.GroundTexture;
-                if (id >= 0 && id < terrain.GroundTextures.Count)
-                {
-                    used.Add(terrain.GroundTextures[id]);
-                }
-            }
-
-            foreach (string tileId in terrain.GroundTextures)
-            {
-                if (used.Contains(tileId))
-                {
-                    order.Add(tileId);
-                }
-            }
-        }
-
-        foreach (string cliffId in terrain.CliffTextures)
-        {
-            string cliffGround = CliffTextureSet.GroundTileFor(cliffId);
-            if (!string.IsNullOrEmpty(cliffGround) && !order.Contains(cliffGround))
-            {
-                order.Add(cliffGround);
-            }
-        }
-
-        if (System.Array.Exists(terrain.Corners, c => c.Blight))
-        {
-            order.Add(TerrainTileSet.BlightId);
-        }
-
-        var tiles = new TerrainTileSet();
-        var loaded = new List<string>();
-        GroundTextureArray ground = GroundTextureArray.Build(tiles, order, loaded);
-        GD.Print($"[MAP] 地表贴图 {loaded.Count}/{order.Count} 张: {string.Join(",", loaded)}");
-        foreach (string cliffId in terrain.CliffTextures)
-        {
-            GD.Print($"[MAP] 悬崖 {cliffId} 脚下地表 = {CliffTextureSet.GroundTileFor(cliffId)}");
-        }
-
-        var material = new ShaderMaterial
-        {
-            Shader = GD.Load<Shader>("res://assets/shaders/terrain_map.gdshader"),
-        };
-        if (ground?.Texture != null)
-        {
-            material.SetShaderParameter("ground_texture", ground.Texture);
-        }
-        RegisterShadedMaterial(material);
-
-        _groundLayers = ground;
-        _groundOrder = loaded;
-
-        int width = terrain.Width;
-        int height = terrain.Height;
-        int culled = 0;
-        var st = new SurfaceTool();
-        st.Begin(Mesh.PrimitiveType.Triangles);
-
-        st.SetCustomFormat(0, SurfaceTool.CustomFormat.RgbaFloat);
-
-        for (int y = 0; y < height - 1; y++)
-        {
-            for (int x = 0; x < width - 1; x++)
-            {
-
-                bool transition = _cliffTransitions != null && _cliffTransitions[x, y];
-                if (!transition && !IsRampEntrance(terrain, x, y) && (IsCliffTile(terrain, x, y) || covered[x, y]))
-                {
-                    culled++;
-                    continue;
-                }
-
-                W3eTerrain.Corner c00 = terrain.Corners[y * width + x];
-                W3eTerrain.Corner c10 = terrain.Corners[y * width + x + 1];
-                W3eTerrain.Corner c01 = terrain.Corners[(y + 1) * width + x];
-                W3eTerrain.Corner c11 = terrain.Corners[(y + 1) * width + x + 1];
-
-                var layers = TileLayers(
-                    RealTileTexture(terrain, x, y),
-                    RealTileTexture(terrain, x + 1, y),
-                    RealTileTexture(terrain, x, y + 1),
-                    RealTileTexture(terrain, x + 1, y + 1),
-                    c00);
-
-                float x0 = x * CellSize;
-                float x1 = (x + 1) * CellSize;
-                float z0 = y * CellSize;
-                float z1 = (y + 1) * CellSize;
-
-                var p00 = new Vector3(x0, CornerWorld(terrain, x, y), z0);
-                var p10 = new Vector3(x1, CornerWorld(terrain, x + 1, y), z0);
-                var p01 = new Vector3(x0, CornerWorld(terrain, x, y + 1), z1);
-                var p11 = new Vector3(x1, CornerWorld(terrain, x + 1, y + 1), z1);
-
-                Vector3 n00 = CornerNormal(terrain, x, y);
-                Vector3 n10 = CornerNormal(terrain, x + 1, y);
-                Vector3 n01 = CornerNormal(terrain, x, y + 1);
-                Vector3 n11 = CornerNormal(terrain, x + 1, y + 1);
-
-                var uv00 = new Vector2(0f, 1f);
-                var uv10 = new Vector2(1f, 1f);
-                var uv11 = new Vector2(1f, 0f);
-                var uv01 = new Vector2(0f, 0f);
-
-                AddVertex(st, p11, uv11, layers, n11);
-                AddVertex(st, p10, uv10, layers, n10);
-                AddVertex(st, p01, uv01, layers, n01);
-                AddVertex(st, p01, uv01, layers, n01);
-                AddVertex(st, p10, uv10, layers, n10);
-                AddVertex(st, p00, uv00, layers, n00);
-            }
-        }
-
-        GD.Print($"[MAP] 地面格抠掉 {culled}（悬崖+斜坡过渡）");
-        var instance = new MeshInstance3D
-        {
-            Mesh = st.Commit(),
-            MaterialOverride = material,
-            Name = "MapTerrain",
-        };
-        root.AddChild(instance);
-    }
-
-    private Vector4 TileLayers(string t00, string t10, string t01, string t11, W3eTerrain.Corner c00)
-    {
-
-        int bl = TextureIndex(_groundOrder, t00);
-        int br = TextureIndex(_groundOrder, t10);
-        int tl = TextureIndex(_groundOrder, t01);
-        int tr = TextureIndex(_groundOrder, t11);
-
-        var ids = new List<int> { bl, br, tl, tr };
-        ids.Sort();
-        var distinct = new List<int>();
-        foreach (int id in ids)
-        {
-            if (!distinct.Contains(id))
-            {
-                distinct.Add(id);
-            }
-        }
-
-        int baseId = distinct[0];
-
-        float LayerWithMask(int textureId)
-        {
-            int mask = 0;
-            if (br == textureId) mask |= 1;
-            if (bl == textureId) mask |= 2;
-            if (tr == textureId) mask |= 4;
-            if (tl == textureId) mask |= 8;
-            return BaseLayerOf(textureId) + mask;
-        }
-
-        float baseLayer = LayerOf(c00, baseId);
-
-        float b = distinct.Count > 1 ? LayerWithMask(distinct[1]) : GroundTextureArray.BlankLayer;
-        float g = distinct.Count > 2 ? LayerWithMask(distinct[2]) : GroundTextureArray.BlankLayer;
-        float r = distinct.Count > 3 ? LayerWithMask(distinct[3]) : GroundTextureArray.BlankLayer;
-        return new Vector4(baseLayer, b, g, r);
-    }
-
-    private float BaseLayerOf(int textureIndex)
-    {
-        if (_groundLayers == null || textureIndex < 0 || textureIndex >= _groundOrder.Count)
-        {
-            return 0f;
-        }
-        return _groundLayers.BaseLayer[_groundOrder[textureIndex]];
-    }
-
-    private float LayerOf(W3eTerrain.Corner corner, int textureIndex)
-    {
-        if (_groundLayers == null || textureIndex < 0 || textureIndex >= _groundOrder.Count)
-        {
-            return 0f;
-        }
-        return _groundLayers.LayerOf(_groundOrder[textureIndex], corner.VariationIndex);
-    }
-
-    private static float GroundWorld(W3eTerrain.Corner corner)
-    {
-        return (corner.HeightWorld + corner.LayerHeight - 2f) * CellSize;
-    }
-
-    private static float CornerWorld(W3eTerrain terrain, int x, int y)
-    {
-        return GroundWorld(terrain.Corners[y * terrain.Width + x]) + RampLift(terrain, x, y) * CellSize;
-    }
-
-    private static float RampLift(W3eTerrain terrain, int x, int y)
-    {
-        int width = terrain.Width;
-        int height = terrain.Height;
-        int layer = terrain.Corners[y * width + x].LayerHeight;
-
-        for (int ox = -1; ox <= 0; ox++)
-        {
-            for (int oy = -1; oy <= 0; oy++)
-            {
-                int tx = x + ox;
-                int ty = y + oy;
-                if (tx < 0 || ty < 0 || tx >= width - 1 || ty >= height - 1)
-                {
-                    continue;
-                }
-                if (!IsRampEntrance(terrain, tx, ty))
-                {
-                    continue;
-                }
-
-                int baseLayer = Mathf.Min(
-                    Mathf.Min(terrain.Corners[ty * width + tx].LayerHeight, terrain.Corners[ty * width + tx + 1].LayerHeight),
-                    Mathf.Min(terrain.Corners[(ty + 1) * width + tx].LayerHeight, terrain.Corners[(ty + 1) * width + tx + 1].LayerHeight));
-                if (layer == baseLayer)
-                {
-                    return 0.5f;
-                }
-            }
-        }
-        return 0f;
-    }
-
-    private static void AddVertex(SurfaceTool st, Vector3 position, Vector2 uv, Vector4 layers, Vector3 normal)
-    {
-        st.SetUV(uv);
-
-        st.SetNormal(new Vector3(-normal.X, normal.Y, normal.Z));
-        st.SetCustom(0, new Color(layers.X, layers.Y, layers.Z, layers.W));
-        st.AddVertex(new Vector3(-position.X, position.Y, position.Z));
-    }
-
-    private static Vector3 CornerNormal(W3eTerrain terrain, int x, int y)
-    {
-        int width = terrain.Width;
-        int height = terrain.Height;
-        int x0 = Mathf.Max(0, x - 1);
-        int x1 = Mathf.Min(width - 1, x + 1);
-        int y0 = Mathf.Max(0, y - 1);
-        int y1 = Mathf.Min(height - 1, y + 1);
-
-        float nx = (terrain.Corners[y * width + x0].HeightWorld - terrain.Corners[y * width + x1].HeightWorld) / CellSize;
-        float nz = (terrain.Corners[y0 * width + x].HeightWorld - terrain.Corners[y1 * width + x].HeightWorld) / CellSize;
-        return new Vector3(nx, 2f, nz).Normalized();
-    }
-
-    private static int TextureIndex(List<string> used, string tileId)
-    {
-        if (string.IsNullOrEmpty(tileId))
-        {
-            return 0;
-        }
-        int index = used.IndexOf(tileId);
-        return index < 0 ? 0 : index;
-    }
-
-    private static string RealTileTexture(W3eTerrain terrain, int x, int y)
-    {
-        int width = terrain.Width;
-        int height = terrain.Height;
-
-        bool plainRampCell = false;
-        for (int i = -1; i < 1 && !plainRampCell; i++)
-        {
-            for (int j = -1; j < 1 && !plainRampCell; j++)
-            {
-                int cx = x + i;
-                int cy = y + j;
-                if (cx < 0 || cx >= width || cy < 0 || cy >= height)
-                {
-                    continue;
-                }
-
-                W3eTerrain.Corner corner = terrain.Corners[cy * width + cx];
-                bool cliff = cx < width - 1 && cy < height - 1 && IsCliffTile(terrain, cx, cy);
-                if (!cliff)
-                {
-                    continue;
-                }
-
-                W3eTerrain.Corner br = terrain.Corners[cy * width + cx + 1];
-                W3eTerrain.Corner tl = terrain.Corners[(cy + 1) * width + cx];
-                W3eTerrain.Corner tr = terrain.Corners[(cy + 1) * width + cx + 1];
-
-                if (corner.Ramp && tl.Ramp && br.Ramp && tr.Ramp)
-                {
-                    plainRampCell = true;
-                    continue;
-                }
-
-                int texture = corner.CliffTexture;
-                if (texture == 15)
-                {
-                    texture -= 14;
-                }
-                if (texture >= 0 && texture < terrain.CliffTextures.Count)
-                {
-                    string ground = CliffTextureSet.GroundTileFor(terrain.CliffTextures[texture]);
-                    if (!string.IsNullOrEmpty(ground))
-                    {
-                        return ground;
-                    }
-                }
-            }
-        }
-
-        if (terrain.Corners[y * width + x].Blight)
-        {
-            return TerrainTileSet.BlightId;
-        }
-
-        int id = terrain.Corners[y * width + x].GroundTexture;
-        return id >= 0 && id < terrain.GroundTextures.Count ? terrain.GroundTextures[id] : null;
-    }
-
-    private static bool IsCliffTile(W3eTerrain terrain, int x, int y)
-    {
-        int width = terrain.Width;
-        int bl = terrain.Corners[y * width + x].LayerHeight;
-        int br = terrain.Corners[y * width + x + 1].LayerHeight;
-        int tl = terrain.Corners[(y + 1) * width + x].LayerHeight;
-        int tr = terrain.Corners[(y + 1) * width + x + 1].LayerHeight;
-        return bl != br || bl != tl || bl != tr;
-    }
-
-    private static bool IsRampEntrance(W3eTerrain terrain, int x, int y)
-    {
-        int width = terrain.Width;
-        W3eTerrain.Corner bl = terrain.Corners[y * width + x];
-        W3eTerrain.Corner br = terrain.Corners[y * width + x + 1];
-        W3eTerrain.Corner tl = terrain.Corners[(y + 1) * width + x];
-        W3eTerrain.Corner tr = terrain.Corners[(y + 1) * width + x + 1];
-        return bl.Ramp && tl.Ramp && br.Ramp && tr.Ramp
-               && !(bl.LayerHeight == tr.LayerHeight && tl.LayerHeight == br.LayerHeight);
-    }
-
-    private static readonly Vector3 CliffLightDirection = new Vector3(-0.6095f, 0.5079f, -0.6095f);
 
     private static int ApplyUnitTextureFilter(Node node)
     {
@@ -1062,7 +671,7 @@ public partial class ViewportPanel : SubViewportContainer
                 {
                     color = groundColor;
                 }
-                image.SetPixel(x, y, color);
+                image.SetPixel(x, pathing.Height - 1 - y, color);
             }
         }
         return image;
@@ -1072,37 +681,63 @@ public partial class ViewportPanel : SubViewportContainer
     {
         var holder = new Node3D { Name = "MapPathing" };
         root.AddChild(holder);
+        _pathingRoot = holder;
 
         Image image = BuildPathingImage(pathing, layers, out int ground, out int building, out int flying);
-
         _pathingMaterial = new ShaderMaterial
         {
             Shader = GD.Load<Shader>("res://assets/shaders/pathing_overlay.gdshader"),
         };
         _pathingMaterial.SetShaderParameter("pathing_texture", ImageTexture.CreateFromImage(image));
-        var material = _pathingMaterial;
 
-        int width = terrain.Width;
-        int height = terrain.Height;
+        _pathingChunks.Clear();
+        int columns = Mathf.CeilToInt((terrain.Width - 1) / (float)MapWorldBuilder.ChunkTiles);
+        int rows = Mathf.CeilToInt((terrain.Height - 1) / (float)MapWorldBuilder.ChunkTiles);
+        for (int row = 0; row < rows; row++)
+        {
+            for (int column = 0; column < columns; column++)
+            {
+                BuildPathingChunk(column, row);
+            }
+        }
+
+        GD.Print($"[PATH] 寻路图 {pathing.Width}x{pathing.Height} 单元，图层 {layers}："
+            + $"不可走 {ground}，不可建造 {building}，不可飞 {flying}，分块 {_pathingChunks.Count}");
+        return holder;
+    }
+
+    private void BuildPathingChunk(int chunkColumn, int chunkRow)
+    {
+        W3eTerrain terrain = _terrain;
+        if (terrain == null || _pathingRoot == null || _pathingMaterial == null)
+        {
+            return;
+        }
+
+        int startX = chunkColumn * MapWorldBuilder.ChunkTiles;
+        int startY = chunkRow * MapWorldBuilder.ChunkTiles;
+        int endX = Math.Min(startX + MapWorldBuilder.ChunkTiles, terrain.Width - 1);
+        int endY = Math.Min(startY + MapWorldBuilder.ChunkTiles, terrain.Height - 1);
         const float lift = 2f;
-        float spanX = Mathf.Max(1, width - 1);
-        float spanY = Mathf.Max(1, height - 1);
+        float spanX = Mathf.Max(1, terrain.Width - 1);
+        float spanY = Mathf.Max(1, terrain.Height - 1);
 
         var st = new SurfaceTool();
         st.Begin(Mesh.PrimitiveType.Triangles);
-        for (int y = 0; y < height - 1; y++)
+        int tiles = 0;
+        for (int y = startY; y < endY; y++)
         {
-            for (int x = 0; x < width - 1; x++)
+            for (int x = startX; x < endX; x++)
             {
                 float x0 = x * CellSize;
                 float x1 = (x + 1) * CellSize;
                 float z0 = y * CellSize;
                 float z1 = (y + 1) * CellSize;
 
-                var p00 = new Vector3(-x0, CornerWorld(terrain, x, y) + lift, z0);
-                var p10 = new Vector3(-x1, CornerWorld(terrain, x + 1, y) + lift, z0);
-                var p01 = new Vector3(-x0, CornerWorld(terrain, x, y + 1) + lift, z1);
-                var p11 = new Vector3(-x1, CornerWorld(terrain, x + 1, y + 1) + lift, z1);
+                var p00 = new Vector3(-x0, MapWorldBuilder.SurfaceHeightAt(terrain, -x0, z0) + lift, z0);
+                var p10 = new Vector3(-x1, MapWorldBuilder.SurfaceHeightAt(terrain, -x1, z0) + lift, z0);
+                var p01 = new Vector3(-x0, MapWorldBuilder.SurfaceHeightAt(terrain, -x0, z1) + lift, z1);
+                var p11 = new Vector3(-x1, MapWorldBuilder.SurfaceHeightAt(terrain, -x1, z1) + lift, z1);
 
                 var uv00 = new Vector2(x / spanX, y / spanY);
                 var uv10 = new Vector2((x + 1) / spanX, y / spanY);
@@ -1115,18 +750,58 @@ public partial class ViewportPanel : SubViewportContainer
                 AddOverlayVertex(st, p01, uv01);
                 AddOverlayVertex(st, p10, uv10);
                 AddOverlayVertex(st, p00, uv00);
+                tiles++;
             }
         }
 
-        holder.AddChild(new MeshInstance3D
+        if (_pathingChunks.TryGetValue((chunkColumn, chunkRow), out MeshInstance3D existing))
+        {
+            if (tiles == 0)
+            {
+                _pathingRoot.RemoveChild(existing);
+                existing.QueueFree();
+                _pathingChunks.Remove((chunkColumn, chunkRow));
+                return;
+            }
+            existing.Mesh = st.Commit();
+            return;
+        }
+        if (tiles == 0)
+        {
+            return;
+        }
+
+        var instance = new MeshInstance3D
         {
             Mesh = st.Commit(),
-            MaterialOverride = material,
-            Name = "Pathing",
-        });
-        GD.Print($"[PATH] 寻路图 {pathing.Width}x{pathing.Height} 单元，图层 {layers}："
-            + $"不可走 {ground}，不可建造 {building}，不可飞 {flying}");
-        return holder;
+            MaterialOverride = _pathingMaterial,
+            Name = $"Pathing_{chunkColumn}_{chunkRow}",
+        };
+        _pathingRoot.AddChild(instance);
+        _pathingChunks[(chunkColumn, chunkRow)] = instance;
+    }
+
+    public void RebuildPathingChunks(Rect2I region)
+    {
+        if (_terrain == null || _pathingRoot == null)
+        {
+            return;
+        }
+        int firstColumn = Math.Max(0, region.Position.X / MapWorldBuilder.ChunkTiles);
+        int lastColumn = Math.Min(
+            Mathf.CeilToInt((_terrain.Width - 1) / (float)MapWorldBuilder.ChunkTiles) - 1,
+            (region.Position.X + region.Size.X) / MapWorldBuilder.ChunkTiles);
+        int firstRow = Math.Max(0, region.Position.Y / MapWorldBuilder.ChunkTiles);
+        int lastRow = Math.Min(
+            Mathf.CeilToInt((_terrain.Height - 1) / (float)MapWorldBuilder.ChunkTiles) - 1,
+            (region.Position.Y + region.Size.Y) / MapWorldBuilder.ChunkTiles);
+        for (int row = firstRow; row <= lastRow; row++)
+        {
+            for (int column = firstColumn; column <= lastColumn; column++)
+            {
+                BuildPathingChunk(column, row);
+            }
+        }
     }
 
     private static void AddOverlayVertex(SurfaceTool st, Vector3 position, Vector2 uv)
@@ -1135,25 +810,84 @@ public partial class ViewportPanel : SubViewportContainer
         st.AddVertex(position);
     }
 
-    public Node3D BuildMapTree(W3eTerrain terrain, W3oUnits units = null, bool withWater = true, W3oDoodads doodads = null, W3mPathing pathing = null, PathingLayer pathingLayer = PathingLayer.Ground)
+    public Node3D BuildMapTree(W3eTerrain terrain, W3oUnits units = null, bool withWater = true,
+        W3oDoodads doodads = null, W3mPathing pathing = null, PathingLayer pathingLayer = PathingLayer.Ground)
     {
         _terrain = terrain;
         _mapSize = new Vector2(terrain.Width - 1, terrain.Height - 1);
+        FogSettings.SetCurrent(FogSettings.None);
 
-        var root = new Node3D { Name = "MapRoot" };
-        bool[,] covered = BuildMapCliffs(root, terrain);
-        BuildMapTerrain(root, terrain, covered);
-        if (withWater)
-        {
-            BuildMapWater(root, terrain);
-        }
+        var builder = new MapWorldBuilder();
+        Node3D root = builder.Build(terrain, Colors.White, FogSettings.None);
+        MergeChunks(root, "MapTerrain_", "MapTerrain");
+        MergeChunks(root, "MapCliffs_", "MapCliffs");
+        MergeChunks(root, "MapWater_", "MapWater");
         BuildMapUnits(root, terrain, units);
         BuildMapDoodads(root, terrain, doodads);
+        if (!withWater)
+        {
+            foreach (Node child in root.GetChildren())
+            {
+                if (child.Name.ToString().StartsWith("MapWater", StringComparison.Ordinal)
+                    || child.Name.ToString().StartsWith("MapVoid", StringComparison.Ordinal)
+                    || child.Name.ToString().StartsWith("Shoreline", StringComparison.Ordinal))
+                {
+                    child.ProcessMode = ProcessModeEnum.Disabled;
+                    if (child is Node3D node3D)
+                    {
+                        node3D.Visible = false;
+                    }
+                }
+            }
+        }
         if (pathing != null)
         {
             BuildPathingOverlay(root, terrain, pathing, pathingLayer);
         }
         return root;
+    }
+
+    private static void MergeChunks(Node3D root, string prefix, string finalName)
+    {
+        var chunks = new List<MeshInstance3D>();
+        foreach (Node child in root.GetChildren())
+        {
+            if (child is MeshInstance3D mesh && child.Name.ToString().StartsWith(prefix, StringComparison.Ordinal))
+            {
+                chunks.Add(mesh);
+            }
+        }
+        if (chunks.Count == 0)
+        {
+            return;
+        }
+        if (chunks.Count == 1)
+        {
+            chunks[0].Name = finalName;
+            return;
+        }
+
+        var st = new SurfaceTool();
+        st.Begin(Mesh.PrimitiveType.Triangles);
+        foreach (MeshInstance3D chunk in chunks)
+        {
+            if (chunk.Mesh != null)
+            {
+                st.AppendFrom(chunk.Mesh, 0, Transform3D.Identity);
+            }
+        }
+        var merged = new MeshInstance3D
+        {
+            Name = finalName,
+            Mesh = st.Commit(),
+            MaterialOverride = chunks[0].MaterialOverride,
+        };
+        foreach (MeshInstance3D chunk in chunks)
+        {
+            root.RemoveChild(chunk);
+            chunk.QueueFree();
+        }
+        root.AddChild(merged);
     }
 
     public void LoadScene(string scenePath)
@@ -1176,6 +910,7 @@ public partial class ViewportPanel : SubViewportContainer
         _dist = 20f * CellSize * scale;
         _yaw = 180f;
         _pitch = Mathf.RadToDeg(-0.977f);
+        _target = new Vector3(-_mapSize.X * 0.5f * CellSize, 0f, _mapSize.Y * 0.5f * CellSize);
 
         if (instance.HasMeta("view_dist"))
         {
@@ -1185,6 +920,7 @@ public partial class ViewportPanel : SubViewportContainer
         {
             _target = instance.GetMeta("view_target").AsVector3();
         }
+        UpdateCamera();
         SetRingVisible(false);
         GD.Print($"[SCENE] 已加载 {scenePath}，节点 {CountNodes(instance)} 个，地图 {width:0}x{height:0} 格");
     }
@@ -1199,496 +935,6 @@ public partial class ViewportPanel : SubViewportContainer
         return count;
     }
 
-    private bool[,] BuildMapCliffs(Node3D root, W3eTerrain terrain)
-    {
-        int width = terrain.Width;
-        int height = terrain.Height;
-
-        bool[,] cliffCorner = new bool[width, height];
-        for (int y = 0; y < height - 1; y++)
-        {
-            for (int x = 0; x < width - 1; x++)
-            {
-                cliffCorner[x, y] = IsCliffTile(terrain, x, y);
-            }
-        }
-
-        bool[,] covered = new bool[width, height];
-        _cliffTransitions = new bool[width, height];
-
-        CliffTextureSet cliffSet = CliffTextureSet.Build(terrain.CliffTextures);
-        var material = new ShaderMaterial
-        {
-            Shader = GD.Load<Shader>("res://assets/shaders/cliff_map.gdshader"),
-        };
-        if (cliffSet?.Texture != null)
-        {
-            material.SetShaderParameter("cliff_texture", cliffSet.Texture);
-        }
-        RegisterShadedMaterial(material);
-
-        var st = new SurfaceTool();
-        st.Begin(Mesh.PrimitiveType.Triangles);
-        st.SetCustomFormat(0, SurfaceTool.CustomFormat.RgbaFloat);
-
-        int tiles = 0;
-        int trans = 0;
-        int firstTransX = -1, firstTransZ = -1;
-        var missing = new Dictionary<string, int>();
-
-        for (int x = 0; x < width - 1; x++)
-        {
-            for (int y = 0; y < height - 1; y++)
-            {
-                if (!cliffCorner[x, y])
-                {
-                    continue;
-                }
-
-                W3eTerrain.Corner bl = terrain.Corners[y * width + x];
-                W3eTerrain.Corner br = terrain.Corners[y * width + x + 1];
-                W3eTerrain.Corner tl = terrain.Corners[(y + 1) * width + x];
-                W3eTerrain.Corner tr = terrain.Corners[(y + 1) * width + x + 1];
-
-                bool facingDown = tl.LayerHeight >= bl.LayerHeight && tr.LayerHeight >= br.LayerHeight;
-                bool facingLeft = br.LayerHeight >= bl.LayerHeight && tr.LayerHeight >= tl.LayerHeight;
-                if ((facingDown && y == 0) || (!facingDown && y >= height - 2)
-                    || (facingLeft && x == 0) || (!facingLeft && x >= width - 2))
-                {
-                    continue;
-                }
-
-                int baseLayer = Math.Min(Math.Min(bl.LayerHeight, br.LayerHeight), Math.Min(tl.LayerHeight, tr.LayerHeight));
-
-                int sideX = x + (facingLeft ? -1 : 1);
-                int sideZ = y + (facingDown ? -1 : 1);
-                bool alongX = bl.Ramp != br.Ramp && tl.Ramp != tr.Ramp
-                              && !CornerFlag(cliffCorner, x + (br.Ramp ? 1 : 0), sideZ);
-                bool alongZ = bl.Ramp != tl.Ramp && br.Ramp != tr.Ramp
-                              && !CornerFlag(cliffCorner, sideX, y + (tl.Ramp ? 1 : 0));
-                if (alongX || alongZ)
-                {
-                    string variant = string.Concat(
-                        RampChar(bl, baseLayer),
-                        RampChar(tl, baseLayer),
-                        RampChar(tr, baseLayer),
-                        RampChar(br, baseLayer));
-                    string transModel = CliffMeshFactory.Find("CliffTrans" + variant + "0");
-                    if (transModel != null)
-                    {
-                        int px = x + (alongZ && !facingLeft ? 1 : 0);
-                        int pz = y - (alongX && facingDown ? 1 : 0);
-                        MarkCovered(st, terrain, transModel, px, pz, baseLayer, cliffSet, bl, covered, cullGround: false);
-
-                        _cliffTransitions[x, y] = true;
-                        _cliffTransitions[px, pz] = true;
-                        tiles++;
-                        trans++;
-                        if (firstTransX < 0)
-                        {
-                            firstTransX = x;
-                            firstTransZ = y;
-                        }
-                        continue;
-                    }
-                    missing["CliffTrans" + variant] = missing.GetValueOrDefault("CliffTrans" + variant) + 1;
-                }
-
-                if (IsRampEntrance(terrain, x, y))
-                {
-                    continue;
-                }
-
-                string cliffVariant = string.Concat(
-                    (char)('A' + bl.LayerHeight - baseLayer),
-                    (char)('A' + tl.LayerHeight - baseLayer),
-                    (char)('A' + tr.LayerHeight - baseLayer),
-                    (char)('A' + br.LayerHeight - baseLayer));
-                if (cliffVariant == "AAAA")
-                {
-                    continue;
-                }
-
-                string model = CliffMeshFactory.ResolveCliff(cliffVariant, bl.CliffVariation);
-                if (model == null)
-                {
-                    missing[cliffVariant] = missing.GetValueOrDefault(cliffVariant) + 1;
-                    continue;
-                }
-
-                MarkCovered(st, terrain, model, x, y, baseLayer, cliffSet, bl, covered);
-                tiles++;
-            }
-        }
-
-        if (missing.Count > 0)
-        {
-            GD.PushWarning($"[CLIFF] 缺少模型: {string.Join(",", missing.Keys)}");
-        }
-
-        if (tiles > 0)
-        {
-            root.AddChild(new MeshInstance3D
-            {
-                Mesh = st.Commit(),
-                MaterialOverride = material,
-                Name = "MapCliffs",
-            });
-        }
-
-        GD.Print($"[CLIFF] 悬崖格 {tiles} 个（其中斜坡过渡 {trans}@({firstTransX},{firstTransZ})）, 贴图集合 {terrain.CliffTextures.Count} 组: {string.Join(",", terrain.CliffTextures)}");
-        return covered;
-    }
-
-    private void MarkCovered(SurfaceTool st, W3eTerrain terrain, string model, int x, int y, int baseLayer,
-        CliffTextureSet cliffSet, W3eTerrain.Corner bl, bool[,] covered, bool cullGround = true)
-    {
-        CliffGeometry geometry = CliffMeshFactory.Get(model);
-        Vector3 normal = (
-            CornerNormal(terrain, x, y) + CornerNormal(terrain, x + 1, y) +
-            CornerNormal(terrain, x, y + 1) + CornerNormal(terrain, x + 1, y + 1)).Normalized();
-        float layer = CliffLayer(cliffSet, terrain, bl.CliffTexture);
-
-        Vector3 worldNormal = new Vector3(-normal.X, normal.Y, normal.Z);
-        float shade = Mathf.Clamp(worldNormal.Dot(CliffLightDirection) + 0.45f, 0f, 1f);
-        var offset = new Vector3((x + 1) * CellSize, 0f, y * CellSize);
-
-        var triangles = new List<Vector3>();
-        for (int i = 0; i + 2 < geometry.Indices.Length; i += 3)
-        {
-
-            var tri = new Vector3[3];
-            for (int k = 0; k < 3; k++)
-            {
-                int index = geometry.Indices[i + (k == 1 ? 2 : (k == 2 ? 1 : 0))];
-                Vector3 vertex = geometry.Vertices[index] + offset;
-                vertex.Y = GroundSurface(terrain, x, y, vertex.X, vertex.Z, baseLayer) + geometry.Vertices[index].Y;
-                tri[k] = vertex;
-                AddVertex(st, vertex, geometry.Uvs[index], new Vector4(layer, shade, 0f, 0f), normal);
-            }
-            triangles.Add(tri[0]);
-            triangles.Add(tri[1]);
-            triangles.Add(tri[2]);
-        }
-
-        if (cullGround)
-        {
-            MarkFullyCoveredTiles(terrain, triangles, covered);
-        }
-    }
-
-    private static bool TriangleHeightAt(List<Vector3> triangles, int start, float x, float z, out float y)
-    {
-        Vector3 a = triangles[start];
-        Vector3 b = triangles[start + 1];
-        Vector3 c = triangles[start + 2];
-
-        float area = (b.Z - c.Z) * (a.X - c.X) + (c.X - b.X) * (a.Z - c.Z);
-        if (Mathf.Abs(area) < 1e-4f)
-        {
-
-            y = 0f;
-            return false;
-        }
-
-        float l1 = ((b.Z - c.Z) * (x - c.X) + (c.X - b.X) * (z - c.Z)) / area;
-        float l2 = ((c.Z - a.Z) * (x - c.X) + (a.X - c.X) * (z - c.Z)) / area;
-        float l3 = 1f - l1 - l2;
-        if (l1 < -0.02f || l2 < -0.02f || l3 < -0.02f)
-        {
-            y = 0f;
-            return false;
-        }
-
-        y = l1 * a.Y + l2 * b.Y + l3 * c.Y;
-        return true;
-    }
-
-    private static void MarkFullyCoveredTiles(W3eTerrain terrain, List<Vector3> triangles, bool[,] covered)
-    {
-        int width = terrain.Width;
-        int height = terrain.Height;
-
-        float minX = float.MaxValue, maxX = float.MinValue, minZ = float.MaxValue, maxZ = float.MinValue;
-        for (int i = 0; i < triangles.Count; i++)
-        {
-            minX = Mathf.Min(minX, triangles[i].X);
-            maxX = Mathf.Max(maxX, triangles[i].X);
-            minZ = Mathf.Min(minZ, triangles[i].Z);
-            maxZ = Mathf.Max(maxZ, triangles[i].Z);
-        }
-        if (triangles.Count == 0)
-        {
-            return;
-        }
-
-        int tx0 = Mathf.Max(0, Mathf.FloorToInt(minX / CellSize));
-        int tx1 = Mathf.Min(width - 2, Mathf.FloorToInt(maxX / CellSize - 0.001f));
-        int tz0 = Mathf.Max(0, Mathf.FloorToInt(minZ / CellSize));
-        int tz1 = Mathf.Min(height - 2, Mathf.FloorToInt(maxZ / CellSize - 0.001f));
-
-        for (int tz = tz0; tz <= tz1; tz++)
-        {
-            for (int tx = tx0; tx <= tx1; tx++)
-            {
-                if (covered[tx, tz])
-                {
-                    continue;
-                }
-
-                bool all = true;
-                for (int sz = 1; sz <= 4 && all; sz++)
-                {
-                    for (int sx = 1; sx <= 4 && all; sx++)
-                    {
-                        float wx = (tx + sx * 0.2f) * CellSize;
-                        float wz = (tz + sz * 0.2f) * CellSize;
-                        float ground = InterpolatedHeight(terrain, wx / CellSize, wz / CellSize);
-
-                        bool hit = false;
-                        for (int t = 0; t + 2 < triangles.Count; t += 3)
-                        {
-                            if (TriangleHeightAt(triangles, t, wx, wz, out float surface) && surface >= ground - 2f)
-                            {
-                                hit = true;
-                                break;
-                            }
-                        }
-                        all = hit;
-                    }
-                }
-                covered[tx, tz] = all;
-            }
-        }
-    }
-
-    private static bool CornerFlag(bool[,] grid, int x, int y)
-    {
-        return x >= 0 && y >= 0 && x < grid.GetLength(0) && y < grid.GetLength(1) && grid[x, y];
-    }
-
-    private static char RampChar(W3eTerrain.Corner corner, int baseLayer)
-    {
-        int delta = corner.LayerHeight - baseLayer;
-        if (!corner.Ramp)
-        {
-            return (char)('A' + delta);
-        }
-        return delta switch
-        {
-            0 => 'L',
-            1 => 'H',
-            _ => 'X',
-        };
-    }
-
-    private static float InterpolatedHeight(W3eTerrain terrain, float x, float y)
-    {
-        int width = terrain.Width;
-        int height = terrain.Height;
-        float cx = Mathf.Clamp(x, 0f, width - 1.01f);
-        float cy = Mathf.Clamp(y, 0f, height - 1.01f);
-        int x0 = (int)cx;
-        int y0 = (int)cy;
-        int x1 = Mathf.Min(x0 + 1, width - 1);
-        int y1 = Mathf.Min(y0 + 1, height - 1);
-        float tx = cx - x0;
-        float ty = cy - y0;
-
-        float h00 = GroundWorld(terrain.Corners[y0 * width + x0]);
-        float h10 = GroundWorld(terrain.Corners[y0 * width + x1]);
-        float h01 = GroundWorld(terrain.Corners[y1 * width + x0]);
-        float h11 = GroundWorld(terrain.Corners[y1 * width + x1]);
-        return Mathf.Lerp(Mathf.Lerp(h00, h10, tx), Mathf.Lerp(h01, h11, tx), ty);
-    }
-
-    private static float GroundSurface(W3eTerrain terrain, int x, int y, float worldX, float worldZ, int baseLayer)
-    {
-        float tx = Mathf.Clamp((worldX - x * CellSize) / CellSize, 0f, 1f);
-        float tz = Mathf.Clamp((worldZ - y * CellSize) / CellSize, 0f, 1f);
-
-        float Corner(int cx, int cz)
-        {
-            return (terrain.Corners[cz * terrain.Width + cx].HeightWorld + baseLayer - 2f) * CellSize
-                + RampLift(terrain, cx, cz) * CellSize;
-        }
-
-        float h00 = Corner(x, y);
-        float h10 = Corner(x + 1, y);
-        float h01 = Corner(x, y + 1);
-        float h11 = Corner(x + 1, y + 1);
-
-        if (tx + tz >= 1f)
-        {
-            return h11 * (tx + tz - 1f) + h10 * (1f - tz) + h01 * (1f - tx);
-        }
-        return h00 * (1f - tx - tz) + h10 * tx + h01 * tz;
-    }
-
-    private static float CliffLayer(CliffTextureSet set, W3eTerrain terrain, int cliffTexture)
-    {
-        if (set == null || cliffTexture < 0 || cliffTexture >= terrain.CliffTextures.Count)
-        {
-            return 0f;
-        }
-        return set.LayerOf(terrain.CliffTextures[cliffTexture]);
-    }
-
-    private void BuildMapWater(Node3D root, W3eTerrain terrain)
-    {
-        WaterTileSet water = WaterTileSet.Load(terrain.Tileset);
-        if (water == null)
-        {
-            return;
-        }
-
-        var material = new ShaderMaterial
-        {
-            Shader = GD.Load<Shader>("res://assets/shaders/water_map.gdshader"),
-        };
-        if (water.Texture != null)
-        {
-            material.SetShaderParameter("water_texture", water.Texture);
-        }
-        RegisterShadedMaterial(material);
-        _waterMaterial = material;
-        _waterFrameCount = Mathf.Max(1, water.FrameCount);
-        _waterFrameRate = Mathf.Max(1, water.FrameRate);
-
-        var st = new SurfaceTool();
-        st.Begin(Mesh.PrimitiveType.Triangles);
-
-        int width = terrain.Width;
-        int height = terrain.Height;
-        int tiles = 0;
-        var levels = new Dictionary<int, int>();
-
-        for (int y = 0; y < height - 1; y++)
-        {
-            for (int x = 0; x < width - 1; x++)
-            {
-                W3eTerrain.Corner c00 = terrain.Corners[y * width + x];
-                W3eTerrain.Corner c10 = terrain.Corners[y * width + x + 1];
-                W3eTerrain.Corner c01 = terrain.Corners[(y + 1) * width + x];
-                W3eTerrain.Corner c11 = terrain.Corners[(y + 1) * width + x + 1];
-                if (!c00.HasWater && !c10.HasWater && !c01.HasWater && !c11.HasWater)
-                {
-                    continue;
-                }
-
-                float x0 = x * CellSize;
-                float x1 = (x + 1) * CellSize;
-                float z0 = y * CellSize;
-                float z1 = (y + 1) * CellSize;
-
-                var p00 = new Vector3(x0, WaterWorld(c00, water), z0);
-                var p10 = new Vector3(x1, WaterWorld(c10, water), z0);
-                var p01 = new Vector3(x0, WaterWorld(c01, water), z1);
-                var p11 = new Vector3(x1, WaterWorld(c11, water), z1);
-                CountLevel(levels, c00);
-                CountLevel(levels, c10);
-                CountLevel(levels, c01);
-                CountLevel(levels, c11);
-
-                var uv00 = new Vector2(x, 1 - y);
-                var uv10 = new Vector2(x + 1, 1 - y);
-                var uv01 = new Vector2(x, -y);
-                var uv11 = new Vector2(x + 1, -y);
-
-                AddWaterVertex(st, p00, uv00, WaterColor(water, terrain, x, y));
-                AddWaterVertex(st, p11, uv11, WaterColor(water, terrain, x + 1, y + 1));
-                AddWaterVertex(st, p10, uv10, WaterColor(water, terrain, x + 1, y));
-                AddWaterVertex(st, p00, uv00, WaterColor(water, terrain, x, y));
-                AddWaterVertex(st, p01, uv01, WaterColor(water, terrain, x, y + 1));
-                AddWaterVertex(st, p11, uv11, WaterColor(water, terrain, x + 1, y + 1));
-                tiles++;
-            }
-        }
-
-        _waterY = MostCommonLevel(levels, water);
-        if (tiles == 0)
-        {
-            return;
-        }
-
-        root.AddChild(new MeshInstance3D
-        {
-            Mesh = st.Commit(),
-            MaterialOverride = material,
-            Name = "MapWater",
-        });
-        GD.Print($"[WATER] 水面格 {tiles} 个, 最高 y={_waterY:0.0}, 帧数 {water.FrameCount}");
-    }
-
-    private void CountLevel(Dictionary<int, int> levels, W3eTerrain.Corner corner)
-    {
-        if (!corner.HasWater)
-        {
-            return;
-        }
-        int key = (int)Mathf.Round(corner.WaterWorld * 100f);
-        levels[key] = levels.GetValueOrDefault(key) + 1;
-    }
-
-    private static float MostCommonLevel(Dictionary<int, int> levels, WaterTileSet water)
-    {
-        int bestKey = int.MinValue;
-        int bestCount = 0;
-        foreach (var pair in levels)
-        {
-            if (pair.Value > bestCount)
-            {
-                bestCount = pair.Value;
-                bestKey = pair.Key;
-            }
-        }
-        return bestCount == 0 ? WaterLevel : (bestKey / 100f + water.HeightOffset) * CellSize;
-    }
-
-    private static float WaterWorld(W3eTerrain.Corner corner, WaterTileSet water)
-    {
-        return (corner.WaterWorld + water.HeightOffset) * CellSize;
-    }
-
-    private static Color WaterColor(WaterTileSet water, W3eTerrain terrain, int x, int y)
-    {
-        const float MinDepth = 10f / 128f;
-        const float DeepLevel = 64f / 128f;
-        const float MaxDepth = 72f / 128f;
-
-        W3eTerrain.Corner corner = terrain.Corners[y * terrain.Width + x];
-        float waterY = corner.WaterWorld + water.HeightOffset;
-        float groundY = CornerWorld(terrain, x, y) / CellSize;
-        float depth = Mathf.Clamp(waterY - groundY, 0f, 1f);
-
-        if (depth <= DeepLevel)
-        {
-            float t = Mathf.Clamp((depth - MinDepth) / (DeepLevel - MinDepth), 0f, 1f);
-            return water.ShallowMin.Lerp(water.ShallowMax, t);
-        }
-
-        float u = Mathf.Clamp((depth - DeepLevel) / (MaxDepth - DeepLevel), 0f, 1f);
-        return water.DeepMin.Lerp(water.DeepMax, u);
-    }
-
-    private void UpdateWaterFrame(float delta)
-    {
-        if (_waterMaterial == null)
-        {
-            return;
-        }
-        _waterElapsed += Mathf.Max(0f, delta);
-        int frame = Mathf.FloorToInt(1f + _waterElapsed * _waterFrameRate) % _waterFrameCount;
-        _waterMaterial.SetShaderParameter("frame", (float)frame);
-    }
-
-    private static void AddWaterVertex(SurfaceTool st, Vector3 position, Vector2 uv, Color color)
-    {
-        st.SetUV(uv);
-        st.SetColor(color);
-        st.AddVertex(new Vector3(-position.X, position.Y, position.Z));
-    }
-
     private void FrameCamera(W3eTerrain terrain)
     {
         _terrain = terrain;
@@ -1697,7 +943,7 @@ public partial class ViewportPanel : SubViewportContainer
         int centerZ = terrain.Height / 2;
         _target = new Vector3(
             -centerX * CellSize,
-            InterpolatedHeight(terrain, centerX, centerZ),
+            MapWorldBuilder.HeightAt(terrain, -centerX * CellSize, centerZ * CellSize),
             centerZ * CellSize);
         _dist = 20f * CellSize;
         _yaw = 180f;
@@ -1841,7 +1087,10 @@ public partial class ViewportPanel : SubViewportContainer
     public void FocusOn(Vector2 tile)
     {
         Vector2 world = MapToWorld(tile);
-        _target = new Vector3(world.X, _target.Y, world.Y);
+        float height = _terrain != null
+            ? MapWorldBuilder.PickHeightAt(_terrain, world.X, world.Y)
+            : _target.Y;
+        _target = new Vector3(world.X, height, world.Y);
         ClampTarget();
         UpdateCamera();
     }
@@ -1870,7 +1119,7 @@ public partial class ViewportPanel : SubViewportContainer
 
     public override void _Process(double delta)
     {
-        UpdateWaterFrame((float)delta);
+        _world?.TickWater(delta);
 
         var local = GetLocalMousePosition();
         var rect = new Rect2(Vector2.Zero, Size);
@@ -1886,21 +1135,204 @@ public partial class ViewportPanel : SubViewportContainer
         Vector2 p = local * (_vp.Size / Size);
         Vector3 o = _cam.ProjectRayOrigin(p);
         Vector3 d = _cam.ProjectRayNormal(p);
-        if (Mathf.Abs(d.Y) < 0.0001f)
+        if (!TryPickTerrain(o, d, out Vector3 hit))
         {
+            _ring.Visible = false;
             return;
         }
 
-        float t = (_waterY - o.Y) / d.Y;
-        if (t <= 0f)
-        {
-            return;
-        }
-
-        Vector3 hit = o + d * t;
         _ring.Visible = _brushVisible;
         _ring.Position = new Vector3(hit.X, hit.Y + 0.4f, hit.Z);
         CursorMoved?.Invoke(WorldToMap(hit), hit.Y);
+    }
+
+
+    private bool TryPickTerrain(Vector3 origin, Vector3 dir, out Vector3 hit)
+    {
+        hit = Vector3.Zero;
+        if (_terrain == null)
+        {
+            return false;
+        }
+
+        int columns = Mathf.Max(1, _terrain.Width - 1);
+        int rows = Mathf.Max(1, _terrain.Height - 1);
+        float minX = -columns * CellSize;
+        float maxX = 0f;
+        float minZ = 0f;
+        float maxZ = rows * CellSize;
+        float t0 = 0f;
+        float t1 = float.PositiveInfinity;
+
+        if (Mathf.Abs(dir.X) < 0.000001f)
+        {
+            if (origin.X < minX || origin.X > maxX)
+            {
+                return false;
+            }
+        }
+        else
+        {
+            float a = (minX - origin.X) / dir.X;
+            float b = (maxX - origin.X) / dir.X;
+            t0 = Mathf.Max(t0, Mathf.Min(a, b));
+            t1 = Mathf.Min(t1, Mathf.Max(a, b));
+        }
+
+        if (Mathf.Abs(dir.Z) < 0.000001f)
+        {
+            if (origin.Z < minZ || origin.Z > maxZ)
+            {
+                return false;
+            }
+        }
+        else
+        {
+            float a = (minZ - origin.Z) / dir.Z;
+            float b = (maxZ - origin.Z) / dir.Z;
+            t0 = Mathf.Max(t0, Mathf.Min(a, b));
+            t1 = Mathf.Min(t1, Mathf.Max(a, b));
+        }
+
+        if (t1 <= t0)
+        {
+            return false;
+        }
+
+        Vector3 start = origin + dir * t0;
+        float gridX = -start.X / CellSize;
+        float gridZ = start.Z / CellSize;
+        float stepX = -dir.X / CellSize;
+        float stepZ = dir.Z / CellSize;
+        int cellX = Mathf.FloorToInt(gridX);
+        int cellZ = Mathf.FloorToInt(gridZ);
+        int cellStepX = stepX > 0f ? 1 : (stepX < 0f ? -1 : 0);
+        int cellStepZ = stepZ > 0f ? 1 : (stepZ < 0f ? -1 : 0);
+        float nextX = cellX + (cellStepX > 0 ? 1 : 0);
+        float nextZ = cellZ + (cellStepZ > 0 ? 1 : 0);
+        float tMaxX = cellStepX == 0 ? float.PositiveInfinity : (nextX - gridX) / stepX;
+        float tMaxZ = cellStepZ == 0 ? float.PositiveInfinity : (nextZ - gridZ) / stepZ;
+        float tDeltaX = cellStepX == 0 ? float.PositiveInfinity : Mathf.Abs(1f / stepX);
+        float tDeltaZ = cellStepZ == 0 ? float.PositiveInfinity : Mathf.Abs(1f / stepZ);
+        float best = float.PositiveInfinity;
+        float tBase = t0;
+        float tEnter = 0f;
+
+        for (int i = 0; i < columns + rows + 4; i++)
+        {
+            if (cellX >= 0 && cellX < columns && cellZ >= 0 && cellZ < rows)
+            {
+                if (TryPickCell(cellX, cellZ, origin, dir, tBase, out float cellT) && cellT < best)
+                {
+                    best = cellT;
+                }
+            }
+
+            if (best < float.PositiveInfinity)
+            {
+                break;
+            }
+            if (tMaxX < tMaxZ)
+            {
+                cellX += cellStepX;
+                tEnter = tMaxX;
+                tMaxX += tDeltaX;
+            }
+            else
+            {
+                cellZ += cellStepZ;
+                tEnter = tMaxZ;
+                tMaxZ += tDeltaZ;
+            }
+            if (tBase + tEnter > t1)
+            {
+                break;
+            }
+        }
+
+        if (float.IsPositiveInfinity(best))
+        {
+            return false;
+        }
+
+        hit = origin + dir * best;
+        int waterX = Mathf.Clamp(Mathf.FloorToInt(-hit.X / CellSize), 0, _terrain.Width - 1);
+        int waterZ = Mathf.Clamp(Mathf.FloorToInt(hit.Z / CellSize), 0, _terrain.Height - 1);
+        if (_terrain.Corners[waterZ * _terrain.Width + waterX].HasWater)
+        {
+            float water = MapWorldBuilder.WaterPlaneHeightAt(_terrain, hit.X, hit.Z);
+            if (water > hit.Y)
+            {
+                hit.Y = water;
+            }
+        }
+        return true;
+    }
+
+    private bool TryPickCell(int cellX, int cellZ, Vector3 origin, Vector3 dir, float minT, out float distance)
+    {
+        distance = 0f;
+        Vector3 p00 = CellCorner(cellX, cellZ);
+        Vector3 p10 = CellCorner(cellX + 1, cellZ);
+        Vector3 p01 = CellCorner(cellX, cellZ + 1);
+        Vector3 p11 = CellCorner(cellX + 1, cellZ + 1);
+        if (IntersectTriangle(origin, dir, p00, p10, p11, minT, out float t))
+        {
+            distance = t;
+            return true;
+        }
+        if (IntersectTriangle(origin, dir, p00, p11, p01, minT, out t))
+        {
+            distance = t;
+            return true;
+        }
+        return false;
+    }
+
+    private Vector3 CellCorner(int x, int z)
+        => new(-x * CellSize, MapWorldBuilder.CornerSurfaceHeightAt(_terrain, x, z), z * CellSize);
+
+    private static bool IntersectTriangle(Vector3 origin, Vector3 dir, Vector3 a, Vector3 b, Vector3 c,
+        float minT, out float distance)
+    {
+        distance = 0f;
+        Vector3 normal = (b - a).Cross(c - a);
+        float denom = normal.Dot(dir);
+        if (Mathf.Abs(denom) < 0.0000001f)
+        {
+            return false;
+        }
+        float t = normal.Dot(a - origin) / denom;
+        if (t < minT)
+        {
+            return false;
+        }
+        Vector3 point = origin + dir * t;
+        float v0x = b.X - a.X;
+        float v0z = b.Z - a.Z;
+        float v1x = c.X - a.X;
+        float v1z = c.Z - a.Z;
+        float v2x = point.X - a.X;
+        float v2z = point.Z - a.Z;
+        float d00 = v0x * v0x + v0z * v0z;
+        float d01 = v0x * v1x + v0z * v1z;
+        float d11 = v1x * v1x + v1z * v1z;
+        float d20 = v2x * v0x + v2z * v0z;
+        float d21 = v2x * v1x + v2z * v1z;
+        float bary = d00 * d11 - d01 * d01;
+        if (Mathf.Abs(bary) < 0.0000001f)
+        {
+            return false;
+        }
+        float v = (d11 * d20 - d01 * d21) / bary;
+        float w = (d00 * d21 - d01 * d20) / bary;
+        float u = 1f - v - w;
+        if (u < -0.0001f || v < -0.0001f || w < -0.0001f)
+        {
+            return false;
+        }
+        distance = t;
+        return true;
     }
 
     private float WorldPerPixel()

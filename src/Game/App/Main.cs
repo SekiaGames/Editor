@@ -2,6 +2,7 @@ using Godot;
 using System;
 using System.IO;
 using WorldEdit.Core.Map;
+using WorldEdit.Core.Tools;
 
 namespace WorldEdit;
 
@@ -185,6 +186,7 @@ public partial class Main : Control
         _minimap = new MinimapPanel();
         _minimap.SetAnchorsPreset(LayoutPreset.TopLeft);
         _minimap.Position = new Vector2(10, 10);
+        _minimap.MapClicked += tile => _view.FocusOn(tile);
         viewWrap.AddChild(_minimap);
 
         BuildStatusBar(root);
@@ -548,7 +550,7 @@ public partial class Main : Control
 
             if (document.Terrain != null)
             {
-                _minimap.LoadMap(document.Terrain);
+                _minimap.LoadMap(document);
             }
 
             string name = document.MapName;
@@ -1003,8 +1005,8 @@ public partial class Main : Control
                 string[] parts = a.Substring("--minimap-dump=".Length).Split('|');
                 if (parts.Length == 2)
                 {
-                    MapDocument doc = MapDocument.Load(parts[0]);
-                    Texture2D tex = MinimapPanel.BuildFromTerrain(doc.Terrain, new WorldEdit.Assets.TerrainTileSet());
+                    MapDocument doc = MapDocument.Load(CliPath.Resolve(parts[0]));
+                    Texture2D tex = MinimapPanel.BuildFromTerrain(doc.Terrain);
                     tex.GetImage().SavePng(parts[1]);
                     GD.Print($"[MINIMAP] {parts[1]} {tex.GetWidth()}x{tex.GetHeight()}");
                     GetTree().Quit();
@@ -1109,7 +1111,8 @@ public partial class Main : Control
                 string[] parts = a.Substring("--export-scene=".Length).Split('|');
                 if (parts.Length == 2)
                 {
-                    WorldEdit.Assets.MapSceneExporter.Export(parts[0], parts[1]);
+                    WorldEdit.Assets.MapSceneExporter.Export(
+                        CliPath.Resolve(parts[0]), CliPath.ResolveOutput(parts[1]));
                 }
                 GetTree().Quit();
                 return;

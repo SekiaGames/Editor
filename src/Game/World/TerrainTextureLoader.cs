@@ -2,62 +2,47 @@ using Godot;
 using System;
 using System.Collections.Generic;
 using WorldEdit.Core.Formats.Slk;
+using WorldEdit.Core.Formats.W3x;
+using WorldEdit.Assets;
+using WorldEdit.Assets.Generated;
 
-namespace WorldEdit.Assets;
+namespace WorldEdit.World;
 
-public sealed class TerrainTileSet
+public sealed class TerrainTextureLoader
 {
 
     public const string BlightId = "@blight";
 
-    private const string DefaultBlightPath = "TerrainArt/Blight/Ashen_Blight.blp";
-    private static string _blightPath = DefaultBlightPath;
+    private static char _tileset = 'A';
 
-    public static void SetBlightTileset(char tileset)
-    {
-        if (!Generated.War3Texts.TryGet("UIWorldEditData", "TileSets." + char.ToUpperInvariant(tileset), out string line))
-        {
-            _blightPath = DefaultBlightPath;
-            return;
-        }
-        string[] parts = line.Split(',');
-        if (parts.Length < 2)
-        {
-            _blightPath = DefaultBlightPath;
-            return;
-        }
-        string path = parts[1].Trim().Replace('\\', '/');
-        if (path.Length == 0)
-        {
-            _blightPath = DefaultBlightPath;
-            return;
-        }
-        _blightPath = path.EndsWith(".blp", StringComparison.OrdinalIgnoreCase) ? path : path + ".blp";
-    }
+    public static void SetBlightTileset(char tileset) => _tileset = tileset;
+
+    public static string BlightPath => War3TerrainConfig.Current?.BlightTexturePath
+        ?? War3TerrainConfig.BlightPathFor(_tileset);
 
     private static SlkTable _slk;
     private readonly Dictionary<string, Image> _images = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, string> _paths = new(StringComparer.OrdinalIgnoreCase);
 
-    private static SlkTable Table => _slk ??= Generated.War3Tables.Terrain();
+    private static SlkTable Table => _slk ??= War3Tables.Terrain();
 
     public static string PathFor(string tileId)
+        => War3TerrainConfig.Current?.Ground(tileId)?.TexturePath ?? SlkPathFor(tileId);
+
+    public static string NameFor(string tileId)
+        => War3TerrainConfig.Current?.Ground(tileId)?.Name ?? SlkNameFor(tileId);
+
+    private static string SlkPathFor(string tileId)
     {
         int row = Table.FindRow("tileID", tileId);
-        if (row < 0)
-        {
-            return null;
-        }
+        if (row < 0) return null;
         string dir = Table.Get(row, "dir");
         string file = Table.Get(row, "file");
-        if (string.IsNullOrEmpty(dir) || string.IsNullOrEmpty(file))
-        {
-            return null;
-        }
+        if (string.IsNullOrEmpty(dir) || string.IsNullOrEmpty(file)) return null;
         return dir.Replace('\\', '/') + "/" + file + ".blp";
     }
 
-    public static string NameFor(string tileId)
+    private static string SlkNameFor(string tileId)
     {
         int row = Table.FindRow("tileID", tileId);
         return row < 0 ? tileId : Table.Get(row, "comment") ?? tileId;
@@ -70,7 +55,7 @@ public sealed class TerrainTileSet
             return cached;
         }
 
-        string relative = tileId == BlightId ? _blightPath : PathFor(tileId);
+        string relative = tileId == BlightId ? BlightPath : PathFor(tileId);
         if (relative == null || !War3Assets.Exists(relative))
         {
             GD.PushWarning($"[TEX] 找不到瓦片贴图: {tileId} -> {relative}");

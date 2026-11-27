@@ -1,10 +1,14 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using WorldEdit.Core.Formats.W3x;
+using WorldEdit.Core.Formats.Slk;
+using WorldEdit.Assets;
+using WorldEdit.Assets.Generated;
 
-namespace WorldEdit.Assets;
+namespace WorldEdit.World;
 
-public sealed class GroundTextureArray
+public sealed class TerrainTextureSet
 {
     public const int LayersPerTile = 32;
 
@@ -12,9 +16,11 @@ public sealed class GroundTextureArray
 
     public Dictionary<string, int> BaseLayer { get; } = new(StringComparer.OrdinalIgnoreCase);
 
-    public static GroundTextureArray Build(TerrainTileSet tiles, IReadOnlyList<string> tileIds, List<string> used)
+    public Dictionary<string, bool> Extended { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+    public static TerrainTextureSet Build(TerrainTextureLoader tiles, IReadOnlyList<string> tileIds, List<string> used)
     {
-        var array = new GroundTextureArray();
+        var array = new TerrainTextureSet();
         var images = new Godot.Collections.Array<Image>();
         int tileSize = 0;
 
@@ -71,6 +77,7 @@ public sealed class GroundTextureArray
             }
 
             array.BaseLayer[id] = baseLayer;
+            array.Extended[id] = columns >= 8;
             used.Add(id);
         }
 
@@ -89,13 +96,14 @@ public sealed class GroundTextureArray
         return array;
     }
 
-    public static int VariationLayer(int variation)
+    public static int VariationLayer(int variation, bool extended)
     {
-        if (variation <= 15)
+        int wrapped = variation % 18;
+        if (extended)
         {
-            return 16 + variation;
+            return wrapped <= 15 ? 16 + wrapped : wrapped == 16 ? 15 : 0;
         }
-        return variation == 16 ? 15 : 0;
+        return (wrapped & 1) == 0 ? 0 : 15;
     }
 
     public int LayerOf(string tileId, int variation)
@@ -104,7 +112,8 @@ public sealed class GroundTextureArray
         {
             return 0;
         }
-        return baseLayer + VariationLayer(variation);
+        bool extended = Extended.TryGetValue(tileId, out bool flag) && flag;
+        return baseLayer + VariationLayer(variation, extended);
     }
 
     public const int BlankLayer = 0;

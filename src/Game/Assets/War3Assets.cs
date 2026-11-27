@@ -17,6 +17,31 @@ public static class War3Assets
         return ModelLibrary.FindImage(relative);
     }
 
+    public static Image LoadImageOrNull(string relative)
+    {
+        if (string.IsNullOrEmpty(relative))
+        {
+            return null;
+        }
+        string path = ConvertedPath(relative);
+        if (path == null)
+        {
+            return null;
+        }
+        Texture2D texture = ResourceLoader.Load<Texture2D>(path);
+        Image image = texture?.GetImage();
+        if (image == null)
+        {
+            return null;
+        }
+        if (image.IsCompressed())
+        {
+            image.Decompress();
+        }
+        image.Convert(Image.Format.Rgba8);
+        return image;
+    }
+
     public static Image LoadImage(string relative)
     {
         string path = ConvertedPath(relative);
