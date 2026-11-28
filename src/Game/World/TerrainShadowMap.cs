@@ -10,6 +10,8 @@ public sealed class TerrainShadowMap
 {
     private const float TexelWorldSize = 32f;
 
+    public const float MapStartHour = 8f;
+
     private sealed class ShadowStamp
     {
         public byte[] Pixels;
@@ -31,8 +33,10 @@ public sealed class TerrainShadowMap
     private float _strength = 1f;
 
     public TerrainShadowMap(W3eTerrain terrain, ShaderMaterial material,
-        IReadOnlyList<DoodadShadow> shadows, ShaderMaterial cliffMaterial, byte[] bakedShadow)
+        IReadOnlyList<DoodadShadow> shadows, ShaderMaterial cliffMaterial, byte[] bakedShadow,
+        float dayHour = MapStartHour)
     {
+        _strength = SunShadowStrength(dayHour);
         _columns = Math.Max(1, (terrain.Width - 1) * 4);
         _rows = Math.Max(1, (terrain.Height - 1) * 4);
         _base = new byte[_columns * _rows];
@@ -69,6 +73,23 @@ public sealed class TerrainShadowMap
             new Vector2(-1f / (_columns * TexelWorldSize), 1f / (_rows * TexelWorldSize)));
         material.SetShaderParameter("shadow_strength", 1f);
         material.SetShaderParameter("shadow_enabled", true);
+    }
+
+    public static float SunShadowStrength(float hour)
+    {
+        if (hour < 6f || hour >= 19f)
+        {
+            return 0f;
+        }
+        if (hour < 9f)
+        {
+            return (hour - 6f) / 3f;
+        }
+        if (hour > 16f)
+        {
+            return (19f - hour) / 3f;
+        }
+        return 1f;
     }
 
     public void SetStrength(float strength)
