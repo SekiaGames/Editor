@@ -201,11 +201,6 @@ public partial class Main : Control
             _view.SetWaterVisible(on);
             ShowToast(on ? "显示水面" : "隐藏水面");
         };
-        _ribbon.VoidToggled += on =>
-        {
-            _view.SetVoidVisible(on);
-            ShowToast(on ? "显示地图裙边" : "隐藏地图裙边");
-        };
         _ribbon.ShadowToggled += on =>
         {
             _view.SetShadowVisible(on);
@@ -224,7 +219,6 @@ public partial class Main : Control
         _ribbon.SetDoodadsToggle(_view.DoodadsVisible);
         _ribbon.SetParticlesToggle(_view.ParticlesVisible);
         _ribbon.SetWaterToggle(_view.WaterVisible);
-        _ribbon.SetVoidToggle(_view.VoidVisible);
         _ribbon.SetShadowToggle(_view.ShadowVisible);
         _ribbon.SetPathingToggle(PathingLayer.Ground, _view.PathingVisible(PathingLayer.Ground));
         _ribbon.SetPathingToggle(PathingLayer.Building, _view.PathingVisible(PathingLayer.Building));

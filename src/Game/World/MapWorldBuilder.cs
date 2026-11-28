@@ -35,8 +35,6 @@ public sealed partial class MapWorldBuilder
         BuildCliffs(terrain, fog);
         BuildTerrain(terrain, fog);
         BuildWater(terrain, waterBaseColor, fog);
-        MapVoidRenderer.TryCreate(Root, terrain,
-            (x, z) => Mathf.Max(HeightAt(terrain, 0f - x, z), WaterHeightAt(terrain, 0f - x, z)));
         Shadows = new TerrainShadowMap(terrain, TerrainMaterial, shadows, CliffMaterial, bakedShadow);
         return Root;
     }

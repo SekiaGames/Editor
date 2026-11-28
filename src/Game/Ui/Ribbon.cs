@@ -18,7 +18,6 @@ public partial class Ribbon : TabContainer
     public event Action<bool> DoodadsToggled;
     public event Action<bool> ParticlesToggled;
     public event Action<bool> WaterToggled;
-    public event Action<bool> VoidToggled;
     public event Action<bool> ShadowToggled;
 
     public event Action<PathingLayer, bool> PathingToggled;
@@ -29,7 +28,6 @@ public partial class Ribbon : TabContainer
     private Button _doodadsToggle;
     private Button _particlesToggle;
     private Button _waterToggle;
-    private Button _voidToggle;
     private Button _shadowToggle;
     private Button _pathingGroundToggle;
     private Button _pathingBuildingToggle;
@@ -172,11 +170,6 @@ public partial class Ribbon : TabContainer
         _waterToggle?.SetPressedNoSignal(on);
     }
 
-    public void SetVoidToggle(bool on)
-    {
-        _voidToggle?.SetPressedNoSignal(on);
-    }
-
     public void SetShadowToggle(bool on)
     {
         _shadowToggle?.SetPressedNoSignal(on);
@@ -269,9 +262,6 @@ public partial class Ribbon : TabContainer
         var water = Toggle("水面", "water32x32", "水面渲染", true);
         water.Toggled += on => WaterToggled?.Invoke(on);
         _waterToggle = water;
-        var voidLayer = Toggle("裙边", "rock32x32", "地图外裙边", true);
-        voidLayer.Toggled += on => VoidToggled?.Invoke(on);
-        _voidToggle = voidLayer;
         var shadow = Toggle("阴影", "lighting32x32", "地形烘焙阴影", true);
         shadow.Toggled += on => ShadowToggled?.Invoke(on);
         _shadowToggle = shadow;
@@ -307,7 +297,7 @@ public partial class Ribbon : TabContainer
         resetCam.Pressed += () => Stub.Fire("view.reset_camera");
 
         row.AddChild(W.Section("可见", units, doodads, brush, lighting, wire, debug, minimap));
-        row.AddChild(W.Section("特效", particles, water, voidLayer, shadow));
+        row.AddChild(W.Section("特效", particles, water, shadow));
         row.AddChild(W.Section("寻路", pathingGround, pathingBuilding, pathingFlying));
         row.AddChild(W.VSep());
         row.AddChild(W.Section("相机", switchCam, resetCam));

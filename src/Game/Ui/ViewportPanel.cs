@@ -42,7 +42,6 @@ public partial class ViewportPanel : SubViewportContainer
     public bool DoodadsVisible => _doodadsVisible;
     public bool ParticlesVisible => _particlesVisible;
     public bool WaterVisible => _waterVisible;
-    public bool VoidVisible => _voidVisible;
     public bool ShadowVisible => _shadowVisible;
     public bool PathingVisible(PathingLayer layer) => (_pathingLayers & layer) != 0;
     public bool BrushVisible => _brushVisible;
@@ -81,7 +80,6 @@ public partial class ViewportPanel : SubViewportContainer
     private bool _lighting = true;
     private bool _particlesVisible = Array.IndexOf(OS.GetCmdlineUserArgs(), "--no-particles") < 0;
     private bool _waterVisible = Array.IndexOf(OS.GetCmdlineUserArgs(), "--no-water") < 0;
-    private bool _voidVisible = Array.IndexOf(OS.GetCmdlineUserArgs(), "--no-void") < 0;
     private bool _shadowVisible = Array.IndexOf(OS.GetCmdlineUserArgs(), "--no-shadow") < 0;
     private readonly Dictionary<(int X, int Y), MeshInstance3D> _pathingChunks = new();
     private readonly Dictionary<DoodadPlacement, Node3D> _doodadNodes = new();
@@ -404,13 +402,6 @@ public partial class ViewportPanel : SubViewportContainer
         GD.Print($"[VIEW] 水面={(visible ? "显示" : "隐藏")}");
     }
 
-    public void SetVoidVisible(bool visible)
-    {
-        _voidVisible = visible;
-        SetChildrenVisibility("MapVoid", visible);
-        GD.Print($"[VIEW] 地图裙边={(visible ? "显示" : "隐藏")}");
-    }
-
     public void SetShadowVisible(bool visible)
     {
         _shadowVisible = visible;
@@ -422,7 +413,6 @@ public partial class ViewportPanel : SubViewportContainer
     {
         SetParticlesVisible(_particlesVisible);
         SetWaterVisible(_waterVisible);
-        SetVoidVisible(_voidVisible);
         SetShadowVisible(_shadowVisible);
     }
 
@@ -943,8 +933,7 @@ public partial class ViewportPanel : SubViewportContainer
         {
             foreach (Node child in root.GetChildren())
             {
-                if (child.Name.ToString().StartsWith("MapWater", StringComparison.Ordinal)
-                    || child.Name.ToString().StartsWith("MapVoid", StringComparison.Ordinal))
+                if (child.Name.ToString().StartsWith("MapWater", StringComparison.Ordinal))
                 {
                     child.ProcessMode = ProcessModeEnum.Disabled;
                     if (child is Node3D node3D)
