@@ -41,6 +41,17 @@ public sealed class W3oDoodads
     public byte[] RawBytes { get; private set; }
     public readonly List<DoodadPlacement> Entries = new();
 
+    public static W3oDoodads Create()
+    {
+        return new W3oDoodads
+        {
+            Version = 8,
+            SubVersion = 11,
+            Stride = 50,
+            TrailingBytes = new byte[8],
+        };
+    }
+
     public static W3oDoodads Parse(byte[] data)
     {
         if (data == null || data.Length < 16 || Encoding.ASCII.GetString(data, 0, 4) != "W3do")

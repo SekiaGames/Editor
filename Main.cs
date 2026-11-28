@@ -52,6 +52,7 @@ public partial class Main : Control
     private MapDocument _currentMap;
     private TerrainEditController _terrainEditor;
     private UnitEditController _unitEditor;
+    private DoodadEditController _doodadEditor;
     private string _mapDisplayName = "未打开地图";
     private string _lastTitle;
     private bool _checkTabs;
@@ -63,6 +64,7 @@ public partial class Main : Control
     private Vector2I _viewSize;
     private int _shotFrames = 24;
     private bool _hotkeyTest;
+    private bool _doodadBrushCheck;
 
     public override void _Ready()
     {
@@ -182,6 +184,8 @@ public partial class Main : Control
         _view.BrushDragged += OnBrushDragged;
         _view.BrushReleased += OnBrushReleased;
         _view.WorldPressed += OnWorldPressed;
+        _view.WorldDragged += OnWorldDragged;
+        _view.WorldReleased += OnWorldReleased;
         _ribbon.MinimapToggled += SetMinimapVisible;
         _ribbon.LightingToggled += _view.SetLighting;
         _ribbon.UnitsToggled += on =>
@@ -304,7 +308,9 @@ public partial class Main : Control
             "terrain" => ("地形", new Vector2I(284, 592),
                 () => Palettes.BuildTerrain(_terrainEditor),
                 () => Palettes.BuildTerrainRibbon(_terrainEditor)),
-            "doodads" => ("装饰物", new Vector2I(244, 560), Palettes.BuildDoodads, Palettes.BuildDoodadRibbon),
+            "doodads" => ("装饰物", new Vector2I(300, 620),
+                () => Palettes.BuildDoodads(_doodadEditor),
+                () => Palettes.BuildDoodadRibbon(_doodadEditor)),
             "pathing" => ("寻路", new Vector2I(242, 265), Palettes.BuildPathing, () => null),
             "units" => ("单位", new Vector2I(320, 560), () => Palettes.BuildUnits(_unitEditor), () => null),
             "regions" => ("区域", new Vector2I(300, 460), Palettes.BuildRegions, () => null),
@@ -334,7 +340,11 @@ public partial class Main : Control
         {
             _unitEditor.Placing = id == "units";
         }
-        _view.SetBrushCursorEnabled(id != "units");
+        if (_doodadEditor != null)
+        {
+            _doodadEditor.Placing = id == "doodads";
+        }
+        _view.SetBrushCursorEnabled(id != "units" && id != "doodads");
 
         var win = new Window
         {
@@ -384,6 +394,10 @@ public partial class Main : Control
         if (_unitEditor != null)
         {
             _unitEditor.Placing = false;
+        }
+        if (_doodadEditor != null)
+        {
+            _doodadEditor.Placing = false;
         }
         _view.SetBrushCursorEnabled(true);
 
@@ -623,6 +637,7 @@ public partial class Main : Control
             _terrainEditor.SettingsChanged += OnTerrainSettingsChanged;
             _terrainEditor.HistoryChanged += OnTerrainHistoryChanged;
             _unitEditor = new UnitEditController(document, _view);
+            _doodadEditor = new DoodadEditController(document, _view);
             if (_selectUnitId != null && document.Units != null)
             {
                 foreach (WorldEdit.Core.Formats.W3x.UnitPlacement placement in document.Units.Entries)
@@ -637,10 +652,18 @@ public partial class Main : Control
             }
             OnTerrainSettingsChanged();
             OnTerrainHistoryChanged();
-            if (_paletteId == "terrain")
+            if (_doodadBrushCheck)
             {
+                _doodadBrushCheck = false;
+                DoodadBrushCheck.Run(_doodadEditor, document, _view);
+                GetTree().Quit();
+                return;
+            }
+            if (_paletteId == "terrain" || _paletteId == "units" || _paletteId == "doodads")
+            {
+                string reopen = _paletteId;
                 ClosePalette();
-                OpenPalette("terrain");
+                OpenPalette(reopen);
             }
 
             if (document.Terrain != null)
@@ -913,6 +936,11 @@ public partial class Main : Control
 
     private void OnWorldPressed(Vector3 world)
     {
+        if (_doodadEditor != null && _doodadEditor.Placing)
+        {
+            _doodadEditor.Press(world, Input.IsKeyPressed(Key.Shift), Input.IsKeyPressed(Key.Ctrl));
+            return;
+        }
         if (_unitEditor == null || !_unitEditor.Placing)
         {
             return;
@@ -921,9 +949,25 @@ public partial class Main : Control
         _unitEditor.HandleClick(world, Input.IsKeyPressed(Key.Ctrl));
     }
 
+    private void OnWorldDragged(Vector3 world)
+    {
+        if (_doodadEditor != null && _doodadEditor.Placing)
+        {
+            _doodadEditor.Drag(world, Input.IsKeyPressed(Key.Shift), Input.IsKeyPressed(Key.Ctrl));
+        }
+    }
+
+    private void OnWorldReleased()
+    {
+        if (_doodadEditor != null && _doodadEditor.Placing)
+        {
+            _doodadEditor.Release();
+        }
+    }
+
     private void OnBrushPressed(Vector2I tile)
     {
-        if (_unitEditor != null && _unitEditor.Placing)
+        if ((_unitEditor != null && _unitEditor.Placing) || (_doodadEditor != null && _doodadEditor.Placing))
         {
             return;
         }
@@ -933,7 +977,7 @@ public partial class Main : Control
 
     private void OnBrushDragged(Vector2I tile)
     {
-        if (_unitEditor != null && _unitEditor.Placing)
+        if ((_unitEditor != null && _unitEditor.Placing) || (_doodadEditor != null && _doodadEditor.Placing))
         {
             return;
         }
@@ -943,7 +987,7 @@ public partial class Main : Control
 
     private void OnBrushReleased()
     {
-        if (_unitEditor != null && _unitEditor.Placing)
+        if ((_unitEditor != null && _unitEditor.Placing) || (_doodadEditor != null && _doodadEditor.Placing))
         {
             return;
         }
@@ -1009,7 +1053,18 @@ public partial class Main : Control
         _terrainEditor.Detach();
         _terrainEditor = null;
         DetachUnitEditor();
+        DetachDoodadEditor();
         _ribbon.SetHistoryState(false, false);
+    }
+
+    private void DetachDoodadEditor()
+    {
+        if (_doodadEditor == null)
+        {
+            return;
+        }
+        _doodadEditor.Detach();
+        _doodadEditor = null;
     }
 
     private void DetachUnitEditor()
@@ -1024,6 +1079,14 @@ public partial class Main : Control
 
     private void DeleteSelectedUnit()
     {
+        if (_doodadEditor != null && _doodadEditor.Placing && _doodadEditor.Selection.Count > 0)
+        {
+            if (_doodadEditor.DeleteSelection())
+            {
+                ShowToast("已删除选中装饰物");
+            }
+            return;
+        }
         if (_unitEditor != null && _unitEditor.DeleteSelected())
         {
             ShowToast("已删除选中单位");
@@ -1162,6 +1225,42 @@ public partial class Main : Control
         bool ctrl = k.CtrlPressed;
         bool shift = k.ShiftPressed;
 
+        if (ctrl && k.Keycode == Key.A && _doodadEditor != null && _doodadEditor.Placing)
+        {
+            _doodadEditor.SelectAll();
+            GetViewport().SetInputAsHandled();
+            return;
+        }
+        if (_doodadEditor != null && _doodadEditor.Placing && _doodadEditor.Selection.Count > 0)
+        {
+            if (k.Keycode == Key.Pageup)
+            {
+                if (ctrl)
+                {
+                    _doodadEditor.NudgeSelectionHeight(0.1f);
+                }
+                else
+                {
+                    _doodadEditor.NudgeSelectionScaleZ(0.1f);
+                }
+                GetViewport().SetInputAsHandled();
+                return;
+            }
+            if (k.Keycode == Key.Pagedown)
+            {
+                if (ctrl)
+                {
+                    _doodadEditor.NudgeSelectionHeight(-0.1f);
+                }
+                else
+                {
+                    _doodadEditor.NudgeSelectionScaleZ(-0.1f);
+                }
+                GetViewport().SetInputAsHandled();
+                return;
+            }
+        }
+
         switch (k.Keycode)
         {
             case Key.O when ctrl:
@@ -1204,6 +1303,10 @@ public partial class Main : Control
                 if (_currentWindow != null)
                 {
                     CloseWindow();
+                }
+                else if (_doodadEditor != null && _doodadEditor.Placing && _doodadEditor.Selection.Count > 0)
+                {
+                    _doodadEditor.ClearSelection();
                 }
                 else
                 {
@@ -1318,6 +1421,10 @@ public partial class Main : Control
             else if (a == "--hotkey-test")
             {
                 _hotkeyTest = true;
+            }
+            else if (a == "--doodad-brush-check")
+            {
+                _doodadBrushCheck = true;
             }
             else if (a == "--hotkey-input-test")
             {
@@ -1490,6 +1597,12 @@ public partial class Main : Control
             else if (a.StartsWith("--unit-palette-check="))
             {
                 UnitPaletteCheck.Run(a.Substring("--unit-palette-check=".Length));
+                GetTree().Quit();
+                return;
+            }
+            else if (a.StartsWith("--doodad-palette-check="))
+            {
+                DoodadPaletteCheck.Run(a.Substring("--doodad-palette-check=".Length));
                 GetTree().Quit();
                 return;
             }

@@ -1,8 +1,10 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using WorldEdit.Assets;
 using WorldEdit.Assets.Generated;
 using WorldEdit.Core.Formats.Slk;
+using WorldEdit.Core.Formats.W3x;
 using WorldEdit.Edit;
 using WorldEdit.World;
 
@@ -587,12 +589,42 @@ public static class Palettes
         return b;
     }
 
-    public static Control BuildDoodads()
+    public static Control BuildDoodads(DoodadEditController editor)
     {
         var root = W.Col(4);
-        root.AddChild(W.Combo("洛丹伦的夏天", "灰谷", "菲拉斯", "北裂境", "城市"));
-        root.AddChild(W.Combo("树木", "灌木", "岩石", "建筑", "道具", "装饰", "特效", "可破坏物"));
-        root.AddChild(W.Edit("搜索…"));
+        bool hasMap = editor?.Doodads != null || editor?.Terrain != null;
+
+        var typeCombo = W.Combo();
+        typeCombo.AddItem("全部类别");
+        typeCombo.SetItemMetadata(0, "");
+        for (int index = 0; index < DoodadPaletteData.Categories.Length; index++)
+        {
+            (string key, _) = DoodadPaletteData.Categories[index];
+            typeCombo.AddItem(DoodadPaletteData.CategoryName(key));
+            typeCombo.SetItemMetadata(index + 1, key);
+            if (key == "D")
+            {
+                typeCombo.Selected = index + 1;
+            }
+        }
+        root.AddChild(typeCombo);
+
+        var tilesetCombo = W.Combo();
+        tilesetCombo.AddItem("全部地形");
+        IReadOnlyList<(string Key, string Name)> tilesets = DoodadPaletteData.Tilesets();
+        for (int index = 0; index < tilesets.Count; index++)
+        {
+            tilesetCombo.AddItem($"{tilesets[index].Name} ({tilesets[index].Key})");
+        }
+        root.AddChild(tilesetCombo);
+
+        var search = W.Edit("搜索装饰物/可破坏物...");
+        root.AddChild(search);
+
+        if (!hasMap)
+        {
+            root.AddChild(W.Dim("先打开一张地图才能放置装饰物"));
+        }
 
         var list = new ItemList
         {
@@ -601,43 +633,268 @@ public static class Palettes
             SameColumnWidth = true,
         };
         list.AddThemeFontSizeOverride("font_size", 12);
-        foreach (var (cat, items) in Defs.DoodadTree)
-        {
-            foreach (var name in items)
-            {
-                list.AddItem(name);
-            }
-        }
-        list.ItemSelected += idx => Stub.Fire($"doodad.select[{idx}]");
         root.AddChild(list);
 
-        var brush = W.Col(4);
-        var sizes = W.Row(3);
-        foreach (var s in new[] { 1, 2, 3, 5, 8, 11 })
-        {
-            var b = W.B(s.ToString(), null, $"笔刷 {s}", true);
-            b.CustomMinimumSize = new Vector2(34, 24);
-            sizes.AddChild(b);
-        }
-        brush.AddChild(sizes);
-        brush.AddChild(W.Slider(1, 32, 1, 2));
-        var group = W.Group("Brush", brush);
-        group.Visible = false;
-        root.AddChild(group);
+        var variationGrid = W.Grid(4, 3);
+        var variationGroup = W.Group("变体", variationGrid);
+        variationGroup.Visible = false;
+        root.AddChild(variationGroup);
 
+        var infoCol = W.Col(4);
+        var infoGroup = W.Group("当前选择", infoCol);
+        infoGroup.Visible = false;
+        root.AddChild(infoGroup);
+
+        var status = W.Dim("0 个装饰物");
+        root.AddChild(status);
+
+        var rows = DoodadPaletteData.Rows();
+        var visible = new List<DoodadPaletteRow>();
+        var variationButtons = new List<Button>();
+
+        void RefreshList()
+        {
+            string query = search.Text.Trim();
+            string category = typeCombo.GetItemMetadata(typeCombo.Selected).AsString();
+            string tileset = tilesetCombo.Selected > 0 && tilesetCombo.Selected - 1 < tilesets.Count
+                ? tilesets[tilesetCombo.Selected - 1].Key
+                : "";
+
+            visible.Clear();
+            foreach (DoodadPaletteRow row in rows)
+            {
+                if (!string.IsNullOrEmpty(category) && row.Category != category)
+                {
+                    continue;
+                }
+                if (!DoodadPaletteData.MatchesTileset(row.Tilesets, tileset))
+                {
+                    continue;
+                }
+                if (query.Length > 0
+                    && row.Name.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0
+                    && row.Id.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0)
+                {
+                    continue;
+                }
+                visible.Add(row);
+            }
+
+            visible.Sort((left, right) => string.CompareOrdinal(left.Name, right.Name));
+            list.Clear();
+            foreach (DoodadPaletteRow row in visible)
+            {
+                list.AddItem($"{row.Name}   {row.Id}");
+            }
+        }
+
+        DoodadDefinition shownDefinition = null;
+
+        void RefreshVariations()
+        {
+            if (shownDefinition == editor?.Definition)
+            {
+                return;
+            }
+            shownDefinition = editor?.Definition;
+            foreach (Button button in variationButtons)
+            {
+                variationGrid.RemoveChild(button);
+                button.QueueFree();
+            }
+            variationButtons.Clear();
+            if (editor?.Definition == null || editor.Definition.Variations <= 1)
+            {
+                variationGroup.Visible = false;
+                return;
+            }
+
+            variationGroup.Visible = true;
+            for (int index = 0; index < editor.Definition.Variations; index++)
+            {
+                int variation = index;
+                var toggle = W.B(index.ToString(), null, $"变体 {index}", true);
+                toggle.ButtonPressed = editor.EnabledVariations.Contains(index);
+                toggle.CustomMinimumSize = new Vector2(34, 24);
+                toggle.Toggled += on => editor.SetVariationEnabled(variation, on);
+                variationGrid.AddChild(toggle);
+                variationButtons.Add(toggle);
+            }
+        }
+
+        list.ItemSelected += index =>
+        {
+            if (editor == null || index < 0 || index >= visible.Count)
+            {
+                return;
+            }
+            editor.SelectDoodad(visible[(int)index].Id);
+            RefreshVariations();
+        };
+        search.TextChanged += _ => RefreshList();
+        typeCombo.ItemSelected += _ => RefreshList();
+        tilesetCombo.ItemSelected += _ => RefreshList();
+        RefreshList();
+        if (editor != null && visible.Count > 0)
+        {
+            list.Select(0);
+            editor.SelectDoodad(visible[0].Id);
+        }
+        RefreshVariations();
+
+        LineEdit scaleX = W.Edit("X");
+        LineEdit scaleY = W.Edit("Y");
+        LineEdit scaleZ = W.Edit("Z");
+        LineEdit angle = W.Edit("角度");
+        LineEdit absolute = W.Edit("绝对高度");
+        LineEdit relative = W.Edit("相对高度");
+        Label selectionName = W.L("", 11);
+
+        void ApplyScale(int component, string text)
+        {
+            if (editor == null || !float.TryParse(text, System.Globalization.NumberStyles.Float,
+                    System.Globalization.CultureInfo.InvariantCulture, out float value))
+            {
+                return;
+            }
+            editor.SetSelectionScaleComponent(component, value);
+        }
+
+        scaleX.TextSubmitted += text => ApplyScale(0, text);
+        scaleY.TextSubmitted += text => ApplyScale(1, text);
+        scaleZ.TextSubmitted += text => ApplyScale(2, text);
+        angle.TextSubmitted += text =>
+        {
+            if (editor != null && float.TryParse(text, System.Globalization.NumberStyles.Float,
+                    System.Globalization.CultureInfo.InvariantCulture, out float value))
+            {
+                editor.SetSelectionAngleDegrees(value);
+            }
+        };
+        absolute.TextSubmitted += text =>
+        {
+            if (editor != null && float.TryParse(text, System.Globalization.NumberStyles.Float,
+                    System.Globalization.CultureInfo.InvariantCulture, out float value))
+            {
+                editor.SetSelectionAbsoluteHeight(value);
+            }
+        };
+        relative.TextSubmitted += text =>
+        {
+            if (editor != null && float.TryParse(text, System.Globalization.NumberStyles.Float,
+                    System.Globalization.CultureInfo.InvariantCulture, out float value))
+            {
+                editor.SetSelectionRelativeHeight(value);
+            }
+        };
+
+        var scaleRow = W.Row(4);
+        scaleRow.AddChild(scaleX);
+        scaleRow.AddChild(scaleY);
+        scaleRow.AddChild(scaleZ);
+        infoCol.AddChild(selectionName);
+        infoCol.AddChild(scaleRow);
+
+        var angleRow = W.Row(4);
+        angleRow.AddChild(angle);
+        foreach (float degrees in new[] { 0f, 90f, 180f, 270f })
+        {
+            float value = degrees;
+            var button = W.B(degrees.ToString("0"), null, $"旋转 {degrees:0} 度");
+            button.CustomMinimumSize = new Vector2(34, 24);
+            button.Pressed += () => editor?.SetSelectionAngleDegrees(value);
+            angleRow.AddChild(button);
+        }
+        infoCol.AddChild(angleRow);
+
+        var heightRow = W.Row(4);
+        heightRow.AddChild(absolute);
+        heightRow.AddChild(relative);
+        infoCol.AddChild(heightRow);
+
+        var groupRow = W.Row(4);
+        var minimum = W.B("群组最低", null, "把选中装饰物高度设为其中最低");
+        var average = W.B("群组平均", null, "把选中装饰物高度设为平均值");
+        var maximum = W.B("群组最高", null, "把选中装饰物高度设为其中最高");
+        minimum.Pressed += () => editor?.SetGroupHeight(DoodadGroupHeight.Minimum);
+        average.Pressed += () => editor?.SetGroupHeight(DoodadGroupHeight.Average);
+        maximum.Pressed += () => editor?.SetGroupHeight(DoodadGroupHeight.Maximum);
+        groupRow.AddChild(minimum);
+        groupRow.AddChild(average);
+        groupRow.AddChild(maximum);
+        infoCol.AddChild(groupRow);
+
+        var footer = W.Row(6);
+        var deleteButton = W.B("删除选中", "exit32x32");
+        deleteButton.Pressed += () => editor?.DeleteSelection();
+        footer.AddChild(deleteButton);
+        root.AddChild(footer);
+
+        void RefreshInfo()
+        {
+            int count = editor?.Selection.Count ?? 0;
+            infoGroup.Visible = count > 0;
+            status.Text = $"地图内 {editor?.Doodads?.Entries.Count ?? 0} 个装饰物"
+                + (count > 0 ? $"，已选 {count}" : "");
+            if (count == 0 || editor == null)
+            {
+                selectionName.Text = "";
+                return;
+            }
+
+            DoodadPlacement first = editor.FirstSelection;
+            selectionName.Text = editor.SelectionName();
+            scaleX.Text = FormatNumber(first.ScaleX);
+            scaleY.Text = FormatNumber(first.ScaleY);
+            scaleZ.Text = FormatNumber(first.ScaleZ);
+            angle.Text = FormatNumber(first.Angle * 180f / MathF.PI);
+            absolute.Text = FormatNumber(first.Z);
+            relative.Text = FormatNumber(editor.SelectionRelativeHeight());
+            variationGroup.Visible = editor.Definition != null && editor.Definition.Variations > 1;
+        }
+
+        if (editor != null)
+        {
+            editor.BrushChanged += RefreshVariations;
+            editor.SelectionChanged += RefreshInfo;
+            editor.Changed += RefreshInfo;
+            status.TreeExiting += () =>
+            {
+                editor.BrushChanged -= RefreshVariations;
+                editor.SelectionChanged -= RefreshInfo;
+                editor.Changed -= RefreshInfo;
+            };
+        }
+        RefreshInfo();
         return root;
     }
 
-    public static Control BuildDoodadRibbon()
+    private static string FormatNumber(float value)
+    {
+        string text = value.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
+        return text;
+    }
+
+    public static Control BuildDoodadRibbon(DoodadEditController editor)
     {
         var row = W.Row(0);
-        var sel = W.Section("Selection", ToggleRibbon("选择模式", "select32x32", false, "Selection Mode"));
-        var place = W.Section("Placement",
-            ToggleRibbon("随机旋转", "reset32x32", true, "Random Rotation"),
-            ToggleRibbon("随机缩放", "scale32x32", true, "Random Scale"));
-        var vari = W.Section("Variations", ToggleRibbon("随机变体", "variation32x32", true, "Random Variation"));
-        var flags = W.Section("Flags", FlagGroup());
-        var pathing = W.Section("Pathing", ToggleRibbon("寻路贴图", "pathing32x32", true, "Show Pathing Texture"));
+
+        var selectionMode = ToggleRibbon("选择模式", "select32x32", editor?.SelectMode ?? false, "Selection Mode",
+            toggled: on => editor?.SelectMode = on);
+        var randomRotation = ToggleRibbon("随机旋转", "reset32x32", editor?.RandomRotation ?? true, "Random Rotation",
+            toggled: on => editor?.SetRandomRotation(on));
+        var randomScale = ToggleRibbon("随机缩放", "scale32x32", editor?.RandomScale ?? true, "Random Scale",
+            toggled: on => editor?.SetRandomScale(on));
+        var randomVariation = ToggleRibbon("随机变体", "variation32x32", editor?.RandomVariation ?? true, "Random Variation",
+            toggled: on => editor?.SetRandomVariation(on));
+        var lockHeight = ToggleRibbon("锁定高度", "lock32x32", editor?.LockHeight ?? false, "Lock Height",
+            toggled: on => editor?.SetLockHeight(on));
+
+        var sel = W.Section("Selection", selectionMode);
+        var place = W.Section("Placement", randomRotation, randomScale, lockHeight);
+        var vari = W.Section("Variations", randomVariation);
+        var flags = W.Section("Flags", FlagGroup(editor));
+
         row.AddChild(sel);
         row.AddChild(W.VSep());
         row.AddChild(place);
@@ -645,9 +902,23 @@ public static class Palettes
         row.AddChild(vari);
         row.AddChild(W.VSep());
         row.AddChild(flags);
-        row.AddChild(W.VSep());
-        row.AddChild(pathing);
         row.AddChild(W.Spacer());
+
+        if (editor != null)
+        {
+            void Sync()
+            {
+                selectionMode.SetPressedNoSignal(editor.SelectMode);
+                randomRotation.SetPressedNoSignal(editor.RandomRotation);
+                randomScale.SetPressedNoSignal(editor.RandomScale);
+                randomVariation.SetPressedNoSignal(editor.RandomVariation);
+                lockHeight.SetPressedNoSignal(editor.LockHeight);
+            }
+
+            editor.BrushChanged += Sync;
+            selectionMode.TreeExiting += () => editor.BrushChanged -= Sync;
+            Sync();
+        }
         return W.Pad(row, 6, 4, 6, 2);
     }
 
@@ -661,18 +932,19 @@ public static class Palettes
         return sb;
     }
 
-    private static VBoxContainer FlagGroup()
+    private static VBoxContainer FlagGroup(DoodadEditController editor)
     {
         var list = new System.Collections.Generic.List<Button>();
         var box = W.Col(0);
+        DoodadVisibility current = editor?.Visibility ?? DoodadVisibility.VisibleSolid;
 
-        Button Make(string text, bool on)
+        Button Make(string text, DoodadVisibility visibility)
         {
             var b = new Button
             {
                 Text = text,
                 ToggleMode = true,
-                ButtonPressed = on,
+                ButtonPressed = visibility == current,
                 CustomMinimumSize = new Vector2(112, 15),
                 FocusMode = Control.FocusModeEnum.None,
             };
@@ -689,15 +961,15 @@ public static class Palettes
                         other.ButtonPressed = false;
                     }
                 }
-                Stub.Fire($"doodad.state={text}");
+                editor?.SetVisibility(visibility);
             };
             list.Add(b);
             return b;
         }
 
-        box.AddChild(Make("不可见非实体", false));
-        box.AddChild(Make("可见非实体", false));
-        box.AddChild(Make("可见实体", true));
+        box.AddChild(Make("不可见非实体", DoodadVisibility.InvisibleNonSolid));
+        box.AddChild(Make("可见非实体", DoodadVisibility.VisibleNonSolid));
+        box.AddChild(Make("可见实体", DoodadVisibility.VisibleSolid));
         return box;
     }
 

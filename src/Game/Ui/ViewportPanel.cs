@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using WorldEdit.Assets;
 using WorldEdit.Core.Formats.W3x;
 using WorldEdit.Core.Map;
+using WorldEdit.Edit;
 using WorldEdit.World;
 
 namespace WorldEdit;
@@ -49,6 +50,8 @@ public partial class ViewportPanel : SubViewportContainer
 
     public event Action<Vector2, float> CursorMoved;
     public event Action<Vector3> WorldPressed;
+    public event Action<Vector3> WorldDragged;
+    public event Action WorldReleased;
     public event Action<Vector2I> BrushPressed;
     public event Action<Vector2I> BrushDragged;
     public event Action BrushReleased;
@@ -84,8 +87,18 @@ public partial class ViewportPanel : SubViewportContainer
     private bool _shadowVisible = Array.IndexOf(OS.GetCmdlineUserArgs(), "--no-shadow") < 0;
     private readonly Dictionary<(int X, int Y), MeshInstance3D> _pathingChunks = new();
     private readonly Dictionary<DoodadPlacement, Node3D> _doodadNodes = new();
+    private readonly Dictionary<DoodadPlacement, int> _doodadVariations = new();
+    private readonly Dictionary<DoodadPlacement, Node3D> _doodadSelectionNodes = new();
     private readonly Dictionary<UnitPlacement, Node3D> _unitNodes = new();
     private Node3D _unitSelectionRing;
+    private TorusMesh _doodadRingMesh;
+    private StandardMaterial3D _doodadRingMaterial;
+    private Node3D _doodadPreviewNode;
+    private MeshInstance3D _doodadPreviewMesh;
+    private DoodadDefinition _doodadPreviewDefinition;
+    private DoodadPathingMask _doodadPreviewMask;
+    private float _doodadPreviewAngle;
+    private (int X, int Y, int Rotation)? _doodadPreviewKey;
     private TorusMesh _unitSelectionMesh;
     private bool _brushCursorEnabled = true;
 
@@ -165,6 +178,16 @@ public partial class ViewportPanel : SubViewportContainer
         return _vp.GetTexture().GetImage();
     }
 
+    public Vector2 WorldToScreen(Vector3 world)
+    {
+        if (_cam == null)
+        {
+            return Vector2.Zero;
+        }
+        Vector2 pixel = _cam.UnprojectPosition(world);
+        return pixel * (Size / _vp.Size);
+    }
+
     public override void _Ready()
     {
         _vp = new SubViewport
@@ -178,7 +201,11 @@ public partial class ViewportPanel : SubViewportContainer
 
         BuildEnvironment();
         BuildRing();
-        MouseExited += () => BrushReleased?.Invoke();
+        MouseExited += () =>
+        {
+            WorldReleased?.Invoke();
+            BrushReleased?.Invoke();
+        };
         if (_wireframe)
         {
             SetWireframe(true);
@@ -297,6 +324,24 @@ public partial class ViewportPanel : SubViewportContainer
         _pathing = null;
         _pathingMaterial = null;
         _doodadNodes.Clear();
+        _doodadVariations.Clear();
+        foreach (Node3D ring in _doodadSelectionNodes.Values)
+        {
+            if (IsInstanceValid(ring))
+            {
+                ring.GetParent()?.RemoveChild(ring);
+                ring.QueueFree();
+            }
+        }
+        _doodadSelectionNodes.Clear();
+        if (_doodadPreviewNode != null && IsInstanceValid(_doodadPreviewNode))
+        {
+            _doodadPreviewNode.GetParent()?.RemoveChild(_doodadPreviewNode);
+            _doodadPreviewNode.QueueFree();
+        }
+        _doodadPreviewNode = null;
+        _doodadPreviewMesh = null;
+        HideDoodadBrushPreview();
         _unitNodes.Clear();
         HideUnitSelection();
         _pathingChunks.Clear();
@@ -792,26 +837,15 @@ public partial class ViewportPanel : SubViewportContainer
                 continue;
             }
 
-            DoodadModel model = DoodadMeshLibrary.Get(entry.Id, entry.Variation);
-            if (model?.Scene == null)
+            Node3D instance = CreateDoodadNode(holder, entry, offsetX, offsetY, placed, out int slots);
+            if (instance == null)
             {
                 missing++;
                 continue;
             }
 
-            var instance = model.Scene.Instantiate<Node3D>();
-            instance.Position = new Vector3(
-                -(entry.X - offsetX),
-                entry.Z,
-                entry.Y - offsetY);
-            instance.Rotation = new Vector3(0f, Mathf.Pi + entry.Angle, 0f);
-            instance.Scale = DoodadScale(model.BaseScale, entry);
-            instance.Name = $"{entry.Id}_{placed}";
-            ModelLibrary.ApplyMissingMaterials(instance, model.ScenePath);
-            textureSlots += DoodadMeshLibrary.ApplyReplaceableTexture(instance, model);
+            textureSlots += slots;
             materialSlots += ApplyUnitTextureFilter(instance);
-            holder.AddChild(instance);
-            _doodadNodes[entry] = instance;
             placed++;
         }
 
@@ -821,12 +855,467 @@ public partial class ViewportPanel : SubViewportContainer
         return placed;
     }
 
+    private Node3D CreateDoodadNode(Node3D holder, DoodadPlacement entry, float offsetX, float offsetY, int serial, out int textureSlots)
+    {
+        textureSlots = 0;
+        if (entry == null || holder == null)
+        {
+            return null;
+        }
+        if (_doodadNodes.TryGetValue(entry, out Node3D existing) && IsInstanceValid(existing))
+        {
+            return existing;
+        }
+
+        DoodadModel model = DoodadMeshLibrary.Get(entry.Id, entry.Variation);
+        if (model?.Scene == null)
+        {
+            return null;
+        }
+
+        var instance = model.Scene.Instantiate<Node3D>();
+        instance.Position = new Vector3(
+            -(entry.X - offsetX),
+            entry.Z,
+            entry.Y - offsetY);
+        instance.Rotation = new Vector3(0f, Mathf.Pi + entry.Angle, 0f);
+        instance.Scale = DoodadScale(model.BaseScale, entry);
+        instance.Name = $"{entry.Id}_{serial}";
+        ModelLibrary.ApplyMissingMaterials(instance, model.ScenePath);
+        textureSlots = DoodadMeshLibrary.ApplyReplaceableTexture(instance, model);
+        holder.AddChild(instance);
+        _doodadNodes[entry] = instance;
+        _doodadVariations[entry] = (int)entry.Variation;
+        return instance;
+    }
+
+    public IReadOnlyCollection<DoodadPlacement> DoodadEntries => _doodadNodes.Keys;
+
+    private void EnsureDoodadsRoot()
+    {
+        if (_doodadsRoot != null && IsInstanceValid(_doodadsRoot))
+        {
+            return;
+        }
+        if (_mapRoot == null || !IsInstanceValid(_mapRoot))
+        {
+            return;
+        }
+        _doodadsRoot = new Node3D { Name = "MapDoodads" };
+        _doodadsRoot.Visible = _doodadsVisible;
+        _mapRoot.AddChild(_doodadsRoot);
+    }
+
+    public void AddDoodad(DoodadPlacement entry)
+    {
+        if (entry == null || _terrain == null)
+        {
+            return;
+        }
+        EnsureDoodadsRoot();
+        if (_doodadsRoot == null || !IsInstanceValid(_doodadsRoot))
+        {
+            return;
+        }
+        if (entry.Hidden || entry.Dead)
+        {
+            RemoveDoodad(entry);
+            return;
+        }
+        CreateDoodadNode(_doodadsRoot, entry, _terrain.OffsetX, _terrain.OffsetY, _doodadNodes.Count, out int slots);
+        if (slots > 0 && _doodadNodes.TryGetValue(entry, out Node3D node))
+        {
+            ApplyUnitTextureFilter(node);
+        }
+    }
+
+    public void RemoveDoodad(DoodadPlacement entry)
+    {
+        if (entry == null)
+        {
+            return;
+        }
+        if (_doodadSelectionNodes.Remove(entry, out Node3D ring) && IsInstanceValid(ring))
+        {
+            ring.Visible = false;
+        }
+        if (!_doodadNodes.TryGetValue(entry, out Node3D node))
+        {
+            return;
+        }
+        _doodadNodes.Remove(entry);
+        _doodadVariations.Remove(entry);
+        if (IsInstanceValid(node))
+        {
+            node.GetParent()?.RemoveChild(node);
+            node.QueueFree();
+        }
+    }
+
+    public void UpdateDoodad(DoodadPlacement entry)
+    {
+        if (entry == null || _terrain == null)
+        {
+            return;
+        }
+        if (entry.Hidden || entry.Dead)
+        {
+            RemoveDoodad(entry);
+            return;
+        }
+        if (!_doodadNodes.TryGetValue(entry, out Node3D node) || !IsInstanceValid(node))
+        {
+            AddDoodad(entry);
+            node = _doodadNodes.TryGetValue(entry, out Node3D created) ? created : null;
+        }
+        if (node == null)
+        {
+            return;
+        }
+
+        if (_doodadVariations.TryGetValue(entry, out int variation) && variation != (int)entry.Variation)
+        {
+            RemoveDoodad(entry);
+            AddDoodad(entry);
+            return;
+        }
+
+        node.Position = new Vector3(
+            -(entry.X - _terrain.OffsetX),
+            entry.Z,
+            entry.Y - _terrain.OffsetY);
+        node.Rotation = new Vector3(0f, Mathf.Pi + entry.Angle, 0f);
+        DoodadModel model = DoodadMeshLibrary.Get(entry.Id, entry.Variation);
+        node.Scale = model == null ? Vector3.One : DoodadScale(model.BaseScale, entry);
+    }
+
+    public bool PickDoodadUnderMouse(out DoodadPlacement entry)
+    {
+        return PickDoodad(GetLocalMousePosition(), out entry);
+    }
+
+    public bool PickDoodad(Vector2 local, out DoodadPlacement entry)
+    {
+        entry = null;
+        if (_cam == null || _terrain == null)
+        {
+            return false;
+        }
+
+        Vector2 point = local * (_vp.Size / Size);
+        Vector3 origin = _cam.ProjectRayOrigin(point);
+        Vector3 direction = _cam.ProjectRayNormal(point);
+        float best = float.PositiveInfinity;
+        foreach (KeyValuePair<DoodadPlacement, Node3D> pair in _doodadNodes)
+        {
+            Node3D node = pair.Value;
+            if (!IsInstanceValid(node))
+            {
+                continue;
+            }
+            if (!DoodadBounds(node, out Vector3 minimum, out Vector3 maximum))
+            {
+                continue;
+            }
+            if (!RayAabb(origin, direction, minimum, maximum, out float distance))
+            {
+                continue;
+            }
+            if (distance < best)
+            {
+                best = distance;
+                entry = pair.Key;
+            }
+        }
+        return entry != null;
+    }
+
+    private static bool DoodadBounds(Node3D node, out Vector3 minimum, out Vector3 maximum)
+    {
+        minimum = new Vector3(float.MaxValue, float.MaxValue, float.MaxValue);
+        maximum = new Vector3(float.MinValue, float.MinValue, float.MinValue);
+        bool any = false;
+        foreach (Node child in node.FindChildren("*", "MeshInstance3D", true, false))
+        {
+            if (child is not MeshInstance3D mesh || mesh.Mesh == null)
+            {
+                continue;
+            }
+            Aabb box = mesh.GetAabb();
+            Transform3D transform = mesh.GlobalTransform;
+            Vector3 center = box.GetCenter();
+            Vector3 half = box.Size * 0.5f;
+            Basis basis = transform.Basis;
+            Vector3 extent = new(
+                Mathf.Abs(basis.X.X) * half.X + Mathf.Abs(basis.Y.X) * half.Y + Mathf.Abs(basis.Z.X) * half.Z,
+                Mathf.Abs(basis.X.Y) * half.X + Mathf.Abs(basis.Y.Y) * half.Y + Mathf.Abs(basis.Z.Y) * half.Z,
+                Mathf.Abs(basis.X.Z) * half.X + Mathf.Abs(basis.Y.Z) * half.Y + Mathf.Abs(basis.Z.Z) * half.Z);
+            Vector3 worldCenter = transform * center;
+            minimum = new Vector3(
+                Mathf.Min(minimum.X, worldCenter.X - extent.X),
+                Mathf.Min(minimum.Y, worldCenter.Y - extent.Y),
+                Mathf.Min(minimum.Z, worldCenter.Z - extent.Z));
+            maximum = new Vector3(
+                Mathf.Max(maximum.X, worldCenter.X + extent.X),
+                Mathf.Max(maximum.Y, worldCenter.Y + extent.Y),
+                Mathf.Max(maximum.Z, worldCenter.Z + extent.Z));
+            any = true;
+        }
+        return any;
+    }
+
+    private static bool RayAabb(Vector3 origin, Vector3 direction, Vector3 minimum, Vector3 maximum, out float distance)
+    {
+        distance = 0f;
+        float near = float.MinValue;
+        float far = float.MaxValue;
+        for (int axis = 0; axis < 3; axis++)
+        {
+            float o = axis == 0 ? origin.X : axis == 1 ? origin.Y : origin.Z;
+            float d = axis == 0 ? direction.X : axis == 1 ? direction.Y : direction.Z;
+            float min = axis == 0 ? minimum.X : axis == 1 ? minimum.Y : minimum.Z;
+            float max = axis == 0 ? maximum.X : axis == 1 ? maximum.Y : maximum.Z;
+            if (Mathf.Abs(d) < 0.000001f)
+            {
+                if (o < min || o > max)
+                {
+                    return false;
+                }
+                continue;
+            }
+            float t1 = (min - o) / d;
+            float t2 = (max - o) / d;
+            if (t1 > t2)
+            {
+                (t1, t2) = (t2, t1);
+            }
+            near = Mathf.Max(near, t1);
+            far = Mathf.Min(far, t2);
+            if (near > far)
+            {
+                return false;
+            }
+        }
+        distance = Mathf.Max(near, 0f);
+        return far >= 0f;
+    }
+
     private static Vector3 DoodadScale(float baseScale, DoodadPlacement entry)
     {
         float sx = entry.ScaleX > 0f ? entry.ScaleX : 1f;
         float sy = entry.ScaleY > 0f ? entry.ScaleY : 1f;
         float sz = entry.ScaleZ > 0f ? entry.ScaleZ : 1f;
         return new Vector3(baseScale - 1f + sx, baseScale - 1f + sy, baseScale - 1f + sz);
+    }
+
+    public void ShowDoodadSelection(IReadOnlyCollection<DoodadPlacement> entries)
+    {
+        foreach (Node3D ring in _doodadSelectionNodes.Values)
+        {
+            if (IsInstanceValid(ring))
+            {
+                ring.Visible = false;
+            }
+        }
+        if (entries == null)
+        {
+            return;
+        }
+
+        EnsureDoodadRing();
+        foreach (DoodadPlacement entry in entries)
+        {
+            if (!_doodadNodes.TryGetValue(entry, out Node3D node) || !IsInstanceValid(node))
+            {
+                continue;
+            }
+            if (!_doodadSelectionNodes.TryGetValue(entry, out Node3D ring) || !IsInstanceValid(ring))
+            {
+                ring = new Node3D { Name = "DoodadSelectionRing" };
+                var mesh = new MeshInstance3D
+                {
+                    Mesh = _doodadRingMesh,
+                    MaterialOverride = _doodadRingMaterial,
+                    RotationDegrees = new Vector3(-90, 0, 0),
+                };
+                ring.AddChild(mesh);
+                _vp.AddChild(ring);
+                _doodadSelectionNodes[entry] = ring;
+            }
+
+            float scale = Mathf.Max(0.6f, entry.UniformScale);
+            ring.Position = new Vector3(node.Position.X, node.Position.Y + 1.2f, node.Position.Z);
+            ring.Scale = Vector3.One * scale;
+            ring.Visible = true;
+        }
+    }
+
+    public void HideDoodadSelection()
+    {
+        foreach (Node3D ring in _doodadSelectionNodes.Values)
+        {
+            if (IsInstanceValid(ring))
+            {
+                ring.Visible = false;
+            }
+        }
+    }
+
+    private void EnsureDoodadRing()
+    {
+        if (_doodadRingMesh != null)
+        {
+            return;
+        }
+        _doodadRingMesh = new TorusMesh
+        {
+            InnerRadius = CellSize * 0.52f,
+            OuterRadius = CellSize * 0.62f,
+            Rings = 48,
+            RingSegments = 6,
+        };
+        _doodadRingMaterial = new StandardMaterial3D
+        {
+            ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
+            AlbedoColor = new Color(0.06f, 1f, 0.35f, 0.95f),
+            NoDepthTest = true,
+            CullMode = BaseMaterial3D.CullModeEnum.Disabled,
+        };
+    }
+
+    public void SetDoodadBrushPreview(DoodadDefinition definition, DoodadPathingMask mask, float angle)
+    {
+        _doodadPreviewDefinition = definition;
+        _doodadPreviewMask = mask;
+        _doodadPreviewAngle = angle;
+        _doodadPreviewKey = null;
+        if (definition == null)
+        {
+            HideDoodadBrushPreview();
+        }
+    }
+
+    public void HideDoodadBrushPreview()
+    {
+        if (_doodadPreviewNode != null && IsInstanceValid(_doodadPreviewNode))
+        {
+            _doodadPreviewNode.Visible = false;
+        }
+        _doodadPreviewDefinition = null;
+        _doodadPreviewMask = null;
+        _doodadPreviewKey = null;
+    }
+
+    private void UpdateDoodadBrushPreview(Vector3 hit)
+    {
+        if (_doodadPreviewDefinition == null || _terrain == null)
+        {
+            HideDoodadBrushPreview();
+            return;
+        }
+
+        Vector2 map = new Vector2(
+            (_terrain.OffsetX - hit.X) / CellSize,
+            (_terrain.OffsetY + hit.Z) / CellSize);
+        Vector2 snapped = DoodadFootprintRules.AcceptablePosition(map, _doodadPreviewMask, _doodadPreviewAngle);
+        float angle = DoodadFootprintRules.AcceptableAngle(_doodadPreviewDefinition, _doodadPreviewMask, _doodadPreviewAngle);
+        snapped = DoodadFootprintRules.AcceptablePosition(snapped, _doodadPreviewMask, angle);
+        int rotation = DoodadFootprintRules.QuantizeDegrees(DoodadFootprintRules.Degrees(angle));
+
+        (int, int, int) key = (
+            (int)Mathf.Round(snapped.X * 4f),
+            (int)Mathf.Round(snapped.Y * 4f),
+            rotation);
+        if (_doodadPreviewNode != null && _doodadPreviewKey.HasValue && _doodadPreviewKey.Value == key)
+        {
+            _doodadPreviewNode.Visible = true;
+            return;
+        }
+        _doodadPreviewKey = key;
+
+        var view = new DoodadFootprintView(_doodadPreviewMask, rotation);
+        int cells = _doodadPreviewMask == null ? 1 : CountBlockedCells(view);
+        var st = new SurfaceTool();
+        st.Begin(Mesh.PrimitiveType.Triangles);
+        int halfWidth = view.Width;
+        int halfHeight = view.Height;
+        for (int y = 0; y < view.Height; y++)
+        {
+            for (int x = 0; x < view.Width; x++)
+            {
+                bool blocked = _doodadPreviewMask == null
+                    || (view[x, y] & DoodadPathingBits.Unbuildable) != 0
+                    || (view[x, y] & DoodadPathingBits.Unwalkable) != 0;
+                if (!blocked)
+                {
+                    continue;
+                }
+
+                int pathX = (int)MathF.Round(snapped.X * 4f) + x - halfWidth / 2;
+                int pathY = (int)MathF.Round(snapped.Y * 4f) + y - halfHeight / 2;
+                AddPreviewQuad(st, pathX, pathY, CellSize * 0.25f);
+            }
+        }
+
+        Mesh mesh = st.Commit();
+        if (_doodadPreviewNode == null || !IsInstanceValid(_doodadPreviewNode))
+        {
+            _doodadPreviewNode = new Node3D { Name = "DoodadBrushPreview" };
+            _doodadPreviewMesh = new MeshInstance3D
+            {
+                MaterialOverride = new StandardMaterial3D
+                {
+                    ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
+                    AlbedoColor = new Color(0.1f, 1f, 0.35f, 0.45f),
+                    Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
+                    CullMode = BaseMaterial3D.CullModeEnum.Disabled,
+                },
+            };
+            _doodadPreviewNode.AddChild(_doodadPreviewMesh);
+            _vp.AddChild(_doodadPreviewNode);
+        }
+        _doodadPreviewMesh.Mesh = mesh;
+        _doodadPreviewNode.Visible = cells > 0;
+    }
+
+    private static int CountBlockedCells(DoodadFootprintView view)
+    {
+        int count = 0;
+        for (int y = 0; y < view.Height; y++)
+        {
+            for (int x = 0; x < view.Width; x++)
+            {
+                if ((view[x, y] & DoodadPathingBits.Unbuildable) != 0
+                    || (view[x, y] & DoodadPathingBits.Unwalkable) != 0)
+                {
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+
+    private void AddPreviewQuad(SurfaceTool st, int pathX, int pathY, float cellSize)
+    {
+        float mapX0 = pathX * cellSize;
+        float mapX1 = (pathX + 1) * cellSize;
+        float mapY0 = pathY * cellSize;
+        float mapY1 = (pathY + 1) * cellSize;
+        float worldX0 = -mapX0;
+        float worldX1 = -mapX1;
+        float worldZ0 = mapY0;
+        float worldZ1 = mapY1;
+        const float lift = 2f;
+        Vector3 p00 = new(worldX0, MapWorldBuilder.SurfaceHeightAt(_terrain, worldX0, worldZ0) + lift, worldZ0);
+        Vector3 p10 = new(worldX1, MapWorldBuilder.SurfaceHeightAt(_terrain, worldX1, worldZ0) + lift, worldZ0);
+        Vector3 p01 = new(worldX0, MapWorldBuilder.SurfaceHeightAt(_terrain, worldX0, worldZ1) + lift, worldZ1);
+        Vector3 p11 = new(worldX1, MapWorldBuilder.SurfaceHeightAt(_terrain, worldX1, worldZ1) + lift, worldZ1);
+        st.AddVertex(p00);
+        st.AddVertex(p10);
+        st.AddVertex(p11);
+        st.AddVertex(p00);
+        st.AddVertex(p11);
+        st.AddVertex(p01);
     }
 
     private void EnsurePathingOverlay()
@@ -1378,6 +1867,10 @@ public partial class ViewportPanel : SubViewportContainer
             {
                 _ring.Visible = false;
             }
+            if (_doodadPreviewNode != null && IsInstanceValid(_doodadPreviewNode))
+            {
+                _doodadPreviewNode.Visible = false;
+            }
             return;
         }
 
@@ -1385,6 +1878,10 @@ public partial class ViewportPanel : SubViewportContainer
         {
             _hasHoverTile = false;
             _ring.Visible = false;
+            if (_doodadPreviewNode != null && IsInstanceValid(_doodadPreviewNode))
+            {
+                _doodadPreviewNode.Visible = false;
+            }
             return;
         }
 
@@ -1392,6 +1889,10 @@ public partial class ViewportPanel : SubViewportContainer
         _hasHoverTile = true;
         _ring.Visible = _brushVisible && _brushCursorEnabled;
         _ring.Position = new Vector3(hit.X, hit.Y + 0.4f, hit.Z);
+        if (_doodadPreviewDefinition != null)
+        {
+            UpdateDoodadBrushPreview(hit);
+        }
         CursorMoved?.Invoke(WorldToMap(hit), hit.Y);
     }
 
@@ -1680,12 +2181,14 @@ public partial class ViewportPanel : SubViewportContainer
                 }
                 break;
             case InputEventMouseButton mb when mb.ButtonIndex == MouseButton.Left && !mb.Pressed:
+                WorldReleased?.Invoke();
                 BrushReleased?.Invoke();
                 AcceptEvent();
                 break;
             case InputEventMouseMotion mm when (mm.ButtonMask & MouseButtonMask.Left) != 0:
-                if (PickHover(GetLocalMousePosition(), out _, out Vector2I draggedTile))
+                if (PickHover(GetLocalMousePosition(), out Vector3 draggedHit, out Vector2I draggedTile))
                 {
+                    WorldDragged?.Invoke(draggedHit);
                     BrushDragged?.Invoke(draggedTile);
                     AcceptEvent();
                 }

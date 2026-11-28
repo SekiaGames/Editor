@@ -236,6 +236,12 @@ public sealed class MapDocument
         Pathing = pathing;
     }
 
+    public W3oDoodads EnsureDoodads()
+    {
+        Doodads ??= W3oDoodads.Create();
+        return Doodads;
+    }
+
     public void SetMapName(string name)
     {
         int stringId = W3iInfo.ExtractStringId(Info.NameRef);
