@@ -28,7 +28,7 @@ public sealed class PathingEditAction : IMapEditAction
         _refresh = refresh;
     }
 
-    public string Name => "寻路同步";
+    public string Name { get; init; } = "寻路同步";
 
     public void Undo()
     {

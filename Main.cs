@@ -53,6 +53,7 @@ public partial class Main : Control
     private TerrainEditController _terrainEditor;
     private UnitEditController _unitEditor;
     private DoodadEditController _doodadEditor;
+    private PathingEditController _pathingEditor;
     private string _mapDisplayName = "未打开地图";
     private string _lastTitle;
     private bool _checkTabs;
@@ -312,7 +313,8 @@ public partial class Main : Control
             "doodads" => ("装饰物", new Vector2I(300, 620),
                 () => Palettes.BuildDoodads(_doodadEditor),
                 () => Palettes.BuildDoodadRibbon(_doodadEditor)),
-            "pathing" => ("寻路", new Vector2I(242, 265), Palettes.BuildPathing, () => null),
+            "pathing" => ("寻路", new Vector2I(242, 330),
+                () => Palettes.BuildPathing(_pathingEditor), () => null),
             "units" => ("单位", new Vector2I(320, 560), () => Palettes.BuildUnits(_unitEditor), () => null),
             "items" => ("物品", new Vector2I(320, 540), () => Palettes.BuildItems(_unitEditor), () => null),
             "regions" => ("区域", new Vector2I(300, 460), Palettes.BuildRegions, () => null),
@@ -346,7 +348,16 @@ public partial class Main : Control
         {
             _doodadEditor.Placing = id == "doodads";
         }
-        _view.SetBrushCursorEnabled(id != "units" && id != "doodads");
+        if (_pathingEditor != null)
+        {
+            _pathingEditor.Placing = id == "pathing";
+        }
+        if (id == "pathing")
+        {
+            _view.SetPathingVisible(PathingLayer.Ground, true);
+            _ribbon.SetPathingToggle(PathingLayer.Ground, true);
+        }
+        _view.SetBrushCursorEnabled(id != "units" && id != "doodads" && id != "pathing");
 
         var win = new Window
         {
@@ -400,6 +411,10 @@ public partial class Main : Control
         if (_doodadEditor != null)
         {
             _doodadEditor.Placing = false;
+        }
+        if (_pathingEditor != null)
+        {
+            _pathingEditor.Placing = false;
         }
         _view.SetBrushCursorEnabled(true);
 
@@ -643,6 +658,7 @@ public partial class Main : Control
             _terrainEditor.HistoryChanged += OnTerrainHistoryChanged;
             _unitEditor = new UnitEditController(document, _view);
             _doodadEditor = new DoodadEditController(document, _view);
+            _pathingEditor = new PathingEditController(document, _view);
             if (_selectUnitId != null && document.Units != null)
             {
                 foreach (WorldEdit.Core.Formats.W3x.UnitPlacement placement in document.Units.Entries)
@@ -671,7 +687,8 @@ public partial class Main : Control
                 GetTree().Quit();
                 return;
             }
-            if (_paletteId == "terrain" || _paletteId == "units" || _paletteId == "items" || _paletteId == "doodads")
+            if (_paletteId == "terrain" || _paletteId == "units" || _paletteId == "items"
+                || _paletteId == "doodads" || _paletteId == "pathing")
             {
                 string reopen = _paletteId;
                 ClosePalette();
@@ -948,6 +965,11 @@ public partial class Main : Control
 
     private void OnWorldPressed(Vector3 world)
     {
+        if (_pathingEditor != null && _pathingEditor.Placing)
+        {
+            _pathingEditor.Press(world);
+            return;
+        }
         if (_doodadEditor != null && _doodadEditor.Placing)
         {
             _doodadEditor.Press(world, Input.IsKeyPressed(Key.Shift), Input.IsKeyPressed(Key.Ctrl));
@@ -963,6 +985,11 @@ public partial class Main : Control
 
     private void OnWorldDragged(Vector3 world)
     {
+        if (_pathingEditor != null && _pathingEditor.Placing)
+        {
+            _pathingEditor.Drag(world);
+            return;
+        }
         if (_doodadEditor != null && _doodadEditor.Placing)
         {
             _doodadEditor.Drag(world, Input.IsKeyPressed(Key.Shift), Input.IsKeyPressed(Key.Ctrl));
@@ -971,6 +998,11 @@ public partial class Main : Control
 
     private void OnWorldReleased()
     {
+        if (_pathingEditor != null && _pathingEditor.Placing)
+        {
+            _pathingEditor.Release();
+            return;
+        }
         if (_doodadEditor != null && _doodadEditor.Placing)
         {
             _doodadEditor.Release();
@@ -979,7 +1011,8 @@ public partial class Main : Control
 
     private void OnBrushPressed(Vector2I tile)
     {
-        if ((_unitEditor != null && _unitEditor.Placing) || (_doodadEditor != null && _doodadEditor.Placing))
+        if ((_unitEditor != null && _unitEditor.Placing) || (_doodadEditor != null && _doodadEditor.Placing)
+            || (_pathingEditor != null && _pathingEditor.Placing))
         {
             return;
         }
@@ -989,7 +1022,8 @@ public partial class Main : Control
 
     private void OnBrushDragged(Vector2I tile)
     {
-        if ((_unitEditor != null && _unitEditor.Placing) || (_doodadEditor != null && _doodadEditor.Placing))
+        if ((_unitEditor != null && _unitEditor.Placing) || (_doodadEditor != null && _doodadEditor.Placing)
+            || (_pathingEditor != null && _pathingEditor.Placing))
         {
             return;
         }
@@ -999,7 +1033,8 @@ public partial class Main : Control
 
     private void OnBrushReleased()
     {
-        if ((_unitEditor != null && _unitEditor.Placing) || (_doodadEditor != null && _doodadEditor.Placing))
+        if ((_unitEditor != null && _unitEditor.Placing) || (_doodadEditor != null && _doodadEditor.Placing)
+            || (_pathingEditor != null && _pathingEditor.Placing))
         {
             return;
         }
@@ -1066,7 +1101,18 @@ public partial class Main : Control
         _terrainEditor = null;
         DetachUnitEditor();
         DetachDoodadEditor();
+        DetachPathingEditor();
         _ribbon.SetHistoryState(false, false);
+    }
+
+    private void DetachPathingEditor()
+    {
+        if (_pathingEditor == null)
+        {
+            return;
+        }
+        _pathingEditor.Detach();
+        _pathingEditor = null;
     }
 
     private void DetachDoodadEditor()
@@ -1625,6 +1671,12 @@ public partial class Main : Control
             else if (a.StartsWith("--item-palette-check="))
             {
                 ItemPaletteCheck.Run(a.Substring("--item-palette-check=".Length));
+                GetTree().Quit();
+                return;
+            }
+            else if (a.StartsWith("--pathing-brush-check="))
+            {
+                PathingBrushCheck.Run(a.Substring("--pathing-brush-check=".Length));
                 GetTree().Quit();
                 return;
             }

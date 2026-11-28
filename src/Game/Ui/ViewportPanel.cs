@@ -99,6 +99,13 @@ public partial class ViewportPanel : SubViewportContainer
     private DoodadPathingMask _doodadPreviewMask;
     private float _doodadPreviewAngle;
     private (int X, int Y, int Rotation)? _doodadPreviewKey;
+    private bool _pathingPreviewOn;
+    private int _pathingPreviewSize = 5;
+    private PathingBrushShape _pathingPreviewShape = PathingBrushShape.Circle;
+    private byte _pathingPreviewMask = W3mPathing.Unwalkable;
+    private Node3D _pathingPreviewNode;
+    private MeshInstance3D _pathingPreviewMesh;
+    private (int X, int Y, int Size, PathingBrushShape Shape, byte Mask)? _pathingPreviewKey;
     private TorusMesh _unitSelectionMesh;
     private bool _brushCursorEnabled = true;
 
@@ -342,6 +349,15 @@ public partial class ViewportPanel : SubViewportContainer
         _doodadPreviewNode = null;
         _doodadPreviewMesh = null;
         HideDoodadBrushPreview();
+        if (_pathingPreviewNode != null && IsInstanceValid(_pathingPreviewNode))
+        {
+            _pathingPreviewNode.GetParent()?.RemoveChild(_pathingPreviewNode);
+            _pathingPreviewNode.QueueFree();
+        }
+        _pathingPreviewNode = null;
+        _pathingPreviewMesh = null;
+        _pathingPreviewKey = null;
+        _pathingPreviewOn = false;
         _unitNodes.Clear();
         HideUnitSelection();
         _pathingChunks.Clear();
@@ -1206,6 +1222,131 @@ public partial class ViewportPanel : SubViewportContainer
         _doodadPreviewKey = null;
     }
 
+    public void SetPathingBrushPreview(bool on, int size, PathingBrushShape shape, byte mask)
+    {
+        _pathingPreviewOn = on;
+        _pathingPreviewSize = Mathf.Clamp(size, 1, 64);
+        _pathingPreviewShape = shape;
+        _pathingPreviewMask = mask;
+        _pathingPreviewKey = null;
+        if (!on)
+        {
+            HidePathingBrushPreview();
+        }
+    }
+
+    public void HidePathingBrushPreview()
+    {
+        _pathingPreviewOn = false;
+        _pathingPreviewKey = null;
+        if (_pathingPreviewNode != null && IsInstanceValid(_pathingPreviewNode))
+        {
+            _pathingPreviewNode.Visible = false;
+        }
+    }
+
+    private void UpdatePathingBrushPreview(Vector3 hit)
+    {
+        if (!_pathingPreviewOn || _terrain == null)
+        {
+            HidePathingBrushPreview();
+            return;
+        }
+
+        float cellSize = CellSize * 0.25f;
+        float cellX = (_terrain.OffsetX - hit.X) / cellSize;
+        float cellY = (_terrain.OffsetY + hit.Z) / cellSize;
+        int centerX = (int)MathF.Floor(cellX + 0.5f);
+        int centerY = (int)MathF.Floor(cellY + 0.5f);
+        int size = Mathf.Clamp(_pathingPreviewSize, 1, 64);
+        int half = size / 2;
+        byte mask = _pathingPreviewMask;
+        (int, int, int, PathingBrushShape, byte) key = (centerX, centerY, size, _pathingPreviewShape, mask);
+        if (_pathingPreviewNode != null && _pathingPreviewKey.HasValue && _pathingPreviewKey.Value == key)
+        {
+            _pathingPreviewNode.Visible = true;
+            return;
+        }
+        _pathingPreviewKey = key;
+
+        Color color = PathingPreviewColor(mask);
+        var st = new SurfaceTool();
+        st.Begin(Mesh.PrimitiveType.Triangles);
+        for (int localY = 0; localY < size; localY++)
+        {
+            int dy = localY - half;
+            for (int localX = 0; localX < size; localX++)
+            {
+                int dx = localX - half;
+                bool inside = _pathingPreviewShape switch
+                {
+                    PathingBrushShape.Square => true,
+                    PathingBrushShape.Diamond => Math.Abs(dx) + Math.Abs(dy) <= half,
+                    _ => dx * dx + dy * dy <= half * half,
+                };
+                if (!inside)
+                {
+                    continue;
+                }
+                AddPreviewQuad(st, centerX + dx, centerY + dy, cellSize);
+            }
+        }
+
+        Mesh mesh = st.Commit();
+        if (_pathingPreviewNode == null || !IsInstanceValid(_pathingPreviewNode))
+        {
+            _pathingPreviewNode = new Node3D { Name = "PathingBrushPreview" };
+            _pathingPreviewMesh = new MeshInstance3D
+            {
+                MaterialOverride = new StandardMaterial3D
+                {
+                    ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
+                    AlbedoColor = color,
+                    Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
+                    CullMode = BaseMaterial3D.CullModeEnum.Disabled,
+                },
+            };
+            _pathingPreviewNode.AddChild(_pathingPreviewMesh);
+            _vp.AddChild(_pathingPreviewNode);
+        }
+        else if (_pathingPreviewMesh.MaterialOverride is StandardMaterial3D material)
+        {
+            material.AlbedoColor = color;
+        }
+        _pathingPreviewMesh.Mesh = mesh;
+        _pathingPreviewNode.Visible = true;
+    }
+
+    private static Color PathingPreviewColor(byte mask)
+    {
+        float red = 0f;
+        float green = 0f;
+        float blue = 0f;
+        if ((mask & W3mPathing.Unwalkable) != 0)
+        {
+            red = 1f;
+            green = 0.15f;
+            blue = 0.1f;
+        }
+        if ((mask & W3mPathing.Unflyable) != 0)
+        {
+            red = Mathf.Min(1f, red + 0.6f);
+            green = Mathf.Min(1f, green + 0.8f);
+            blue = Mathf.Min(1f, blue + 0.1f);
+        }
+        if ((mask & W3mPathing.Unbuildable) != 0)
+        {
+            red = Mathf.Min(1f, red + 0.2f);
+            green = Mathf.Min(1f, green + 0.45f);
+            blue = Mathf.Min(1f, blue + 1f);
+        }
+        if (mask == 0)
+        {
+            return new Color(1f, 1f, 1f, 0.25f);
+        }
+        return new Color(red, green, blue, 0.35f);
+    }
+
     private void UpdateDoodadBrushPreview(Vector3 hit)
     {
         if (_doodadPreviewDefinition == null || _terrain == null)
@@ -1871,6 +2012,10 @@ public partial class ViewportPanel : SubViewportContainer
             {
                 _doodadPreviewNode.Visible = false;
             }
+            if (_pathingPreviewNode != null && IsInstanceValid(_pathingPreviewNode))
+            {
+                _pathingPreviewNode.Visible = false;
+            }
             return;
         }
 
@@ -1882,6 +2027,10 @@ public partial class ViewportPanel : SubViewportContainer
             {
                 _doodadPreviewNode.Visible = false;
             }
+            if (_pathingPreviewNode != null && IsInstanceValid(_pathingPreviewNode))
+            {
+                _pathingPreviewNode.Visible = false;
+            }
             return;
         }
 
@@ -1892,6 +2041,10 @@ public partial class ViewportPanel : SubViewportContainer
         if (_doodadPreviewDefinition != null)
         {
             UpdateDoodadBrushPreview(hit);
+        }
+        if (_pathingPreviewOn)
+        {
+            UpdatePathingBrushPreview(hit);
         }
         CursorMoved?.Invoke(WorldToMap(hit), hit.Y);
     }

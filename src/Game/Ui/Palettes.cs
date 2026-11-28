@@ -973,58 +973,114 @@ public static class Palettes
         return box;
     }
 
-    public static Control BuildPathing()
+    public static Control BuildPathing(PathingEditController editor)
     {
         var root = W.Col(2);
         root.AddChild(W.L("笔刷操作类型", 11, UiTheme.TextDim));
         var ops = W.Col(0);
-        var replace = CompactCheck("替换", true);
-        var add = CompactCheck("添加", false);
-        var remove = CompactCheck("移除", false);
+        var replace = CompactCheck("替换", editor == null || editor.Operation == PathingBrushOperation.Replace);
+        var add = CompactCheck("添加", editor?.Operation == PathingBrushOperation.Add);
+        var remove = CompactCheck("移除", editor?.Operation == PathingBrushOperation.Remove);
         Exclusive(replace, add, remove);
+        replace.Pressed += () => editor?.SetOperation(PathingBrushOperation.Replace);
+        add.Pressed += () => editor?.SetOperation(PathingBrushOperation.Add);
+        remove.Pressed += () => editor?.SetOperation(PathingBrushOperation.Remove);
         ops.AddChild(replace);
         ops.AddChild(add);
         ops.AddChild(remove);
         root.AddChild(ops);
 
-        root.AddChild(W.L("笔刷类型", 11, UiTheme.TextDim));
+        root.AddChild(W.L("笔刷类型（可多选）", 11, UiTheme.TextDim));
         var kinds = W.Row(3);
-        var walk = PathingKind("walkable", "不可行走", true);
-        var fly = PathingKind("flyable", "不可飞行", false);
-        var build = PathingKind("buildable", "不可建造", false);
-        Exclusive(walk, fly, build);
+        var walk = PathingKind("walkable", "不可行走", editor?.Unwalkable ?? true);
+        var fly = PathingKind("flyable", "不可飞行", editor?.Unflyable ?? false);
+        var build = PathingKind("buildable", "不可建造", editor?.Unbuildable ?? false);
         kinds.AddChild(walk);
         kinds.AddChild(fly);
         kinds.AddChild(build);
         kinds.AddChild(W.Spacer());
         root.AddChild(kinds);
 
-        root.AddChild(W.L("笔刷", 11, UiTheme.TextDim));
+        void ApplyKind()
+        {
+            editor?.SetKind(walk.ButtonPressed, fly.ButtonPressed, build.ButtonPressed);
+        }
+        walk.Toggled += _ => ApplyKind();
+        fly.Toggled += _ => ApplyKind();
+        build.Toggled += _ => ApplyKind();
+
+        root.AddChild(W.L("笔刷大小（寻路格）", 11, UiTheme.TextDim));
         var sizes = W.Row(2);
         var sizeButtons = new System.Collections.Generic.List<Button>();
         foreach (var s in new[] { 1, 3, 5, 7, 9, 11 })
         {
             var b = W.B(s.ToString(), null, $"笔刷 {s}", true);
-            b.CustomMinimumSize = new Vector2(32, 24);
+            b.CustomMinimumSize = new Vector2(28, 22);
+            b.ButtonPressed = editor != null && editor.Size == s;
             sizeButtons.Add(b);
             sizes.AddChild(b);
         }
         Exclusive(sizeButtons.ToArray());
         root.AddChild(sizes);
 
+        bool syncingSize = false;
+        var spin = W.Spin(1, 64, 1, editor?.Size ?? 5);
+        var slider = W.Slider(1, 64, 1, editor?.Size ?? 5);
+
+        void ApplySize(int value)
+        {
+            if (syncingSize)
+            {
+                return;
+            }
+            syncingSize = true;
+            spin.Value = value;
+            slider.Value = value;
+            foreach (Button button in sizeButtons)
+            {
+                button.ButtonPressed = int.TryParse(button.Text, out int parsed) && parsed == value;
+            }
+            syncingSize = false;
+            editor?.SetSize(value);
+        }
+
+        foreach (Button button in sizeButtons)
+        {
+            var self = button;
+            self.Pressed += () =>
+            {
+                if (int.TryParse(self.Text, out int parsed))
+                {
+                    ApplySize(parsed);
+                }
+            };
+        }
+        spin.ValueChanged += v =>
+        {
+            if (!syncingSize)
+            {
+                ApplySize((int)v);
+            }
+        };
+        slider.ValueChanged += v =>
+        {
+            if (!syncingSize)
+            {
+                ApplySize((int)v);
+            }
+        };
         var sizeRow = W.Row(6);
-        var spin = W.Spin(1, 1000, 1, 5);
-        var slider = W.Slider(1, 1000, 1, 5);
-        spin.ValueChanged += v => slider.Value = v;
-        slider.ValueChanged += v => spin.Value = v;
         sizeRow.AddChild(spin);
         sizeRow.AddChild(slider);
         root.AddChild(sizeRow);
 
         var shapes = W.Row(3);
-        var circle = BrushShape("circle", "圆形笔刷", true);
-        var square = BrushShape("square", "方形笔刷", false);
-        var diamond = BrushShape("diamond", "菱形笔刷", false);
+        var circle = BrushShape("circle", "圆形笔刷", editor == null || editor.Shape == PathingBrushShape.Circle,
+            () => editor?.SetShape(PathingBrushShape.Circle));
+        var square = BrushShape("square", "方形笔刷", editor?.Shape == PathingBrushShape.Square,
+            () => editor?.SetShape(PathingBrushShape.Square));
+        var diamond = BrushShape("diamond", "菱形笔刷", editor?.Shape == PathingBrushShape.Diamond,
+            () => editor?.SetShape(PathingBrushShape.Diamond));
         Exclusive(circle, square, diamond);
         shapes.AddChild(circle);
         shapes.AddChild(square);
@@ -1058,7 +1114,6 @@ public static class Palettes
             CustomMinimumSize = new Vector2(38, 36),
         };
         b.AddThemeConstantOverride("icon_max_width", 32);
-        b.Pressed += () => Stub.Fire($"pathing.kind={tip}");
         return b;
     }
 
