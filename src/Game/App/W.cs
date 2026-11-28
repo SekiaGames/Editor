@@ -226,6 +226,24 @@ public static class W
         return b;
     }
 
+    public static Button TextureSwatch(Texture2D icon, string tip, int size = 48, bool toggle = true)
+    {
+        var b = new Button
+        {
+            Icon = icon,
+            TooltipText = tip,
+            ToggleMode = toggle,
+            FocusMode = Control.FocusModeEnum.None,
+            CustomMinimumSize = new Vector2(size, size),
+            ExpandIcon = false,
+        };
+        b.AddThemeConstantOverride("icon_max_width", size - 4);
+        b.AddThemeStyleboxOverride("normal", UiTheme.Box(UiTheme.PanelBg, UiTheme.Border, 2));
+        b.AddThemeStyleboxOverride("hover", UiTheme.Box(UiTheme.PanelBg.Lightened(0.08f), UiTheme.Accent, 2, 2));
+        b.AddThemeStyleboxOverride("pressed", UiTheme.Box(UiTheme.PanelBg, UiTheme.Accent, 2, 2));
+        return b;
+    }
+
     public static Button TileSwatch(Color color, string tip, int size = 48, bool toggle = true)
     {
         var b = new Button

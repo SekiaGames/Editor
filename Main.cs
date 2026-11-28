@@ -1,8 +1,11 @@
 using Godot;
 using System;
 using System.IO;
+using WorldEdit.Core.Edit;
+using WorldEdit.Core.Formats.W3x;
 using WorldEdit.Core.Map;
 using WorldEdit.Core.Tools;
+using WorldEdit.Edit;
 
 namespace WorldEdit;
 
@@ -32,6 +35,7 @@ public partial class Main : Control
     private bool _cameraTest;
     private bool _tooltipProbe;
     private string _startupMap;
+    private string _terrainEditTest;
     private bool _smokePending;
     private string _startupScene;
     private bool _noBrush;
@@ -46,6 +50,7 @@ public partial class Main : Control
     private float _startupFov;
     private string _reopenPath;
     private MapDocument _currentMap;
+    private TerrainEditController _terrainEditor;
     private string _mapDisplayName = "未打开地图";
     private string _lastTitle;
     private bool _checkTabs;
@@ -70,6 +75,13 @@ public partial class Main : Control
         Stub.Fired += OnStubFired;
 
         ParseCommandLine();
+
+        if (_terrainEditTest != null)
+        {
+            TerrainEditProbe.Run(Core.Tools.CliPath.Resolve(_terrainEditTest));
+            GetTree().Quit();
+            return;
+        }
 
         if (_tooltipProbe)
         {
@@ -154,6 +166,9 @@ public partial class Main : Control
         _view = new ViewportPanel();
         _view.SetAnchorsPreset(LayoutPreset.FullRect);
         _view.CursorMoved += OnCursorMoved;
+        _view.BrushPressed += OnBrushPressed;
+        _view.BrushDragged += OnBrushDragged;
+        _view.BrushReleased += OnBrushReleased;
         _ribbon.MinimapToggled += SetMinimapVisible;
         _ribbon.LightingToggled += _view.SetLighting;
         _ribbon.UnitsToggled += on =>
@@ -275,11 +290,13 @@ public partial class Main : Control
         parent.AddChild(_toast);
     }
 
-    private static (string Title, Vector2I Size, System.Func<Control> Body, System.Func<Control> Strip) PaletteDef(string id)
+    private (string Title, Vector2I Size, System.Func<Control> Body, System.Func<Control> Strip) PaletteDef(string id)
     {
         return id switch
         {
-            "terrain" => ("地形", new Vector2I(284, 592), Palettes.BuildTerrain, Palettes.BuildTerrainRibbon),
+            "terrain" => ("地形", new Vector2I(284, 592),
+                () => Palettes.BuildTerrain(_terrainEditor),
+                () => Palettes.BuildTerrainRibbon(_terrainEditor)),
             "doodads" => ("装饰物", new Vector2I(244, 560), Palettes.BuildDoodads, Palettes.BuildDoodadRibbon),
             "pathing" => ("寻路", new Vector2I(242, 265), Palettes.BuildPathing, () => null),
             "units" => ("单位", new Vector2I(300, 520), Palettes.BuildUnits, () => null),
@@ -532,6 +549,12 @@ public partial class Main : Control
             case "ui.model":
                 OpenWindow("model");
                 return;
+            case "edit.undo":
+                UndoTerrainEdit();
+                return;
+            case "edit.redo":
+                RedoTerrainEdit();
+                return;
             case "file.open":
                 ShowOpenMapDialog();
                 return;
@@ -559,6 +582,7 @@ public partial class Main : Control
     private void OpenMapFile(string path)
     {
         string resolvedPath = Core.Tools.CliPath.Resolve(path);
+        DetachTerrainEditor();
         _view.UnloadMap();
         _minimap.ClearMap();
         _currentMap?.Release();
@@ -571,6 +595,16 @@ public partial class Main : Control
             MapDocument document = MapDocument.Load(resolvedPath);
             _currentMap = document;
             _view.LoadMap(document);
+            _terrainEditor = new TerrainEditController(document, _view);
+            _terrainEditor.SettingsChanged += OnTerrainSettingsChanged;
+            _terrainEditor.HistoryChanged += OnTerrainHistoryChanged;
+            OnTerrainSettingsChanged();
+            OnTerrainHistoryChanged();
+            if (_paletteId == "terrain")
+            {
+                ClosePalette();
+                OpenPalette("terrain");
+            }
 
             if (document.Terrain != null)
             {
@@ -601,6 +635,7 @@ public partial class Main : Control
         }
         catch (Exception e)
         {
+            DetachTerrainEditor();
             _currentMap?.Release();
             _currentMap = null;
             GD.PushError($"[MAP] 打开失败 {resolvedPath}: {e.GetType().Name} {e.Message}");
@@ -839,6 +874,91 @@ public partial class Main : Control
         }
     }
 
+    private void OnBrushPressed(Vector2I tile)
+    {
+        _terrainEditor?.BeginStroke(tile);
+    }
+
+    private void OnBrushDragged(Vector2I tile)
+    {
+        _terrainEditor?.DragStroke(tile);
+    }
+
+    private void OnBrushReleased()
+    {
+        _terrainEditor?.EndStroke();
+    }
+
+    private void OnTerrainSettingsChanged()
+    {
+        if (_terrainEditor == null)
+        {
+            return;
+        }
+        TerrainBrushSettings settings = _terrainEditor.Settings;
+        _view.SetBrushSize(settings.Size);
+        if (_lblBrush != null)
+        {
+            _lblBrush.Text = $"笔刷：{TerrainShapeName(settings.Shape)} · {settings.Size}";
+        }
+    }
+
+    private void OnTerrainHistoryChanged()
+    {
+        if (_terrainEditor == null)
+        {
+            _ribbon.SetHistoryState(false, false);
+            return;
+        }
+        _ribbon.SetHistoryState(_terrainEditor.History.CanUndo, _terrainEditor.History.CanRedo);
+        _minimap.RefreshTerrain();
+    }
+
+    private void UndoTerrainEdit()
+    {
+        if (_terrainEditor == null)
+        {
+            ShowToast("没有可撤销的操作");
+            return;
+        }
+        IMapEditAction action = _terrainEditor.Undo();
+        ShowToast(action != null ? $"撤销：{action.Name}" : "没有可撤销的操作");
+    }
+
+    private void RedoTerrainEdit()
+    {
+        if (_terrainEditor == null)
+        {
+            ShowToast("没有可重做的操作");
+            return;
+        }
+        IMapEditAction action = _terrainEditor.Redo();
+        ShowToast(action != null ? $"重做：{action.Name}" : "没有可重做的操作");
+    }
+
+    private void DetachTerrainEditor()
+    {
+        if (_terrainEditor == null)
+        {
+            return;
+        }
+        _terrainEditor.SettingsChanged -= OnTerrainSettingsChanged;
+        _terrainEditor.HistoryChanged -= OnTerrainHistoryChanged;
+        _terrainEditor.Detach();
+        _terrainEditor = null;
+        _ribbon.SetHistoryState(false, false);
+    }
+
+    private static string TerrainShapeName(TerrainBrushShape shape)
+    {
+        return shape switch
+        {
+            TerrainBrushShape.Square => "方形",
+            TerrainBrushShape.Diamond => "菱形",
+            _ => "圆形",
+        };
+    }
+
     private void ShowToast(string message)
     {
         if (_toast == null)
@@ -961,6 +1081,9 @@ public partial class Main : Control
                 break;
             case Key.T when ctrl:
                 Stub.Fire("file.test");
+                break;
+            case Key.Z when ctrl && shift:
+                Stub.Fire("edit.redo");
                 break;
             case Key.Z when ctrl:
                 Stub.Fire("edit.undo");
@@ -1124,6 +1247,10 @@ public partial class Main : Control
             else if (a == "--map-dialog")
             {
                 CallDeferred(nameof(ShowOpenMapDialog));
+            }
+            else if (a.StartsWith("--terrain-edit-test="))
+            {
+                _terrainEditTest = a.Substring("--terrain-edit-test=".Length);
             }
             else if (a.StartsWith("--map="))
             {

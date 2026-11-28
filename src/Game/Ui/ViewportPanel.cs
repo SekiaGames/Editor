@@ -49,6 +49,12 @@ public partial class ViewportPanel : SubViewportContainer
     public bool Wireframe => _wireframe;
 
     public event Action<Vector2, float> CursorMoved;
+    public event Action<Vector2I> BrushPressed;
+    public event Action<Vector2I> BrushDragged;
+    public event Action BrushReleased;
+
+    private Vector2I _hoverTile;
+    private bool _hasHoverTile;
 
     private SubViewport _vp;
     private Camera3D _cam;
@@ -168,6 +174,7 @@ public partial class ViewportPanel : SubViewportContainer
 
         BuildEnvironment();
         BuildRing();
+        MouseExited += () => BrushReleased?.Invoke();
         if (_wireframe)
         {
             SetWireframe(true);
@@ -1197,8 +1204,9 @@ public partial class ViewportPanel : SubViewportContainer
 
         var local = GetLocalMousePosition();
         var rect = new Rect2(Vector2.Zero, Size);
-        if (!rect.HasPoint(local) || _cam == null)
+        if (!rect.HasPoint(local))
         {
+            _hasHoverTile = false;
             if (_ring != null)
             {
                 _ring.Visible = false;
@@ -1206,18 +1214,42 @@ public partial class ViewportPanel : SubViewportContainer
             return;
         }
 
-        Vector2 p = local * (_vp.Size / Size);
-        Vector3 o = _cam.ProjectRayOrigin(p);
-        Vector3 d = _cam.ProjectRayNormal(p);
-        if (!TryPickTerrain(o, d, out Vector3 hit))
+        if (!PickHover(local, out Vector3 hit, out Vector2I tile))
         {
+            _hasHoverTile = false;
             _ring.Visible = false;
             return;
         }
 
+        _hoverTile = tile;
+        _hasHoverTile = true;
         _ring.Visible = _brushVisible;
         _ring.Position = new Vector3(hit.X, hit.Y + 0.4f, hit.Z);
         CursorMoved?.Invoke(WorldToMap(hit), hit.Y);
+    }
+
+    private bool PickHover(Vector2 local, out Vector3 hit, out Vector2I tile)
+    {
+        hit = Vector3.Zero;
+        tile = default;
+        if (_cam == null || _terrain == null)
+        {
+            return false;
+        }
+
+        Vector2 p = local * (_vp.Size / Size);
+        Vector3 o = _cam.ProjectRayOrigin(p);
+        Vector3 d = _cam.ProjectRayNormal(p);
+        if (!TryPickTerrain(o, d, out hit))
+        {
+            return false;
+        }
+
+        Vector2 cell = WorldToMap(hit);
+        tile = new Vector2I(
+            Mathf.Clamp(Mathf.FloorToInt(cell.X), 0, Mathf.Max(0, _terrain.Width - 1)),
+            Mathf.Clamp(Mathf.FloorToInt(cell.Y), 0, Mathf.Max(0, _terrain.Height - 1)));
+        return true;
     }
 
 
@@ -1472,6 +1504,24 @@ public partial class ViewportPanel : SubViewportContainer
     {
         switch (@event)
         {
+            case InputEventMouseButton mb when mb.ButtonIndex == MouseButton.Left && mb.Pressed:
+                if (PickHover(GetLocalMousePosition(), out _, out Vector2I pressedTile))
+                {
+                    BrushPressed?.Invoke(pressedTile);
+                    AcceptEvent();
+                }
+                break;
+            case InputEventMouseButton mb when mb.ButtonIndex == MouseButton.Left && !mb.Pressed:
+                BrushReleased?.Invoke();
+                AcceptEvent();
+                break;
+            case InputEventMouseMotion mm when (mm.ButtonMask & MouseButtonMask.Left) != 0:
+                if (PickHover(GetLocalMousePosition(), out _, out Vector2I draggedTile))
+                {
+                    BrushDragged?.Invoke(draggedTile);
+                    AcceptEvent();
+                }
+                break;
             case InputEventMouseButton mb when mb.ButtonIndex == MouseButton.WheelUp && mb.Pressed:
                 _dist = Mathf.Clamp(_dist * 0.887f, 0.001f * CellSize, 1000f * CellSize);
                 UpdateCamera();

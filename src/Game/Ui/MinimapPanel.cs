@@ -79,6 +79,16 @@ public partial class MinimapPanel : PanelContainer
         GD.PushWarning("[MINIMAP] 包内没有 war3mapMap.png，使用地形色块");
     }
 
+    public void RefreshTerrain()
+    {
+        if (_view == null || _terrain == null)
+        {
+            return;
+        }
+        _contentUv = new Rect2(0f, 0f, 1f, 1f);
+        _view.TextureNormal = BuildFromTerrain(_terrain);
+    }
+
     public void ClearMap()
     {
         if (_view == null)

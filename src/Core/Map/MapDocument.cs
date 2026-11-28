@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using WorldEdit.Core.Edit;
 using WorldEdit.Core.Formats.W3x;
 
 namespace WorldEdit.Core.Map;
@@ -25,6 +26,7 @@ public sealed class MapDocument
     public W3xImports Imports { get; private set; }
     public string MapName { get; private set; }
     public List<string> Warnings { get; } = new();
+    public MapEditHistory History { get; } = new();
 
     public static MapDocument Load(string path)
     {
@@ -195,6 +197,7 @@ public sealed class MapDocument
         Imports = null;
         ObjectData.Clear();
         Warnings.Clear();
+        History.Clear();
         MapName = null;
         SourcePath = null;
     }

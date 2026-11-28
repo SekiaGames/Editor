@@ -1,4 +1,7 @@
 using Godot;
+using System;
+using WorldEdit.Edit;
+using WorldEdit.World;
 
 namespace WorldEdit;
 
@@ -46,18 +49,37 @@ public static class Palettes
         return l;
     }
 
-    public static Control BuildTerrain()
+    public static Control BuildTerrain(TerrainEditController editor)
     {
         var root = W.Col(3);
+        TerrainBrushSettings settings = editor?.Settings;
+        bool hasMap = editor?.Terrain != null;
+        bool syncingChecks = false;
 
-        var textureCheck = W.Check("纹理", true);
+        var textureCheck = W.Check("纹理", settings?.ApplyTexture ?? true);
         root.AddChild(textureCheck);
 
         var texRow = W.Row(4);
         var texGrid = W.Grid(4, 3);
-        foreach (var (name, color) in Defs.GroundTextures)
+        var groundButtons = new System.Collections.Generic.List<Button>();
+        var groundIds = new System.Collections.Generic.List<string>();
+        if (hasMap)
         {
-            texGrid.AddChild(W.TileSwatch(color, $"地面纹理：{name}（打桩）", 48));
+            int count = Mathf.Min(16, editor.Terrain.GroundTextures.Count);
+            for (int i = 0; i < count; i++)
+            {
+                string tileId = editor.Terrain.GroundTextures[i];
+                var swatch = W.TextureSwatch(GroundThumbnail(tileId),
+                    $"地面纹理：{TerrainTextureLoader.NameFor(tileId)}");
+                swatch.ButtonPressed = settings.GroundTileId == tileId && !settings.ApplyBlight;
+                groundButtons.Add(swatch);
+                groundIds.Add(tileId);
+                texGrid.AddChild(swatch);
+            }
+        }
+        if (groundButtons.Count == 0)
+        {
+            texGrid.AddChild(W.L(hasMap ? "无地表纹理" : "请先打开地图", 11, UiTheme.TextDim));
         }
         texRow.AddChild(texGrid);
 
@@ -67,6 +89,7 @@ public static class Palettes
             Icon = W.Icon("water32x32"),
             TooltipText = "疫病地表",
             ToggleMode = true,
+            ButtonPressed = settings?.ApplyBlight ?? false,
             FocusMode = Control.FocusModeEnum.None,
             CustomMinimumSize = new Vector2(48, 48),
         };
@@ -80,7 +103,8 @@ public static class Palettes
         texRow.AddChild(W.Spacer());
         root.AddChild(texRow);
 
-        var cliffCheck = W.Check("悬崖", false);
+        var cliffCheck = W.Check("悬崖", settings?.ApplyCliff ?? false);
+        var deformCheck = W.Check("形变", settings?.ApplyHeight ?? true);
         root.AddChild(cliffCheck);
 
         var cliffOps = W.Row(3);
@@ -89,8 +113,6 @@ public static class Palettes
         var level = IconButton("level", "压平");
         var raise1 = IconButton("raise1", "悬崖上升一级");
         var raise2 = IconButton("raise2", "悬崖上升两级");
-        Exclusive(lower2, lower1, level, raise1, raise2);
-        level.ButtonPressed = true;
         cliffOps.AddChild(lower2);
         cliffOps.AddChild(lower1);
         cliffOps.AddChild(level);
@@ -102,7 +124,6 @@ public static class Palettes
         var deepWater = IconButton("deep_water", "深水悬崖");
         var shallowWater = IconButton("shallow_water", "浅水悬崖");
         var ramp = IconButton("ramp", "生成坡道");
-        Exclusive(deepWater, shallowWater, ramp);
         waterOps.AddChild(deepWater);
         waterOps.AddChild(shallowWater);
         waterOps.AddChild(ramp);
@@ -110,17 +131,46 @@ public static class Palettes
         root.AddChild(waterOps);
 
         var cliffTypes = W.Grid(4, 3);
-        foreach (var (name, color) in Defs.CliffTypes)
+        var cliffButtons = new System.Collections.Generic.List<Button>();
+        if (hasMap)
         {
-
-            var cell = W.Col(1);
-            cell.AddChild(W.TileSwatch(color, $"悬崖类型：{name}（打桩）", 48));
-            cell.AddChild(W.L(name.Replace("悬崖", ""), 9, UiTheme.TextDim));
-            cliffTypes.AddChild(cell);
+            for (int i = 0; i < editor.Terrain.CliffTextures.Count; i++)
+            {
+                int index = i;
+                string cliffId = editor.Terrain.CliffTextures[i];
+                Color color = Defs.CliffTypes.Length > 0
+                    ? Defs.CliffTypes[i % Defs.CliffTypes.Length].Color
+                    : UiTheme.PanelAlt;
+                var swatch = W.TileSwatch(color, $"{cliffId}", $"悬崖类型：{cliffId}", 48, true);
+                swatch.ButtonPressed = settings.CliffIndex == index;
+                swatch.Pressed += () =>
+                {
+                    settings.CliffIndex = index;
+                    settings.ApplyCliff = true;
+                    settings.ApplyHeight = false;
+                    syncingChecks = true;
+                    cliffCheck.ButtonPressed = true;
+                    deformCheck.ButtonPressed = false;
+                    syncingChecks = false;
+                    SelectOnly(cliffButtons, swatch);
+                    Notify();
+                };
+                cliffButtons.Add(swatch);
+                cliffTypes.AddChild(swatch);
+            }
+        }
+        if (cliffButtons.Count == 0)
+        {
+            foreach (var (name, color) in Defs.CliffTypes)
+            {
+                var cell = W.Col(1);
+                cell.AddChild(W.TileSwatch(color, $"悬崖类型：{name}（未打开地图）", 48));
+                cell.AddChild(W.L(name.Replace("悬崖", ""), 9, UiTheme.TextDim));
+                cliffTypes.AddChild(cell);
+            }
         }
         root.AddChild(cliffTypes);
 
-        var deformCheck = W.Check("形变", true);
         root.AddChild(deformCheck);
 
         var deformOps = W.Row(3);
@@ -129,8 +179,6 @@ public static class Palettes
         var ripple = IconButton("brush_ripple", "波纹");
         var plateau = IconButton("brush_plateau", "平台");
         var smooth = IconButton("brush_smooth", "平滑");
-        Exclusive(raise, lower, ripple, plateau, smooth);
-        raise.ButtonPressed = true;
         foreach (var b in new[] { raise, lower, ripple, plateau, smooth })
         {
             deformOps.AddChild(b);
@@ -140,31 +188,41 @@ public static class Palettes
         root.AddChild(W.L("笔刷大小", 11, UiTheme.TextDim));
         var sizes = W.Row(3);
         var sizeButtons = new System.Collections.Generic.List<Button>();
-        foreach (var s in new[] { 1, 3, 5, 7, 9, 11 })
+        foreach (int s in new[] { 1, 3, 5, 7, 9, 11 })
         {
+            int value = s;
             var b = W.B(s.ToString(), null, $"笔刷大小 {s}", true);
             b.CustomMinimumSize = new Vector2(38, 24);
             sizeButtons.Add(b);
             sizes.AddChild(b);
         }
-        Exclusive(sizeButtons.ToArray());
         sizes.AddChild(W.Spacer());
         root.AddChild(sizes);
 
         var sizeRow = W.Row(6);
-        var spin = W.Spin(1, 1000, 1, 5);
-        var slider = W.Slider(1, 1000, 1, 5);
-        spin.ValueChanged += v => slider.Value = v;
-        slider.ValueChanged += v => spin.Value = v;
+        var spin = W.Spin(1, 1000, 1, settings?.Size ?? 5);
+        var slider = W.Slider(1, 1000, 1, settings?.Size ?? 5);
         sizeRow.AddChild(spin);
         sizeRow.AddChild(slider);
         root.AddChild(sizeRow);
 
         root.AddChild(W.L("笔刷形状", 11, UiTheme.TextDim));
         var shapes = W.Row(4);
-        var circle = BrushShape("circle", "圆形笔刷", true);
-        var square = BrushShape("square", "方形笔刷", false);
-        var diamond = BrushShape("diamond", "菱形笔刷", false);
+        var circle = BrushShape("circle", "圆形笔刷", settings?.Shape == TerrainBrushShape.Circle, () =>
+        {
+            if (settings != null) settings.Shape = TerrainBrushShape.Circle;
+            Notify();
+        });
+        var square = BrushShape("square", "方形笔刷", settings?.Shape == TerrainBrushShape.Square, () =>
+        {
+            if (settings != null) settings.Shape = TerrainBrushShape.Square;
+            Notify();
+        });
+        var diamond = BrushShape("diamond", "菱形笔刷", settings?.Shape == TerrainBrushShape.Diamond, () =>
+        {
+            if (settings != null) settings.Shape = TerrainBrushShape.Diamond;
+            Notify();
+        });
         Exclusive(circle, square, diamond);
         shapes.AddChild(circle);
         shapes.AddChild(square);
@@ -172,35 +230,277 @@ public static class Palettes
         shapes.AddChild(W.Spacer());
         root.AddChild(shapes);
 
-        textureCheck.Toggled += on => Stub.Fire($"terrain.apply_texture={on}");
-        cliffCheck.Toggled += on => Stub.Fire($"terrain.apply_cliff={on}");
-        deformCheck.Toggled += on => Stub.Fire($"terrain.apply_height={on}");
+        var tileSelectors = new System.Collections.Generic.List<Button>(groundButtons) { blight };
 
-        foreach (var b in new[] { lower2, lower1, level, raise1, raise2, deepWater, shallowWater, ramp })
+        for (int i = 0; i < groundButtons.Count; i++)
         {
-            var self = b;
-            self.Pressed += () =>
+            var swatch = groundButtons[i];
+            string tileId = groundIds[i];
+            swatch.Pressed += () =>
             {
-                cliffCheck.ButtonPressed = true;
-                deformCheck.ButtonPressed = false;
-                Stub.Fire($"terrain.cliff.{self.TooltipText}");
+                if (settings == null)
+                {
+                    return;
+                }
+                settings.GroundTileId = tileId;
+                settings.ApplyBlight = false;
+                settings.ApplyTexture = true;
+                textureCheck.ButtonPressed = true;
+                blight.ButtonPressed = false;
+                SelectOnly(tileSelectors, swatch);
+                Notify();
             };
         }
-        foreach (var b in new[] { raise, lower, ripple, plateau, smooth })
+
+        blight.Pressed += () =>
+        {
+            if (settings == null)
+            {
+                return;
+            }
+            settings.ApplyBlight = blight.ButtonPressed;
+            if (settings.ApplyBlight)
+            {
+                settings.ApplyTexture = true;
+                textureCheck.ButtonPressed = true;
+                SelectOnly(tileSelectors, blight);
+            }
+            Notify();
+        };
+
+        textureCheck.Toggled += on =>
+        {
+            if (settings == null)
+            {
+                return;
+            }
+            settings.ApplyTexture = on;
+            if (!on)
+            {
+                settings.ApplyBlight = false;
+                blight.ButtonPressed = false;
+            }
+            Notify();
+        };
+        cliffCheck.Toggled += on =>
+        {
+            if (settings == null || syncingChecks)
+            {
+                return;
+            }
+            settings.ApplyCliff = on;
+            if (on)
+            {
+                settings.ApplyHeight = false;
+                syncingChecks = true;
+                deformCheck.ButtonPressed = false;
+                syncingChecks = false;
+            }
+            Notify();
+        };
+        deformCheck.Toggled += on =>
+        {
+            if (settings == null || syncingChecks)
+            {
+                return;
+            }
+            settings.ApplyHeight = on;
+            if (on)
+            {
+                settings.ApplyCliff = false;
+                syncingChecks = true;
+                cliffCheck.ButtonPressed = false;
+                syncingChecks = false;
+            }
+            Notify();
+        };
+
+        void SyncCliffButtons()
+        {
+            if (settings == null)
+            {
+                return;
+            }
+            lower2.ButtonPressed = settings.CliffMode == TerrainCliffMode.LowerTwo;
+            lower1.ButtonPressed = settings.CliffMode == TerrainCliffMode.LowerOne;
+            level.ButtonPressed = settings.CliffMode == TerrainCliffMode.Level;
+            raise1.ButtonPressed = settings.CliffMode == TerrainCliffMode.RaiseOne;
+            raise2.ButtonPressed = settings.CliffMode == TerrainCliffMode.RaiseTwo;
+            deepWater.ButtonPressed = settings.CliffMode == TerrainCliffMode.DeepWater;
+            shallowWater.ButtonPressed = settings.CliffMode == TerrainCliffMode.ShallowWater;
+            ramp.ButtonPressed = settings.CliffMode == TerrainCliffMode.Ramp;
+        }
+
+        void SetCliffMode(TerrainCliffMode mode)
+        {
+            if (settings == null)
+            {
+                return;
+            }
+            settings.CliffMode = mode;
+            settings.ApplyCliff = true;
+            settings.ApplyHeight = false;
+            syncingChecks = true;
+            cliffCheck.ButtonPressed = true;
+            deformCheck.ButtonPressed = false;
+            syncingChecks = false;
+            SyncCliffButtons();
+            Notify();
+        }
+
+        foreach (var (button, mode) in new[]
+        {
+            (lower2, TerrainCliffMode.LowerTwo),
+            (lower1, TerrainCliffMode.LowerOne),
+            (level, TerrainCliffMode.Level),
+            (raise1, TerrainCliffMode.RaiseOne),
+            (raise2, TerrainCliffMode.RaiseTwo),
+            (deepWater, TerrainCliffMode.DeepWater),
+            (shallowWater, TerrainCliffMode.ShallowWater),
+            (ramp, TerrainCliffMode.Ramp),
+        })
+        {
+            button.Pressed += () => SetCliffMode(mode);
+        }
+
+        void SyncHeightButtons()
+        {
+            if (settings == null)
+            {
+                return;
+            }
+            raise.ButtonPressed = settings.HeightMode == TerrainHeightMode.Raise;
+            lower.ButtonPressed = settings.HeightMode == TerrainHeightMode.Lower;
+            ripple.ButtonPressed = settings.HeightMode == TerrainHeightMode.Ripple;
+            plateau.ButtonPressed = settings.HeightMode == TerrainHeightMode.Plateau;
+            smooth.ButtonPressed = settings.HeightMode == TerrainHeightMode.Smooth;
+        }
+
+        void SetHeightMode(TerrainHeightMode mode)
+        {
+            if (settings == null)
+            {
+                return;
+            }
+            settings.HeightMode = mode;
+            settings.ApplyHeight = true;
+            settings.ApplyCliff = false;
+            syncingChecks = true;
+            deformCheck.ButtonPressed = true;
+            cliffCheck.ButtonPressed = false;
+            syncingChecks = false;
+            SyncHeightButtons();
+            Notify();
+        }
+
+        foreach (var (button, mode) in new[]
+        {
+            (raise, TerrainHeightMode.Raise),
+            (lower, TerrainHeightMode.Lower),
+            (ripple, TerrainHeightMode.Ripple),
+            (plateau, TerrainHeightMode.Plateau),
+            (smooth, TerrainHeightMode.Smooth),
+        })
+        {
+            button.Pressed += () => SetHeightMode(mode);
+        }
+
+        bool syncingSize = false;
+
+        void SyncSizeButtons()
+        {
+            if (settings == null)
+            {
+                return;
+            }
+            foreach (var b in sizeButtons)
+            {
+                b.ButtonPressed = int.TryParse(b.Text, out int parsed) && parsed == settings.Size;
+            }
+        }
+
+        void ApplySize(int value)
+        {
+            if (settings == null)
+            {
+                return;
+            }
+            settings.Size = value;
+            syncingSize = true;
+            spin.Value = value;
+            slider.Value = value;
+            syncingSize = false;
+            SyncSizeButtons();
+            Notify();
+        }
+
+        foreach (var b in sizeButtons)
         {
             var self = b;
             self.Pressed += () =>
             {
-                deformCheck.ButtonPressed = true;
-                cliffCheck.ButtonPressed = false;
-                Stub.Fire($"terrain.deform.{self.TooltipText}");
+                if (int.TryParse(self.Text, out int value))
+                {
+                    ApplySize(value);
+                }
             };
+        }
+
+        spin.ValueChanged += v =>
+        {
+            if (syncingSize)
+            {
+                return;
+            }
+            slider.Value = v;
+            ApplySize((int)v);
+        };
+        slider.ValueChanged += v =>
+        {
+            if (syncingSize)
+            {
+                return;
+            }
+            spin.Value = v;
+            ApplySize((int)v);
+        };
+
+        SyncCliffButtons();
+        SyncHeightButtons();
+        SyncSizeButtons();
+
+        void Notify()
+        {
+            editor?.NotifySettingsChanged();
         }
 
         return root;
     }
 
-    private static Button BrushShape(string icon, string tip, bool on)
+    private static void SelectOnly(System.Collections.Generic.IReadOnlyList<Button> buttons, Button target)
+    {
+        foreach (var b in buttons)
+        {
+            b.ButtonPressed = b == target;
+        }
+    }
+
+    private static Texture2D GroundThumbnail(string tileId)
+    {
+        Image image = new TerrainTextureLoader().Get(tileId);
+        if (image == null)
+        {
+            return null;
+        }
+        int size = image.GetHeight() / 4;
+        if (size > 0 && image.GetWidth() >= size)
+        {
+            image = image.GetRegion(new Rect2I(0, 0, size, size));
+        }
+        return ImageTexture.CreateFromImage(image);
+    }
+
+    private static Button BrushShape(string icon, string tip, bool on, Action pressed = null)
     {
         var b = new Button
         {
@@ -213,22 +513,37 @@ public static class Palettes
             CustomMinimumSize = new Vector2(48, 40),
         };
         b.AddThemeConstantOverride("icon_max_width", 32);
-        b.Pressed += () => Stub.Fire($"terrain.shape={tip}");
+        if (pressed != null)
+        {
+            b.Pressed += pressed;
+        }
+        else
+        {
+            b.Pressed += () => Stub.Fire($"terrain.shape={tip}");
+        }
         return b;
     }
 
-    public static Control BuildTerrainRibbon()
+    public static Control BuildTerrainRibbon(TerrainEditController editor)
     {
+        TerrainBrushSettings settings = editor?.Settings;
         var row = W.Row(0);
         var general = W.Section("General",
-            ToggleRibbon("强制水位限制", "water32x32", true, "Enforce Water Height Limit"),
-            ToggleRibbon("更新装饰物 Z", "changeheight32x32", true, "Update Doodad Z"));
+            ToggleRibbon("强制水位限制", "water32x32",
+                settings?.EnforceWaterHeightLimit ?? true, "Enforce Water Height Limit",
+                toggled: v =>
+                {
+                    if (settings == null) return;
+                    settings.EnforceWaterHeightLimit = v;
+                    editor.NotifySettingsChanged();
+                }),
+            ToggleRibbon("更新装饰物 Z", "changeheight32x32", false, "Update Doodad Z（暂未实现）", disabled: true));
         var cliff = W.Section("Cliff",
             ToggleRibbon("相对高度", "changeheight32x32", false, "Relative Height（0.6 里是禁用状态）", disabled: true));
         var pathing = W.Section("Pathing",
-            ToggleRibbon("悬崖寻路", "pathing32x32", true, "Cliff Pathing"),
-            ToggleRibbon("瓦片寻路", "tileset32x32", true, "Tile Pathing"),
-            ToggleRibbon("水面寻路", "water32x32", true, "Water Pathing"));
+            ToggleRibbon("悬崖寻路", "pathing32x32", false, "Cliff Pathing（寻路同步暂未实现）", disabled: true),
+            ToggleRibbon("瓦片寻路", "tileset32x32", false, "Tile Pathing（寻路同步暂未实现）", disabled: true),
+            ToggleRibbon("水面寻路", "water32x32", false, "Water Pathing（寻路同步暂未实现）", disabled: true));
         row.AddChild(general);
         row.AddChild(W.VSep());
         row.AddChild(cliff);
@@ -238,12 +553,20 @@ public static class Palettes
         return W.Pad(row, 6, 4, 6, 2);
     }
 
-    private static Button ToggleRibbon(string text, string icon, bool on, string tip, bool disabled = false)
+    private static Button ToggleRibbon(string text, string icon, bool on, string tip,
+        bool disabled = false, Action<bool> toggled = null)
     {
         var b = W.Big(text, icon, tip, true);
         b.ButtonPressed = on;
         b.Disabled = disabled;
-        b.Toggled += v => Stub.Fire($"flag.{tip}={v}");
+        if (toggled != null)
+        {
+            b.Toggled += v => toggled(v);
+        }
+        else
+        {
+            b.Toggled += v => Stub.Fire($"flag.{tip}={v}");
+        }
         return b;
     }
 

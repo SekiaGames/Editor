@@ -1,0 +1,114 @@
+using Godot;
+using System;
+using WorldEdit.Core.Edit;
+using WorldEdit.Core.Formats.W3x;
+using WorldEdit.Core.Map;
+
+namespace WorldEdit.Edit;
+
+public sealed class TerrainEditController
+{
+    private readonly MapDocument _document;
+    private readonly ViewportPanel _view;
+    private TerrainBrush _stroke;
+
+    public event Action SettingsChanged;
+    public event Action HistoryChanged;
+
+    public TerrainBrushSettings Settings { get; } = new();
+    public W3eTerrain Terrain => _document.Terrain;
+    public MapEditHistory History => _document.History;
+
+    public TerrainEditController(MapDocument document, ViewportPanel view)
+    {
+        _document = document;
+        _view = view;
+        _document.History.Changed += OnHistoryChanged;
+        if (Terrain != null)
+        {
+            if (string.IsNullOrEmpty(Settings.GroundTileId) && Terrain.GroundTextures.Count > 0)
+            {
+                Settings.GroundTileId = Terrain.GroundTextures[0];
+            }
+            Settings.CliffIndex = Mathf.Clamp(Settings.CliffIndex, 0, Math.Max(0, Terrain.CliffTextures.Count - 1));
+        }
+    }
+
+    public void Detach()
+    {
+        _document.History.Changed -= OnHistoryChanged;
+        _stroke = null;
+    }
+
+    public void NotifySettingsChanged()
+    {
+        SettingsChanged?.Invoke();
+    }
+
+    public void BeginStroke(Vector2I tile)
+    {
+        if (Terrain == null)
+        {
+            return;
+        }
+        if (_stroke != null)
+        {
+            EndStroke();
+        }
+        _stroke = new TerrainBrush(Terrain, Settings, tile, RebuildTiles);
+        _stroke.Begin();
+    }
+
+    public void DragStroke(Vector2I tile)
+    {
+        _stroke?.Drag(tile);
+    }
+
+    public void EndStroke()
+    {
+        if (_stroke == null)
+        {
+            return;
+        }
+        TerrainEditAction action = _stroke.Finish();
+        _stroke = null;
+        if (action != null)
+        {
+            _document.History.Push(action);
+        }
+    }
+
+    public void CancelStroke()
+    {
+        if (_stroke == null)
+        {
+            return;
+        }
+        TerrainEditAction action = _stroke.Finish();
+        _stroke = null;
+        action?.Undo();
+    }
+
+    public IMapEditAction Undo()
+    {
+        return _document.History.Undo();
+    }
+
+    public IMapEditAction Redo()
+    {
+        return _document.History.Redo();
+    }
+
+    private void RebuildTiles(Rect2I tiles)
+    {
+        if (_view != null && GodotObject.IsInstanceValid(_view))
+        {
+            _view.RebuildRegion(tiles);
+        }
+    }
+
+    private void OnHistoryChanged()
+    {
+        HistoryChanged?.Invoke();
+    }
+}

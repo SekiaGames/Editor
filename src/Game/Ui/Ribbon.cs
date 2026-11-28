@@ -5,6 +5,9 @@ namespace WorldEdit;
 
 public partial class Ribbon : TabContainer
 {
+    private Button _undoButton;
+    private Button _redoButton;
+
     private const int BarHeight = 119;
 
     public event Action<bool> MinimapToggled;
@@ -125,6 +128,18 @@ public partial class Ribbon : TabContainer
         return b;
     }
 
+    public void SetHistoryState(bool canUndo, bool canRedo)
+    {
+        if (_undoButton != null)
+        {
+            _undoButton.Disabled = !canUndo;
+        }
+        if (_redoButton != null)
+        {
+            _redoButton.Disabled = !canRedo;
+        }
+    }
+
     public void SetUnitsToggle(bool on)
     {
         _unitsToggle?.SetPressedNoSignal(on);
@@ -206,10 +221,14 @@ public partial class Ribbon : TabContainer
         exit.Pressed += () => Stub.Fire("file.exit");
 
         var undo = W.Big("撤销", "undo32x32", "Ctrl+Z", false);
+        undo.Disabled = true;
         undo.Pressed += () => Stub.Fire("edit.undo");
+        _undoButton = undo;
 
         var redo = W.Big("重做", "redo32x32", "Ctrl+Y", false);
+        redo.Disabled = true;
         redo.Pressed += () => Stub.Fire("edit.redo");
+        _redoButton = redo;
 
         row.AddChild(W.Section("地图", newMap, open, save, saveAs));
         row.AddChild(W.VSep());

@@ -137,6 +137,11 @@ public sealed partial class MapWorldBuilder
         return (corner.WaterWorld + WaterOffset(terrain.Tileset)) * CellSize;
     }
 
+    public static float WaterDisplayOffset(char tileset)
+    {
+        return WaterOffset(tileset);
+    }
+
     private static float WaterOffset(char tileset)
     {
         if (_waterOffsets.TryGetValue(tileset, out float offset))
