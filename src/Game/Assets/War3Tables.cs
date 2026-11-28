@@ -78,4 +78,22 @@ public static class War3Tables
     public static SlkTable Doodads() => Get("DoodadsDoodads");
 
     public static SlkTable DestructableData() => Get("UnitsDestructableData");
+
+    public static SlkTable UnitBalance() => Get("UnitsUnitBalance");
+
+    public static SlkTable UnitWeapons() => Get("UnitsUnitWeapons");
+
+    public static SlkTable UnitAbilities() => Get("UnitsUnitAbilities");
+
+    public static SlkTable AbilityData() => Get("UnitsAbilityData");
+
+    public static SlkTable AbilityBuffData() => Get("UnitsAbilityBuffData");
+
+    public static SlkTable UpgradeData() => Get("UnitsUpgradeData");
+
+    public static SlkTable UnitMetaData() => Get("UnitsUnitMetaData");
+
+    public static SlkTable AbilityMetaData() => Get("UnitsAbilityMetaData");
+
+    public static SlkTable AbilityBuffMetaData() => Get("UnitsAbilityBuffMetaData");
 }

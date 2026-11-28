@@ -1,5 +1,6 @@
 using Godot;
 using WorldEdit.Core.Map;
+using WorldEdit.ObjectEditor;
 
 namespace WorldEdit;
 
@@ -628,41 +629,9 @@ public static class Windows
         return col;
     }
 
-    public static Control ObjectEditor()
+    public static Control ObjectEditor(ObjectEditorController editor)
     {
-        var col = W.Col(8);
-        col.CustomMinimumSize = new Vector2(900, 500);
-        col.AddChild(Banner("对象编辑器尚未实现。HiveWE 0.6 没有这块界面；后续要按 SLK 元数据表（UnitMetaData 等）自动生成字段表单。"));
-        var split = W.Row(0);
-        split.SizeFlagsVertical = Control.SizeFlags.ExpandFill;
-
-        var tree = W.MakeTree(1, "对象");
-        tree.CustomMinimumSize = new Vector2(260, 0);
-        var r = tree.CreateItem();
-        foreach (var cat in new[] { "单位", "物品", "装饰物", "可破坏物", "技能", "升级", "Buff" })
-        {
-            var it = tree.CreateItem(r);
-            it.SetText(0, cat);
-        }
-        split.AddChild(tree);
-
-        var fields = W.MakeTree(2, "字段", "值");
-        fields.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
-        fields.CustomMinimumSize = new Vector2(420, 0);
-        var fr = fields.CreateItem();
-        foreach (var (k, v) in new[]
-                 {
-                     ("Name", "步兵"), ("HP", "420"), ("armor", "2"), ("dmgplus1", "11"),
-                     ("moveSpeed", "270"), ("modelFile", "Units\\Human\\Footman\\Footman.mdx"),
-                 })
-        {
-            var it = fields.CreateItem(fr);
-            it.SetText(0, k);
-            it.SetText(1, v);
-        }
-        split.AddChild(fields);
-        col.AddChild(split);
-        return col;
+        return ObjectEditorView.Build(editor);
     }
 
     public static Control Players()

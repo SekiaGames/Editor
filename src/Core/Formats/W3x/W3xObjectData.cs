@@ -14,6 +14,19 @@ public sealed class W3xObjectModification
     public byte[] ValueBytes = Array.Empty<byte>();
     public byte[] EndToken = Array.Empty<byte>();
 
+    public W3xObjectModification Clone()
+    {
+        return new W3xObjectModification
+        {
+            FieldId = FieldId,
+            Type = Type,
+            Level = Level,
+            DataPointer = DataPointer,
+            ValueBytes = (byte[])ValueBytes.Clone(),
+            EndToken = (byte[])EndToken.Clone(),
+        };
+    }
+
     public bool IsText => Type == 3;
 
     public int IntegerValue => ValueBytes.Length >= 4 ? BitConverter.ToInt32(ValueBytes, 0) : 0;
@@ -49,6 +62,21 @@ public sealed class W3xObjectDefinition
 
     public bool IsCustom => !string.Equals(Id, BaseId, StringComparison.Ordinal);
 
+    public W3xObjectDefinition Clone()
+    {
+        var clone = new W3xObjectDefinition
+        {
+            BaseId = BaseId,
+            NewId = NewId,
+            FlagsBytes = (byte[])FlagsBytes.Clone(),
+        };
+        foreach (W3xObjectModification modification in Modifications)
+        {
+            clone.Modifications.Add(modification.Clone());
+        }
+        return clone;
+    }
+
     public W3xObjectModification Find(string fieldId, int level = 0, int dataPointer = 0)
     {
         for (int i = Modifications.Count - 1; i >= 0; i--)
@@ -69,14 +97,15 @@ public sealed class W3xObjectData
 {
     public const string UnitFile = "war3map.w3u";
     public const string DoodadFile = "war3map.w3d";
+    public const string DestructableFile = "war3map.w3b";
     public const string AbilityFile = "war3map.w3a";
     public const string UpgradeFile = "war3map.w3q";
     public const string ItemFile = "war3map.w3t";
-    public const string BuffFile = "war3map.w3b";
+    public const string BuffFile = "war3map.w3h";
 
     public static readonly string[] AllFiles =
     {
-        UnitFile, DoodadFile, AbilityFile, UpgradeFile, ItemFile, BuffFile,
+        UnitFile, DoodadFile, DestructableFile, AbilityFile, UpgradeFile, ItemFile, BuffFile,
     };
 
     public int Version { get; private set; }
@@ -108,6 +137,75 @@ public sealed class W3xObjectData
         return string.Equals(fileName, DoodadFile, StringComparison.OrdinalIgnoreCase)
             || string.Equals(fileName, AbilityFile, StringComparison.OrdinalIgnoreCase)
             || string.Equals(fileName, UpgradeFile, StringComparison.OrdinalIgnoreCase);
+    }
+
+    public static W3xObjectData Create(string fileName)
+    {
+        return new W3xObjectData
+        {
+            FileName = fileName,
+            Extended = UsesExtendedFields(fileName),
+            Version = 3,
+        };
+    }
+
+    public W3xObjectDefinition GetOrCreateRow(string id, string baseId)
+    {
+        W3xObjectDefinition definition = Find(id);
+        if (definition != null)
+        {
+            return definition;
+        }
+
+        definition = new W3xObjectDefinition
+        {
+            BaseId = baseId,
+            NewId = id,
+            FlagsBytes = Version >= 3 ? new byte[4] : Array.Empty<byte>(),
+        };
+        if (string.Equals(id, baseId, StringComparison.Ordinal))
+        {
+            OriginalObjects.Add(definition);
+        }
+        else
+        {
+            CustomObjects.Add(definition);
+        }
+        return definition;
+    }
+
+    public void ReplaceRow(W3xObjectDefinition row)
+    {
+        RemoveRow(row.Id);
+        if (row.IsCustom)
+        {
+            CustomObjects.Add(row);
+        }
+        else
+        {
+            OriginalObjects.Add(row);
+        }
+    }
+
+    public bool RemoveRow(string id)
+    {
+        for (int index = CustomObjects.Count - 1; index >= 0; index--)
+        {
+            if (string.Equals(CustomObjects[index].Id, id, StringComparison.Ordinal))
+            {
+                CustomObjects.RemoveAt(index);
+                return true;
+            }
+        }
+        for (int index = OriginalObjects.Count - 1; index >= 0; index--)
+        {
+            if (string.Equals(OriginalObjects[index].Id, id, StringComparison.Ordinal))
+            {
+                OriginalObjects.RemoveAt(index);
+                return true;
+            }
+        }
+        return false;
     }
 
     public W3xObjectDefinition Find(string id)

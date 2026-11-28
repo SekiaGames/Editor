@@ -353,7 +353,7 @@ public partial class Ribbon : TabContainer
         var regions = W.Big("区域", "description32x32", "区域编辑（规划中）", false);
         regions.Pressed += () => Stub.Fire("ui.regions");
 
-        var objects = W.Big("对象编辑器", "tileset32x32", "对象字段编辑（规划中）", false);
+        var objects = W.Big("对象编辑器", "tileset32x32", "单位 / 技能 / 效果字段编辑", false);
         objects.Pressed += () => Stub.Fire("ui.objecteditor");
 
         var players = W.Big("玩家与队伍", "units32x32", "玩家槽位与队伍（规划中）", false);

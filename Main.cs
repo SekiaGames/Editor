@@ -54,6 +54,7 @@ public partial class Main : Control
     private UnitEditController _unitEditor;
     private DoodadEditController _doodadEditor;
     private PathingEditController _pathingEditor;
+    private ObjectEditor.ObjectEditorController _objectEditor;
     private string _mapDisplayName = "未打开地图";
     private string _lastTitle;
     private bool _checkTabs;
@@ -488,8 +489,8 @@ public partial class Main : Control
             }
             case "objecteditor":
             {
-                var body = Windows.ObjectEditor();
-                host = Windows.Host("对象编辑器（规划中）", new Vector2I(940, 560), body, null, CloseWindow, modal: false);
+                var body = Windows.ObjectEditor(_objectEditor);
+                host = Windows.Host("对象编辑器", new Vector2I(1100, 700), body, null, CloseWindow, modal: false);
                 break;
             }
             case "players":
@@ -659,6 +660,7 @@ public partial class Main : Control
             _unitEditor = new UnitEditController(document, _view);
             _doodadEditor = new DoodadEditController(document, _view);
             _pathingEditor = new PathingEditController(document, _view);
+            _objectEditor = new ObjectEditor.ObjectEditorController(document);
             if (_selectUnitId != null && document.Units != null)
             {
                 foreach (WorldEdit.Core.Formats.W3x.UnitPlacement placement in document.Units.Entries)
@@ -1102,7 +1104,18 @@ public partial class Main : Control
         DetachUnitEditor();
         DetachDoodadEditor();
         DetachPathingEditor();
+        DetachObjectEditor();
         _ribbon.SetHistoryState(false, false);
+    }
+
+    private void DetachObjectEditor()
+    {
+        if (_currentWindow != null && _currentWindow.Title == "对象编辑器")
+        {
+            CloseWindow();
+        }
+        _objectEditor?.Detach();
+        _objectEditor = null;
     }
 
     private void DetachPathingEditor()
@@ -1677,6 +1690,24 @@ public partial class Main : Control
             else if (a.StartsWith("--pathing-brush-check="))
             {
                 PathingBrushCheck.Run(a.Substring("--pathing-brush-check=".Length));
+                GetTree().Quit();
+                return;
+            }
+            else if (a.StartsWith("--object-editor-check="))
+            {
+                ObjectEditor.ObjectEditorCheck.Run(a.Substring("--object-editor-check=".Length));
+                GetTree().Quit();
+                return;
+            }
+            else if (a.StartsWith("--object-data-roundtrip="))
+            {
+                foreach (string file in a.Substring("--object-data-roundtrip=".Length).Split('|'))
+                {
+                    if (file.Length > 0)
+                    {
+                        ObjectEditor.ObjectEditorCheck.RoundTrip(file);
+                    }
+                }
                 GetTree().Quit();
                 return;
             }

@@ -1,0 +1,504 @@
+using Godot;
+using System;
+using System.Collections.Generic;
+using WorldEdit.Core.Formats.Slk;
+
+namespace WorldEdit.ObjectEditor;
+
+public static class ObjectEditorView
+{
+    public static Control Build(ObjectEditorController editor)
+    {
+        if (editor == null)
+        {
+            var empty = W.Col(6);
+            empty.AddChild(W.Dim("先打开一张地图才能编辑对象"));
+            return empty;
+        }
+
+        var tabs = new TabContainer
+        {
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+            SizeFlagsVertical = Control.SizeFlags.ExpandFill,
+            CustomMinimumSize = new Vector2(1000, 600),
+        };
+        AddTab(tabs, "单位", BuildTab(editor, ObjectCategory.Unit));
+        AddTab(tabs, "技能", BuildTab(editor, ObjectCategory.Ability));
+        AddTab(tabs, "效果", BuildTab(editor, ObjectCategory.Buff));
+        if (int.TryParse(OS.GetEnvironment("WE_OBJECT_TAB"), out int tab))
+        {
+            tabs.CurrentTab = Math.Clamp(tab, 0, tabs.GetTabCount() - 1);
+        }
+        return tabs;
+    }
+
+    private static void AddTab(TabContainer tabs, string title, Control content)
+    {
+        tabs.AddChild(content);
+        tabs.SetTabTitle(tabs.GetTabCount() - 1, title);
+    }
+
+    private static Control BuildTab(ObjectEditorController editor, ObjectCategory category)
+    {
+        var root = new HBoxContainer();
+        root.AddThemeConstantOverride("separation", 6);
+
+        var left = new VBoxContainer { CustomMinimumSize = new Vector2(300, 0) };
+        var search = W.Edit("搜索对象...");
+        var customOnly = W.Check("仅显示自定义");
+        var tree = W.MakeTree(1, "对象");
+        var buttons = W.Row(4);
+        var create = W.B("新建", "new32x32", "以当前选中对象为基础创建自定义对象");
+        var delete = W.B("删除", "exit32x32", "只能删除自定义对象");
+        buttons.AddChild(create);
+        buttons.AddChild(delete);
+        buttons.AddChild(W.Spacer());
+        left.AddChild(search);
+        left.AddChild(customOnly);
+        left.AddChild(tree);
+        left.AddChild(buttons);
+
+        var right = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        var title = W.L("", 13);
+        var baseInfo = W.Dim("");
+        right.AddChild(title);
+        right.AddChild(baseInfo);
+
+        var fieldTools = W.Row(6);
+        var fieldSearch = W.Edit("搜索字段...");
+        var fieldCategory = W.Combo("全部分类");
+        fieldTools.AddChild(fieldSearch);
+        fieldTools.AddChild(fieldCategory);
+        right.AddChild(fieldTools);
+
+        var fieldTree = W.MakeTree(3, "字段", "值", "类型");
+        fieldTree.SizeFlagsVertical = Control.SizeFlags.ExpandFill;
+        right.AddChild(fieldTree);
+
+        var inspector = W.Group("字段编辑", W.Dim("选择一个字段"));
+        right.AddChild(inspector);
+
+        root.AddChild(left);
+        root.AddChild(right);
+
+        var fieldByKey = new Dictionary<string, ObjectField>(StringComparer.OrdinalIgnoreCase);
+        var fields = new List<ObjectField>();
+        string selectedFieldKey = null;
+        bool rebuilding = false;
+
+        void RebuildFields()
+        {
+            rebuilding = true;
+            fields.Clear();
+            fieldByKey.Clear();
+            string selectedId = editor.Selected(category);
+            title.Text = selectedId == null ? "未选择对象" : $"{editor.ObjectName(category, selectedId)}  ({selectedId})";
+            baseInfo.Text = selectedId == null ? "" : $"基础对象：{editor.Index.ResolveBaseId(selectedId)}  类别：{CategoryLabel(category)}";
+
+            string currentCategory = fieldCategory.Selected > 0 ? fieldCategory.GetItemText(fieldCategory.Selected) : "";
+            fieldCategory.Clear();
+            fieldCategory.AddItem("全部分类");
+            List<ObjectField> schema = selectedId == null ? new List<ObjectField>() : editor.Fields(category);
+            var categories = new List<string>();
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (ObjectField field in schema)
+            {
+                if (seen.Add(field.CategoryName) && !string.IsNullOrEmpty(field.CategoryName))
+                {
+                    categories.Add(field.CategoryName);
+                }
+            }
+            categories.Sort(StringComparer.Ordinal);
+            foreach (string name in categories)
+            {
+                fieldCategory.AddItem(name);
+            }
+            int restoreCategory = 0;
+            for (int index = 0; index < fieldCategory.ItemCount; index++)
+            {
+                if (fieldCategory.GetItemText(index) == currentCategory)
+                {
+                    restoreCategory = index;
+                    break;
+                }
+            }
+            fieldCategory.Selected = restoreCategory;
+
+            string categoryFilter = fieldCategory.Selected > 0 ? fieldCategory.GetItemText(fieldCategory.Selected) : "";
+            string query = fieldSearch.Text.Trim();
+            foreach (ObjectField field in schema)
+            {
+                if (!string.IsNullOrEmpty(categoryFilter) && field.CategoryName != categoryFilter)
+                {
+                    continue;
+                }
+                if (query.Length > 0
+                    && field.DisplayName.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0
+                    && field.MetaId.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0
+                    && field.Field.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0)
+                {
+                    continue;
+                }
+                fields.Add(field);
+            }
+
+            fieldTree.Clear();
+            TreeItem rootItem = fieldTree.CreateItem();
+            TreeItem restoreItem = null;
+            for (int index = 0; index < fields.Count; index++)
+            {
+                ObjectField field = fields[index];
+                TreeItem item = fieldTree.CreateItem(rootItem);
+                item.SetText(0, field.Caption);
+                item.SetText(1, editor.DisplayValue(field, category));
+                item.SetText(2, field.Type);
+                item.SetTooltipText(0, $"{field.MetaId}  {field.Slk}.{field.Column}");
+                item.SetMetadata(0, field.EditKey);
+                fieldByKey[field.EditKey] = field;
+                if (selectedFieldKey == field.EditKey)
+                {
+                    restoreItem = item;
+                }
+            }
+            rebuilding = false;
+            if (restoreItem != null)
+            {
+                restoreItem.Select(0);
+                ShowField(restoreItem);
+            }
+            else
+            {
+                selectedFieldKey = null;
+                ClearInspector();
+            }
+        }
+
+        void RebuildTree()
+        {
+            rebuilding = true;
+            tree.Clear();
+            TreeItem rootItem = tree.CreateItem();
+            var groups = new Dictionary<string, TreeItem>(StringComparer.OrdinalIgnoreCase);
+            var labels = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (ObjectTreeGroup group in editor.Groups(category))
+            {
+                labels[group.Race + "/" + group.Sub] = group.SubLabel;
+                labels[group.Race + "/"] = group.RaceLabel;
+            }
+
+            string query = search.Text.Trim();
+            string selectedId = editor.Selected(category);
+            TreeItem restore = null;
+            string firstId = null;
+            foreach (ObjectTreeEntry entry in editor.Tree(category))
+            {
+                if (customOnly.ButtonPressed && !entry.Custom)
+                {
+                    continue;
+                }
+                if (query.Length > 0
+                    && entry.Name.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0
+                    && entry.Id.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0)
+                {
+                    continue;
+                }
+
+                string raceKey = entry.Race + "/";
+                if (!groups.TryGetValue(raceKey, out TreeItem raceItem))
+                {
+                    raceItem = tree.CreateItem(rootItem);
+                    raceItem.SetText(0, labels.TryGetValue(raceKey, out string raceLabel) ? raceLabel : entry.Race);
+                    raceItem.SetSelectable(0, false);
+                    groups[raceKey] = raceItem;
+                }
+                string subKey = entry.Race + "/" + entry.Sub;
+                if (!groups.TryGetValue(subKey, out TreeItem subItem))
+                {
+                    subItem = tree.CreateItem(raceItem);
+                    subItem.SetText(0, labels.TryGetValue(subKey, out string subLabel) ? subLabel : entry.Sub);
+                    subItem.SetSelectable(0, false);
+                    subItem.Collapsed = false;
+                    groups[subKey] = subItem;
+                }
+
+                TreeItem item = tree.CreateItem(subItem);
+                firstId ??= entry.Id;
+                item.SetText(0, $"{entry.Name}  ({entry.Id})");
+                item.SetTooltipText(0, entry.Id);
+                item.SetMetadata(0, entry.Id);
+                if (entry.Id == selectedId)
+                {
+                    restore = item;
+                }
+            }
+            if (restore != null)
+            {
+                restore.Select(0);
+            }
+            rebuilding = false;
+            if (restore == null && selectedId == null && firstId != null)
+            {
+                editor.Select(category, firstId);
+            }
+        }
+
+        void ClearInspector()
+        {
+            var body = inspector.GetChild(0) as Container;
+            if (body == null)
+            {
+                return;
+            }
+            foreach (Node child in body.GetChildren())
+            {
+                body.RemoveChild(child);
+                child.QueueFree();
+            }
+            body.AddChild(W.Dim("选择一个字段"));
+        }
+
+        void ShowField(TreeItem item)
+        {
+            string key = item.GetMetadata(0).AsString();
+            if (string.IsNullOrEmpty(key) || !fieldByKey.TryGetValue(key, out ObjectField field))
+            {
+                ClearInspector();
+                return;
+            }
+            selectedFieldKey = key;
+            var body = inspector.GetChild(0) as Container;
+            if (body == null)
+            {
+                return;
+            }
+            foreach (Node child in body.GetChildren())
+            {
+                body.RemoveChild(child);
+                child.QueueFree();
+            }
+
+            body.AddChild(W.L($"{field.Caption}  [{field.Type}]", 12));
+            body.AddChild(W.Dim($"编辑键：{field.MetaId} / 等级 {field.Level} / 数据 {field.DataPointer}"));
+            body.AddChild(W.Dim($"基础值：{editor.Resolver.Display(editor.Resolver.BaseValue(category, editor.Selected(category), field))}"));
+
+            string raw = editor.RawValue(field, category);
+            Control input;
+            if (string.Equals(field.Type, "bool", StringComparison.OrdinalIgnoreCase))
+            {
+                var check = W.Check("启用", raw == "1");
+                body.AddChild(check);
+                input = check;
+            }
+            else if (ObjectFieldTypes.IsList(field.Type))
+            {
+                var edit = W.Edit("逗号分隔的 ID");
+                edit.Text = raw;
+                edit.TooltipText = "列表字段暂按原始 ID 文本编辑";
+                body.AddChild(edit);
+                input = edit;
+            }
+            else if (ObjectFieldSchema.HasEnum(field.Type))
+            {
+                var combo = W.Combo();
+                int selected = -1;
+                foreach ((string keyValue, string label) in ObjectFieldSchema.EnumValues(field.Type))
+                {
+                    combo.AddItem(label);
+                    combo.SetItemMetadata(combo.ItemCount - 1, keyValue);
+                    if (string.Equals(keyValue, raw, StringComparison.OrdinalIgnoreCase))
+                    {
+                        selected = combo.ItemCount - 1;
+                    }
+                }
+                if (selected < 0 && raw.Length > 0)
+                {
+                    combo.AddItem(raw);
+                    combo.SetItemMetadata(combo.ItemCount - 1, raw);
+                    selected = combo.ItemCount - 1;
+                }
+                combo.Selected = Math.Max(0, selected);
+                body.AddChild(combo);
+                input = combo;
+            }
+            else if (field.Type is "int")
+            {
+                var spin = W.Spin(int.MinValue, int.MaxValue, 1,
+                    int.TryParse(raw, out int number) ? number : 0);
+                body.AddChild(spin);
+                input = spin;
+            }
+            else if (field.Type is "string" or "stringList")
+            {
+                var edit = new TextEdit
+                {
+                    Text = editor.DisplayValue(field, category),
+                    CustomMinimumSize = new Vector2(0, 70),
+                    SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+                };
+                edit.AddThemeFontSizeOverride("font_size", 12);
+                body.AddChild(edit);
+                input = edit;
+            }
+            else
+            {
+                var edit = W.Edit("值");
+                edit.Text = raw;
+                body.AddChild(edit);
+                input = edit;
+            }
+
+            var applyRow = W.Row(6);
+            var apply = W.B("应用");
+            apply.Pressed += () =>
+            {
+                string value;
+                switch (input)
+                {
+                    case CheckBox check:
+                        value = check.ButtonPressed ? "1" : "0";
+                        break;
+                    case OptionButton combo:
+                        value = combo.GetItemMetadata(combo.Selected).AsString();
+                        break;
+                    case SpinBox spin:
+                        value = ((int)spin.Value).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                        break;
+                    case TextEdit text:
+                        value = text.Text;
+                        break;
+                    default:
+                        value = ((LineEdit)input).Text;
+                        break;
+                }
+                editor.SetField(category, field, value);
+                RebuildFields();
+            };
+            applyRow.AddChild(apply);
+            applyRow.AddChild(W.Spacer());
+            body.AddChild(applyRow);
+        }
+
+        tree.ItemSelected += () =>
+        {
+            if (rebuilding)
+            {
+                return;
+            }
+            TreeItem item = tree.GetSelected();
+            string id = item?.GetMetadata(0).AsString();
+            if (string.IsNullOrEmpty(id))
+            {
+                return;
+            }
+            editor.Select(category, id);
+        };
+
+        fieldTree.ItemSelected += () =>
+        {
+            if (rebuilding)
+            {
+                return;
+            }
+            TreeItem item = fieldTree.GetSelected();
+            if (item != null)
+            {
+                ShowField(item);
+            }
+        };
+
+        create.Pressed += () => ShowCreateDialog(editor, category, tree.GetSelected()?.GetMetadata(0).AsString(), tree);
+        delete.Pressed += () =>
+        {
+            string id = editor.Selected(category);
+            if (id != null && editor.IsCustom(category, id))
+            {
+                editor.DeleteObject(category, id);
+            }
+        };
+        search.TextChanged += _ => RebuildTree();
+        customOnly.Toggled += _ => RebuildTree();
+        fieldSearch.TextChanged += _ => RebuildFields();
+        fieldCategory.ItemSelected += _ =>
+        {
+            if (!rebuilding)
+            {
+                RebuildFields();
+            }
+        };
+
+        void OnSelectionChanged()
+        {
+            RebuildTree();
+            RebuildFields();
+        }
+
+        void OnChanged()
+        {
+            RebuildTree();
+            RebuildFields();
+        }
+
+        editor.SelectionChanged += OnSelectionChanged;
+        editor.Changed += OnChanged;
+        root.TreeExiting += () =>
+        {
+            editor.SelectionChanged -= OnSelectionChanged;
+            editor.Changed -= OnChanged;
+        };
+
+        RebuildTree();
+        RebuildFields();
+        return root;
+    }
+
+    private static string CategoryLabel(ObjectCategory category)
+    {
+        return category switch
+        {
+            ObjectCategory.Unit => "单位",
+            ObjectCategory.Ability => "技能",
+            ObjectCategory.Buff => "效果",
+            _ => category.ToString(),
+        };
+    }
+
+    private static void ShowCreateDialog(ObjectEditorController editor, ObjectCategory category, string baseId, Control host)
+    {
+        if (string.IsNullOrEmpty(baseId))
+        {
+            return;
+        }
+
+        bool hero = editor.IsHeroBase(category, baseId);
+        var dialog = new ConfirmationDialog
+        {
+            Title = "新建对象",
+            OkButtonText = "创建",
+            Size = new Vector2I(360, 210),
+        };
+        var body = W.Col(8);
+        body.AddChild(W.L($"基础对象：{editor.ObjectName(category, baseId)}  ({baseId})", 12));
+        body.AddChild(W.Dim("新 ID 必须 4 字符，且不能与任何现有对象重复"));
+        var idEdit = W.Edit("4 字符 ID", editor.Index.GenerateUniqueId(hero));
+        var copy = W.Check("复制基础对象的已有修改", true);
+        var error = W.L("", 11, UiTheme.Warn);
+        body.AddChild(idEdit);
+        body.AddChild(copy);
+        body.AddChild(error);
+        dialog.AddChild(body);
+        dialog.Confirmed += () =>
+        {
+            string newId = idEdit.Text.Trim();
+            if (editor.CreateObject(category, baseId, newId, hero, copy.ButtonPressed))
+            {
+                dialog.QueueFree();
+                return;
+            }
+            error.Text = "ID 不可用：必须 4 字符、大小写符合英雄规则、且全局唯一";
+            dialog.PopupCentered(new Vector2I(360, 210));
+        };
+        dialog.Canceled += () => dialog.QueueFree();
+        host.GetTree().Root.AddChild(dialog);
+        dialog.PopupCentered(new Vector2I(360, 210));
+    }
+}
