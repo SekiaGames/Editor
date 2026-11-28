@@ -28,7 +28,11 @@ public sealed class UnitEditController
 
     public W3eTerrain Terrain => _document.Terrain;
 
+    public MapDocument Document => _document;
+
     public MapEditHistory History => _document.History;
+
+    public string PlacementError { get; private set; }
 
     public bool Placing { get; set; }
 
@@ -60,6 +64,23 @@ public sealed class UnitEditController
 
         SelectedId = id;
         SelectedIsItem = isItem;
+        Changed?.Invoke();
+    }
+
+    public void CancelUnitBrush()
+    {
+        if (string.IsNullOrEmpty(SelectedId) && !SelectedIsItem)
+        {
+            return;
+        }
+        SelectedId = "";
+        SelectedIsItem = false;
+        PlacementError = null;
+        if (_selected != null)
+        {
+            _selected = null;
+            _view?.HideUnitSelection();
+        }
         Changed?.Invoke();
     }
 
@@ -152,8 +173,20 @@ public sealed class UnitEditController
         return true;
     }
 
+    public string CheckPlacement(Vector3 world)
+    {
+        if (Units == null || Terrain == null || string.IsNullOrWhiteSpace(SelectedId) || SelectedIsItem)
+        {
+            return null;
+        }
+        float mapX = Terrain.OffsetX - world.X;
+        float mapY = Terrain.OffsetY + world.Z;
+        return PlacementBlock(mapX, mapY, SelectedId);
+    }
+
     public bool PlaceAt(Vector3 world)
     {
+        PlacementError = null;
         if (Units == null || Terrain == null || string.IsNullOrWhiteSpace(SelectedId))
         {
             return false;
@@ -167,6 +200,15 @@ public sealed class UnitEditController
         if (mapX < 0f || mapY < 0f || mapX > limitX || mapY > limitY)
         {
             return false;
+        }
+
+        if (!SelectedIsItem)
+        {
+            PlacementError = PlacementBlock(mapX, mapY, SelectedId);
+            if (PlacementError != null)
+            {
+                return false;
+            }
         }
 
         var entry = new UnitPlacement
@@ -184,11 +226,81 @@ public sealed class UnitEditController
         int index = Units.Entries.Count;
         Units.Entries.Add(entry);
         _view.AddUnit(entry);
-        _selected = entry;
-        _view.ShowUnitSelection(entry);
+        if (SelectedIsItem)
+        {
+            _selected = entry;
+            _view.ShowUnitSelection(entry);
+        }
         History.Push(new UnitPlacementEditAction(Units, entry, index, true, () => SyncEntry(entry)));
         Changed?.Invoke();
         return true;
+    }
+
+    private string PlacementBlock(float mapX, float mapY, string id)
+    {
+        float radius = CollisionRadius(id);
+        foreach (UnitPlacement other in Units.Entries)
+        {
+            if (other.IsItem || (!other.IsItem && other.Id == "sloc"))
+            {
+                continue;
+            }
+            float dx = other.X - mapX;
+            float dy = other.Y - mapY;
+            float limit = radius + CollisionRadius(other.Id);
+            if (dx * dx + dy * dy < limit * limit)
+            {
+                return "与已有单位重叠";
+            }
+        }
+
+        W3mPathing pathing = _document.Pathing;
+        if (pathing == null)
+        {
+            return null;
+        }
+        const float cell = MapWorldBuilder.CellSize * 0.25f;
+        float px = mapX / cell;
+        float py = mapY / cell;
+        float cells = radius / cell;
+        int minX = Mathf.FloorToInt(px - cells);
+        int minY = Mathf.FloorToInt(py - cells);
+        int maxX = Mathf.CeilToInt(px + cells);
+        int maxY = Mathf.CeilToInt(py + cells);
+        for (int y = minY; y <= maxY; y++)
+        {
+            for (int x = minX; x <= maxX; x++)
+            {
+                if ((pathing.At(x, y) & W3mPathing.Unwalkable) != 0)
+                {
+                    return "地形或寻路不可走";
+                }
+            }
+        }
+        return null;
+    }
+
+    private float CollisionRadius(string id)
+    {
+        string baseId = ResolveBaseId(id);
+        SlkTable balance = War3Tables.UnitBalance();
+        int row = balance.FindRow("unitBalanceID", baseId);
+        if (row < 0)
+        {
+            return 0f;
+        }
+        string text = balance.Get(row, "collision");
+        return float.TryParse(text, System.Globalization.NumberStyles.Float,
+            System.Globalization.CultureInfo.InvariantCulture, out float value) ? Math.Max(0f, value) : 0f;
+    }
+
+    private string ResolveBaseId(string id)
+    {
+        if (_document.ObjectData.TryGetValue(W3xObjectData.UnitFile, out W3xObjectData data))
+        {
+            return data.ResolveBaseId(id);
+        }
+        return id;
     }
 
     public bool DeleteSelected()

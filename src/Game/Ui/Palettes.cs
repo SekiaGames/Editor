@@ -5,7 +5,9 @@ using WorldEdit.Assets;
 using WorldEdit.Assets.Generated;
 using WorldEdit.Core.Formats.Slk;
 using WorldEdit.Core.Formats.W3x;
+using WorldEdit.Core.Map;
 using WorldEdit.Edit;
+using WorldEdit.ObjectEditor;
 using WorldEdit.World;
 
 namespace WorldEdit;
@@ -1117,111 +1119,399 @@ public static class Palettes
         return b;
     }
 
-    public static Control BuildUnits(UnitEditController editor)
+    private static readonly Dictionary<string, Texture2D> UnitIconCache = new(StringComparer.OrdinalIgnoreCase);
+
+    public static Control BuildUnits(UnitEditController editor, ObjectEditorController objects)
     {
-        var root = W.Col(6);
-        root.AddChild(W.Dim("选单位后开「添加单位」:左键连续放置;关掉则左键点选 · Delete 删除"));
-
-        string[] raceNames = { "全部", "人族", "兽族", "不死族", "暗夜精灵", "中立" };
-        string[] raceKeys = { "", "human", "orc", "undead", "nightelf", "neutral" };
-        var raceCombo = W.Combo(raceNames);
-        root.AddChild(raceCombo);
-
-        uint[] playerIds = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 24, 25, 27 };
-        string[] playerNames =
+        var root = W.Col(4);
+        if (editor == null)
         {
-            "玩家 1", "玩家 2", "玩家 3", "玩家 4", "玩家 5", "玩家 6",
-            "玩家 7", "玩家 8", "玩家 9", "玩家 10", "玩家 11", "玩家 12",
-            "中立被动", "中立敌对", "中立特殊",
-        };
-        var addButton = W.B("添加单位", "units32x32", "开:左键在点击处放置;关:左键点选已有单位", true);
-        addButton.ButtonPressed = editor?.AddMode ?? true;
-        addButton.Toggled += on => editor?.SetAddMode(on);
-        root.AddChild(addButton);
+            root.AddChild(W.Dim("先打开一张地图才能放置单位"));
+            return root;
+        }
 
-        var playerCombo = W.Combo(playerNames);
+        editor.CancelUnitBrush();
+        MapDocument document = editor.Document;
+        WtsDocument wts = null;
+        byte[] wtsData = document.Find("war3map.wts");
+        if (wtsData != null)
+        {
+            try
+            {
+                wts = WtsDocument.Parse(wtsData);
+            }
+            catch
+            {
+                wts = null;
+            }
+        }
+
+        var playerIds = new List<uint>();
+        var playerNames = new List<string>();
+        if (document.Info != null && document.Info.Players.Count > 0)
+        {
+            foreach (W3iPlayer player in document.Info.Players)
+            {
+                playerIds.Add((uint)player.Id);
+                playerNames.Add($"{ResolvePlayerName(player.Name, wts, player.Id)}（{PlayerColorName((uint)player.Id)}）");
+            }
+        }
+        else
+        {
+            for (uint id = 0; id < 12; id++)
+            {
+                playerIds.Add(id);
+                playerNames.Add($"玩家 {id + 1}（{PlayerColorName(id)}）");
+            }
+        }
+        playerIds.Add(24);
+        playerNames.Add("中立敌对");
+        playerIds.Add(27);
+        playerNames.Add("中立被动");
+
+        var playerRow = W.Row(6);
+        var playerCombo = W.Combo(playerNames.ToArray());
+        var colorSwatch = new PanelContainer { CustomMinimumSize = new Vector2(28, 22) };
+        colorSwatch.AddThemeStyleboxOverride("panel", UiTheme.Box(PlayerColor((uint)editor.Player), UiTheme.Border, 1));
+        int playerIndex = playerIds.IndexOf((uint)editor.Player);
+        playerCombo.Selected = playerIndex >= 0 ? playerIndex : 0;
+        if (playerIndex < 0 && playerIds.Count > 0)
+        {
+            editor.SetPlayer(playerIds[0]);
+        }
         playerCombo.ItemSelected += index =>
         {
-            if (index >= 0 && index < playerIds.Length)
+            if (index < 0 || index >= playerIds.Count)
             {
-                editor?.SetPlayer(playerIds[(int)index]);
+                return;
             }
+            uint id = playerIds[(int)index];
+            colorSwatch.AddThemeStyleboxOverride("panel", UiTheme.Box(PlayerColor(id), UiTheme.Border, 1));
+            editor.SetPlayer(id);
         };
-        root.AddChild(playerCombo);
+        playerRow.AddChild(playerCombo);
+        playerRow.AddChild(colorSwatch);
+        root.AddChild(playerRow);
 
-        var search = W.Edit("搜索单位...");
-        root.AddChild(search);
-
-        var list = new ItemList { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
-        root.AddChild(list);
-
-        var rows = LoadUnitPaletteRows();
-        var visible = new List<(string Id, string Race, string Name)>();
-
-        void Refresh()
+        IReadOnlyList<(string Key, string Label)> races = ObjectFieldSchema.EnumValues("unitRace");
+        var raceRow = W.Row(4);
+        var raceCombo = W.Combo();
+        raceCombo.AddItem("全部");
+        raceCombo.SetItemMetadata(0, "");
+        int humanIndex = 1;
+        for (int index = 0; index < races.Count; index++)
         {
-            visible.Clear();
-            string query = search.Text.Trim();
-            int raceIndex = (int)Math.Clamp(raceCombo.Selected, 0, raceKeys.Length - 1);
-            string raceFilter = raceKeys[raceIndex];
-            foreach ((string id, string race, string name) in rows)
+            raceCombo.AddItem(races[index].Label);
+            raceCombo.SetItemMetadata(index + 1, races[index].Key);
+            if (races[index].Key == "human")
             {
-                if (raceFilter.Length > 0 && !string.Equals(race, raceFilter, StringComparison.OrdinalIgnoreCase))
-                {
-                    continue;
-                }
-
-                if (query.Length > 0
-                    && name.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0
-                    && id.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0)
-                {
-                    continue;
-                }
-
-                visible.Add((id, race, name));
+                humanIndex = index + 1;
             }
+        }
+        raceCombo.Selected = humanIndex;
+        var modeCombo = W.Combo("对战", "战役");
+        modeCombo.Selected = 0;
+        raceRow.AddChild(raceCombo);
+        raceRow.AddChild(modeCombo);
+        root.AddChild(raceRow);
 
-            list.Clear();
-            foreach ((string id, string _, string name) in visible)
+        var brushTitle = W.L("单位", 13);
+        root.AddChild(brushTitle);
+
+        var sections = W.Col(4);
+        var scroll = new ScrollContainer
+        {
+            SizeFlagsVertical = Control.SizeFlags.ExpandFill,
+            HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled,
+        };
+        scroll.AddChild(sections);
+        root.AddChild(scroll);
+
+        var status = W.Dim("点击图标开始放置；再次点击同一图标或关闭窗口取消");
+        root.AddChild(status);
+
+        var iconButtons = new Dictionary<string, Button>(StringComparer.OrdinalIgnoreCase);
+        string currentId = null;
+        string currentName = null;
+        string selectedRace = races.Count > 0 && humanIndex > 0 ? "human" : "";
+        bool campaignUnits = false;
+
+        var visibleIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var campaignById = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
+        SlkTable ui = War3Tables.UnitUI();
+        foreach (int row in ui.DataRows)
+        {
+            string id = (ui.Get(row, "unitUIID") ?? "").Trim();
+            if (id.Length != 4)
             {
-                list.AddItem($"{name}   {id}");
+                continue;
+            }
+            campaignById[id] = ui.GetInt(row, "campaign", 0) != 0;
+            if (ui.GetInt(row, "inEditor", 1) != 0 && ui.GetInt(row, "hiddenInEditor", 0) == 0)
+            {
+                visibleIds.Add(id);
             }
         }
 
-        list.ItemSelected += index =>
+        void UpdateTitle()
         {
-            if (index >= 0 && index < visible.Count)
-            {
-                editor?.SelectUnit(visible[(int)index].Id, false);
-            }
-        };
-        search.TextChanged += _ => Refresh();
-        raceCombo.ItemSelected += _ => Refresh();
-        Refresh();
-
-        var footer = W.Row(6);
-        var status = W.Dim("");
-        var deleteButton = W.B("删除选中", "exit32x32");
-        deleteButton.Pressed += () => editor?.DeleteSelected();
-        footer.AddChild(deleteButton);
-        footer.AddChild(status);
-        root.AddChild(footer);
-
-        void UpdateStatus()
-        {
-            string id = editor?.SelectedId ?? "-";
-            string name = editor == null ? id : editor.DisplayName(id);
-            string mode = editor == null ? "" : editor.AddMode ? "放置" : "选择";
-            status.Text = $"{mode}:{name} · 地图内 {editor?.PlacedCount ?? 0} 个单位";
+            brushTitle.Text = currentId == null ? "单位" : $"单位：{currentName}";
+            status.Text = currentId == null
+                ? "点击图标开始放置；再次点击同一图标或关闭窗口取消"
+                : $"放置 {currentName}（{currentId}）· 左键放置";
         }
 
+        void SetSelectedVisual(Button button, bool selected)
+        {
+            if (selected)
+            {
+                button.AddThemeStyleboxOverride("normal", UiTheme.Box(Color.FromHtml("ffd9d9"), Color.FromHtml("d94b4b"), 2, 2));
+                button.AddThemeStyleboxOverride("hover", UiTheme.Box(Color.FromHtml("ffe3e3"), Color.FromHtml("d94b4b"), 2, 2));
+                button.AddThemeStyleboxOverride("pressed", UiTheme.Box(Color.FromHtml("ffcccc"), Color.FromHtml("b03030"), 2, 2));
+                button.Modulate = new Color(1f, 0.35f, 0.35f);
+            }
+            else
+            {
+                button.AddThemeStyleboxOverride("normal", UnitIconStyle(UiTheme.Border, 2));
+                button.AddThemeStyleboxOverride("hover", UnitIconStyle(UiTheme.Accent, 2));
+                button.AddThemeStyleboxOverride("pressed", UnitIconStyle(UiTheme.AccentDark, 2));
+                button.Modulate = Colors.White;
+            }
+        }
+
+        void SelectUnit(string id, string name)
+        {
+            foreach ((string key, Button button) in iconButtons)
+            {
+                SetSelectedVisual(button, key == id);
+            }
+            if (currentId == id)
+            {
+                CancelBrush();
+                return;
+            }
+            currentId = id;
+            currentName = name;
+            editor.SetAddMode(true);
+            editor.SelectUnit(id, false);
+            UpdateTitle();
+        }
+
+        void CancelBrush()
+        {
+            currentId = null;
+            currentName = null;
+            foreach (Button button in iconButtons.Values)
+            {
+                SetSelectedVisual(button, false);
+            }
+            editor.CancelUnitBrush();
+            UpdateTitle();
+        }
+
+        void RebuildSections()
+        {
+            foreach (Node child in sections.GetChildren())
+            {
+                sections.RemoveChild(child);
+                child.QueueFree();
+            }
+            iconButtons.Clear();
+
+            if (objects == null)
+            {
+                return;
+            }
+
+            var bySub = new Dictionary<string, List<ObjectTreeEntry>>(StringComparer.OrdinalIgnoreCase);
+            foreach (ObjectTreeEntry entry in objects.Tree(ObjectCategory.Unit))
+            {
+                if (!visibleIds.Contains(entry.Id)
+                    && !(objects.IsCustom(ObjectCategory.Unit, entry.Id)))
+                {
+                    continue;
+                }
+                if (!string.IsNullOrEmpty(selectedRace)
+                    && !string.Equals(entry.Race, selectedRace, StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+                string baseId = objects.Index.ResolveBaseId(entry.Id);
+                bool campaign = campaignById.TryGetValue(baseId, out bool flag) && flag;
+                if (campaignUnits != campaign)
+                {
+                    continue;
+                }
+                if (!bySub.TryGetValue(entry.Sub, out List<ObjectTreeEntry> entries))
+                {
+                    entries = new List<ObjectTreeEntry>();
+                    bySub[entry.Sub] = entries;
+                }
+                entries.Add(entry);
+            }
+
+            foreach (string sub in new[] { "unit", "hero", "building", "special" })
+            {
+                if (!bySub.TryGetValue(sub, out List<ObjectTreeEntry> entries) || entries.Count == 0)
+                {
+                    continue;
+                }
+                entries.Sort((left, right) => string.CompareOrdinal(left.Name, right.Name));
+                if (sub != "unit")
+                {
+                    sections.AddChild(W.L(SubLabel(sub), 12, UiTheme.HeaderText));
+                }
+                var grid = W.Grid(6, 2);
+                foreach (ObjectTreeEntry entry in entries)
+                {
+                    Texture2D icon = UnitIcon(objects, entry.Id);
+                    var button = new Button
+                    {
+                        Icon = icon,
+                        TooltipText = $"{entry.Name}\n{entry.Id}",
+                        ExpandIcon = false,
+                        FocusMode = Control.FocusModeEnum.None,
+                        CustomMinimumSize = new Vector2(42, 42),
+                    };
+                    button.AddThemeConstantOverride("icon_max_width", 40);
+                    SetSelectedVisual(button, entry.Id == currentId);
+                    ObjectTreeEntry captured = entry;
+                    button.Pressed += () => SelectUnit(captured.Id, captured.Name);
+                    iconButtons[entry.Id] = button;
+                    grid.AddChild(button);
+                }
+                sections.AddChild(grid);
+            }
+        }
+
+        raceCombo.ItemSelected += index =>
+        {
+            if (index < 0)
+            {
+                return;
+            }
+            CancelBrush();
+            selectedRace = raceCombo.GetItemMetadata((int)index).AsString();
+            RebuildSections();
+        };
+        modeCombo.ItemSelected += index =>
+        {
+            CancelBrush();
+            campaignUnits = index == 1;
+            RebuildSections();
+        };
+
+        RebuildSections();
+        UpdateTitle();
         if (editor != null)
         {
-            editor.Changed += UpdateStatus;
-            status.TreeExiting += () => editor.Changed -= UpdateStatus;
+            void OnChanged()
+            {
+                if (!string.IsNullOrEmpty(editor.SelectedId) && currentId == null)
+                {
+                    CancelBrush();
+                }
+            }
+            editor.Changed += OnChanged;
+            status.TreeExiting += () => editor.Changed -= OnChanged;
         }
-        UpdateStatus();
         return root;
+    }
+
+    private static string SubLabel(string sub)
+    {
+        return sub switch
+        {
+            "hero" => "英雄",
+            "building" => "建筑",
+            "special" => "特殊",
+            _ => "单位",
+        };
+    }
+
+    private static StyleBoxFlat UnitIconStyle(Color border, int radius)
+    {
+        StyleBoxFlat box = UiTheme.Box(new Color(0, 0, 0, 0), border, radius);
+        box.ContentMarginLeft = 1;
+        box.ContentMarginRight = 1;
+        box.ContentMarginTop = 1;
+        box.ContentMarginBottom = 1;
+        return box;
+    }
+
+    private static Texture2D UnitIcon(ObjectEditorController objects, string id)
+    {
+        string art = objects.IconPath(ObjectCategory.Unit, id);
+        string path = ModelLibrary.FindImage(art);
+        if (path == null)
+        {
+            return W.Icon("units32x32");
+        }
+        if (UnitIconCache.TryGetValue(path, out Texture2D cached))
+        {
+            return cached;
+        }
+        Texture2D texture = GD.Load<Texture2D>(path);
+        UnitIconCache[path] = texture;
+        return texture;
+    }
+
+    private static string ResolvePlayerName(string name, WtsDocument wts, int id)
+    {
+        if (!string.IsNullOrWhiteSpace(name) && name.StartsWith("TRIGSTR_", StringComparison.OrdinalIgnoreCase))
+        {
+            int stringId = W3iInfo.ExtractStringId(name);
+            string resolved = stringId >= 0 ? wts?.Get(stringId) : null;
+            if (!string.IsNullOrWhiteSpace(resolved))
+            {
+                return resolved;
+            }
+        }
+        return string.IsNullOrWhiteSpace(name) ? $"玩家 {id + 1}" : name;
+    }
+
+    private static Color PlayerColor(uint id)
+    {
+        return id switch
+        {
+            0 => Color.FromHtml("ff0303"),
+            1 => Color.FromHtml("0042ff"),
+            2 => Color.FromHtml("1ce6b9"),
+            3 => Color.FromHtml("540081"),
+            4 => Color.FromHtml("fffc00"),
+            5 => Color.FromHtml("fe8a0e"),
+            6 => Color.FromHtml("20c000"),
+            7 => Color.FromHtml("e55bb0"),
+            8 => Color.FromHtml("959697"),
+            9 => Color.FromHtml("7eb1f3"),
+            10 => Color.FromHtml("4d2903"),
+            11 => Color.FromHtml("167e0e"),
+            24 => Color.FromHtml("9c0000"),
+            27 => Color.FromHtml("6b6b6b"),
+            _ => Color.FromHtml("959697"),
+        };
+    }
+
+    private static string PlayerColorName(uint id)
+    {
+        return id switch
+        {
+            0 => "红色",
+            1 => "蓝色",
+            2 => "青色",
+            3 => "紫色",
+            4 => "黄色",
+            5 => "橙色",
+            6 => "绿色",
+            7 => "粉色",
+            8 => "灰色",
+            9 => "浅蓝",
+            10 => "棕色",
+            11 => "深绿",
+            24 => "中立敌对",
+            27 => "中立被动",
+            _ => "灰色",
+        };
     }
 
     public static Control BuildItems(UnitEditController editor)

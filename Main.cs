@@ -308,17 +308,17 @@ public partial class Main : Control
     {
         return id switch
         {
-            "terrain" => ("地形", new Vector2I(284, 592),
+            "terrain" => ("地形笔刷", new Vector2I(284, 592),
                 () => Palettes.BuildTerrain(_terrainEditor),
                 () => Palettes.BuildTerrainRibbon(_terrainEditor)),
-            "doodads" => ("装饰物", new Vector2I(300, 620),
+            "doodads" => ("装饰物笔刷", new Vector2I(300, 620),
                 () => Palettes.BuildDoodads(_doodadEditor),
                 () => Palettes.BuildDoodadRibbon(_doodadEditor)),
-            "pathing" => ("寻路", new Vector2I(242, 330),
+            "pathing" => ("寻路笔刷", new Vector2I(242, 330),
                 () => Palettes.BuildPathing(_pathingEditor), () => null),
-            "units" => ("单位", new Vector2I(320, 560), () => Palettes.BuildUnits(_unitEditor), () => null),
-            "items" => ("物品", new Vector2I(320, 540), () => Palettes.BuildItems(_unitEditor), () => null),
-            "regions" => ("区域", new Vector2I(300, 460), Palettes.BuildRegions, () => null),
+            "units" => ("单位笔刷", new Vector2I(340, 700), () => Palettes.BuildUnits(_unitEditor, _objectEditor), () => null),
+            "items" => ("物品笔刷", new Vector2I(320, 540), () => Palettes.BuildItems(_unitEditor), () => null),
+            "regions" => ("区域笔刷", new Vector2I(300, 460), Palettes.BuildRegions, () => null),
             _ => (id, new Vector2I(280, 400), () => null, () => null),
         };
     }
@@ -334,6 +334,11 @@ public partial class Main : Control
         ClosePalette();
 
         var def = PaletteDef(id);
+        if (id == "units" && _unitEditor != null)
+        {
+            _unitEditor.SetAddMode(true);
+            _unitEditor.CancelUnitBrush();
+        }
         var body = def.Body();
         if (body == null)
         {
@@ -359,10 +364,11 @@ public partial class Main : Control
             _ribbon.SetPathingToggle(PathingLayer.Ground, true);
         }
         _view.SetBrushCursorEnabled(id != "units" && id != "doodads" && id != "pathing");
+        OnUnitBrushChanged();
 
         var win = new Window
         {
-            Title = def.Title + " Palette",
+            Title = def.Title,
             Size = def.Size,
             Transient = true,
             Exclusive = false,
@@ -407,7 +413,12 @@ public partial class Main : Control
         _paletteId = null;
         if (_unitEditor != null)
         {
+            if (_paletteId == "units")
+            {
+                _unitEditor.CancelUnitBrush();
+            }
             _unitEditor.Placing = false;
+            OnUnitBrushChanged();
         }
         if (_doodadEditor != null)
         {
@@ -658,6 +669,7 @@ public partial class Main : Control
             _terrainEditor.SettingsChanged += OnTerrainSettingsChanged;
             _terrainEditor.HistoryChanged += OnTerrainHistoryChanged;
             _unitEditor = new UnitEditController(document, _view);
+            _unitEditor.Changed += OnUnitBrushChanged;
             _doodadEditor = new DoodadEditController(document, _view);
             _pathingEditor = new PathingEditController(document, _view);
             _objectEditor = new ObjectEditor.ObjectEditorController(document);
@@ -982,7 +994,27 @@ public partial class Main : Control
             return;
         }
 
-        _unitEditor.HandleClick(world, Input.IsKeyPressed(Key.Ctrl));
+        bool placed = _unitEditor.HandleClick(world, Input.IsKeyPressed(Key.Ctrl));
+        if (!placed && !string.IsNullOrEmpty(_unitEditor.SelectedId) && _unitEditor.PlacementError != null)
+        {
+            ShowToast(_unitEditor.PlacementError);
+        }
+    }
+
+    private void OnUnitBrushChanged()
+    {
+        if (_unitEditor == null)
+        {
+            return;
+        }
+        if (_unitEditor.Placing && !_unitEditor.SelectedIsItem && !string.IsNullOrEmpty(_unitEditor.SelectedId))
+        {
+            _view.SetUnitBrushPreview(_unitEditor.SelectedId, false);
+        }
+        else
+        {
+            _view.ClearUnitBrushPreview();
+        }
     }
 
     private void OnWorldDragged(Vector3 world)
@@ -1145,6 +1177,7 @@ public partial class Main : Control
             return;
         }
         _unitEditor.Detach();
+        _unitEditor.Changed -= OnUnitBrushChanged;
         _unitEditor = null;
     }
 

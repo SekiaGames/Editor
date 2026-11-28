@@ -291,6 +291,26 @@ public sealed class ObjectEditorController
         return Index.Data(category)?.Find(id)?.IsCustom == true;
     }
 
+    public string IconPath(ObjectCategory category, string id)
+    {
+        string metaId = category switch
+        {
+            ObjectCategory.Unit => "uico",
+            ObjectCategory.Ability => "aico",
+            ObjectCategory.Buff => "fico",
+            _ => "",
+        };
+        if (metaId.Length > 0)
+        {
+            string custom = ModRawText(category, id, metaId);
+            if (!string.IsNullOrWhiteSpace(custom))
+            {
+                return custom;
+            }
+        }
+        return Resolver.ProfileValue(category, Index.ResolveBaseId(id), "Art");
+    }
+
     public bool IsHeroBase(ObjectCategory category, string id)
     {
         string baseId = Index.ResolveBaseId(id);
@@ -486,9 +506,15 @@ public sealed class ObjectEditorController
 
     private string ModText(ObjectCategory category, string id, string metaId)
     {
+        string text = ModRawText(category, id, metaId);
+        return text == null ? null : Resolver.Display(text);
+    }
+
+    private string ModRawText(ObjectCategory category, string id, string metaId)
+    {
         W3xObjectDefinition row = Index.Data(category)?.Find(id);
         W3xObjectModification modification = row?.Find(metaId);
-        return modification == null ? null : Resolver.Display(ObjectValueResolver.ModificationText(modification));
+        return modification == null ? null : ObjectValueResolver.ModificationText(modification);
     }
 
     private static string NameMetaId(ObjectCategory category)

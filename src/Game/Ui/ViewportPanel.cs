@@ -106,6 +106,9 @@ public partial class ViewportPanel : SubViewportContainer
     private Node3D _pathingPreviewNode;
     private MeshInstance3D _pathingPreviewMesh;
     private (int X, int Y, int Size, PathingBrushShape Shape, byte Mask)? _pathingPreviewKey;
+    private Node3D _unitBrushPreview;
+    private string _unitBrushPreviewId;
+    private bool _unitBrushPreviewItem;
     private TorusMesh _unitSelectionMesh;
     private bool _brushCursorEnabled = true;
 
@@ -358,6 +361,7 @@ public partial class ViewportPanel : SubViewportContainer
         _pathingPreviewMesh = null;
         _pathingPreviewKey = null;
         _pathingPreviewOn = false;
+        ClearUnitBrushPreview();
         _unitNodes.Clear();
         HideUnitSelection();
         _pathingChunks.Clear();
@@ -757,6 +761,74 @@ public partial class ViewportPanel : SubViewportContainer
             node.GetParent()?.RemoveChild(node);
             node.QueueFree();
         }
+    }
+
+    public void SetUnitBrushPreview(string id, bool isItem)
+    {
+        if (string.IsNullOrEmpty(id))
+        {
+            ClearUnitBrushPreview();
+            return;
+        }
+        if (id == _unitBrushPreviewId && isItem == _unitBrushPreviewItem && _unitBrushPreview != null
+            && IsInstanceValid(_unitBrushPreview))
+        {
+            return;
+        }
+
+        ClearUnitBrushPreview();
+        UnitModel model = UnitMeshLibrary.Get(id, isItem);
+        if (model?.Scene == null)
+        {
+            return;
+        }
+
+        var instance = model.Scene.Instantiate<Node3D>();
+        instance.Rotation = new Vector3(0f, Mathf.Pi, 0f);
+        instance.Scale = Vector3.One * model.Scale;
+        instance.Name = "UnitBrushPreview";
+        ModelLibrary.ApplyMissingMaterials(instance, model.ScenePath);
+        ApplyUnitTextureFilter(instance);
+        foreach (Node child in instance.FindChildren("*", "MeshInstance3D", true, false))
+        {
+            if (child is MeshInstance3D mesh)
+            {
+                mesh.Transparency = 0.55f;
+                mesh.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
+            }
+        }
+        instance.Visible = false;
+        if (_mapRoot != null && IsInstanceValid(_mapRoot))
+        {
+            _mapRoot.AddChild(instance);
+        }
+        else
+        {
+            _vp.AddChild(instance);
+        }
+        _unitBrushPreview = instance;
+        _unitBrushPreviewId = id;
+        _unitBrushPreviewItem = isItem;
+    }
+
+    public void HideUnitBrushPreview()
+    {
+        if (_unitBrushPreview != null && IsInstanceValid(_unitBrushPreview))
+        {
+            _unitBrushPreview.Visible = false;
+        }
+    }
+
+    public void ClearUnitBrushPreview()
+    {
+        if (_unitBrushPreview != null && IsInstanceValid(_unitBrushPreview))
+        {
+            _unitBrushPreview.GetParent()?.RemoveChild(_unitBrushPreview);
+            _unitBrushPreview.QueueFree();
+        }
+        _unitBrushPreview = null;
+        _unitBrushPreviewId = null;
+        _unitBrushPreviewItem = false;
     }
 
     public bool PickUnit(Vector3 world, out UnitPlacement entry)
@@ -2016,6 +2088,7 @@ public partial class ViewportPanel : SubViewportContainer
             {
                 _pathingPreviewNode.Visible = false;
             }
+            HideUnitBrushPreview();
             return;
         }
 
@@ -2031,6 +2104,7 @@ public partial class ViewportPanel : SubViewportContainer
             {
                 _pathingPreviewNode.Visible = false;
             }
+            HideUnitBrushPreview();
             return;
         }
 
@@ -2045,6 +2119,11 @@ public partial class ViewportPanel : SubViewportContainer
         if (_pathingPreviewOn)
         {
             UpdatePathingBrushPreview(hit);
+        }
+        if (_unitBrushPreview != null && IsInstanceValid(_unitBrushPreview))
+        {
+            _unitBrushPreview.Position = hit;
+            _unitBrushPreview.Visible = true;
         }
         CursorMoved?.Invoke(WorldToMap(hit), hit.Y);
     }

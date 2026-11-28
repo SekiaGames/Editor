@@ -46,6 +46,32 @@ public static class UnitPaletteCheck
         (int spotX, int spotY) = FindFlatSpot(terrain);
         GD.Print($"[UNITPAL] 放置位置 tile=({spotX},{spotY})");
 
+        var brush = new UnitEditController(document, null);
+        brush.SelectUnit("hfoo", false);
+        float openX = 0f - (spotX + 0.5f) * MapWorldBuilder.CellSize;
+        float openZ = (spotY + 0.5f) * MapWorldBuilder.CellSize;
+        string openError = brush.CheckPlacement(new Vector3(openX, 0f, openZ));
+        GD.Print($"[UNITPAL] 空地碰撞/寻路 -> {(openError == null ? "通过" : "失败:" + openError)}");
+
+        string blockedReason = FindPathingBlock(brush, document, out Vector3 blockedWorld);
+        GD.Print($"[UNITPAL] 寻路阻挡点 世界=({blockedWorld.X:0},{blockedWorld.Z:0}) -> {(blockedReason == "地形或寻路不可走" ? "通过" : "失败:" + blockedReason)}");
+
+        string unitReason = null;
+        foreach (UnitPlacement other in units.Entries)
+        {
+            if (other.IsItem || other.Id == "sloc")
+            {
+                continue;
+            }
+            unitReason = brush.CheckPlacement(new Vector3(
+                terrain.OffsetX - other.X, 0f, other.Y - terrain.OffsetY));
+            if (unitReason != null)
+            {
+                break;
+            }
+        }
+        GD.Print($"[UNITPAL] 与已有单位重叠 -> {(unitReason == "与已有单位重叠" ? "通过" : "失败:" + (unitReason ?? "未阻挡"))}");
+
         var placed = new List<UnitPlacement>();
         int creation = NextCreationNumber(units);
         for (int i = 0; i < 3; i++)
@@ -98,6 +124,40 @@ public static class UnitPaletteCheck
         bool deleteOk = remaining == before;
         GD.Print($"[UNITPAL] 删除后重读 {remaining} 个,期望 {before} -> {(deleteOk ? "通过" : "失败")}");
         GD.Print($"[UNITPAL] 结论 放置={(countOk && placementOk ? "通过" : "失败")} 删除={(deleteOk ? "通过" : "失败")}");
+    }
+
+    private static string FindPathingBlock(UnitEditController brush, MapDocument document, out Vector3 world)
+    {
+        world = Vector3.Zero;
+        W3mPathing pathing = document.Pathing;
+        if (pathing == null)
+        {
+            return "没有寻路图";
+        }
+        int centerX = pathing.Width / 2;
+        int centerY = pathing.Height / 2;
+        for (int radius = 1; radius < Math.Min(pathing.Width, pathing.Height) / 2; radius++)
+        {
+            for (int y = centerY - radius; y <= centerY + radius; y++)
+            {
+                for (int x = centerX - radius; x <= centerX + radius; x++)
+                {
+                    if ((pathing.At(x, y) & W3mPathing.Unwalkable) == 0)
+                    {
+                        continue;
+                    }
+                    float mapX = (x + 0.5f) * MapWorldBuilder.CellSize * 0.25f;
+                    float mapY = (y + 0.5f) * MapWorldBuilder.CellSize * 0.25f;
+                    world = new Vector3(document.Terrain.OffsetX - mapX, 0f, mapY - document.Terrain.OffsetY);
+                    string reason = brush.CheckPlacement(world);
+                    if (reason == "地形或寻路不可走")
+                    {
+                        return reason;
+                    }
+                }
+            }
+        }
+        return null;
     }
 
     private static (int X, int Y) FindFlatSpot(W3eTerrain terrain)
