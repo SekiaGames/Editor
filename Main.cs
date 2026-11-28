@@ -51,12 +51,14 @@ public partial class Main : Control
     private string _reopenPath;
     private MapDocument _currentMap;
     private TerrainEditController _terrainEditor;
+    private UnitEditController _unitEditor;
     private string _mapDisplayName = "未打开地图";
     private string _lastTitle;
     private bool _checkTabs;
     private int _probeFrame;
     private int _probeTab;
     private string _shotPath;
+    private string _selectUnitId;
     private bool _shotView;
     private Vector2I _viewSize;
     private int _shotFrames = 24;
@@ -179,6 +181,7 @@ public partial class Main : Control
         _view.BrushPressed += OnBrushPressed;
         _view.BrushDragged += OnBrushDragged;
         _view.BrushReleased += OnBrushReleased;
+        _view.WorldPressed += OnWorldPressed;
         _ribbon.MinimapToggled += SetMinimapVisible;
         _ribbon.LightingToggled += _view.SetLighting;
         _ribbon.UnitsToggled += on =>
@@ -303,7 +306,7 @@ public partial class Main : Control
                 () => Palettes.BuildTerrainRibbon(_terrainEditor)),
             "doodads" => ("装饰物", new Vector2I(244, 560), Palettes.BuildDoodads, Palettes.BuildDoodadRibbon),
             "pathing" => ("寻路", new Vector2I(242, 265), Palettes.BuildPathing, () => null),
-            "units" => ("单位", new Vector2I(300, 520), Palettes.BuildUnits, () => null),
+            "units" => ("单位", new Vector2I(320, 560), () => Palettes.BuildUnits(_unitEditor), () => null),
             "regions" => ("区域", new Vector2I(300, 460), Palettes.BuildRegions, () => null),
             _ => (id, new Vector2I(280, 400), () => null, () => null),
         };
@@ -327,6 +330,11 @@ public partial class Main : Control
         }
 
         _paletteId = id;
+        if (_unitEditor != null)
+        {
+            _unitEditor.Placing = id == "units";
+        }
+        _view.SetBrushCursorEnabled(id != "units");
 
         var win = new Window
         {
@@ -373,6 +381,11 @@ public partial class Main : Control
 
         _ribbon.RemovePaletteTab(PaletteDef(_paletteId).Title);
         _paletteId = null;
+        if (_unitEditor != null)
+        {
+            _unitEditor.Placing = false;
+        }
+        _view.SetBrushCursorEnabled(true);
 
         if (_paletteWindow != null)
         {
@@ -605,9 +618,23 @@ public partial class Main : Control
             MapDocument document = MapDocument.Load(resolvedPath);
             _currentMap = document;
             _view.LoadMap(document);
+            DetachUnitEditor();
             _terrainEditor = new TerrainEditController(document, _view);
             _terrainEditor.SettingsChanged += OnTerrainSettingsChanged;
             _terrainEditor.HistoryChanged += OnTerrainHistoryChanged;
+            _unitEditor = new UnitEditController(document, _view);
+            if (_selectUnitId != null && document.Units != null)
+            {
+                foreach (WorldEdit.Core.Formats.W3x.UnitPlacement placement in document.Units.Entries)
+                {
+                    if (placement.Id == _selectUnitId)
+                    {
+                        _view.ShowUnitSelection(placement);
+                        GD.Print($"[SELECT] {_selectUnitId} tile=({placement.X / 128f:0},{placement.Y / 128f:0}) Z={placement.Z:0.00}");
+                        break;
+                    }
+                }
+            }
             OnTerrainSettingsChanged();
             OnTerrainHistoryChanged();
             if (_paletteId == "terrain")
@@ -884,18 +911,43 @@ public partial class Main : Control
         }
     }
 
+    private void OnWorldPressed(Vector3 world)
+    {
+        if (_unitEditor == null || !_unitEditor.Placing)
+        {
+            return;
+        }
+
+        _unitEditor.HandleClick(world, Input.IsKeyPressed(Key.Ctrl));
+    }
+
     private void OnBrushPressed(Vector2I tile)
     {
+        if (_unitEditor != null && _unitEditor.Placing)
+        {
+            return;
+        }
+
         _terrainEditor?.BeginStroke(tile);
     }
 
     private void OnBrushDragged(Vector2I tile)
     {
+        if (_unitEditor != null && _unitEditor.Placing)
+        {
+            return;
+        }
+
         _terrainEditor?.DragStroke(tile);
     }
 
     private void OnBrushReleased()
     {
+        if (_unitEditor != null && _unitEditor.Placing)
+        {
+            return;
+        }
+
         _terrainEditor?.EndStroke();
     }
 
@@ -956,7 +1008,26 @@ public partial class Main : Control
         _terrainEditor.HistoryChanged -= OnTerrainHistoryChanged;
         _terrainEditor.Detach();
         _terrainEditor = null;
+        DetachUnitEditor();
         _ribbon.SetHistoryState(false, false);
+    }
+
+    private void DetachUnitEditor()
+    {
+        if (_unitEditor == null)
+        {
+            return;
+        }
+        _unitEditor.Detach();
+        _unitEditor = null;
+    }
+
+    private void DeleteSelectedUnit()
+    {
+        if (_unitEditor != null && _unitEditor.DeleteSelected())
+        {
+            ShowToast("已删除选中单位");
+        }
     }
 
     private static string TerrainShapeName(TerrainBrushShape shape)
@@ -1120,6 +1191,9 @@ public partial class Main : Control
             case Key.D when !ctrl:
                 ToggleDoodadsVisible();
                 break;
+            case Key.Delete:
+                DeleteSelectedUnit();
+                break;
             case Key.P when !ctrl:
                 TogglePathingLayer(PathingLayer.Ground);
                 break;
@@ -1154,6 +1228,10 @@ public partial class Main : Control
             if (a.StartsWith("--shot="))
             {
                 _shotPath = a.Substring("--shot=".Length);
+            }
+            else if (a.StartsWith("--select-unit="))
+            {
+                _selectUnitId = a.Substring("--select-unit=".Length);
             }
             else if (a == "--shot-view")
             {
@@ -1406,6 +1484,12 @@ public partial class Main : Control
             else if (a.StartsWith("--pathing-sync-check="))
             {
                 PathingSyncCheck.Run(a.Substring("--pathing-sync-check=".Length));
+                GetTree().Quit();
+                return;
+            }
+            else if (a.StartsWith("--unit-palette-check="))
+            {
+                UnitPaletteCheck.Run(a.Substring("--unit-palette-check=".Length));
                 GetTree().Quit();
                 return;
             }

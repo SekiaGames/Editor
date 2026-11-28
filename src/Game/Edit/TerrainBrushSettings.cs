@@ -31,7 +31,7 @@ public enum TerrainCliffMode
 public sealed class TerrainBrushSettings
 {
     public bool ApplyTexture { get; set; } = true;
-    public bool ApplyHeight { get; set; } = true;
+    public bool ApplyHeight { get; set; }
     public bool ApplyCliff { get; set; }
     public bool ApplyBlight { get; set; }
 

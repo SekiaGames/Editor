@@ -48,6 +48,7 @@ public partial class ViewportPanel : SubViewportContainer
     public bool Wireframe => _wireframe;
 
     public event Action<Vector2, float> CursorMoved;
+    public event Action<Vector3> WorldPressed;
     public event Action<Vector2I> BrushPressed;
     public event Action<Vector2I> BrushDragged;
     public event Action BrushReleased;
@@ -83,6 +84,10 @@ public partial class ViewportPanel : SubViewportContainer
     private bool _shadowVisible = Array.IndexOf(OS.GetCmdlineUserArgs(), "--no-shadow") < 0;
     private readonly Dictionary<(int X, int Y), MeshInstance3D> _pathingChunks = new();
     private readonly Dictionary<DoodadPlacement, Node3D> _doodadNodes = new();
+    private readonly Dictionary<UnitPlacement, Node3D> _unitNodes = new();
+    private Node3D _unitSelectionRing;
+    private TorusMesh _unitSelectionMesh;
+    private bool _brushCursorEnabled = true;
 
     public const float HiveWeFov = 50.705f;
 
@@ -292,6 +297,8 @@ public partial class ViewportPanel : SubViewportContainer
         _pathing = null;
         _pathingMaterial = null;
         _doodadNodes.Clear();
+        _unitNodes.Clear();
+        HideUnitSelection();
         _pathingChunks.Clear();
         _mapSize = new Vector2(Cells, Cells);
     }
@@ -605,8 +612,6 @@ public partial class ViewportPanel : SubViewportContainer
         _unitsRoot = holder;
         holder.Visible = _unitsVisible;
 
-        float offsetX = terrain.OffsetX;
-        float offsetY = terrain.OffsetY;
         int placed = 0;
         int skipped = 0;
         int materialSlots = 0;
@@ -619,31 +624,138 @@ public partial class ViewportPanel : SubViewportContainer
                 continue;
             }
 
-            UnitModel model = UnitMeshLibrary.Get(entry.Id, entry.IsItem);
-            if (model?.Scene == null)
+            Node3D instance = CreateUnitNode(holder, entry, terrain.OffsetX, terrain.OffsetY);
+            if (instance == null)
             {
                 skipped++;
                 continue;
             }
 
-            var instance = model.Scene.Instantiate<Node3D>();
-
-            instance.Position = new Vector3(
-                -(entry.X - offsetX),
-                entry.Z,
-                entry.Y - offsetY);
-
-            instance.Rotation = new Vector3(0f, Mathf.Pi + entry.Angle, 0f);
-            instance.Scale = Vector3.One * model.Scale;
-            instance.Name = $"{entry.Id}_{placed}";
-            ModelLibrary.ApplyMissingMaterials(instance, model.ScenePath);
             materialSlots += ApplyUnitTextureFilter(instance);
-            holder.AddChild(instance);
             placed++;
         }
 
-        GD.Print($"[UNIT] 单位 {placed} 个（模型 {UnitMeshLibrary.Count} 种），跳过 {skipped} 个，材质槽 {materialSlots} 个");
+        GD.Print($"[UNIT] 单位 {placed} 个(模型 {UnitMeshLibrary.Count} 种),跳过 {skipped} 个,材质槽 {materialSlots} 个");
         return placed;
+    }
+
+    private Node3D CreateUnitNode(Node3D holder, UnitPlacement entry, float offsetX, float offsetY)
+    {
+        if (_unitNodes.TryGetValue(entry, out Node3D existing) && IsInstanceValid(existing))
+        {
+            return existing;
+        }
+
+        UnitModel model = UnitMeshLibrary.Get(entry.Id, entry.IsItem);
+        if (model?.Scene == null)
+        {
+            return null;
+        }
+
+        var instance = model.Scene.Instantiate<Node3D>();
+
+        instance.Position = new Vector3(
+            -(entry.X - offsetX),
+            entry.Z,
+            entry.Y - offsetY);
+
+        instance.Rotation = new Vector3(0f, Mathf.Pi + entry.Angle, 0f);
+        instance.Scale = Vector3.One * model.Scale;
+        instance.Name = $"{entry.Id}_{_unitNodes.Count}";
+        ModelLibrary.ApplyMissingMaterials(instance, model.ScenePath);
+        holder.AddChild(instance);
+        _unitNodes[entry] = instance;
+        return instance;
+    }
+
+    public void AddUnit(UnitPlacement entry)
+    {
+        if (entry == null || _terrain == null || _unitsRoot == null || !IsInstanceValid(_unitsRoot))
+        {
+            return;
+        }
+
+        if (!entry.IsItem && entry.Id == "sloc")
+        {
+            return;
+        }
+
+        CreateUnitNode(_unitsRoot, entry, _terrain.OffsetX, _terrain.OffsetY);
+    }
+
+    public void RemoveUnit(UnitPlacement entry)
+    {
+        if (entry == null || !_unitNodes.TryGetValue(entry, out Node3D node))
+        {
+            return;
+        }
+
+        _unitNodes.Remove(entry);
+        if (IsInstanceValid(node))
+        {
+            node.GetParent()?.RemoveChild(node);
+            node.QueueFree();
+        }
+    }
+
+    public bool PickUnit(Vector3 world, out UnitPlacement entry)
+    {
+        entry = null;
+        float best = float.MaxValue;
+        float limit = CellSize * 0.9f;
+        foreach (KeyValuePair<UnitPlacement, Node3D> pair in _unitNodes)
+        {
+            Node3D node = pair.Value;
+            if (!IsInstanceValid(node))
+            {
+                continue;
+            }
+
+            float dx = node.Position.X - world.X;
+            float dz = node.Position.Z - world.Z;
+            float distance = dx * dx + dz * dz;
+            if (distance > limit * limit || distance >= best)
+            {
+                continue;
+            }
+
+            best = distance;
+            entry = pair.Key;
+        }
+
+        return entry != null;
+    }
+
+    public void ShowUnitSelection(UnitPlacement entry)
+    {
+        if (entry == null
+            || _unitSelectionRing == null
+            || !_unitNodes.TryGetValue(entry, out Node3D node)
+            || !IsInstanceValid(node))
+        {
+            HideUnitSelection();
+            return;
+        }
+
+        _unitSelectionRing.Position = new Vector3(node.Position.X, node.Position.Y + 1.2f, node.Position.Z);
+        _unitSelectionRing.Visible = true;
+    }
+
+    public void HideUnitSelection()
+    {
+        if (_unitSelectionRing != null && IsInstanceValid(_unitSelectionRing))
+        {
+            _unitSelectionRing.Visible = false;
+        }
+    }
+
+    public void SetBrushCursorEnabled(bool enabled)
+    {
+        _brushCursorEnabled = enabled;
+        if (!enabled && _ring != null && IsInstanceValid(_ring))
+        {
+            _ring.Visible = false;
+        }
     }
 
     private int BuildMapDoodads(Node3D root, W3eTerrain terrain, W3oDoodads doodads)
@@ -734,7 +846,8 @@ public partial class ViewportPanel : SubViewportContainer
 
     private static Image BuildPathingImage(W3mPathing pathing, PathingLayer layers, out int ground, out int building, out int flying)
     {
-        var groundColor = new Color(1f, 0.12f, 0.08f, 0.55f);
+        var groundColor = new Color(1f, 0.1f, 0.06f, 0.5f);
+        var walkableColor = new Color(0.2f, 1f, 0.3f, 0.24f);
         var buildingColor = new Color(0.2f, 0.45f, 1f, 0.45f);
         var flyingColor = new Color(1f, 0.85f, 0.1f, 0.4f);
 
@@ -763,7 +876,9 @@ public partial class ViewportPanel : SubViewportContainer
                     flying++;
                 }
 
-                Color color = Colors.Transparent;
+                Color color = (layers & PathingLayer.Ground) != 0 && !blockedGround
+                    ? new Color(walkableColor.R, walkableColor.G, walkableColor.B, ((x + y) & 1) == 0 ? 0.05f : 0.16f)
+                    : Colors.Transparent;
                 if (blockedFlying && (layers & PathingLayer.Flying) != 0)
                 {
                     color = flyingColor;
@@ -1085,6 +1200,32 @@ public partial class ViewportPanel : SubViewportContainer
         _ring.Visible = false;
         _vp.AddChild(_ring);
         SetBrushSize(5f);
+
+        _unitSelectionMesh = new TorusMesh
+        {
+            InnerRadius = CellSize * 0.5f,
+            OuterRadius = CellSize * 0.78f,
+            Rings = 48,
+            RingSegments = 6,
+        };
+        var selectionMaterial = new StandardMaterial3D
+        {
+            ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
+            AlbedoColor = new Color(0.06f, 1f, 0.35f, 0.95f),
+            NoDepthTest = true,
+            CullMode = BaseMaterial3D.CullModeEnum.Disabled,
+        };
+        var selectionMesh = new MeshInstance3D
+        {
+            Mesh = _unitSelectionMesh,
+            MaterialOverride = selectionMaterial,
+            Name = "UnitSelectionRing",
+            RotationDegrees = new Vector3(-90, 0, 0),
+        };
+        _unitSelectionRing = new Node3D { Name = "UnitSelectionCursor" };
+        _unitSelectionRing.AddChild(selectionMesh);
+        _unitSelectionRing.Visible = false;
+        _vp.AddChild(_unitSelectionRing);
     }
 
     public void SetBrushSize(float cells)
@@ -1249,7 +1390,7 @@ public partial class ViewportPanel : SubViewportContainer
 
         _hoverTile = tile;
         _hasHoverTile = true;
-        _ring.Visible = _brushVisible;
+        _ring.Visible = _brushVisible && _brushCursorEnabled;
         _ring.Position = new Vector3(hit.X, hit.Y + 0.4f, hit.Z);
         CursorMoved?.Invoke(WorldToMap(hit), hit.Y);
     }
@@ -1531,8 +1672,9 @@ public partial class ViewportPanel : SubViewportContainer
         switch (@event)
         {
             case InputEventMouseButton mb when mb.ButtonIndex == MouseButton.Left && mb.Pressed:
-                if (PickHover(GetLocalMousePosition(), out _, out Vector2I pressedTile))
+                if (PickHover(GetLocalMousePosition(), out Vector3 pressedHit, out Vector2I pressedTile))
                 {
+                    WorldPressed?.Invoke(pressedHit);
                     BrushPressed?.Invoke(pressedTile);
                     AcceptEvent();
                 }

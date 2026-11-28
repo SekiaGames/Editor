@@ -1,5 +1,8 @@
 using Godot;
 using System;
+using System.Collections.Generic;
+using WorldEdit.Assets.Generated;
+using WorldEdit.Core.Formats.Slk;
 using WorldEdit.Edit;
 using WorldEdit.World;
 
@@ -104,7 +107,7 @@ public static class Palettes
         root.AddChild(texRow);
 
         var cliffCheck = W.Check("悬崖", settings?.ApplyCliff ?? false);
-        var deformCheck = W.Check("形变", settings?.ApplyHeight ?? true);
+        var deformCheck = W.Check("形变", settings?.ApplyHeight ?? false);
         root.AddChild(cliffCheck);
 
         var cliffOps = W.Row(3);
@@ -787,22 +790,144 @@ public static class Palettes
         return b;
     }
 
-    public static Control BuildUnits()
+    public static Control BuildUnits(UnitEditController editor)
     {
         var root = W.Col(6);
-        root.AddChild(W.Dim("Unit Palette · 0.6 没有这块界面，占位"));
-        root.AddChild(W.Combo("玩家 1（红色）", "玩家 2（蓝色）", "玩家 3（青色）", "中立被动"));
-        root.AddChild(W.Combo("人类", "兽族", "不死族", "暗夜精灵", "中立"));
-        root.AddChild(W.Edit("搜索单位…"));
+        root.AddChild(W.Dim("选单位后开「添加单位」:左键连续放置;关掉则左键点选 · Delete 删除"));
+
+        string[] raceNames = { "全部", "人族", "兽族", "不死族", "暗夜精灵", "中立" };
+        string[] raceKeys = { "", "human", "orc", "undead", "nightelf", "neutral" };
+        var raceCombo = W.Combo(raceNames);
+        root.AddChild(raceCombo);
+
+        uint[] playerIds = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 24, 25, 27 };
+        string[] playerNames =
+        {
+            "玩家 1", "玩家 2", "玩家 3", "玩家 4", "玩家 5", "玩家 6",
+            "玩家 7", "玩家 8", "玩家 9", "玩家 10", "玩家 11", "玩家 12",
+            "中立被动", "中立敌对", "中立特殊",
+        };
+        var addButton = W.B("添加单位", "units32x32", "开:左键在点击处放置;关:左键点选已有单位", true);
+        addButton.ButtonPressed = editor?.AddMode ?? true;
+        addButton.Toggled += on => editor?.SetAddMode(on);
+        root.AddChild(addButton);
+
+        var playerCombo = W.Combo(playerNames);
+        playerCombo.ItemSelected += index =>
+        {
+            if (index >= 0 && index < playerIds.Length)
+            {
+                editor?.SetPlayer(playerIds[(int)index]);
+            }
+        };
+        root.AddChild(playerCombo);
+
+        var search = W.Edit("搜索单位...");
+        root.AddChild(search);
 
         var list = new ItemList { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
-        foreach (var (name, id) in Defs.Units)
-        {
-            list.AddItem($"{name}   {id}");
-        }
-        list.ItemSelected += idx => Stub.Fire($"unit.select[{idx}]");
         root.AddChild(list);
+
+        var rows = LoadUnitPaletteRows();
+        var visible = new List<(string Id, string Race, string Name)>();
+
+        void Refresh()
+        {
+            visible.Clear();
+            string query = search.Text.Trim();
+            int raceIndex = (int)Math.Clamp(raceCombo.Selected, 0, raceKeys.Length - 1);
+            string raceFilter = raceKeys[raceIndex];
+            foreach ((string id, string race, string name) in rows)
+            {
+                if (raceFilter.Length > 0 && !string.Equals(race, raceFilter, StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                if (query.Length > 0
+                    && name.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0
+                    && id.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0)
+                {
+                    continue;
+                }
+
+                visible.Add((id, race, name));
+            }
+
+            list.Clear();
+            foreach ((string id, string _, string name) in visible)
+            {
+                list.AddItem($"{name}   {id}");
+            }
+        }
+
+        list.ItemSelected += index =>
+        {
+            if (index >= 0 && index < visible.Count)
+            {
+                editor?.SelectUnit(visible[(int)index].Id, false);
+            }
+        };
+        search.TextChanged += _ => Refresh();
+        raceCombo.ItemSelected += _ => Refresh();
+        Refresh();
+
+        var footer = W.Row(6);
+        var status = W.Dim("");
+        var deleteButton = W.B("删除选中", "exit32x32");
+        deleteButton.Pressed += () => editor?.DeleteSelected();
+        footer.AddChild(deleteButton);
+        footer.AddChild(status);
+        root.AddChild(footer);
+
+        void UpdateStatus()
+        {
+            string id = editor?.SelectedId ?? "-";
+            string name = editor == null ? id : editor.DisplayName(id);
+            string mode = editor == null ? "" : editor.AddMode ? "放置" : "选择";
+            status.Text = $"{mode}:{name} · 地图内 {editor?.PlacedCount ?? 0} 个单位";
+        }
+
+        if (editor != null)
+        {
+            editor.Changed += UpdateStatus;
+            status.TreeExiting += () => editor.Changed -= UpdateStatus;
+        }
+        UpdateStatus();
         return root;
+    }
+
+    private static List<(string Id, string Race, string Name)> LoadUnitPaletteRows()
+    {
+        var rows = new List<(string Id, string Race, string Name)>();
+        SlkTable unitTable = War3Tables.UnitData();
+        var raceById = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (int row in unitTable.DataRows)
+        {
+            string id = unitTable.Get(row, "unitID");
+            if (!string.IsNullOrEmpty(id))
+            {
+                raceById[id] = unitTable.Get(row, "race");
+            }
+        }
+
+        SlkTable ui = War3Tables.UnitUI();
+        foreach (int row in ui.DataRows)
+        {
+            string id = ui.Get(row, "unitUIID");
+            if (string.IsNullOrEmpty(id) || ui.GetInt(row, "inEditor", 1) == 0 || ui.GetInt(row, "hiddenInEditor", 0) != 0)
+            {
+                continue;
+            }
+
+            string race = raceById.TryGetValue(id, out string known) ? known : null;
+            string name = War3Texts.TryGet(UnitEditController.RaceTextTable(race), id + ".Name", out string resolved)
+                ? resolved
+                : ui.Get(row, "name") ?? id;
+            rows.Add((id, race ?? "", name));
+        }
+
+        return rows;
     }
 
     public static Control BuildRegions()
