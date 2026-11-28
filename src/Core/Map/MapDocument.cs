@@ -231,6 +231,11 @@ public sealed class MapDocument
         });
     }
 
+    public void SetPathing(W3mPathing pathing)
+    {
+        Pathing = pathing;
+    }
+
     public void SetMapName(string name)
     {
         int stringId = W3iInfo.ExtractStringId(Info.NameRef);

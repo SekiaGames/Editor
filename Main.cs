@@ -1409,6 +1409,12 @@ public partial class Main : Control
                 GetTree().Quit();
                 return;
             }
+            else if (a.StartsWith("--pathing-sync-check="))
+            {
+                PathingSyncCheck.Run(a.Substring("--pathing-sync-check=".Length));
+                GetTree().Quit();
+                return;
+            }
             else if (a.StartsWith("--paint-map="))
             {
 

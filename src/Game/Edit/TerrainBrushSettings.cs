@@ -43,6 +43,10 @@ public sealed class TerrainBrushSettings
     public TerrainCliffMode CliffMode { get; set; } = TerrainCliffMode.Level;
 
     public bool EnforceWaterHeightLimit { get; set; } = true;
+    public bool CliffPathing { get; set; } = true;
+    public bool TilePathing { get; set; } = true;
+    public bool WaterPathing { get; set; } = true;
+    public bool UpdateDoodadZ { get; set; } = true;
 
     public float RadiusCells => Size * 0.5f;
 

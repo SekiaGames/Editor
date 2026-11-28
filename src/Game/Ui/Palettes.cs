@@ -537,13 +537,17 @@ public static class Palettes
                     settings.EnforceWaterHeightLimit = v;
                     editor.NotifySettingsChanged();
                 }),
-            ToggleRibbon("更新装饰物 Z", "changeheight32x32", false, "Update Doodad Z（暂未实现）", disabled: true));
+            ToggleRibbon("更新装饰物 Z", "changeheight32x32", settings?.UpdateDoodadZ ?? true, "Update Doodad Z",
+                toggled: v => SetFlag(editor, value => settings.UpdateDoodadZ = value, v)));
         var cliff = W.Section("Cliff",
             ToggleRibbon("相对高度", "changeheight32x32", false, "Relative Height（0.6 里是禁用状态）", disabled: true));
         var pathing = W.Section("Pathing",
-            ToggleRibbon("悬崖寻路", "pathing32x32", false, "Cliff Pathing（寻路同步暂未实现）", disabled: true),
-            ToggleRibbon("瓦片寻路", "tileset32x32", false, "Tile Pathing（寻路同步暂未实现）", disabled: true),
-            ToggleRibbon("水面寻路", "water32x32", false, "Water Pathing（寻路同步暂未实现）", disabled: true));
+            ToggleRibbon("悬崖寻路", "pathing32x32", settings?.CliffPathing ?? true, "Cliff Pathing",
+                toggled: v => SetFlag(editor, value => settings.CliffPathing = value, v)),
+            ToggleRibbon("瓦片寻路", "tileset32x32", settings?.TilePathing ?? true, "Tile Pathing",
+                toggled: v => SetFlag(editor, value => settings.TilePathing = value, v)),
+            ToggleRibbon("水面寻路", "water32x32", settings?.WaterPathing ?? true, "Water Pathing",
+                toggled: v => SetFlag(editor, value => settings.WaterPathing = value, v)));
         row.AddChild(general);
         row.AddChild(W.VSep());
         row.AddChild(cliff);
@@ -551,6 +555,16 @@ public static class Palettes
         row.AddChild(pathing);
         row.AddChild(W.Spacer());
         return W.Pad(row, 6, 4, 6, 2);
+    }
+
+    private static void SetFlag(TerrainEditController editor, Action<bool> apply, bool value)
+    {
+        if (editor?.Settings == null)
+        {
+            return;
+        }
+        apply(value);
+        editor.NotifySettingsChanged();
     }
 
     private static Button ToggleRibbon(string text, string icon, bool on, string tip,

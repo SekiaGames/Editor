@@ -10,6 +10,8 @@ public sealed class W3mPathing
     public const byte Unwalkable = 0x02;
     public const byte Unflyable = 0x04;
     public const byte Unbuildable = 0x08;
+    public const byte Unfloatable = 0x40;
+    public const byte Unamphibious = 0x80;
 
     public int Version { get; private set; }
     public int Width { get; private set; }
@@ -24,6 +26,35 @@ public sealed class W3mPathing
             return 0;
         }
         return Cells[y * Width + x];
+    }
+
+    public void SetCell(int x, int y, byte value)
+    {
+        if (x < 0 || y < 0 || x >= Width || y >= Height)
+        {
+            return;
+        }
+        Cells[y * Width + x] = value;
+    }
+
+    public static W3mPathing Create(int width, int height)
+    {
+        if (width <= 0 || height <= 0)
+        {
+            throw new InvalidDataException($"寻路图尺寸异常: {width}x{height}");
+        }
+        return new W3mPathing
+        {
+            Version = 0,
+            Width = width,
+            Height = height,
+            Cells = new byte[width * height],
+        };
+    }
+
+    public static W3mPathing ForTerrain(W3eTerrain terrain)
+    {
+        return Create((terrain.Width - 1) * 4, (terrain.Height - 1) * 4);
     }
 
     public int Count(byte flag)

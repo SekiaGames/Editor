@@ -72,10 +72,27 @@ public sealed class TerrainEditController
         }
         TerrainEditAction action = _stroke.Finish();
         _stroke = null;
-        if (action != null)
+        if (action == null)
         {
-            _document.History.Push(action);
+            return;
         }
+
+        Rect2I tileArea = action.TileArea;
+        var actions = new System.Collections.Generic.List<IMapEditAction> { action };
+        PathingEditAction pathing = TerrainPathingSync.Commit(_document, Settings, tileArea, RefreshPathingOverlay);
+        if (pathing != null)
+        {
+            actions.Add(pathing);
+        }
+        if (Settings.UpdateDoodadZ && (Settings.ApplyHeight || Settings.ApplyCliff))
+        {
+            DoodadHeightEditAction doodads = TerrainDoodadHeights.Commit(Terrain, _document.Doodads, tileArea, RefreshDoodadHeights);
+            if (doodads != null)
+            {
+                actions.Add(doodads);
+            }
+        }
+        _document.History.Push(actions.Count == 1 ? action : new CompositeEditAction(action.Name, actions));
     }
 
     public void CancelStroke()
@@ -104,6 +121,22 @@ public sealed class TerrainEditController
         if (_view != null && GodotObject.IsInstanceValid(_view))
         {
             _view.RebuildRegion(tiles);
+        }
+    }
+
+    private void RefreshPathingOverlay()
+    {
+        if (_view != null && GodotObject.IsInstanceValid(_view))
+        {
+            _view.SetPathing(_document.Pathing);
+        }
+    }
+
+    private void RefreshDoodadHeights()
+    {
+        if (_view != null && GodotObject.IsInstanceValid(_view))
+        {
+            _view.RefreshDoodadHeights();
         }
     }
 

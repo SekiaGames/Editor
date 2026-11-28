@@ -84,6 +84,7 @@ public partial class ViewportPanel : SubViewportContainer
     private bool _voidVisible = Array.IndexOf(OS.GetCmdlineUserArgs(), "--no-void") < 0;
     private bool _shadowVisible = Array.IndexOf(OS.GetCmdlineUserArgs(), "--no-shadow") < 0;
     private readonly Dictionary<(int X, int Y), MeshInstance3D> _pathingChunks = new();
+    private readonly Dictionary<DoodadPlacement, Node3D> _doodadNodes = new();
 
     public const float HiveWeFov = 50.705f;
 
@@ -292,6 +293,7 @@ public partial class ViewportPanel : SubViewportContainer
         _pathingRoot = null;
         _pathing = null;
         _pathingMaterial = null;
+        _doodadNodes.Clear();
         _pathingChunks.Clear();
         _mapSize = new Vector2(Cells, Cells);
     }
@@ -484,7 +486,41 @@ public partial class ViewportPanel : SubViewportContainer
         };
     }
 
-    private void RefreshPathingTexture()
+    public void SetPathing(W3mPathing pathing)
+    {
+        _pathing = pathing;
+        if (_pathingLayers != PathingLayer.None)
+        {
+            EnsurePathingOverlay();
+        }
+        RefreshPathingTexture();
+    }
+
+    public void RefreshDoodadHeights()
+    {
+        int moved = 0;
+        foreach (KeyValuePair<DoodadPlacement, Node3D> pair in _doodadNodes)
+        {
+            Node3D node = pair.Value;
+            if (node == null || !IsInstanceValid(node))
+            {
+                continue;
+            }
+            Vector3 position = node.Position;
+            if (Mathf.Abs(position.Y - pair.Key.Z) < 0.001f)
+            {
+                continue;
+            }
+            node.Position = new Vector3(position.X, pair.Key.Z, position.Z);
+            moved++;
+        }
+        if (moved > 0)
+        {
+            GD.Print($"[DOODAD] 装饰物 Z 已更新 {moved} 个");
+        }
+    }
+
+    public void RefreshPathingTexture()
     {
         if (_pathingMaterial == null || !IsInstanceValid(_pathingMaterial) || _pathing == null)
         {
@@ -673,6 +709,7 @@ public partial class ViewportPanel : SubViewportContainer
             textureSlots += DoodadMeshLibrary.ApplyReplaceableTexture(instance, model);
             materialSlots += ApplyUnitTextureFilter(instance);
             holder.AddChild(instance);
+            _doodadNodes[entry] = instance;
             placed++;
         }
 

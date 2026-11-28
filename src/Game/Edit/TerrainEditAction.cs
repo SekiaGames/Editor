@@ -20,6 +20,8 @@ public sealed class TerrainEditAction : IMapEditAction
 
     public string Name { get; }
 
+    public Rect2I TileArea => _tileArea;
+
     public TerrainEditAction(W3eTerrain terrain, IReadOnlyDictionary<int, W3eTerrain.Corner> beforeCorners,
         string name, Action<Rect2I> refresh)
     {
