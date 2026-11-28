@@ -65,6 +65,7 @@ public partial class Main : Control
     private int _shotFrames = 24;
     private bool _hotkeyTest;
     private bool _doodadBrushCheck;
+    private bool _itemBrushCheck;
 
     public override void _Ready()
     {
@@ -313,6 +314,7 @@ public partial class Main : Control
                 () => Palettes.BuildDoodadRibbon(_doodadEditor)),
             "pathing" => ("寻路", new Vector2I(242, 265), Palettes.BuildPathing, () => null),
             "units" => ("单位", new Vector2I(320, 560), () => Palettes.BuildUnits(_unitEditor), () => null),
+            "items" => ("物品", new Vector2I(320, 540), () => Palettes.BuildItems(_unitEditor), () => null),
             "regions" => ("区域", new Vector2I(300, 460), Palettes.BuildRegions, () => null),
             _ => (id, new Vector2I(280, 400), () => null, () => null),
         };
@@ -338,7 +340,7 @@ public partial class Main : Control
         _paletteId = id;
         if (_unitEditor != null)
         {
-            _unitEditor.Placing = id == "units";
+            _unitEditor.Placing = id == "units" || id == "items";
         }
         if (_doodadEditor != null)
         {
@@ -553,6 +555,9 @@ public partial class Main : Control
             case "ui.units":
                 OpenPalette("units");
                 return;
+            case "ui.items":
+                OpenPalette("items");
+                return;
             case "ui.regions":
                 OpenPalette("regions");
                 return;
@@ -659,7 +664,14 @@ public partial class Main : Control
                 GetTree().Quit();
                 return;
             }
-            if (_paletteId == "terrain" || _paletteId == "units" || _paletteId == "doodads")
+            if (_itemBrushCheck)
+            {
+                _itemBrushCheck = false;
+                ItemBrushCheck.Run(_unitEditor, document);
+                GetTree().Quit();
+                return;
+            }
+            if (_paletteId == "terrain" || _paletteId == "units" || _paletteId == "items" || _paletteId == "doodads")
             {
                 string reopen = _paletteId;
                 ClosePalette();
@@ -1426,6 +1438,10 @@ public partial class Main : Control
             {
                 _doodadBrushCheck = true;
             }
+            else if (a == "--item-brush-check")
+            {
+                _itemBrushCheck = true;
+            }
             else if (a == "--hotkey-input-test")
             {
                 HotkeyProbe.StartInputPath(this);
@@ -1606,6 +1622,12 @@ public partial class Main : Control
                 GetTree().Quit();
                 return;
             }
+            else if (a.StartsWith("--item-palette-check="))
+            {
+                ItemPaletteCheck.Run(a.Substring("--item-palette-check=".Length));
+                GetTree().Quit();
+                return;
+            }
             else if (a.StartsWith("--paint-map="))
             {
 
@@ -1720,7 +1742,7 @@ public partial class Main : Control
         {
             "file.new", "file.open", "file.save", "file.save_as", "file.test", "ui.mapinfo", "ui.settings",
             "ui.terrain", "ui.terrain", "ui.doodads", "ui.doodads", "ui.pathing", "ui.pathing",
-            "ui.units", "ui.units", "ui.regions", "ui.regions",
+            "ui.units", "ui.units", "ui.items", "ui.items", "ui.regions", "ui.regions",
             "ui.trigger", "ui.import", "ui.tilesetter", "ui.tilepather", "ui.tilepicker",
             "ui.objecteditor", "ui.players", "ui.model",
             "edit.undo", "edit.redo", "view.reset_camera", "view.switch_camera",

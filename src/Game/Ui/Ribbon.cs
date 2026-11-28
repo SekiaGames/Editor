@@ -347,6 +347,9 @@ public partial class Ribbon : TabContainer
         var units = W.Big("单位", "units32x32", "单位调色板（规划中）", false);
         units.Pressed += () => Stub.Fire("ui.units");
 
+        var items = W.Big("物品", "doodads32x32", "道具调色板，物品可放在地上", false);
+        items.Pressed += () => Stub.Fire("ui.items");
+
         var regions = W.Big("区域", "description32x32", "区域编辑（规划中）", false);
         regions.Pressed += () => Stub.Fire("ui.regions");
 
@@ -361,7 +364,7 @@ public partial class Ribbon : TabContainer
 
         row.AddChild(W.Section("编辑器 / 查看器", import, trigger));
         row.AddChild(W.VSep());
-        row.AddChild(W.Section("调色板", terrain, doodad, pathing, units, regions));
+        row.AddChild(W.Section("调色板", terrain, doodad, pathing, units, items, regions));
         row.AddChild(W.VSep());
         row.AddChild(W.Section("规划中", objects, players, model));
         row.AddChild(W.Spacer());

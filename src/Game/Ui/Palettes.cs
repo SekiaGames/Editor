@@ -1169,7 +1169,111 @@ public static class Palettes
         return root;
     }
 
-    private static List<(string Id, string Race, string Name)> LoadUnitPaletteRows()
+    public static Control BuildItems(UnitEditController editor)
+{
+    var root = W.Col(6);
+    root.AddChild(W.Dim("选物品后开「添加物品」:左键连续放置;关掉则左键点选 · Delete 删除"));
+
+    var classCombo = W.Combo();
+    classCombo.AddItem("全部类型");
+    classCombo.SetItemMetadata(0, "");
+    IReadOnlyList<(string Key, string Name)> classes = ItemPaletteData.Classes();
+    for (int index = 0; index < classes.Count; index++)
+    {
+        classCombo.AddItem(classes[index].Name);
+        classCombo.SetItemMetadata(index + 1, classes[index].Key);
+    }
+    root.AddChild(classCombo);
+
+    var addButton = W.B("添加物品", "doodads32x32", "开:左键在点击处放置;关:左键点选已有物品", true);
+    addButton.ButtonPressed = editor?.AddMode ?? true;
+    addButton.Toggled += on => editor?.SetAddMode(on);
+    root.AddChild(addButton);
+
+    var search = W.Edit("搜索物品...");
+    root.AddChild(search);
+
+    var list = new ItemList { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+    root.AddChild(list);
+
+    var rows = ItemPaletteData.Rows();
+    var visible = new List<ItemPaletteRow>();
+    string selectedName = "";
+
+    void Refresh()
+    {
+        visible.Clear();
+        string query = search.Text.Trim();
+        string itemClass = classCombo.GetItemMetadata(classCombo.Selected).AsString();
+        foreach (ItemPaletteRow row in rows)
+        {
+            if (!string.IsNullOrEmpty(itemClass)
+                && !string.Equals(row.Class, itemClass, StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+            if (query.Length > 0
+                && row.Name.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0
+                && row.Id.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0)
+            {
+                continue;
+            }
+            visible.Add(row);
+        }
+
+        visible.Sort((left, right) => string.CompareOrdinal(left.Name, right.Name));
+        list.Clear();
+        foreach (ItemPaletteRow row in visible)
+        {
+            list.AddItem($"{row.Name}   {row.Id}");
+        }
+    }
+
+    list.ItemSelected += index =>
+    {
+        if (editor == null || index < 0 || index >= visible.Count)
+        {
+            return;
+        }
+        ItemPaletteRow row = visible[(int)index];
+        selectedName = row.Name;
+        editor.SelectItem(row.Id);
+    };
+    search.TextChanged += _ => Refresh();
+    classCombo.ItemSelected += _ => Refresh();
+    Refresh();
+    if (editor != null && visible.Count > 0)
+    {
+        list.Select(0);
+        selectedName = visible[0].Name;
+        editor.SelectItem(visible[0].Id);
+    }
+
+    var footer = W.Row(6);
+    var status = W.Dim("");
+    var deleteButton = W.B("删除选中", "exit32x32");
+    deleteButton.Pressed += () => editor?.DeleteSelected();
+    footer.AddChild(deleteButton);
+    footer.AddChild(status);
+    root.AddChild(footer);
+
+    void UpdateStatus()
+    {
+        string name = string.IsNullOrEmpty(selectedName) ? (editor?.SelectedId ?? "-") : selectedName;
+        string mode = editor == null ? "" : editor.AddMode ? "放置" : "选择";
+        status.Text = $"{mode}:{name} · 地图内 {editor?.ItemCount ?? 0} 个物品";
+    }
+
+    if (editor != null)
+    {
+        editor.Changed += UpdateStatus;
+        status.TreeExiting += () => editor.Changed -= UpdateStatus;
+    }
+    UpdateStatus();
+    return root;
+}
+
+private static List<(string Id, string Race, string Name)> LoadUnitPaletteRows()
     {
         var rows = new List<(string Id, string Race, string Name)>();
         SlkTable unitTable = War3Tables.UnitData();

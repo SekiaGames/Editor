@@ -63,6 +63,49 @@ public sealed class UnitEditController
         Changed?.Invoke();
     }
 
+    public void SelectItem(string id)
+    {
+        SelectUnit(id, true);
+    }
+
+    public int ItemCount
+    {
+        get
+        {
+            int count = 0;
+            if (Units != null)
+            {
+                foreach (UnitPlacement entry in Units.Entries)
+                {
+                    if (entry.IsItem)
+                    {
+                        count++;
+                    }
+                }
+            }
+            return count;
+        }
+    }
+
+    public int UnitCount
+    {
+        get
+        {
+            int count = 0;
+            if (Units != null)
+            {
+                foreach (UnitPlacement entry in Units.Entries)
+                {
+                    if (!entry.IsItem)
+                    {
+                        count++;
+                    }
+                }
+            }
+            return count;
+        }
+    }
+
     public void SetAddMode(bool add)
     {
         AddMode = add;
@@ -133,8 +176,8 @@ public sealed class UnitEditController
             X = mapX,
             Y = mapY,
             Z = world.Y,
-            Angle = Angle,
-            Player = Player,
+            Angle = SelectedIsItem ? 0f : Angle,
+            Player = SelectedIsItem ? 0u : Player,
             CreationNumber = NextCreationNumber(),
         };
 
