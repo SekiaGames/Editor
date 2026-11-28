@@ -96,4 +96,12 @@ public static class War3Tables
     public static SlkTable AbilityMetaData() => Get("UnitsAbilityMetaData");
 
     public static SlkTable AbilityBuffMetaData() => Get("UnitsAbilityBuffMetaData");
+
+    public static SlkTable DoodadMetaData() => Get("DoodadsDoodadMetaData");
+
+    public static SlkTable DestructableMetaData() => Get("UnitsDestructableMetaData");
+
+    public static SlkTable UpgradeMetaData() => Get("UnitsUpgradeMetaData");
+
+    public static SlkTable UpgradeEffectMetaData() => Get("UnitsUpgradeEffectMetaData");
 }

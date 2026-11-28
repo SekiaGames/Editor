@@ -25,7 +25,7 @@ public sealed class ObjectIdIndex
         [ObjectCategory.Unit] = (W3xObjectData.UnitFile, "UnitsUnitMetaData", "UnitsUnitData"),
         [ObjectCategory.Ability] = (W3xObjectData.AbilityFile, "UnitsAbilityMetaData", "UnitsAbilityData"),
         [ObjectCategory.Buff] = (W3xObjectData.BuffFile, "UnitsAbilityBuffMetaData", "UnitsAbilityBuffData"),
-        [ObjectCategory.Item] = (W3xObjectData.ItemFile, "", "UnitsItemData"),
+        [ObjectCategory.Item] = (W3xObjectData.ItemFile, "UnitsUnitMetaData", "UnitsItemData"),
         [ObjectCategory.Doodad] = (W3xObjectData.DoodadFile, "DoodadsDoodadMetaData", "DoodadsDoodads"),
         [ObjectCategory.Destructable] = (W3xObjectData.DestructableFile, "UnitsDestructableMetaData", "UnitsDestructableData"),
         [ObjectCategory.Upgrade] = (W3xObjectData.UpgradeFile, "UnitsUpgradeMetaData", "UnitsUpgradeData"),

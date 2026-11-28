@@ -2,6 +2,7 @@ using Godot;
 using System;
 using System.Collections.Generic;
 using WorldEdit.Core.Formats.Slk;
+using WorldEdit.Edit;
 
 namespace WorldEdit.ObjectEditor;
 
@@ -22,9 +23,13 @@ public static class ObjectEditorView
             SizeFlagsVertical = Control.SizeFlags.ExpandFill,
             CustomMinimumSize = new Vector2(1000, 600),
         };
-        AddTab(tabs, "单位", BuildTab(editor, ObjectCategory.Unit));
-        AddTab(tabs, "技能", BuildTab(editor, ObjectCategory.Ability));
-        AddTab(tabs, "效果", BuildTab(editor, ObjectCategory.Buff));
+        AddTab(tabs, "单位", BuildTab(editor, ObjectCategory.Unit), "units32x32");
+        AddTab(tabs, "物品", BuildTab(editor, ObjectCategory.Item), "doodads32x32");
+        AddTab(tabs, "可破坏物", BuildTab(editor, ObjectCategory.Destructable), "doodads32x32");
+        AddTab(tabs, "地形装饰物", BuildTab(editor, ObjectCategory.Doodad), "doodads32x32");
+        AddTab(tabs, "技能", BuildTab(editor, ObjectCategory.Ability), "tileset32x32");
+        AddTab(tabs, "魔法效果", BuildTab(editor, ObjectCategory.Buff), "tileset32x32");
+        AddTab(tabs, "科技", BuildTab(editor, ObjectCategory.Upgrade), "tileset32x32");
         if (int.TryParse(OS.GetEnvironment("WE_OBJECT_TAB"), out int tab))
         {
             tabs.CurrentTab = Math.Clamp(tab, 0, tabs.GetTabCount() - 1);
@@ -32,10 +37,16 @@ public static class ObjectEditorView
         return tabs;
     }
 
-    private static void AddTab(TabContainer tabs, string title, Control content)
+    private static void AddTab(TabContainer tabs, string title, Control content, string icon)
     {
         tabs.AddChild(content);
-        tabs.SetTabTitle(tabs.GetTabCount() - 1, title);
+        int index = tabs.GetTabCount() - 1;
+        tabs.SetTabTitle(index, title);
+        Texture2D texture = W.Icon(icon);
+        if (texture != null)
+        {
+            tabs.SetTabIcon(index, texture);
+        }
     }
 
     private static Control BuildTab(ObjectEditorController editor, ObjectCategory category)
@@ -211,17 +222,22 @@ public static class ObjectEditorView
                     raceItem.SetSelectable(0, false);
                     groups[raceKey] = raceItem;
                 }
-                string subKey = entry.Race + "/" + entry.Sub;
-                if (!groups.TryGetValue(subKey, out TreeItem subItem))
+                TreeItem parentItem = raceItem;
+                if (!string.IsNullOrEmpty(entry.Sub))
                 {
-                    subItem = tree.CreateItem(raceItem);
-                    subItem.SetText(0, labels.TryGetValue(subKey, out string subLabel) ? subLabel : entry.Sub);
-                    subItem.SetSelectable(0, false);
-                    subItem.Collapsed = false;
-                    groups[subKey] = subItem;
+                    string subKey = entry.Race + "/" + entry.Sub;
+                    if (!groups.TryGetValue(subKey, out TreeItem subItem))
+                    {
+                        subItem = tree.CreateItem(raceItem);
+                        subItem.SetText(0, labels.TryGetValue(subKey, out string subLabel) ? subLabel : entry.Sub);
+                        subItem.SetSelectable(0, false);
+                        subItem.Collapsed = false;
+                        groups[subKey] = subItem;
+                    }
+                    parentItem = subItem;
                 }
 
-                TreeItem item = tree.CreateItem(subItem);
+                TreeItem item = tree.CreateItem(parentItem);
                 firstId ??= entry.Id;
                 item.SetText(0, $"{entry.Name}  ({entry.Id})");
                 item.SetTooltipText(0, entry.Id);
@@ -296,6 +312,33 @@ public static class ObjectEditorView
                 edit.TooltipText = "列表字段暂按原始 ID 文本编辑";
                 body.AddChild(edit);
                 input = edit;
+            }
+            else if (field.Type is "doodadCategory" or "destructableCategory")
+            {
+                var combo = W.Combo();
+                int selected = -1;
+                foreach ((string categoryKey, string _) in DoodadPaletteData.Categories)
+                {
+                    if (field.Type == "destructableCategory" && categoryKey is not ("D" or "P" or "B"))
+                    {
+                        continue;
+                    }
+                    combo.AddItem(DoodadPaletteData.CategoryName(categoryKey));
+                    combo.SetItemMetadata(combo.ItemCount - 1, categoryKey);
+                    if (string.Equals(categoryKey, raw, StringComparison.OrdinalIgnoreCase))
+                    {
+                        selected = combo.ItemCount - 1;
+                    }
+                }
+                if (selected < 0 && raw.Length > 0)
+                {
+                    combo.AddItem(raw);
+                    combo.SetItemMetadata(combo.ItemCount - 1, raw);
+                    selected = combo.ItemCount - 1;
+                }
+                combo.Selected = Math.Max(0, selected);
+                body.AddChild(combo);
+                input = combo;
             }
             else if (ObjectFieldSchema.HasEnum(field.Type))
             {
@@ -456,8 +499,12 @@ public static class ObjectEditorView
         return category switch
         {
             ObjectCategory.Unit => "单位",
+            ObjectCategory.Item => "物品",
+            ObjectCategory.Destructable => "可破坏物",
+            ObjectCategory.Doodad => "地形装饰物",
             ObjectCategory.Ability => "技能",
-            ObjectCategory.Buff => "效果",
+            ObjectCategory.Buff => "魔法效果",
+            ObjectCategory.Upgrade => "科技",
             _ => category.ToString(),
         };
     }

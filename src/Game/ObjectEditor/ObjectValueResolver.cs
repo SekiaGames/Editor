@@ -125,6 +125,11 @@ public sealed class ObjectValueResolver
         {
             return value;
         }
+        if (field.Length > 1 && field[^1] == '1'
+            && profile.TryGetValue(baseId + "." + field[..^1], out value))
+        {
+            return value;
+        }
         if (string.Equals(field, "EditorName", StringComparison.OrdinalIgnoreCase))
         {
             if (profile.TryGetValue(baseId + ".Bufftip", out value))
@@ -147,7 +152,7 @@ public sealed class ObjectValueResolver
             "ItemData" => War3Tables.ItemData(),
             "AbilityData" => War3Tables.AbilityData(),
             "AbilityBuffData" => War3Tables.AbilityBuffData(),
-            "DoodadsDoodads" => War3Tables.Doodads(),
+            "DoodadsDoodads" or "DoodadData" => War3Tables.Doodads(),
             "DestructableData" => War3Tables.DestructableData(),
             "UpgradeData" => War3Tables.UpgradeData(),
             _ => null,
@@ -164,7 +169,7 @@ public sealed class ObjectValueResolver
             "UnitWeapons" => "unitWeapID",
             "UnitAbilities" => "unitAbilID",
             "ItemData" => "itemID",
-            "DoodadsDoodads" => "doodID",
+            "DoodadsDoodads" or "DoodadData" => "doodID",
             "DestructableData" => "DestructableID",
             "UpgradeData" => "upgradeid",
             _ => null,
@@ -195,6 +200,8 @@ public sealed class ObjectValueResolver
 
         var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         bool ability = category is ObjectCategory.Ability or ObjectCategory.Buff;
+        bool item = category == ObjectCategory.Item;
+        bool upgrade = category == ObjectCategory.Upgrade;
         foreach (string name in War3Texts.Names())
         {
             if (!name.StartsWith("Units", StringComparison.Ordinal))
@@ -203,7 +210,11 @@ public sealed class ObjectValueResolver
             }
             bool wanted = ability
                 ? name.Contains("AbilityStrings", StringComparison.Ordinal) || name.Contains("AbilityFunc", StringComparison.Ordinal)
-                : name.Contains("UnitStrings", StringComparison.Ordinal) || name.Contains("UnitFunc", StringComparison.Ordinal);
+                : item
+                    ? name.Contains("ItemStrings", StringComparison.Ordinal) || name.Contains("ItemFunc", StringComparison.Ordinal)
+                    : upgrade
+                        ? name.Contains("UpgradeStrings", StringComparison.Ordinal) || name.Contains("UpgradeFunc", StringComparison.Ordinal)
+                        : name.Contains("UnitStrings", StringComparison.Ordinal) || name.Contains("UnitFunc", StringComparison.Ordinal);
             if (!wanted)
             {
                 continue;

@@ -48,6 +48,10 @@ public static class ObjectFieldSchema
                     continue;
                 }
             }
+            else if (category == ObjectCategory.Item && meta.GetInt(row, "useitem") == 0)
+            {
+                continue;
+            }
             if (hasUseSpecific)
             {
                 string specific = meta.Get(row, "usespecific") ?? "";
@@ -155,9 +159,10 @@ public static class ObjectFieldSchema
             ObjectCategory.Unit => War3Tables.UnitMetaData(),
             ObjectCategory.Ability => War3Tables.AbilityMetaData(),
             ObjectCategory.Buff => War3Tables.AbilityBuffMetaData(),
-            ObjectCategory.Doodad => War3Tables.Get("DoodadsDoodadMetaData"),
-            ObjectCategory.Destructable => War3Tables.Get("UnitsDestructableMetaData"),
-            ObjectCategory.Upgrade => War3Tables.Get("UnitsUpgradeMetaData"),
+            ObjectCategory.Item => War3Tables.UnitMetaData(),
+            ObjectCategory.Doodad => War3Tables.DoodadMetaData(),
+            ObjectCategory.Destructable => War3Tables.DestructableMetaData(),
+            ObjectCategory.Upgrade => War3Tables.UpgradeMetaData(),
             _ => null,
         };
     }
@@ -188,8 +193,12 @@ public static class ObjectFieldSchema
         string current = key;
         for (int depth = 0; depth < 4; depth++)
         {
-            if (!War3Texts.TryGet("UIWorldEditStrings", current, out string value)
-                || string.IsNullOrWhiteSpace(value))
+            bool found = War3Texts.TryGet("UIWorldEditStrings", current, out string value);
+            if (!found)
+            {
+                found = War3Texts.TryGet("UIWorldEditGameStrings", current, out value);
+            }
+            if (!found || string.IsNullOrWhiteSpace(value))
             {
                 return current;
             }
@@ -268,35 +277,58 @@ public static class ObjectFieldSchema
         SlkTable meta, string slk)
     {
         SlkTable table = resolver.Table(slk);
-        if (table == null)
+        string primary = PrimarySlk(category);
+        foreach ((SlkTable source, string tableName) in new[]
+                 {
+                     (table, slk),
+                     (resolver.Table(primary), primary),
+                 })
         {
-            return 1;
-        }
-        foreach (string column in new[] { "levels", "numvar", "maxlevel" })
-        {
-            if (!table.HasColumn(column))
+            if (source == null)
             {
                 continue;
             }
-            string levelMeta = LevelMeta(meta, slk, column);
-            if (levelMeta != null)
+            foreach (string column in new[] { "levels", "numvar", "maxlevel" })
             {
-                var probe = new ObjectField
+                if (!source.HasColumn(column))
                 {
-                    MetaId = levelMeta,
-                    Slk = slk,
-                    Column = column,
-                };
-                string raw = resolver.EffectiveValue(category, objectId, probe);
-                if (int.TryParse(raw, out int modified) && modified > 0)
-                {
-                    return modified;
+                    continue;
                 }
+                string levelMeta = LevelMeta(meta, tableName, column);
+                if (levelMeta != null)
+                {
+                    var probe = new ObjectField
+                    {
+                        MetaId = levelMeta,
+                        Slk = tableName,
+                        Column = column,
+                    };
+                    string raw = resolver.EffectiveValue(category, objectId, probe);
+                    if (int.TryParse(raw, out int modified) && modified > 0)
+                    {
+                        return modified;
+                    }
+                }
+                int value = resolver.DataInt(category, baseId, tableName, column, 1);
+                return Math.Max(1, value);
             }
-            int value = resolver.DataInt(category, baseId, slk, column, 1);
-            return Math.Max(1, value);
         }
         return 1;
+    }
+
+    private static string PrimarySlk(ObjectCategory category)
+    {
+        return category switch
+        {
+            ObjectCategory.Unit => "UnitData",
+            ObjectCategory.Ability => "AbilityData",
+            ObjectCategory.Buff => "AbilityBuffData",
+            ObjectCategory.Item => "ItemData",
+            ObjectCategory.Doodad => "DoodadData",
+            ObjectCategory.Destructable => "DestructableData",
+            ObjectCategory.Upgrade => "UpgradeData",
+            _ => "",
+        };
     }
 
     private static string LevelMeta(SlkTable meta, string slk, string column)

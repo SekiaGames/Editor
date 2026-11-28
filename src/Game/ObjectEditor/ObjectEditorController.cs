@@ -71,7 +71,7 @@ public sealed class ObjectEditorController
             string key = entry.Race + "/" + entry.Sub;
             if (seen.Add(key))
             {
-                groups.Add(new ObjectTreeGroup(entry.Race, RaceLabel(entry.Race), entry.Sub, SubLabel(category, entry.Sub)));
+                groups.Add(new ObjectTreeGroup(entry.Race, RaceLabel(category, entry.Race), entry.Sub, SubLabel(category, entry.Sub)));
             }
         }
         return groups;
@@ -94,7 +94,7 @@ public sealed class ObjectEditorController
             ?? BaseName(category, baseId)
             ?? id;
         string suffix = ModText(category, id, SuffixMetaId(category))
-            ?? Resolver.Display(Resolver.ProfileValue(category, baseId, "EditorSuffix"));
+            ?? BaseSuffix(category, baseId);
         if (!string.IsNullOrEmpty(suffix) && suffix != "_")
         {
             name = name + " " + suffix;
@@ -298,6 +298,7 @@ public sealed class ObjectEditorController
             ObjectCategory.Unit => "uico",
             ObjectCategory.Ability => "aico",
             ObjectCategory.Buff => "fico",
+            ObjectCategory.Item => "iico",
             _ => "",
         };
         if (metaId.Length > 0)
@@ -389,6 +390,46 @@ public sealed class ObjectEditorController
                     entries.Add(BuffEntry(id, data));
                 }
                 break;
+            case ObjectCategory.Item:
+                foreach (int row in War3Tables.ItemData().DataRows)
+                {
+                    string id = (War3Tables.ItemData().Get(row, "itemID") ?? "").Trim();
+                    if (id.Length == 4)
+                    {
+                        entries.Add(ItemEntry(id, data));
+                    }
+                }
+                break;
+            case ObjectCategory.Doodad:
+                foreach (int row in War3Tables.Doodads().DataRows)
+                {
+                    string id = (War3Tables.Doodads().Get(row, "doodID") ?? "").Trim();
+                    if (id.Length == 4)
+                    {
+                        entries.Add(DoodadEntry(id, data));
+                    }
+                }
+                break;
+            case ObjectCategory.Destructable:
+                foreach (int row in War3Tables.DestructableData().DataRows)
+                {
+                    string id = (War3Tables.DestructableData().Get(row, "DestructableID") ?? "").Trim();
+                    if (id.Length == 4)
+                    {
+                        entries.Add(DestructableEntry(id, data));
+                    }
+                }
+                break;
+            case ObjectCategory.Upgrade:
+                foreach (int row in War3Tables.UpgradeData().DataRows)
+                {
+                    string id = (War3Tables.UpgradeData().Get(row, "upgradeid") ?? "").Trim();
+                    if (id.Length == 4)
+                    {
+                        entries.Add(UpgradeEntry(id, data));
+                    }
+                }
+                break;
             default:
                 return entries;
         }
@@ -410,7 +451,11 @@ public sealed class ObjectEditorController
                 {
                     ObjectCategory.Unit => UnitEntry(definition.Id, data),
                     ObjectCategory.Ability => AbilityEntry(definition.Id, data),
-                    _ => BuffEntry(definition.Id, data),
+                    ObjectCategory.Buff => BuffEntry(definition.Id, data),
+                    ObjectCategory.Item => ItemEntry(definition.Id, data),
+                    ObjectCategory.Doodad => DoodadEntry(definition.Id, data),
+                    ObjectCategory.Destructable => DestructableEntry(definition.Id, data),
+                    _ => UpgradeEntry(definition.Id, data),
                 });
             }
         }
@@ -461,6 +506,38 @@ public sealed class ObjectEditorController
             data?.Find(id)?.IsCustom == true);
     }
 
+    private ObjectTreeEntry ItemEntry(string id, W3xObjectData data)
+    {
+        string baseId = Index.ResolveBaseId(id);
+        string itemClass = Resolver.DataValue(ObjectCategory.Item, baseId, "ItemData", "class");
+        return new ObjectTreeEntry(id, itemClass, "", ObjectName(ObjectCategory.Item, id),
+            data?.Find(id)?.IsCustom == true);
+    }
+
+    private ObjectTreeEntry DoodadEntry(string id, W3xObjectData data)
+    {
+        string baseId = Index.ResolveBaseId(id);
+        string category = Resolver.DataValue(ObjectCategory.Doodad, baseId, "DoodadData", "category");
+        return new ObjectTreeEntry(id, category, "", ObjectName(ObjectCategory.Doodad, id),
+            data?.Find(id)?.IsCustom == true);
+    }
+
+    private ObjectTreeEntry DestructableEntry(string id, W3xObjectData data)
+    {
+        string baseId = Index.ResolveBaseId(id);
+        string category = Resolver.DataValue(ObjectCategory.Destructable, baseId, "DestructableData", "category");
+        return new ObjectTreeEntry(id, category, "", ObjectName(ObjectCategory.Destructable, id),
+            data?.Find(id)?.IsCustom == true);
+    }
+
+    private ObjectTreeEntry UpgradeEntry(string id, W3xObjectData data)
+    {
+        string baseId = Index.ResolveBaseId(id);
+        string race = Resolver.DataValue(ObjectCategory.Upgrade, baseId, "UpgradeData", "race");
+        return new ObjectTreeEntry(id, race, "", ObjectName(ObjectCategory.Upgrade, id),
+            data?.Find(id)?.IsCustom == true);
+    }
+
     private string BaseName(ObjectCategory category, string baseId)
     {
         switch (category)
@@ -500,6 +577,29 @@ public sealed class ObjectEditorController
                 int row = War3Tables.AbilityBuffData().FindRow("alias", baseId);
                 return row >= 0 ? War3Tables.AbilityBuffData().Get(row, "comments") ?? baseId : baseId;
             }
+            case ObjectCategory.Item:
+            {
+                string name = Resolver.ProfileValue(category, baseId, "Name");
+                if (!string.IsNullOrWhiteSpace(name))
+                {
+                    return Resolver.Display(name);
+                }
+                int row = War3Tables.ItemData().FindRow("itemID", baseId);
+                return row >= 0 ? War3Tables.ItemData().Get(row, "comment") ?? baseId : baseId;
+            }
+            case ObjectCategory.Doodad:
+                return Resolver.Display(Resolver.DataValue(category, baseId, "DoodadData", "Name")) is { Length: > 0 } doodad
+                    ? doodad
+                    : baseId;
+            case ObjectCategory.Destructable:
+                return Resolver.Display(Resolver.DataValue(category, baseId, "DestructableData", "Name")) is { Length: > 0 } destructable
+                    ? destructable
+                    : baseId;
+            case ObjectCategory.Upgrade:
+            {
+                string name = Resolver.ProfileValue(category, baseId, "Name");
+                return string.IsNullOrWhiteSpace(name) ? baseId : Resolver.Display(name);
+            }
         }
         return baseId;
     }
@@ -524,6 +624,10 @@ public sealed class ObjectEditorController
             ObjectCategory.Unit => "unam",
             ObjectCategory.Ability => "anam",
             ObjectCategory.Buff => "fnam",
+            ObjectCategory.Item => "unam",
+            ObjectCategory.Doodad => "dnam",
+            ObjectCategory.Destructable => "bnam",
+            ObjectCategory.Upgrade => "gnam",
             _ => "",
         };
     }
@@ -535,12 +639,36 @@ public sealed class ObjectEditorController
             ObjectCategory.Unit => "unsf",
             ObjectCategory.Ability => "ansf",
             ObjectCategory.Buff => "fnsf",
+            ObjectCategory.Item => "unsf",
+            ObjectCategory.Destructable => "bsuf",
+            ObjectCategory.Upgrade => "gnsf",
             _ => "",
         };
     }
 
-    private static string RaceLabel(string race)
+    private string BaseSuffix(ObjectCategory category, string baseId)
     {
+        string suffix = category switch
+        {
+            ObjectCategory.Unit or ObjectCategory.Ability or ObjectCategory.Buff or ObjectCategory.Item
+                => Resolver.ProfileValue(category, baseId, "EditorSuffix"),
+            ObjectCategory.Destructable => Resolver.DataValue(category, baseId, "DestructableData", "EditorSuffix"),
+            ObjectCategory.Upgrade => Resolver.ProfileValue(category, baseId, "EditorSuffix"),
+            _ => "",
+        };
+        return Resolver.Display(suffix);
+    }
+
+    private static string RaceLabel(ObjectCategory category, string race)
+    {
+        if (category == ObjectCategory.Item)
+        {
+            return ItemPaletteData.ClassName(race);
+        }
+        if (category is ObjectCategory.Doodad or ObjectCategory.Destructable)
+        {
+            return DoodadPaletteData.CategoryName(race);
+        }
         foreach ((string key, string label) in ObjectFieldSchema.EnumValues("unitRace"))
         {
             if (string.Equals(key, race, StringComparison.OrdinalIgnoreCase))

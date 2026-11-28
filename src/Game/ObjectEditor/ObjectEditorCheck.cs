@@ -16,7 +16,10 @@ public static class ObjectEditorCheck
     {
         MapDocument document = MapDocument.Load(path);
         var editor = new ObjectEditorController(document);
-        GD.Print($"[OBJEDIT] 单位树 {editor.Tree(ObjectCategory.Unit).Count}，技能树 {editor.Tree(ObjectCategory.Ability).Count}，效果树 {editor.Tree(ObjectCategory.Buff).Count}");
+        GD.Print($"[OBJEDIT] 单位树 {editor.Tree(ObjectCategory.Unit).Count}，物品树 {editor.Tree(ObjectCategory.Item).Count}，" +
+            $"可破坏物树 {editor.Tree(ObjectCategory.Destructable).Count}，装饰物树 {editor.Tree(ObjectCategory.Doodad).Count}，" +
+            $"技能树 {editor.Tree(ObjectCategory.Ability).Count}，魔法效果树 {editor.Tree(ObjectCategory.Buff).Count}，" +
+            $"科技树 {editor.Tree(ObjectCategory.Upgrade).Count}");
 
         string unitId = editor.Index.GenerateUniqueId(false);
         string abilityId = editor.Index.GenerateUniqueId(true);
@@ -24,7 +27,16 @@ public static class ObjectEditorCheck
         bool unitCreated = editor.CreateObject(ObjectCategory.Unit, "hfoo", unitId, false, false);
         bool abilityCreated = editor.CreateObject(ObjectCategory.Ability, "AHbz", abilityId, true, false);
         bool buffCreated = editor.CreateObject(ObjectCategory.Buff, "BHbd", buffId, true, false);
-        GD.Print($"[OBJEDIT] 新建 单位={unitCreated}:{unitId} 技能={abilityCreated}:{abilityId} 效果={buffCreated}:{buffId}");
+        string itemId = editor.Index.GenerateUniqueId(false);
+        string doodadId = editor.Index.GenerateUniqueId(true);
+        string destructId = editor.Index.GenerateUniqueId(true);
+        string upgradeId = editor.Index.GenerateUniqueId(true);
+        bool itemCreated = editor.CreateObject(ObjectCategory.Item, "ratc", itemId, false, false);
+        bool doodadCreated = editor.CreateObject(ObjectCategory.Doodad, "APms", doodadId, false, false);
+        bool destructCreated = editor.CreateObject(ObjectCategory.Destructable, "ATtr", destructId, false, false);
+        bool upgradeCreated = editor.CreateObject(ObjectCategory.Upgrade, "Rhme", upgradeId, false, false);
+        GD.Print($"[OBJEDIT] 新建 单位={unitCreated}:{unitId} 技能={abilityCreated}:{abilityId} 效果={buffCreated}:{buffId} "
+            + $"物品={itemCreated}:{itemId} 装饰物={doodadCreated}:{doodadId} 可破坏物={destructCreated}:{destructId} 科技={upgradeCreated}:{upgradeId}");
 
         editor.Select(ObjectCategory.Unit, unitId);
         List<ObjectField> unitFields = editor.Fields(ObjectCategory.Unit);
@@ -79,12 +91,68 @@ public static class ObjectEditorCheck
             editor.SetField(ObjectCategory.Buff, buffName, "测试效果");
         }
 
+        editor.Select(ObjectCategory.Item, itemId);
+        List<ObjectField> itemFields = editor.Fields(ObjectCategory.Item);
+        ObjectField itemName = Find(itemFields, "unam");
+        ObjectField itemLevel = Find(itemFields, "ilev");
+        GD.Print($"[OBJEDIT] 物品字段 {itemFields.Count}，Name={itemName?.Column} Level={itemLevel?.Column}");
+        if (itemName != null)
+        {
+            editor.SetField(ObjectCategory.Item, itemName, "测试物品");
+        }
+        if (itemLevel != null)
+        {
+            editor.SetField(ObjectCategory.Item, itemLevel, "9");
+        }
+
+        editor.Select(ObjectCategory.Doodad, doodadId);
+        List<ObjectField> doodadFields = editor.Fields(ObjectCategory.Doodad);
+        ObjectField doodadName = Find(doodadFields, "dnam");
+        ObjectField doodadVert = FindLevel(doodadFields, "dvr1", 1);
+        GD.Print($"[OBJEDIT] 装饰物字段 {doodadFields.Count}，Name={doodadName?.Column} 变体色={doodadVert?.Column}");
+        if (doodadName != null)
+        {
+            editor.SetField(ObjectCategory.Doodad, doodadName, "测试装饰物");
+        }
+        if (doodadVert != null)
+        {
+            editor.SetField(ObjectCategory.Doodad, doodadVert, "128");
+        }
+
+        editor.Select(ObjectCategory.Destructable, destructId);
+        List<ObjectField> destructFields = editor.Fields(ObjectCategory.Destructable);
+        ObjectField destructName = Find(destructFields, "bnam");
+        GD.Print($"[OBJEDIT] 可破坏物字段 {destructFields.Count}，Name={destructName?.Column}");
+        if (destructName != null)
+        {
+            editor.SetField(ObjectCategory.Destructable, destructName, "测试可破坏物");
+        }
+
+        editor.Select(ObjectCategory.Upgrade, upgradeId);
+        List<ObjectField> upgradeFields = editor.Fields(ObjectCategory.Upgrade);
+        ObjectField upgradeName1 = FindLevel(upgradeFields, "gnam", 1);
+        ObjectField upgradeName2 = FindLevel(upgradeFields, "gnam", 2);
+        GD.Print($"[OBJEDIT] 科技字段 {upgradeFields.Count}，Name1={upgradeName1?.Column} Name2={upgradeName2?.Column}");
+        if (upgradeName1 != null)
+        {
+            editor.SetField(ObjectCategory.Upgrade, upgradeName1, "测试科技一");
+        }
+        if (upgradeName2 != null)
+        {
+            editor.SetField(ObjectCategory.Upgrade, upgradeName2, "测试科技二");
+        }
+
         document.Save(TempMap);
         MapDocument reloaded = MapDocument.Load(TempMap);
         bool unitOk = CheckUnitRow(reloaded, unitId);
         bool abilityOk = CheckAbilityRow(reloaded, abilityId, levelField);
         bool buffOk = CheckBuffRow(reloaded, buffId);
-        GD.Print($"[OBJEDIT] 写回重读 单位={(unitOk ? "通过" : "失败")} 技能={(abilityOk ? "通过" : "失败")} 效果={(buffOk ? "通过" : "失败")}");
+        bool itemOk = CheckItemRow(reloaded, itemId);
+        bool doodadOk = CheckDoodadRow(reloaded, doodadId);
+        bool destructOk = CheckDestructRow(reloaded, destructId);
+        bool upgradeOk = CheckUpgradeRow(reloaded, upgradeId);
+        GD.Print($"[OBJEDIT] 写回重读 单位={(unitOk ? "通过" : "失败")} 技能={(abilityOk ? "通过" : "失败")} 效果={(buffOk ? "通过" : "失败")} "
+            + $"物品={(itemOk ? "通过" : "失败")} 装饰物={(doodadOk ? "通过" : "失败")} 可破坏物={(destructOk ? "通过" : "失败")} 科技={(upgradeOk ? "通过" : "失败")}");
 
         var reloadedEditor = new ObjectEditorController(reloaded);
         bool deleted = reloadedEditor.DeleteObject(ObjectCategory.Unit, unitId);
@@ -123,13 +191,21 @@ public static class ObjectEditorCheck
 
         reloadedEditor.DeleteObject(ObjectCategory.Ability, abilityId);
         reloadedEditor.DeleteObject(ObjectCategory.Buff, buffId);
+        reloadedEditor.DeleteObject(ObjectCategory.Item, itemId);
+        reloadedEditor.DeleteObject(ObjectCategory.Doodad, doodadId);
+        reloadedEditor.DeleteObject(ObjectCategory.Destructable, destructId);
+        reloadedEditor.DeleteObject(ObjectCategory.Upgrade, upgradeId);
         reloaded.Save(CleanMap);
         MapDocument cleaned = MapDocument.Load(CleanMap);
         bool cleanOk = cleaned.ObjectData[W3xObjectData.UnitFile].Find(unitId) == null
             && cleaned.ObjectData[W3xObjectData.AbilityFile].Find(abilityId) == null
-            && cleaned.ObjectData[W3xObjectData.BuffFile].Find(buffId) == null;
+            && cleaned.ObjectData[W3xObjectData.BuffFile].Find(buffId) == null
+            && cleaned.ObjectData[W3xObjectData.ItemFile].Find(itemId) == null
+            && cleaned.ObjectData[W3xObjectData.DoodadFile].Find(doodadId) == null
+            && cleaned.ObjectData[W3xObjectData.DestructableFile].Find(destructId) == null
+            && cleaned.ObjectData[W3xObjectData.UpgradeFile].Find(upgradeId) == null;
         GD.Print($"[OBJEDIT] 清理重读 自定义对象已移除={(cleanOk ? "通过" : "失败")}");
-        GD.Print($"[OBJEDIT] 结论={(unitOk && abilityOk && buffOk && undoOk && redoOk && cleanOk && baseEditOk && baseUndoOk && baseRedoOk && baseRevertOk && levelsExpandOk ? "通过" : "失败")}");
+        GD.Print($"[OBJEDIT] 结论={(unitOk && abilityOk && buffOk && itemOk && doodadOk && destructOk && upgradeOk && undoOk && redoOk && cleanOk && baseEditOk && baseUndoOk && baseRedoOk && baseRevertOk && levelsExpandOk ? "通过" : "失败")}");
 
         editor.Detach();
         reloadedEditor.Detach();
@@ -163,6 +239,56 @@ public static class ObjectEditorCheck
         }
         GD.Print($"[OBJRT] {name} v{data.Version} 原始={raw.Length} 重写={written.Length} "
             + $"一致={(same ? "通过" : "失败")}" + (firstDiff >= 0 ? $" 首差={firstDiff}" : ""));
+    }
+
+    private static bool CheckItemRow(MapDocument document, string id)
+    {
+        if (!document.ObjectData.TryGetValue(W3xObjectData.ItemFile, out W3xObjectData data))
+        {
+            return false;
+        }
+        W3xObjectDefinition row = data.Find(id);
+        bool ok = row?.Find("unam")?.TextValue == "测试物品" && row?.Find("ilev")?.IntegerValue == 9;
+        GD.Print($"[OBJEDIT] 物品行 {id} Base={row?.BaseId} Name={row?.Find("unam")?.TextValue} Level={row?.Find("ilev")?.IntegerValue} -> {(ok ? "通过" : "失败")}");
+        return ok;
+    }
+
+    private static bool CheckDoodadRow(MapDocument document, string id)
+    {
+        if (!document.ObjectData.TryGetValue(W3xObjectData.DoodadFile, out W3xObjectData data))
+        {
+            return false;
+        }
+        W3xObjectDefinition row = data.Find(id);
+        W3xObjectModification vert = row?.Find("dvr1", 1, 0);
+        bool ok = row?.Find("dnam")?.TextValue == "测试装饰物" && vert?.IntegerValue == 128;
+        GD.Print($"[OBJEDIT] 装饰物行 {id} Base={row?.BaseId} Name={row?.Find("dnam")?.TextValue} 色={vert?.IntegerValue}/Lv{vert?.Level} -> {(ok ? "通过" : "失败")}");
+        return ok;
+    }
+
+    private static bool CheckDestructRow(MapDocument document, string id)
+    {
+        if (!document.ObjectData.TryGetValue(W3xObjectData.DestructableFile, out W3xObjectData data))
+        {
+            return false;
+        }
+        W3xObjectDefinition row = data.Find(id);
+        bool ok = row?.Find("bnam")?.TextValue == "测试可破坏物";
+        GD.Print($"[OBJEDIT] 可破坏物行 {id} Base={row?.BaseId} Name={row?.Find("bnam")?.TextValue} -> {(ok ? "通过" : "失败")}");
+        return ok;
+    }
+
+    private static bool CheckUpgradeRow(MapDocument document, string id)
+    {
+        if (!document.ObjectData.TryGetValue(W3xObjectData.UpgradeFile, out W3xObjectData data))
+        {
+            return false;
+        }
+        W3xObjectDefinition row = data.Find(id);
+        bool ok = row?.Find("gnam", 1, 0)?.TextValue == "测试科技一"
+            && row?.Find("gnam", 2, 0)?.TextValue == "测试科技二";
+        GD.Print($"[OBJEDIT] 科技行 {id} Base={row?.BaseId} Name1={row?.Find("gnam", 1)?.TextValue} Name2={row?.Find("gnam", 2)?.TextValue} -> {(ok ? "通过" : "失败")}");
+        return ok;
     }
 
     private static ObjectField Find(List<ObjectField> fields, string metaId)
