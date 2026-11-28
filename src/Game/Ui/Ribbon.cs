@@ -140,6 +140,18 @@ public partial class Ribbon : TabContainer
         }
     }
 
+    public void RefreshHistoryTooltips()
+    {
+        if (_undoButton != null)
+        {
+            _undoButton.TooltipText = EditorHotkeys.UndoText;
+        }
+        if (_redoButton != null)
+        {
+            _redoButton.TooltipText = EditorHotkeys.RedoText;
+        }
+    }
+
     public void SetUnitsToggle(bool on)
     {
         _unitsToggle?.SetPressedNoSignal(on);
@@ -220,12 +232,12 @@ public partial class Ribbon : TabContainer
         var exit = W.Big("退出", "exit32x32", "退出编辑器", false);
         exit.Pressed += () => Stub.Fire("file.exit");
 
-        var undo = W.Big("撤销", "undo32x32", "Ctrl+Z", false);
+        var undo = W.Big("撤销", "undo32x32", EditorHotkeys.UndoText, false);
         undo.Disabled = true;
         undo.Pressed += () => Stub.Fire("edit.undo");
         _undoButton = undo;
 
-        var redo = W.Big("重做", "redo32x32", "Ctrl+Y", false);
+        var redo = W.Big("重做", "redo32x32", EditorHotkeys.RedoText, false);
         redo.Disabled = true;
         redo.Pressed += () => Stub.Fire("edit.redo");
         _redoButton = redo;

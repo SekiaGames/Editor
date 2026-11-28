@@ -338,6 +338,7 @@ public static class Windows
     }
 
     public static int SettingsTab;
+    public static ShortcutPad UndoPad;
 
     public static Control Settings(ViewportPanel view)
     {
@@ -350,6 +351,79 @@ public static class Windows
         tabs.AddChild(general);
         tabs.SetTabTitle(0, "常规");
 
+        tabs.AddChild(CameraSettingsBody(view));
+        tabs.SetTabTitle(1, "相机");
+
+        var test = W.Col(10);
+        test.AddChild(Field("测试参数", W.Edit("-window")));
+        test.AddChild(W.Dim("启动客户端时追加到命令行。"));
+        test.AddChild(W.Spacer());
+        tabs.AddChild(test);
+        tabs.SetTabTitle(2, "测试");
+
+        tabs.AddChild(HotkeysSettingsBody());
+        tabs.SetTabTitle(3, "快捷键");
+
+        tabs.CurrentTab = SettingsTab;
+        return tabs;
+    }
+
+    public static Control HotkeysSettingsBody()
+    {
+        var col = W.Col(8);
+        col.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+
+        var undoPad = new ShortcutPad(
+            () => new InputEventKey
+            {
+                Keycode = EditorHotkeys.UndoKey,
+                CtrlPressed = EditorHotkeys.UndoCtrl,
+                ShiftPressed = EditorHotkeys.UndoShift,
+                AltPressed = EditorHotkeys.UndoAlt,
+                MetaPressed = EditorHotkeys.UndoMeta,
+            },
+            EditorHotkeys.SetUndo);
+        Windows.UndoPad = undoPad;
+        col.AddChild(Field("撤销", undoPad, 116));
+
+        var redoPad = new ShortcutPad(
+            () => new InputEventKey
+            {
+                Keycode = EditorHotkeys.RedoKey,
+                CtrlPressed = EditorHotkeys.RedoCtrl,
+                ShiftPressed = EditorHotkeys.RedoShift,
+                AltPressed = EditorHotkeys.RedoAlt,
+                MetaPressed = EditorHotkeys.RedoMeta,
+            },
+            EditorHotkeys.SetRedo);
+        col.AddChild(Field("重做", redoPad, 116));
+
+        var buttons = W.Row(6);
+        var clearUndo = W.B("清除撤销键");
+        clearUndo.Pressed += undoPad.ClearBinding;
+        var clearRedo = W.B("清除重做键");
+        clearRedo.Pressed += redoPad.ClearBinding;
+        var reset = W.B("恢复默认");
+        reset.Pressed += () =>
+        {
+            EditorHotkeys.ResetDefaults();
+            undoPad.Refresh();
+            redoPad.Refresh();
+        };
+        buttons.AddChild(clearUndo);
+        buttons.AddChild(clearRedo);
+        buttons.AddChild(reset);
+        buttons.AddChild(W.Spacer());
+        col.AddChild(buttons);
+
+        col.AddChild(W.Dim("点击按键框后按下新的组合键,按 Esc 取消本次录制,清除后该操作不再响应键盘。"));
+        col.AddChild(W.Dim("录制时 Ctrl/Shift/Alt 会作为组合键的一部分,需要与字母、数字或功能键一起按下。"));
+        col.AddChild(W.Spacer());
+        return col;
+    }
+
+    private static Control CameraSettingsBody(ViewportPanel view)
+    {
         var camera = W.Col(8);
         camera.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
 
@@ -407,18 +481,7 @@ public static class Windows
             SizeFlagsVertical = Control.SizeFlags.ExpandFill,
         };
         scroll.AddChild(camera);
-        tabs.AddChild(scroll);
-        tabs.SetTabTitle(1, "相机");
-
-        var test = W.Col(10);
-        test.AddChild(Field("测试参数", W.Edit("-window")));
-        test.AddChild(W.Dim("启动客户端时追加到命令行。"));
-        test.AddChild(W.Spacer());
-        tabs.AddChild(test);
-        tabs.SetTabTitle(2, "测试");
-
-        tabs.CurrentTab = SettingsTab;
-        return tabs;
+        return scroll;
     }
 
     private static Button TileCell(Color color, string label, string tip, int size = 64)

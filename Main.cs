@@ -60,6 +60,7 @@ public partial class Main : Control
     private bool _shotView;
     private Vector2I _viewSize;
     private int _shotFrames = 24;
+    private bool _hotkeyTest;
 
     public override void _Ready()
     {
@@ -83,6 +84,13 @@ public partial class Main : Control
             return;
         }
 
+        if (_hotkeyTest)
+        {
+            HotkeyProbe.Run(this);
+            GetTree().Quit();
+            return;
+        }
+
         if (_tooltipProbe)
         {
             BuildTooltipProbe();
@@ -97,6 +105,8 @@ public partial class Main : Control
             };
         }
     }
+
+    public void RunHotkeyInputProbe() => HotkeyProbe.RunInputPath(this);
 
     private void BuildTooltipProbe()
     {
@@ -409,7 +419,12 @@ public partial class Main : Control
             {
                 var body = Windows.Settings(_view);
                 host = Windows.Host("设置", new Vector2I(560, 470), body,
-                    Windows.Footer(() => { ShowToast("设置已应用"); CloseWindow(); }, CloseWindow), CloseWindow);
+                    Windows.Footer(() =>
+                    {
+                        _ribbon.RefreshHistoryTooltips();
+                        ShowToast("设置已应用");
+                        CloseWindow();
+                    }, CloseWindow), CloseWindow);
                 break;
             }
             case "tilesetter":
@@ -496,6 +511,7 @@ public partial class Main : Control
         }
         var win = _currentWindow;
         _currentWindow = null;
+        Windows.UndoPad = null;
         RemoveChild(win);
         win.QueueFree();
     }
@@ -1065,6 +1081,19 @@ public partial class Main : Control
             return;
         }
 
+        if (EditorHotkeys.IsUndo(k))
+        {
+            GetViewport().SetInputAsHandled();
+            Stub.Fire("edit.undo");
+            return;
+        }
+        if (EditorHotkeys.IsRedo(k))
+        {
+            GetViewport().SetInputAsHandled();
+            Stub.Fire("edit.redo");
+            return;
+        }
+
         bool ctrl = k.CtrlPressed;
         bool shift = k.ShiftPressed;
 
@@ -1081,15 +1110,6 @@ public partial class Main : Control
                 break;
             case Key.T when ctrl:
                 Stub.Fire("file.test");
-                break;
-            case Key.Z when ctrl && shift:
-                Stub.Fire("edit.redo");
-                break;
-            case Key.Z when ctrl:
-                Stub.Fire("edit.undo");
-                break;
-            case Key.Y when ctrl:
-                Stub.Fire("edit.redo");
                 break;
             case Key.F1:
                 Stub.Fire("view.switch_camera");
@@ -1222,6 +1242,14 @@ public partial class Main : Control
             else if (a == "--tooltip-probe")
             {
                 _tooltipProbe = true;
+            }
+            else if (a == "--hotkey-test")
+            {
+                _hotkeyTest = true;
+            }
+            else if (a == "--hotkey-input-test")
+            {
+                HotkeyProbe.StartInputPath(this);
             }
             else if (a.StartsWith("--focus="))
             {
