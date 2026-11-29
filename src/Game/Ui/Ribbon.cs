@@ -5,9 +5,6 @@ namespace WorldEdit;
 
 public partial class Ribbon : TabContainer
 {
-    private Button _undoButton;
-    private Button _redoButton;
-
     private const int BarHeight = 119;
 
     public event Action<bool> MinimapToggled;
@@ -126,30 +123,6 @@ public partial class Ribbon : TabContainer
         return b;
     }
 
-    public void SetHistoryState(bool canUndo, bool canRedo)
-    {
-        if (_undoButton != null)
-        {
-            _undoButton.Disabled = !canUndo;
-        }
-        if (_redoButton != null)
-        {
-            _redoButton.Disabled = !canRedo;
-        }
-    }
-
-    public void RefreshHistoryTooltips()
-    {
-        if (_undoButton != null)
-        {
-            _undoButton.TooltipText = EditorHotkeys.UndoText;
-        }
-        if (_redoButton != null)
-        {
-            _redoButton.TooltipText = EditorHotkeys.RedoText;
-        }
-    }
-
     public void SetUnitsToggle(bool on)
     {
         _unitsToggle?.SetPressedNoSignal(on);
@@ -201,19 +174,19 @@ public partial class Ribbon : TabContainer
     {
         var row = Page();
 
-        var newMap = W.Big("新建地图", "new32x32", "新建空白地图（打桩）", false);
+        var newMap = W.Big("新建", "new32x32", "新建空白地图（打桩）", false);
         newMap.Pressed += () => Stub.Fire("file.new");
 
-        var open = W.Big("打开地图", "open32x32", "打开 .gmap，把内容读进内存", false);
+        var open = W.Big("打开", "open32x32", "打开 .gmap，把内容读进内存", false);
         open.Pressed += () => Stub.Fire("file.open");
 
-        var save = W.Big("保存地图", "save32x32", "Ctrl+S", false);
+        var save = W.Big("保存", "save32x32", "Ctrl+S", false);
         save.Pressed += () => Stub.Fire("file.save");
 
         var saveAs = W.Big("另存为", "saveas32x32", "Ctrl+Shift+S", false);
         saveAs.Pressed += () => Stub.Fire("file.save_as");
 
-        var testMap = W.Big("测试地图", "test32x32", "Ctrl+T，保存后启动客户端", false);
+        var testMap = W.Big("测试", "test32x32", "Ctrl+T，保存后启动客户端", false);
         testMap.Pressed += () => Stub.Fire("file.test");
 
         var info = W.Big("地图信息", "description32x32", "地图属性对话框", false);
@@ -222,23 +195,11 @@ public partial class Ribbon : TabContainer
         var settings = W.Big("设置", "options32x32", "编辑器设置", false);
         settings.Pressed += () => Stub.Fire("ui.settings");
 
-        var undo = W.Big("撤销", "undo32x32", EditorHotkeys.UndoText, false);
-        undo.Disabled = true;
-        undo.Pressed += () => Stub.Fire("edit.undo");
-        _undoButton = undo;
-
-        var redo = W.Big("重做", "redo32x32", EditorHotkeys.RedoText, false);
-        redo.Disabled = true;
-        redo.Pressed += () => Stub.Fire("edit.redo");
-        _redoButton = redo;
-
         row.AddChild(W.Section("地图", newMap, open, save, saveAs));
         row.AddChild(W.VSep());
         row.AddChild(W.Section("游戏", testMap, info));
         row.AddChild(W.VSep());
         row.AddChild(W.Section("编辑器", settings));
-        row.AddChild(W.VSep());
-        row.AddChild(W.Section("历史", undo, redo));
         row.AddChild(W.Spacer());
         return Wrap(row);
     }
@@ -288,16 +249,9 @@ public partial class Ribbon : TabContainer
             MinimapToggled?.Invoke(on);
         };
 
-        var switchCam = W.Big("切换相机", "switch32x32", "第一人称 / 轨道 (F1)", false);
-        switchCam.Pressed += () => Stub.Fire("view.switch_camera");
-        var resetCam = W.Big("重置相机", "reset32x32", "Ctrl+Shift+C", false);
-        resetCam.Pressed += () => Stub.Fire("view.reset_camera");
-
         row.AddChild(W.Section("可见", units, doodads, brush, particles, water, shadow, lighting, wire, debug, minimap));
         row.AddChild(W.VSep());
         row.AddChild(W.Section("寻路", pathingGround, pathingBuilding, pathingFlying));
-        row.AddChild(W.VSep());
-        row.AddChild(W.Section("相机", switchCam, resetCam));
         row.AddChild(W.Spacer());
         return Wrap(row);
     }

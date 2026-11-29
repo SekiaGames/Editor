@@ -295,7 +295,7 @@ public partial class Main : Control
     {
         foreach (Node node in _ribbon.FindChildren("*", "Button", true, false))
         {
-            if (node is not Button button || button.Text != "打开地图")
+            if (node is not Button button || button.Text != "打开")
             {
                 continue;
             }
@@ -710,7 +710,6 @@ public partial class Main : Control
                 host = Windows.Host("设置", new Vector2I(560, 470), body,
                     Windows.Footer(() =>
                     {
-                        _ribbon.RefreshHistoryTooltips();
                         ShowToast("设置已应用");
                         CloseWindow();
                     }, CloseWindow), CloseWindow);
@@ -1768,10 +1767,8 @@ public partial class Main : Control
         }
         if (_terrainEditor == null)
         {
-            _ribbon.SetHistoryState(false, false);
             return;
         }
-        _ribbon.SetHistoryState(_terrainEditor.History.CanUndo, _terrainEditor.History.CanRedo);
         _minimap.RefreshTerrain();
     }
 
@@ -1811,7 +1808,6 @@ public partial class Main : Control
         DetachDoodadEditor();
         DetachPathingEditor();
         DetachObjectEditor();
-        _ribbon.SetHistoryState(false, false);
     }
 
     private void DetachObjectEditor()
