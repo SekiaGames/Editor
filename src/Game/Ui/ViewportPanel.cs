@@ -97,11 +97,9 @@ public partial class ViewportPanel : SubViewportContainer
     private readonly Dictionary<(int X, int Y), MeshInstance3D> _pathingChunks = new();
     private readonly Dictionary<DoodadPlacement, Node3D> _doodadNodes = new();
     private readonly Dictionary<DoodadPlacement, int> _doodadVariations = new();
-    private readonly Dictionary<DoodadPlacement, Node3D> _doodadSelectionNodes = new();
+    private readonly Dictionary<DoodadPlacement, UnitSelectionCircle> _doodadSelectionNodes = new();
     private readonly Dictionary<UnitPlacement, Node3D> _unitNodes = new();
     private readonly List<UnitSelectionCircle> _unitSelectionCircles = new();
-    private TorusMesh _doodadRingMesh;
-    private StandardMaterial3D _doodadRingMaterial;
     private Node3D _doodadPreviewNode;
     private MeshInstance3D _doodadPreviewMesh;
     private DoodadDefinition _doodadPreviewDefinition;
@@ -345,7 +343,7 @@ public partial class ViewportPanel : SubViewportContainer
         _pathingMaterial = null;
         _doodadNodes.Clear();
         _doodadVariations.Clear();
-        foreach (Node3D ring in _doodadSelectionNodes.Values)
+        foreach (UnitSelectionCircle ring in _doodadSelectionNodes.Values)
         {
             if (IsInstanceValid(ring))
             {
@@ -830,7 +828,7 @@ public partial class ViewportPanel : SubViewportContainer
         }
     }
 
-    public void SetUnitBrushPreview(string id, bool isItem, float angle)
+    public void SetUnitBrushPreview(string id, bool isItem, float angle, Vector3? position = null)
     {
         if (string.IsNullOrEmpty(id))
         {
@@ -841,6 +839,11 @@ public partial class ViewportPanel : SubViewportContainer
             && IsInstanceValid(_unitBrushPreview))
         {
             _unitBrushPreview.Rotation = new Vector3(0f, Mathf.Pi + angle, 0f);
+            if (position.HasValue)
+            {
+                _unitBrushPreview.Position = position.Value;
+                _unitBrushPreview.Visible = true;
+            }
             return;
         }
 
@@ -857,7 +860,13 @@ public partial class ViewportPanel : SubViewportContainer
         instance.Name = "UnitBrushPreview";
         ModelLibrary.ApplyMissingMaterials(instance, model.ScenePath);
         ApplyUnitTextureFilter(instance);
-        instance.Visible = false;
+        UnitTeamColor.Apply(instance, TeamColorStyle.IndexFor(
+            (int)ViewPlayer, -1, UnitPlacementStyle.TeamColor(id, isItem)));
+        instance.Visible = position.HasValue;
+        if (position.HasValue)
+        {
+            instance.Position = position.Value;
+        }
         if (_unitsRoot != null && IsInstanceValid(_unitsRoot))
         {
             _unitsRoot.AddChild(instance);
@@ -1187,7 +1196,7 @@ public partial class ViewportPanel : SubViewportContainer
             return;
         }
         _world?.Shadows?.Remove(entry);
-        if (_doodadSelectionNodes.Remove(entry, out Node3D ring) && IsInstanceValid(ring))
+        if (_doodadSelectionNodes.Remove(entry, out UnitSelectionCircle ring) && IsInstanceValid(ring))
         {
             ring.Visible = false;
         }
@@ -1466,77 +1475,58 @@ public partial class ViewportPanel : SubViewportContainer
 
     public void ShowDoodadSelection(IReadOnlyCollection<DoodadPlacement> entries)
     {
-        foreach (Node3D ring in _doodadSelectionNodes.Values)
+        foreach (UnitSelectionCircle ring in _doodadSelectionNodes.Values)
         {
             if (IsInstanceValid(ring))
             {
                 ring.Visible = false;
             }
         }
-        if (entries == null)
+        if (entries == null || _terrain == null || _vp == null)
         {
             return;
         }
 
-        EnsureDoodadRing();
         foreach (DoodadPlacement entry in entries)
         {
             if (!_doodadNodes.TryGetValue(entry, out Node3D node) || !IsInstanceValid(node))
             {
                 continue;
             }
-            if (!_doodadSelectionNodes.TryGetValue(entry, out Node3D ring) || !IsInstanceValid(ring))
+            if (!_doodadSelectionNodes.TryGetValue(entry, out UnitSelectionCircle ring) || !IsInstanceValid(ring))
             {
-                ring = new Node3D { Name = "DoodadSelectionRing" };
-                var mesh = new MeshInstance3D
-                {
-                    Mesh = _doodadRingMesh,
-                    MaterialOverride = _doodadRingMaterial,
-                    RotationDegrees = new Vector3(-90, 0, 0),
-                };
-                ring.AddChild(mesh);
+                ring = new UnitSelectionCircle { Name = "DoodadSelectionCircle" };
                 _vp.AddChild(ring);
                 _doodadSelectionNodes[entry] = ring;
             }
-
-            float scale = Mathf.Max(0.6f, entry.UniformScale);
-            ring.Position = new Vector3(node.Position.X, node.Position.Y + 1.2f, node.Position.Z);
-            ring.Scale = Vector3.One * scale;
-            ring.Visible = true;
+            ring.Show(
+                _terrain,
+                node.Position,
+                DoodadSelectionRadius(entry),
+                SelectionCircleMesh.ColorFor(false));
         }
+    }
+
+    private static float DoodadSelectionRadius(DoodadPlacement entry)
+    {
+        DoodadPathingMask mask = DoodadPathingMasks.For(DoodadMeshLibrary.Describe(entry.Id));
+        if (mask == null)
+        {
+            return CellSize * 0.5f;
+        }
+        int span = Math.Max(mask.Width, mask.Height);
+        return Mathf.Clamp(span * PathingFootprint.CellSize * 0.5f, CellSize * 0.25f, CellSize * 3f);
     }
 
     public void HideDoodadSelection()
     {
-        foreach (Node3D ring in _doodadSelectionNodes.Values)
+        foreach (UnitSelectionCircle ring in _doodadSelectionNodes.Values)
         {
             if (IsInstanceValid(ring))
             {
                 ring.Visible = false;
             }
         }
-    }
-
-    private void EnsureDoodadRing()
-    {
-        if (_doodadRingMesh != null)
-        {
-            return;
-        }
-        _doodadRingMesh = new TorusMesh
-        {
-            InnerRadius = CellSize * 0.52f,
-            OuterRadius = CellSize * 0.62f,
-            Rings = 48,
-            RingSegments = 6,
-        };
-        _doodadRingMaterial = new StandardMaterial3D
-        {
-            ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
-            AlbedoColor = new Color(0.06f, 1f, 0.35f, 0.95f),
-            NoDepthTest = true,
-            CullMode = BaseMaterial3D.CullModeEnum.Disabled,
-        };
     }
 
     public void SetDoodadBrushPreview(DoodadDefinition definition, DoodadPathingMask mask, float angle)

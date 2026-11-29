@@ -1203,10 +1203,7 @@ public static class Palettes
             }
         }
         raceCombo.Selected = humanIndex;
-        var modeCombo = W.Combo("对战", "战役");
-        modeCombo.Selected = 0;
         raceRow.AddChild(raceCombo);
-        raceRow.AddChild(modeCombo);
         root.AddChild(raceRow);
 
         var brushTitle = W.L("单位", 13);
@@ -1228,7 +1225,6 @@ public static class Palettes
         string currentId = null;
         string currentName = null;
         string selectedRace = races.Count > 0 && humanIndex > 0 ? "human" : "";
-        bool campaignUnits = false;
 
         var visibleIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var campaignById = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
@@ -1318,8 +1314,7 @@ public static class Palettes
                     continue;
                 }
                 string baseId = objects.Index.ResolveBaseId(entry.Id);
-                bool campaign = campaignById.TryGetValue(baseId, out bool flag) && flag;
-                if (campaignUnits != campaign)
+                if (campaignById.TryGetValue(baseId, out bool campaign) && campaign)
                 {
                     continue;
                 }
@@ -1378,13 +1373,6 @@ public static class Palettes
             selectedRace = raceCombo.GetItemMetadata((int)index).AsString();
             RebuildSections();
         };
-        modeCombo.ItemSelected += index =>
-        {
-            CancelBrush();
-            campaignUnits = index == 1;
-            RebuildSections();
-        };
-
         RebuildSections();
         UpdateTitle();
         if (editor != null)

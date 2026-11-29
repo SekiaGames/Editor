@@ -144,6 +144,48 @@ public partial class Main : Control
         GD.Print($"[MARQUEE] 视口 {_view.Size} 单位节点 {units} 装饰物节点 {doodads} "
             + $"单位框选 {unitSelected} 装饰物框选 {doodadSelected} 选中圈={(rings ? "有" : "无")} 框选矩形={(active ? "有" : "无")}");
         GD.Print($"[MARQUEE] 结论={(active && rings ? "通过" : "失败")}");
+        _unitEditor.SetAddMode(true);
+        _unitEditor.Placing = true;
+        Vector3 ghost = new(-_view.TargetTile.X * MapWorldBuilder.CellSize, _view.TargetHeight,
+            _view.TargetTile.Y * MapWorldBuilder.CellSize);
+        string color0 = GhostTeamColor(ghost, 0);
+        string color1 = GhostTeamColor(ghost, 1);
+        _unitEditor.SetPlayer(0);
+        OnUnitBrushChanged();
+        string expect0 = "#" + UnitTeamColor.ColorOf(0).ToHtml(false);
+        string expect1 = "#" + UnitTeamColor.ColorOf(1).ToHtml(false);
+        bool ghostOk = color0 == expect0 && color1 == expect1 && color0 != color1;
+        GD.Print($"[GHOST] 建造虚影队伍色 玩家0={color0} 玩家1={color1} 期望={expect0}/{expect1} "
+            + $"结论={(ghostOk ? "通过" : "失败")}");
+    }
+
+    private string GhostTeamColor(Vector3 position, uint player)
+    {
+        _unitEditor.SetPlayer(player);
+        OnUnitBrushChanged();
+        _view.ClearUnitBrushPreview();
+        _view.SetUnitBrushPreview("hfoo", false, Mathf.Pi * 1.5f, position);
+        Node3D ghostNode = _view.FindChild("UnitBrushPreview", true, false) as Node3D;
+        if (ghostNode == null)
+        {
+            return "none";
+        }
+        foreach (Node child in ghostNode.FindChildren("*", "MeshInstance3D", true, false))
+        {
+            if (child is not MeshInstance3D mesh || mesh.Mesh == null)
+            {
+                continue;
+            }
+            for (int surface = 0; surface < mesh.Mesh.GetSurfaceCount(); surface++)
+            {
+                if (mesh.GetSurfaceOverrideMaterial(surface) is ShaderMaterial material
+                    && material.GetShaderParameter("use_team_color").AsBool())
+                {
+                    return "#" + material.GetShaderParameter("team_color").AsColor().ToHtml(false);
+                }
+            }
+        }
+        return "none";
     }
 
     private void RunBrushProbe()
