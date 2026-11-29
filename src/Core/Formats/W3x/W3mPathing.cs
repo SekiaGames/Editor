@@ -97,7 +97,7 @@ public sealed class W3mPathing
         return pathing;
     }
 
-    public byte[] ToBytes()
+    public byte[] ToBytes(byte[] overlay = null)
     {
         var writer = new W3xBinaryWriter();
         writer.FourCc("MP3W");
@@ -105,15 +105,18 @@ public sealed class W3mPathing
         writer.I32(Width);
         writer.I32(Height);
         int expected = Width * Height;
-        if (Cells.Length >= expected)
+        var cells = new byte[expected];
+        int copied = Math.Min(Cells.Length, expected);
+        Array.Copy(Cells, cells, copied);
+        if (overlay != null)
         {
-            writer.Bytes(Cells.AsSpan(0, expected).ToArray());
+            int merged = Math.Min(overlay.Length, expected);
+            for (int index = 0; index < merged; index++)
+            {
+                cells[index] |= overlay[index];
+            }
         }
-        else
-        {
-            writer.Bytes(Cells);
-            writer.Skip(expected - Cells.Length);
-        }
+        writer.Bytes(cells);
         return writer.ToArray();
     }
 }

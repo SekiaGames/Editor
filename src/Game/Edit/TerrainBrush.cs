@@ -19,6 +19,7 @@ public sealed class TerrainBrush
     private readonly W3eTerrain _terrain;
     private readonly TerrainBrushSettings _settings;
     private readonly Action<Rect2I> _refresh;
+    private readonly Action<Rect2I> _tilesChanged;
     private readonly Dictionary<int, W3eTerrain.Corner> _before = new();
     private readonly float _waterOffset;
     private readonly int _groundTexture;
@@ -32,11 +33,13 @@ public sealed class TerrainBrush
     private int _dirtyMaxX;
     private int _dirtyMaxY;
 
-    public TerrainBrush(W3eTerrain terrain, TerrainBrushSettings settings, Vector2I tile, Action<Rect2I> refresh)
+    public TerrainBrush(W3eTerrain terrain, TerrainBrushSettings settings, Vector2I tile, Action<Rect2I> refresh,
+        Action<Rect2I> tilesChanged = null)
     {
         _terrain = terrain;
         _settings = settings;
         _refresh = refresh;
+        _tilesChanged = tilesChanged;
         _waterOffset = MapWorldBuilder.WaterDisplayOffset(terrain.Tileset);
         _groundTexture = terrain.GroundTextures.IndexOf(settings.GroundTileId);
         _cliffTexture = settings.CliffIndex;
@@ -116,11 +119,13 @@ public sealed class TerrainBrush
 
         if (_dirty)
         {
-            _refresh?.Invoke(new Rect2I(
+            var area = new Rect2I(
                 _dirtyMinX - 1,
                 _dirtyMinY - 1,
                 _dirtyMaxX - _dirtyMinX + 2,
-                _dirtyMaxY - _dirtyMinY + 2));
+                _dirtyMaxY - _dirtyMinY + 2);
+            _refresh?.Invoke(area);
+            _tilesChanged?.Invoke(area);
         }
     }
 

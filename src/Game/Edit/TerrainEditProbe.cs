@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using System.IO;
+using WorldEdit.Core.Edit;
 using WorldEdit.Core.Formats.W3x;
 using WorldEdit.Core.Map;
 using WorldEdit.World;
@@ -63,8 +64,122 @@ public static class TerrainEditProbe
             CliffIndex = 0,
         };
         RunCase(document, water, low, "深水悬崖", (before, after) => HasWaterChange(before, after));
+        RunPathingSync(document);
         RunShadowPersistence(document);
         RunSaveRoundtrip(document);
+    }
+
+    private static void RunPathingSync(MapDocument document)
+    {
+        W3eTerrain terrain = document.Terrain;
+        W3mPathing before = ClonePathing(document.ComposePathing());
+        Vector2I center = FindFlatGround(terrain);
+        var settings = new TerrainBrushSettings
+        {
+            ApplyTexture = false,
+            ApplyHeight = false,
+            ApplyCliff = true,
+            CliffMode = TerrainCliffMode.RaiseOne,
+            Size = 5,
+            CliffIndex = 0,
+        };
+
+        var brush = new TerrainBrush(terrain, settings, center, null);
+        brush.Begin();
+        TerrainEditAction terrainAction = brush.Finish();
+        if (terrainAction == null)
+        {
+            GD.Print("[TERRAIN-TEST] FAIL 寻路同步 笔刷没有产生地形修改");
+            return;
+        }
+
+        IMapEditAction pathingAction = TerrainPathingSync.Commit(document, settings, terrainAction.TileArea, null);
+        int changed = CountDiff(before, document.ComposePathing());
+        if (pathingAction == null || changed <= 0)
+        {
+            GD.Print($"[TERRAIN-TEST] FAIL 寻路同步 地形改动后寻路变化 {changed} 格");
+            terrainAction.Undo();
+            return;
+        }
+
+        string target = Path.Combine(Path.GetTempPath(), "terrain-pathing-probe.gmap");
+        document.Save(target);
+        MapDocument reloaded = MapDocument.Load(target);
+        int persisted = CountDiff(before, reloaded.ComposePathing());
+        bool saveOk = persisted == changed;
+        reloaded.Release();
+        File.Delete(target);
+
+        pathingAction.Undo();
+        terrainAction.Undo();
+        bool restoreOk = CountDiff(before, document.ComposePathing()) == 0;
+        GD.Print($"[TERRAIN-TEST] {(saveOk && restoreOk ? "PASS" : "FAIL")} 寻路同步 格({center.X},{center.Y}) "
+            + $"变化 {changed} 格 落盘后 {persisted} 格 撤销还原={(restoreOk ? "是" : "否")}");
+    }
+
+    private static W3mPathing ClonePathing(W3mPathing source)
+    {
+        if (source == null)
+        {
+            return null;
+        }
+        W3mPathing clone = W3mPathing.Create(source.Width, source.Height);
+        for (int y = 0; y < source.Height; y++)
+        {
+            for (int x = 0; x < source.Width; x++)
+            {
+                clone.SetCell(x, y, source.At(x, y));
+            }
+        }
+        return clone;
+    }
+
+    private static int CountDiff(W3mPathing before, W3mPathing after)
+    {
+        if (before == null || after == null || before.Width != after.Width || before.Height != after.Height)
+        {
+            return -1;
+        }
+        int count = 0;
+        for (int y = 0; y < before.Height; y++)
+        {
+            for (int x = 0; x < before.Width; x++)
+            {
+                if (before.At(x, y) != after.At(x, y))
+                {
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+
+    private static Vector2I FindFlatGround(W3eTerrain terrain)
+    {
+        for (int y = 10; y < terrain.Height - 10; y += 3)
+        {
+            for (int x = 10; x < terrain.Width - 10; x += 3)
+            {
+                int layer = terrain.Corners[y * terrain.Width + x].LayerHeight;
+                bool flat = true;
+                for (int dy = -4; dy <= 4 && flat; dy++)
+                {
+                    for (int dx = -4; dx <= 4 && flat; dx++)
+                    {
+                        W3eTerrain.Corner corner = terrain.Corners[(y + dy) * terrain.Width + x + dx];
+                        if (corner.LayerHeight != layer || corner.HasWater || corner.Boundary)
+                        {
+                            flat = false;
+                        }
+                    }
+                }
+                if (flat)
+                {
+                    return new Vector2I(x, y);
+                }
+            }
+        }
+        return new Vector2I(terrain.Width / 2, terrain.Height / 2);
     }
 
     private static void RunShadowPersistence(MapDocument document)

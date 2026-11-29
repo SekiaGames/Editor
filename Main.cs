@@ -1521,6 +1521,10 @@ public partial class Main : Control
 
     private void OnTerrainHistoryChanged()
     {
+        if (_currentMap != null && _view != null)
+        {
+            _view.SetObjectPathing(_currentMap.ObjectPathing());
+        }
         if (_terrainEditor == null)
         {
             _ribbon.SetHistoryState(false, false);
@@ -2173,6 +2177,12 @@ public partial class Main : Control
             else if (a.StartsWith("--item-palette-check="))
             {
                 ItemPaletteCheck.Run(a.Substring("--item-palette-check=".Length));
+                GetTree().Quit();
+                return;
+            }
+            else if (a.StartsWith("--terrain-pathingsync-check="))
+            {
+                TerrainPathingStrokeCheck.Run(a.Substring("--terrain-pathingsync-check=".Length));
                 GetTree().Quit();
                 return;
             }

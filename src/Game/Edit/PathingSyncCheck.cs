@@ -10,6 +10,39 @@ namespace WorldEdit.Edit;
 
 public static class PathingSyncCheck
 {
+    private static void Compare(string label, W3mPathing original, W3mPathing generated)
+    {
+        long same = 0;
+        long total = 0;
+        var mismatches = new Dictionary<(byte Actual, byte Generated), long>();
+        for (int y = 0; y < original.Height; y++)
+        {
+            for (int x = 0; x < original.Width; x++)
+            {
+                byte actual = original.At(x, y);
+                byte value = generated.At(x, y);
+                total++;
+                if (actual == value)
+                {
+                    same++;
+                    continue;
+                }
+                var key = (actual, value);
+                mismatches.TryGetValue(key, out long count);
+                mismatches[key] = count + 1;
+            }
+        }
+        GD.Print($"[PATHING] {label} 与原始 war3map.wpm 逐格一致 {same}/{total} = "
+            + $"{(total == 0 ? 0 : 100.0 * same / total):0.00}%");
+        var list = new List<KeyValuePair<(byte Actual, byte Generated), long>>(mismatches);
+        list.Sort((left, right) => right.Value.CompareTo(left.Value));
+        for (int index = 0; index < Math.Min(4, list.Count); index++)
+        {
+            GD.Print($"[PATHING]   原始 0x{list[index].Key.Actual:X2} 生成 0x{list[index].Key.Generated:X2}"
+                + $" 差 {list[index].Value} 格");
+        }
+    }
+
     public static void Run(string path)
     {
         if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
@@ -29,39 +62,25 @@ public static class PathingSyncCheck
             + $"wpm {(original == null ? "无" : $"{original.Width}x{original.Height}")}");
 
         TerrainPathingSync.Commit(document, settings, tiles, null);
-        W3mPathing generated = document.Pathing;
+        W3mPathing terrainOnly = document.Pathing;
+        W3mPathing generated = document.ComposePathing();
         if (original != null && generated != null
             && original.Width == generated.Width && original.Height == generated.Height)
         {
-            long same = 0;
-            long total = 0;
-            var mismatches = new Dictionary<(byte Actual, byte Generated), long>();
-            for (int y = 0; y < original.Height; y++)
+            Compare("地形", original, terrainOnly);
+            int stamped = 0;
+            byte[] bits = document.ObjectPathing();
+            if (bits != null)
             {
-                for (int x = 0; x < original.Width; x++)
+                foreach (byte cell in bits)
                 {
-                    byte actual = original.At(x, y);
-                    byte value = generated.At(x, y);
-                    total++;
-                    if (actual == value)
+                    if (cell != 0)
                     {
-                        same++;
-                        continue;
+                        stamped++;
                     }
-                    var key = (actual, value);
-                    mismatches.TryGetValue(key, out long count);
-                    mismatches[key] = count + 1;
                 }
             }
-            GD.Print($"[PATHING] 同步结果与原始 war3map.wpm 逐格一致 {same}/{total} = "
-                + $"{(total == 0 ? 0 : 100.0 * same / total):0.00}%");
-            var list = new List<KeyValuePair<(byte Actual, byte Generated), long>>(mismatches);
-            list.Sort((left, right) => right.Value.CompareTo(left.Value));
-            for (int index = 0; index < Math.Min(6, list.Count); index++)
-            {
-                GD.Print($"[PATHING]   原始 0x{list[index].Key.Actual:X2} 生成 0x{list[index].Key.Generated:X2}"
-                    + $" 差 {list[index].Value} 格");
-            }
+            GD.Print($"[PATHING] 脚印层 {stamped} 格（原始地图不含对象寻路，不参与逐格比对）");
         }
 
         if (document.Doodads == null)

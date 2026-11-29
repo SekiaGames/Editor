@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 using WorldEdit.Assets.Generated;
 using WorldEdit.Core.Edit;
 using WorldEdit.Core.Formats.Slk;
@@ -53,41 +54,16 @@ public sealed class TerrainPathingSync
     public static bool NeedsSync(TerrainBrushSettings settings)
         => settings.CliffPathing || settings.TilePathing || settings.WaterPathing;
 
-    public static PathingEditAction Commit(MapDocument document, TerrainBrushSettings settings, Rect2I tiles,
+    public static IMapEditAction Commit(MapDocument document, TerrainBrushSettings settings, Rect2I tiles,
         Action refresh)
     {
-        if (!NeedsSync(settings))
+        TerrainPathingStroke stroke = TerrainPathingStroke.Begin(document, settings, refresh);
+        if (stroke == null)
         {
             return null;
         }
-
-        W3eTerrain terrain = document.Terrain;
-        W3mPathing pathing = document.Pathing;
-        bool generated = pathing == null;
-        if (generated)
-        {
-            pathing = W3mPathing.ForTerrain(terrain);
-            document.SetPathing(pathing);
-        }
-
-        Rect2I cells = generated
-            ? new Rect2I(0, 0, pathing.Width, pathing.Height)
-            : CellArea(terrain, pathing, tiles);
-        if (cells.Size.X <= 0 || cells.Size.Y <= 0)
-        {
-            return null;
-        }
-
-        byte[] before = Capture(pathing, cells);
-        var sync = new TerrainPathingSync(terrain);
-        sync.Write(pathing, generated ? new Rect2I(0, 0, terrain.Width - 1, terrain.Height - 1) : tiles, settings,
-            generated);
-        byte[] after = Capture(pathing, cells);
-        if (Matches(before, after))
-        {
-            return null;
-        }
-        return new PathingEditAction(pathing, cells, before, after, refresh);
+        stroke.Write(tiles);
+        return stroke.Finish();
     }
 
     public void Write(W3mPathing pathing, Rect2I tiles, TerrainBrushSettings settings, bool fillBoundary)
@@ -221,14 +197,18 @@ public sealed class TerrainPathingSync
         return _terrain.Corners[y * _terrain.Width + x];
     }
 
-    public static Rect2I CellArea(W3eTerrain terrain, W3mPathing pathing, Rect2I tiles)
+    public static Rect2I CellRegion(W3eTerrain terrain, W3mPathing pathing, Rect2I tiles)
     {
         int lastTileX = Math.Max(terrain.Width - 2, 0);
         int lastTileY = Math.Max(terrain.Height - 2, 0);
-        int minTileX = Math.Clamp(tiles.Position.X, 0, lastTileX);
-        int minTileY = Math.Clamp(tiles.Position.Y, 0, lastTileY);
-        int maxTileX = Math.Clamp(tiles.Position.X + tiles.Size.X - 1, 0, lastTileX);
-        int maxTileY = Math.Clamp(tiles.Position.Y + tiles.Size.Y - 1, 0, lastTileY);
+        int minTileX = Math.Max(tiles.Position.X, 0);
+        int minTileY = Math.Max(tiles.Position.Y, 0);
+        int maxTileX = Math.Min(tiles.Position.X + tiles.Size.X - 1, lastTileX);
+        int maxTileY = Math.Min(tiles.Position.Y + tiles.Size.Y - 1, lastTileY);
+        if (maxTileX < minTileX || maxTileY < minTileY)
+        {
+            return new Rect2I(0, 0, 0, 0);
+        }
 
         int minX = Math.Clamp(minTileX * 4, 0, pathing.Width);
         int minY = Math.Clamp(minTileY * 4, 0, pathing.Height);
@@ -236,29 +216,197 @@ public sealed class TerrainPathingSync
         int maxY = Math.Clamp(maxTileY * 4 + 4, 0, pathing.Height);
         return new Rect2I(minX, minY, Math.Max(maxX - minX, 0), Math.Max(maxY - minY, 0));
     }
+}
 
-    private static byte[] Capture(W3mPathing pathing, Rect2I cells)
+public sealed class TerrainPathingStroke
+{
+    private readonly MapDocument _document;
+    private readonly TerrainBrushSettings _settings;
+    private readonly TerrainPathingSync _sync;
+    private readonly Action _refresh;
+    private readonly Dictionary<int, byte> _before = new();
+
+    private W3mPathing _pathing;
+    private bool _created;
+    private bool _filled;
+
+    private TerrainPathingStroke(MapDocument document, TerrainBrushSettings settings, Action refresh)
     {
-        var result = new byte[cells.Size.X * cells.Size.Y];
-        for (int y = 0; y < cells.Size.Y; y++)
-        {
-            for (int x = 0; x < cells.Size.X; x++)
-            {
-                result[y * cells.Size.X + x] = pathing.At(cells.Position.X + x, cells.Position.Y + y);
-            }
-        }
-        return result;
+        _document = document;
+        _settings = settings;
+        _sync = new TerrainPathingSync(document.Terrain);
+        _refresh = refresh;
     }
 
-    private static bool Matches(byte[] before, byte[] after)
+    public static TerrainPathingStroke Begin(MapDocument document, TerrainBrushSettings settings, Action refresh)
     {
-        for (int index = 0; index < before.Length; index++)
+        if (document?.Terrain == null || !TerrainPathingSync.NeedsSync(settings))
         {
-            if (before[index] != after[index])
+            return null;
+        }
+        return new TerrainPathingStroke(document, settings, refresh);
+    }
+
+    public void Write(Rect2I tiles)
+    {
+        W3mPathing pathing = EnsurePathing();
+        bool fillAll = _created && !_filled;
+        Rect2I region = fillAll
+            ? new Rect2I(0, 0, pathing.Width, pathing.Height)
+            : TerrainPathingSync.CellRegion(_document.Terrain, pathing, tiles);
+        if (region.Size.X <= 0 || region.Size.Y <= 0)
+        {
+            return;
+        }
+
+        Record(pathing, region);
+        _sync.Write(pathing,
+            fillAll ? new Rect2I(0, 0, _document.Terrain.Width - 1, _document.Terrain.Height - 1) : tiles,
+            _settings, fillAll);
+        _filled = true;
+        _refresh?.Invoke();
+    }
+
+    public IMapEditAction Finish()
+    {
+        if (_pathing == null || _before.Count == 0)
+        {
+            return null;
+        }
+
+        int minX = int.MaxValue;
+        int minY = int.MaxValue;
+        int maxX = int.MinValue;
+        int maxY = int.MinValue;
+        foreach (int index in _before.Keys)
+        {
+            int x = index % _pathing.Width;
+            int y = index / _pathing.Width;
+            minX = Math.Min(minX, x);
+            minY = Math.Min(minY, y);
+            maxX = Math.Max(maxX, x);
+            maxY = Math.Max(maxY, y);
+        }
+
+        var area = new Rect2I(minX, minY, maxX - minX + 1, maxY - minY + 1);
+        var before = new byte[area.Size.X * area.Size.Y];
+        var after = new byte[before.Length];
+        bool changed = false;
+        for (int y = 0; y < area.Size.Y; y++)
+        {
+            for (int x = 0; x < area.Size.X; x++)
             {
-                return false;
+                int index = (area.Position.Y + y) * _pathing.Width + area.Position.X + x;
+                byte previous = _before.TryGetValue(index, out byte recorded) ? recorded : _pathing.Cells[index];
+                byte current = _pathing.Cells[index];
+                int target = y * area.Size.X + x;
+                before[target] = previous;
+                after[target] = current;
+                if (previous != current)
+                {
+                    changed = true;
+                }
             }
         }
-        return true;
+
+        if (!changed)
+        {
+            if (_created)
+            {
+                _document.SetPathing(null);
+                _refresh?.Invoke();
+            }
+            return null;
+        }
+
+        return new TerrainPathingEditAction(_document, _pathing, area, before, after, _refresh, _created);
+    }
+
+    private W3mPathing EnsurePathing()
+    {
+        if (_pathing != null)
+        {
+            return _pathing;
+        }
+        _pathing = _document.Pathing;
+        if (_pathing == null)
+        {
+            _pathing = W3mPathing.ForTerrain(_document.Terrain);
+            _document.SetPathing(_pathing);
+            _created = true;
+        }
+        return _pathing;
+    }
+
+    private void Record(W3mPathing pathing, Rect2I region)
+    {
+        for (int y = 0; y < region.Size.Y; y++)
+        {
+            int row = (region.Position.Y + y) * pathing.Width;
+            for (int x = 0; x < region.Size.X; x++)
+            {
+                int index = row + region.Position.X + x;
+                if (!_before.ContainsKey(index))
+                {
+                    _before[index] = pathing.Cells[index];
+                }
+            }
+        }
+    }
+}
+
+public sealed class TerrainPathingEditAction : IMapEditAction
+{
+    private readonly MapDocument _document;
+    private readonly W3mPathing _pathing;
+    private readonly Rect2I _cells;
+    private readonly byte[] _before;
+    private readonly byte[] _after;
+    private readonly Action _refresh;
+    private readonly bool _createdByStroke;
+
+    public TerrainPathingEditAction(MapDocument document, W3mPathing pathing, Rect2I cells, byte[] before,
+        byte[] after, Action refresh, bool createdByStroke)
+    {
+        _document = document;
+        _pathing = pathing;
+        _cells = cells;
+        _before = before;
+        _after = after;
+        _refresh = refresh;
+        _createdByStroke = createdByStroke;
+    }
+
+    public string Name { get; init; } = "寻路同步";
+
+    public void Undo()
+    {
+        Apply(_before);
+        if (_createdByStroke)
+        {
+            _document.SetPathing(null);
+            _refresh?.Invoke();
+        }
+    }
+
+    public void Redo()
+    {
+        if (_createdByStroke)
+        {
+            _document.SetPathing(_pathing);
+        }
+        Apply(_after);
+    }
+
+    private void Apply(byte[] cells)
+    {
+        for (int y = 0; y < _cells.Size.Y; y++)
+        {
+            for (int x = 0; x < _cells.Size.X; x++)
+            {
+                _pathing.SetCell(_cells.Position.X + x, _cells.Position.Y + y, cells[y * _cells.Size.X + x]);
+            }
+        }
+        _refresh?.Invoke();
     }
 }

@@ -235,8 +235,8 @@ public sealed class PathingEditController
         }
 
         float cellSize = MapWorldBuilder.CellSize * 0.25f;
-        float cellX = (Terrain.OffsetX - world.X) / cellSize;
-        float cellY = (Terrain.OffsetY + world.Z) / cellSize;
+        float cellX = -world.X / cellSize;
+        float cellY = world.Z / cellSize;
         int centerX = (int)MathF.Floor(cellX + 0.5f);
         int centerY = (int)MathF.Floor(cellY + 0.5f);
         int size = Math.Clamp(Size, 1, 64);

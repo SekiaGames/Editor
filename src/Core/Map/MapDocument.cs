@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using WorldEdit.Core.Edit;
 using WorldEdit.Core.Formats.W3x;
+using WorldEdit.Edit;
 
 namespace WorldEdit.Core.Map;
 
@@ -28,6 +29,51 @@ public sealed class MapDocument
     public string MapName { get; private set; }
     public List<string> Warnings { get; } = new();
     public MapEditHistory History { get; } = new();
+
+    private byte[] _objectPathing;
+    private bool _objectPathingDirty = true;
+
+    public MapDocument()
+    {
+        History.Changed += InvalidateObjectPathing;
+    }
+
+    public void InvalidateObjectPathing()
+    {
+        _objectPathingDirty = true;
+    }
+
+    public byte[] ObjectPathing()
+    {
+        if (Pathing == null)
+        {
+            return null;
+        }
+        int length = Pathing.Width * Pathing.Height;
+        if (!_objectPathingDirty && _objectPathing != null && _objectPathing.Length == length)
+        {
+            return _objectPathing;
+        }
+        _objectPathing = PathingFootprint.ForMap(this, Pathing.Width, Pathing.Height);
+        _objectPathingDirty = false;
+        return _objectPathing;
+    }
+
+    public W3mPathing ComposePathing()
+    {
+        if (Pathing == null)
+        {
+            return null;
+        }
+        byte[] bits = ObjectPathing();
+        W3mPathing composed = W3mPathing.Create(Pathing.Width, Pathing.Height);
+        for (int index = 0; index < composed.Cells.Length; index++)
+        {
+            byte overlay = bits != null && index < bits.Length ? bits[index] : (byte)0;
+            composed.Cells[index] = (byte)(Pathing.Cells[index] | overlay);
+        }
+        return composed;
+    }
 
     public static MapDocument Load(string path)
     {
@@ -109,6 +155,7 @@ public sealed class MapDocument
                 Warnings.Add($"war3map.wpm 解析失败: {exception.Message}");
             }
         }
+        StripObjectPathing();
 
         string resolved = wts != null ? Info.ResolveName(WtsDocument.Parse(wts)) : Info.NameRef;
         if (string.IsNullOrWhiteSpace(resolved) || resolved.StartsWith("TRIGSTR_", StringComparison.OrdinalIgnoreCase))
@@ -203,6 +250,8 @@ public sealed class MapDocument
         History.Clear();
         MapName = null;
         SourcePath = null;
+        _objectPathing = null;
+        _objectPathingDirty = true;
     }
 
     public byte[] Find(string name)
@@ -237,6 +286,24 @@ public sealed class MapDocument
     public void SetPathing(W3mPathing pathing)
     {
         Pathing = pathing;
+        _objectPathingDirty = true;
+    }
+
+    private void StripObjectPathing()
+    {
+        if (Pathing == null)
+        {
+            return;
+        }
+        byte[] bits = ObjectPathing();
+        if (bits == null)
+        {
+            return;
+        }
+        for (int index = 0; index < Pathing.Cells.Length && index < bits.Length; index++)
+        {
+            Pathing.Cells[index] &= (byte)~bits[index];
+        }
     }
 
     public W3oDoodads EnsureDoodads()
@@ -342,7 +409,7 @@ public sealed class MapDocument
         }
         if (Pathing != null)
         {
-            Replace("war3map.wpm", Pathing.ToBytes());
+            Replace("war3map.wpm", Pathing.ToBytes(ObjectPathing()));
         }
         if (Imports != null)
         {

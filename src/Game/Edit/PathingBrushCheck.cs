@@ -39,9 +39,9 @@ public static class PathingBrushCheck
         int centerX = tileX * 4 + 2;
         int centerY = tileY * 4 + 2;
         Vector3 world = new(
-            document.Terrain.OffsetX - (tileX + 0.5f) * MapWorldBuilder.CellSize,
+            -(tileX + 0.5f) * MapWorldBuilder.CellSize,
             0f,
-            (tileY + 0.5f) * MapWorldBuilder.CellSize - document.Terrain.OffsetY);
+            (tileY + 0.5f) * MapWorldBuilder.CellSize);
 
         editor.SetOperation(PathingBrushOperation.Replace);
         editor.SetKind(true, false, false);

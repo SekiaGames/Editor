@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 using WorldEdit.Core.Edit;
 using WorldEdit.Core.Formats.W3x;
 using WorldEdit.Core.Map;
@@ -11,6 +12,7 @@ public sealed class TerrainEditController
     private readonly MapDocument _document;
     private readonly ViewportPanel _view;
     private TerrainBrush _stroke;
+    private TerrainPathingStroke _pathingStroke;
 
     public event Action SettingsChanged;
     public event Action HistoryChanged;
@@ -38,6 +40,7 @@ public sealed class TerrainEditController
     {
         _document.History.Changed -= OnHistoryChanged;
         _stroke = null;
+        _pathingStroke = null;
     }
 
     public void NotifySettingsChanged()
@@ -55,7 +58,8 @@ public sealed class TerrainEditController
         {
             EndStroke();
         }
-        _stroke = new TerrainBrush(Terrain, Settings, tile, RebuildTiles);
+        _pathingStroke = TerrainPathingStroke.Begin(_document, Settings, RefreshPathingOverlay);
+        _stroke = new TerrainBrush(Terrain, Settings, tile, RebuildTiles, SyncPathing);
         _stroke.Begin();
     }
 
@@ -72,14 +76,17 @@ public sealed class TerrainEditController
         }
         TerrainEditAction action = _stroke.Finish();
         _stroke = null;
+        TerrainPathingStroke pathingStroke = _pathingStroke;
+        _pathingStroke = null;
         if (action == null)
         {
+            pathingStroke?.Finish()?.Undo();
             return;
         }
 
         Rect2I tileArea = action.TileArea;
-        var actions = new System.Collections.Generic.List<IMapEditAction> { action };
-        PathingEditAction pathing = TerrainPathingSync.Commit(_document, Settings, tileArea, RefreshPathingOverlay);
+        var actions = new List<IMapEditAction> { action };
+        IMapEditAction pathing = pathingStroke?.Finish();
         if (pathing != null)
         {
             actions.Add(pathing);
@@ -103,7 +110,10 @@ public sealed class TerrainEditController
         }
         TerrainEditAction action = _stroke.Finish();
         _stroke = null;
+        TerrainPathingStroke pathingStroke = _pathingStroke;
+        _pathingStroke = null;
         action?.Undo();
+        pathingStroke?.Finish()?.Undo();
     }
 
     public IMapEditAction Undo()
@@ -122,6 +132,11 @@ public sealed class TerrainEditController
         {
             _view.RebuildRegion(tiles);
         }
+    }
+
+    private void SyncPathing(Rect2I tiles)
+    {
+        _pathingStroke?.Write(tiles);
     }
 
     private void RefreshPathingOverlay()

@@ -71,6 +71,7 @@ public partial class ViewportPanel : SubViewportContainer
     private Node3D _doodadsRoot;
     private Node3D _pathingRoot;
     private W3mPathing _pathing;
+    private byte[] _objectPathing;
     private ShaderMaterial _pathingMaterial;
     private bool _unitsVisible = Array.IndexOf(OS.GetCmdlineUserArgs(), "--no-units") < 0;
     private bool _doodadsVisible = Array.IndexOf(OS.GetCmdlineUserArgs(), "--no-doodads") < 0;
@@ -294,6 +295,7 @@ public partial class ViewportPanel : SubViewportContainer
         ApplySceneLighting();
 
         _pathing = document.Pathing;
+        _objectPathing = document.ObjectPathing();
         if (_pathingLayers != PathingLayer.None)
         {
             EnsurePathingOverlay();
@@ -332,6 +334,7 @@ public partial class ViewportPanel : SubViewportContainer
         _doodadsRoot = null;
         _pathingRoot = null;
         _pathing = null;
+        _objectPathing = null;
         _pathingMaterial = null;
         _doodadNodes.Clear();
         _doodadVariations.Clear();
@@ -578,10 +581,33 @@ public partial class ViewportPanel : SubViewportContainer
     public void SetPathing(W3mPathing pathing)
     {
         _pathing = pathing;
+        if (_pathing == null)
+        {
+            ClearPathingOverlay();
+            return;
+        }
         if (_pathingLayers != PathingLayer.None)
         {
             EnsurePathingOverlay();
         }
+        RefreshPathingTexture();
+    }
+
+    private void ClearPathingOverlay()
+    {
+        if (_pathingRoot != null && IsInstanceValid(_pathingRoot))
+        {
+            _pathingRoot.GetParent()?.RemoveChild(_pathingRoot);
+            _pathingRoot.QueueFree();
+        }
+        _pathingRoot = null;
+        _pathingMaterial = null;
+        _pathingChunks.Clear();
+    }
+
+    public void SetObjectPathing(byte[] bits)
+    {
+        _objectPathing = bits;
         RefreshPathingTexture();
     }
 
@@ -615,7 +641,7 @@ public partial class ViewportPanel : SubViewportContainer
         {
             return;
         }
-        Image image = BuildPathingImage(_pathing, _pathingLayers, out _, out _, out _);
+        Image image = BuildPathingImage(_pathing, _objectPathing, _pathingLayers, out _, out _, out _);
         _pathingMaterial.SetShaderParameter("pathing_texture", ImageTexture.CreateFromImage(image));
     }
 
@@ -1633,7 +1659,8 @@ public partial class ViewportPanel : SubViewportContainer
         _pathingRoot.Visible = _pathingLayers != PathingLayer.None;
     }
 
-    private static Image BuildPathingImage(W3mPathing pathing, PathingLayer layers, out int ground, out int building, out int flying)
+    private static Image BuildPathingImage(W3mPathing pathing, byte[] objectBits, PathingLayer layers,
+        out int ground, out int building, out int flying)
     {
         var groundColor = new Color(1f, 0.1f, 0.06f, 0.5f);
         var buildingColor = new Color(0.2f, 0.45f, 1f, 0.45f);
@@ -1648,6 +1675,11 @@ public partial class ViewportPanel : SubViewportContainer
             for (int x = 0; x < pathing.Width; x++)
             {
                 byte cell = pathing.At(x, y);
+                int overlayIndex = y * pathing.Width + x;
+                if (objectBits != null && overlayIndex < objectBits.Length)
+                {
+                    cell |= objectBits[overlayIndex];
+                }
                 bool blockedGround = (cell & W3mPathing.Unwalkable) != 0;
                 bool blockedBuilding = (cell & W3mPathing.Unbuildable) != 0;
                 bool blockedFlying = (cell & W3mPathing.Unflyable) != 0;
@@ -1689,7 +1721,7 @@ public partial class ViewportPanel : SubViewportContainer
         root.AddChild(holder);
         _pathingRoot = holder;
 
-        Image image = BuildPathingImage(pathing, layers, out int ground, out int building, out int flying);
+        Image image = BuildPathingImage(pathing, _objectPathing, layers, out int ground, out int building, out int flying);
         _pathingMaterial = new ShaderMaterial
         {
             Shader = GD.Load<Shader>("res://assets/shaders/pathing_overlay.gdshader"),
