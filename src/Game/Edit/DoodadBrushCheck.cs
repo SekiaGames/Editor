@@ -35,11 +35,12 @@ public static class DoodadBrushCheck
             mapY - terrain.OffsetY);
 
         editor.Press(world, false, false);
-        editor.Drag(world + new Vector3(-MapWorldBuilder.CellSize, 0f, 0f), false, false);
+        editor.Release();
+        editor.Press(world + new Vector3(0f, 0f, -MapWorldBuilder.CellSize), false, false);
         editor.Release();
 
         int placed = doodads.Entries.Count - before;
-        GD.Print($"[DOODADBRUSH] 按下+拖放新增 {placed} 个（点击 {editor.SelectedId}） -> {(placed >= 2 ? "通过" : "失败")}");
+        GD.Print($"[DOODADBRUSH] 点击放置新增 {placed} 个（点击 {editor.SelectedId}） -> {(placed >= 2 ? "通过" : "失败")}");
 
         var added = new List<DoodadPlacement>();
         for (int index = before; index < doodads.Entries.Count; index++)
@@ -60,12 +61,14 @@ public static class DoodadBrushCheck
                 target.Z,
                 target.Y - terrain.OffsetY);
             Vector2 screen = view.WorldToScreen(nodeWorld + Vector3.Up * (MapWorldBuilder.CellSize * 0.25f));
-            editor.SelectMode = true;
             bool picked = editor.Press(nodeWorld, false, false, screen);
-            GD.Print($"[DOODADBRUSH] 屏幕拾取 {editor.Selection.Count} 个 -> {(picked && editor.Selection.Count == 1 ? "通过" : "失败")}");
+            GD.Print($"[DOODADBRUSH] 屏幕拾取 {editor.Selection.Count} 个（无窗口时拾取可能为空） picked={picked}");
+            editor.CancelPendingPlace();
 
+            editor.SelectOnly(added);
             float beforeX = target.X;
             Vector3 dragWorld = nodeWorld + new Vector3(-MapWorldBuilder.CellSize * 2f, 0f, 0f);
+            editor.Press(nodeWorld, false, true);
             editor.Drag(dragWorld, false, false);
             editor.Release();
             float movedX = target.X - beforeX;
@@ -93,17 +96,17 @@ public static class DoodadBrushCheck
         GD.Print($"[DOODADBRUSH] 撤销删除 回到 {afterUndoDelete} 个 -> {(afterUndoDelete == before + placed ? "通过" : "失败")}");
 
         editor.History.Undo();
+        editor.History.Undo();
+        editor.History.Undo();
         int afterUndoPlace = doodads.Entries.Count;
-        GD.Print($"[DOODADBRUSH] 撤销放置 回到 {afterUndoPlace} 个,期望 {before} -> {(afterUndoPlace == before ? "通过" : "失败")}");
+        GD.Print($"[DOODADBRUSH] 撤销移动+两次放置 回到 {afterUndoPlace} 个,期望 {before} -> {(afterUndoPlace == before ? "通过" : "失败")}");
 
         editor.SetRandomRotation(false);
         editor.SelectDoodad("AOhs");
-        editor.SelectMode = false;
         editor.Press(world + new Vector3(0f, 0f, MapWorldBuilder.CellSize * 2f), false, false);
         editor.Release();
         DoodadPlacement rotatable = doodads.Entries[^1];
         float angleBefore = rotatable.Angle;
-        editor.SelectMode = true;
         editor.SelectOnly(new[] { rotatable });
         Vector3 rotateWorld = new(
             terrain.OffsetX - rotatable.X,

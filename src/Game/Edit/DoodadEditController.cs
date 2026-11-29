@@ -41,7 +41,7 @@ public sealed class DoodadEditController
     private Vector2 _dragLast;
 
     private bool _placing;
-    private bool _selectMode;
+    private Vector3? _pendingPlace;
 
     public DoodadEditController(MapDocument document, ViewportPanel view)
     {
@@ -108,29 +108,6 @@ public sealed class DoodadEditController
         }
     }
 
-    public bool SelectMode
-    {
-        get => _selectMode;
-        set
-        {
-            if (_selectMode == value)
-            {
-                return;
-            }
-            _selectMode = value;
-            ClearSelection();
-            if (_selectMode)
-            {
-                _view.HideDoodadBrushPreview();
-            }
-            else
-            {
-                PushBrushPreview();
-            }
-            BrushChanged?.Invoke();
-        }
-    }
-
     public void Detach()
     {
         _document.History.Changed -= OnHistoryChanged;
@@ -169,7 +146,7 @@ public sealed class DoodadEditController
 
     private void PushBrushPreview()
     {
-        if (_placing && !_selectMode && Definition != null)
+        if (_placing && Definition != null)
         {
             _view.SetDoodadBrushPreview(Definition, Mask, Angle);
         }
@@ -212,7 +189,7 @@ public sealed class DoodadEditController
         {
             UniformScale = DoodadFootprintRules.RandomScale(definition, _random);
         }
-        SelectMode = false;
+        ClearSelection();
         PushBrushPreview();
         BrushChanged?.Invoke();
     }
@@ -307,18 +284,42 @@ public sealed class DoodadEditController
             return false;
         }
 
-        if (_selectMode)
+        if (SelectionPress(world, shift, ctrl, screenPick))
         {
-            return SelectionPress(world, shift, ctrl, screenPick);
+            return true;
         }
 
-        if (!shift)
+        _pendingPlace = world;
+        return false;
+    }
+
+    public void CancelPendingPlace()
+    {
+        _pendingPlace = null;
+    }
+
+    public bool SelectInRect(Rect2 screenRect, bool additive)
+    {
+        if (!Usable)
         {
-            ClearSelection();
+            return false;
         }
-        BeginStroke();
-        PlaceOne(world);
-        return true;
+        var hits = _view.PickDoodadsInRect(screenRect);
+        if (!additive)
+        {
+            _selection.Clear();
+        }
+        foreach (DoodadPlacement entry in hits)
+        {
+            if (!_selection.Contains(entry))
+            {
+                _selection.Add(entry);
+            }
+        }
+        UpdateSelectionRings();
+        SelectionChanged?.Invoke();
+        Changed?.Invoke();
+        return hits.Count > 0;
     }
 
     public bool Drag(Vector3 world, bool shift, bool ctrl)
@@ -360,6 +361,19 @@ public sealed class DoodadEditController
         {
             EndDrag();
         }
+        if (_pendingPlace.HasValue && _placing)
+        {
+            Vector3 world = _pendingPlace.Value;
+            _pendingPlace = null;
+            if (!Input.IsKeyPressed(Key.Shift))
+            {
+                ClearSelection();
+            }
+            BeginStroke();
+            PlaceOne(world);
+            EndStroke();
+        }
+        _pendingPlace = null;
     }
 
     private void BeginStroke()

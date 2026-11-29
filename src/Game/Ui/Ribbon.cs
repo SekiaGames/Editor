@@ -222,9 +222,6 @@ public partial class Ribbon : TabContainer
         var settings = W.Big("设置", "options32x32", "编辑器设置", false);
         settings.Pressed += () => Stub.Fire("ui.settings");
 
-        var exit = W.Big("退出", "exit32x32", "退出编辑器", false);
-        exit.Pressed += () => Stub.Fire("file.exit");
-
         var undo = W.Big("撤销", "undo32x32", EditorHotkeys.UndoText, false);
         undo.Disabled = true;
         undo.Pressed += () => Stub.Fire("edit.undo");
@@ -239,7 +236,7 @@ public partial class Ribbon : TabContainer
         row.AddChild(W.VSep());
         row.AddChild(W.Section("游戏", testMap, info));
         row.AddChild(W.VSep());
-        row.AddChild(W.Section("编辑器", settings, exit));
+        row.AddChild(W.Section("编辑器", settings));
         row.AddChild(W.VSep());
         row.AddChild(W.Section("历史", undo, redo));
         row.AddChild(W.Spacer());
@@ -296,8 +293,8 @@ public partial class Ribbon : TabContainer
         var resetCam = W.Big("重置相机", "reset32x32", "Ctrl+Shift+C", false);
         resetCam.Pressed += () => Stub.Fire("view.reset_camera");
 
-        row.AddChild(W.Section("可见", units, doodads, brush, lighting, wire, debug, minimap));
-        row.AddChild(W.Section("特效", particles, water, shadow));
+        row.AddChild(W.Section("可见", units, doodads, brush, particles, water, shadow, lighting, wire, debug, minimap));
+        row.AddChild(W.VSep());
         row.AddChild(W.Section("寻路", pathingGround, pathingBuilding, pathingFlying));
         row.AddChild(W.VSep());
         row.AddChild(W.Section("相机", switchCam, resetCam));
@@ -359,9 +356,6 @@ public partial class Ribbon : TabContainer
         var players = W.Big("玩家与队伍", "units32x32", "玩家槽位与队伍（规划中）", false);
         players.Pressed += () => Stub.Fire("ui.players");
 
-        var model = W.Big("模型预览", "doodads32x32", "MDX 预览（规划中）", false);
-        model.Pressed += () => Stub.Fire("ui.model");
-
         var hierarchy = W.Big("层级树", "description32x32", "地图层级：地形 / 单位 / 装饰物 / 寻路", false);
         hierarchy.Pressed += () => Stub.Fire("ui.hierarchy");
 
@@ -369,7 +363,7 @@ public partial class Ribbon : TabContainer
         row.AddChild(W.VSep());
         row.AddChild(W.Section("调色板", terrain, doodad, pathing, units, items, regions));
         row.AddChild(W.VSep());
-        row.AddChild(W.Section("规划中", objects, players, model, hierarchy));
+        row.AddChild(W.Section("规划中", objects, players, hierarchy));
         row.AddChild(W.Spacer());
         return Wrap(row);
     }

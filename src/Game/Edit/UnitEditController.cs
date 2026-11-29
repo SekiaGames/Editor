@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 using WorldEdit.Assets.Generated;
 using WorldEdit.Core.Edit;
 using WorldEdit.Core.Formats.Slk;
@@ -13,7 +14,9 @@ public sealed class UnitEditController
 {
     private readonly MapDocument _document;
     private readonly ViewportPanel _view;
+    private readonly List<UnitPlacement> _selection = new();
     private UnitPlacement _selected;
+    private Vector3? _pendingPlace;
 
     public UnitEditController(MapDocument document, ViewportPanel view)
     {
@@ -49,6 +52,8 @@ public sealed class UnitEditController
     public float Angle { get; private set; } = DefaultAngle;
 
     public UnitPlacement Selected => _selected;
+
+    public IReadOnlyList<UnitPlacement> Selection => _selection;
 
     public int PlacedCount => Units?.Entries.Count ?? 0;
 
@@ -167,6 +172,40 @@ public sealed class UnitEditController
         return PlaceAt(world);
     }
 
+    public bool PressUnit(Vector3 world, bool forcePlace)
+    {
+        if (!Placing || Units == null || Terrain == null)
+        {
+            return false;
+        }
+        if (!forcePlace && SelectAtPoint(world))
+        {
+            return true;
+        }
+        if (!AddMode && !forcePlace)
+        {
+            return false;
+        }
+        _pendingPlace = world;
+        return false;
+    }
+
+    public bool ReleaseUnit()
+    {
+        if (!_pendingPlace.HasValue)
+        {
+            return true;
+        }
+        Vector3 world = _pendingPlace.Value;
+        _pendingPlace = null;
+        return Placing && PlaceAt(world);
+    }
+
+    public void CancelPendingPlace()
+    {
+        _pendingPlace = null;
+    }
+
     public bool SelectAtPoint(Vector3 world)
     {
         if (Units == null || Terrain == null)
@@ -201,20 +240,61 @@ public sealed class UnitEditController
         {
             return;
         }
+        SelectEntries(new[] { entry });
+    }
 
-        _selected = entry;
-        _view.ShowUnitSelection(entry);
+    public void SelectEntries(IReadOnlyList<UnitPlacement> entries)
+    {
+        _selection.Clear();
+        if (entries != null)
+        {
+            foreach (UnitPlacement entry in entries)
+            {
+                if (entry != null && !_selection.Contains(entry))
+                {
+                    _selection.Add(entry);
+                }
+            }
+        }
+        _selected = _selection.Count > 0 ? _selection[0] : null;
+        _view?.ShowUnitSelections(_selection);
         PlacementError = null;
         Changed?.Invoke();
     }
 
+    public bool SelectInRect(Rect2 screenRect, bool additive)
+    {
+        if (Units == null || Terrain == null)
+        {
+            return false;
+        }
+        List<UnitPlacement> hits = _view.PickUnitsInRect(screenRect);
+        if (!additive)
+        {
+            _selection.Clear();
+        }
+        foreach (UnitPlacement entry in hits)
+        {
+            if (!_selection.Contains(entry))
+            {
+                _selection.Add(entry);
+            }
+        }
+        _selected = _selection.Count > 0 ? _selection[0] : null;
+        _view?.ShowUnitSelections(_selection);
+        PlacementError = null;
+        Changed?.Invoke();
+        return hits.Count > 0;
+    }
+
     public void ClearSelection()
     {
-        if (_selected == null)
+        if (_selection.Count == 0 && _selected == null)
         {
             return;
         }
 
+        _selection.Clear();
         _selected = null;
         _view?.HideUnitSelection();
         Changed?.Invoke();
@@ -354,23 +434,40 @@ public sealed class UnitEditController
 
     public bool DeleteSelected()
     {
-        if (_selected == null || Units == null)
+        if (Units == null)
+        {
+            return false;
+        }
+        if (_selection.Count == 0 && _selected != null)
+        {
+            _selection.Add(_selected);
+        }
+        if (_selection.Count == 0)
         {
             return false;
         }
 
-        int index = Units.Entries.IndexOf(_selected);
-        if (index < 0)
+        var actions = new List<IMapEditAction>();
+        foreach (UnitPlacement entry in _selection.ToArray())
+        {
+            int index = Units.Entries.IndexOf(entry);
+            if (index < 0)
+            {
+                continue;
+            }
+            Units.Entries.RemoveAt(index);
+            _view.RemoveUnit(entry);
+            actions.Add(new UnitPlacementEditAction(Units, entry, index, false, () => SyncEntry(entry)));
+        }
+        if (actions.Count == 0)
         {
             return false;
         }
 
-        UnitPlacement entry = _selected;
-        Units.Entries.RemoveAt(index);
-        _view.RemoveUnit(entry);
+        _selection.Clear();
         _selected = null;
         _view.HideUnitSelection();
-        History.Push(new UnitPlacementEditAction(Units, entry, index, false, () => SyncEntry(entry)));
+        History.Push(actions.Count == 1 ? actions[0] : new CompositeEditAction("删除单位", actions));
         Changed?.Invoke();
         return true;
     }

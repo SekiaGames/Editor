@@ -881,8 +881,6 @@ public static class Palettes
     {
         var row = W.Row(0);
 
-        var selectionMode = ToggleRibbon("选择模式", "select32x32", editor?.SelectMode ?? false, "Selection Mode",
-            toggled: on => editor?.SelectMode = on);
         var randomRotation = ToggleRibbon("随机旋转", "reset32x32", editor?.RandomRotation ?? true, "Random Rotation",
             toggled: on => editor?.SetRandomRotation(on));
         var randomScale = ToggleRibbon("随机缩放", "scale32x32", editor?.RandomScale ?? true, "Random Scale",
@@ -892,13 +890,10 @@ public static class Palettes
         var lockHeight = ToggleRibbon("锁定高度", "lock32x32", editor?.LockHeight ?? false, "Lock Height",
             toggled: on => editor?.SetLockHeight(on));
 
-        var sel = W.Section("Selection", selectionMode);
         var place = W.Section("Placement", randomRotation, randomScale, lockHeight);
         var vari = W.Section("Variations", randomVariation);
         var flags = W.Section("Flags", FlagGroup(editor));
 
-        row.AddChild(sel);
-        row.AddChild(W.VSep());
         row.AddChild(place);
         row.AddChild(W.VSep());
         row.AddChild(vari);
@@ -910,7 +905,6 @@ public static class Palettes
         {
             void Sync()
             {
-                selectionMode.SetPressedNoSignal(editor.SelectMode);
                 randomRotation.SetPressedNoSignal(editor.RandomRotation);
                 randomScale.SetPressedNoSignal(editor.RandomScale);
                 randomVariation.SetPressedNoSignal(editor.RandomVariation);
@@ -918,7 +912,7 @@ public static class Palettes
             }
 
             editor.BrushChanged += Sync;
-            selectionMode.TreeExiting += () => editor.BrushChanged -= Sync;
+            row.TreeExiting += () => editor.BrushChanged -= Sync;
             Sync();
         }
         return W.Pad(row, 6, 4, 6, 2);

@@ -53,11 +53,18 @@ public partial class ViewportPanel : SubViewportContainer
     public event Action<Vector3> WorldPressed;
     public event Action<Vector3> WorldDragged;
     public event Action WorldReleased;
+    public event Action<Rect2> MarqueeReleased;
     public event Action<Vector2I> BrushPressed;
     public event Action<Vector2I> BrushDragged;
     public event Action BrushReleased;
 
     private Vector2I _hoverTile;
+    private SelectionMarquee _marquee;
+    private Vector2 _marqueeOrigin;
+    private bool _marqueePending;
+    private bool _marqueeActive;
+
+    public bool MarqueeActive => _marqueeActive;
     private bool _hasHoverTile;
 
     private SubViewport _vp;
@@ -92,7 +99,7 @@ public partial class ViewportPanel : SubViewportContainer
     private readonly Dictionary<DoodadPlacement, int> _doodadVariations = new();
     private readonly Dictionary<DoodadPlacement, Node3D> _doodadSelectionNodes = new();
     private readonly Dictionary<UnitPlacement, Node3D> _unitNodes = new();
-    private UnitSelectionCircle _unitSelectionCircle;
+    private readonly List<UnitSelectionCircle> _unitSelectionCircles = new();
     private TorusMesh _doodadRingMesh;
     private StandardMaterial3D _doodadRingMaterial;
     private Node3D _doodadPreviewNode;
@@ -961,34 +968,79 @@ public partial class ViewportPanel : SubViewportContainer
 
     public void ShowUnitSelection(UnitPlacement entry)
     {
-        if (entry == null
-            || _unitSelectionCircle == null
-            || _terrain == null
-            || !_unitNodes.TryGetValue(entry, out Node3D node)
-            || !IsInstanceValid(node))
+        if (entry == null)
+        {
+            HideUnitSelection();
+            return;
+        }
+        ShowUnitSelections(new[] { entry });
+    }
+
+    public void ShowUnitSelections(IReadOnlyList<UnitPlacement> entries)
+    {
+        if (_terrain == null || _vp == null || entries == null || entries.Count == 0)
         {
             HideUnitSelection();
             return;
         }
 
-        float radius = UnitPlacementStyle.SelectionDiameter(entry.Id, entry.IsItem) * 0.5f;
-        _unitSelectionCircle.Show(
-            _terrain,
-            new Vector3(node.Position.X, node.Position.Y, node.Position.Z),
-            radius,
-            SelectionCircleMesh.ColorFor(entry.Player != ViewPlayer));
+        EnsureUnitSelectionCircles(entries.Count);
+        int used = 0;
+        foreach (UnitPlacement entry in entries)
+        {
+            if (entry == null || !_unitNodes.TryGetValue(entry, out Node3D node) || !IsInstanceValid(node))
+            {
+                continue;
+            }
+            float radius = UnitPlacementStyle.SelectionDiameter(entry.Id, entry.IsItem) * 0.5f;
+            _unitSelectionCircles[used].Show(
+                _terrain,
+                node.Position,
+                radius,
+                SelectionCircleMesh.ColorFor(entry.Player != ViewPlayer));
+            used++;
+        }
+        for (int index = used; index < _unitSelectionCircles.Count; index++)
+        {
+            _unitSelectionCircles[index].Hide();
+        }
+    }
+
+    private void EnsureUnitSelectionCircles(int count)
+    {
+        while (_unitSelectionCircles.Count < count)
+        {
+            var circle = new UnitSelectionCircle { Name = "UnitSelectionCircle" };
+            _vp.AddChild(circle);
+            _unitSelectionCircles.Add(circle);
+        }
     }
 
     public void HideUnitSelection()
     {
-        if (_unitSelectionCircle != null && IsInstanceValid(_unitSelectionCircle))
+        foreach (UnitSelectionCircle circle in _unitSelectionCircles)
         {
-            _unitSelectionCircle.Hide();
+            if (circle != null && IsInstanceValid(circle))
+            {
+                circle.Hide();
+            }
         }
     }
 
-    public bool UnitSelectionVisible => _unitSelectionCircle != null
-        && IsInstanceValid(_unitSelectionCircle) && _unitSelectionCircle.Visible;
+    public bool UnitSelectionVisible
+    {
+        get
+        {
+            foreach (UnitSelectionCircle circle in _unitSelectionCircles)
+            {
+                if (circle != null && IsInstanceValid(circle) && circle.Visible)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+    }
 
     public void SetBrushCursorEnabled(bool enabled)
     {
@@ -1193,6 +1245,109 @@ public partial class ViewportPanel : SubViewportContainer
     public bool PickDoodadUnderMouse(out DoodadPlacement entry)
     {
         return PickDoodad(GetLocalMousePosition(), out entry);
+    }
+
+    public void BeginMarquee(Vector2? local = null)
+    {
+        EnsureMarquee();
+        _marqueeOrigin = local ?? GetLocalMousePosition();
+        _marqueePending = true;
+        _marqueeActive = false;
+        _marquee.Clear();
+    }
+
+    public void CancelMarquee()
+    {
+        _marqueePending = false;
+        _marqueeActive = false;
+        _marquee?.Clear();
+    }
+
+    public List<UnitPlacement> PickUnitsInRect(Rect2 localRect)
+    {
+        var result = new List<UnitPlacement>();
+        if (_cam == null || _vp == null)
+        {
+            return result;
+        }
+        Rect2 viewportRect = ToViewportRect(localRect);
+        foreach (KeyValuePair<UnitPlacement, Node3D> pair in _unitNodes)
+        {
+            Node3D node = pair.Value;
+            if (!IsInstanceValid(node) || !node.Visible)
+            {
+                continue;
+            }
+            if (viewportRect.HasPoint(_cam.UnprojectPosition(node.GlobalPosition)))
+            {
+                result.Add(pair.Key);
+            }
+        }
+        return result;
+    }
+
+    public List<DoodadPlacement> PickDoodadsInRect(Rect2 localRect)
+    {
+        var result = new List<DoodadPlacement>();
+        if (_cam == null || _vp == null)
+        {
+            return result;
+        }
+        Rect2 viewportRect = ToViewportRect(localRect);
+        foreach (KeyValuePair<DoodadPlacement, Node3D> pair in _doodadNodes)
+        {
+            Node3D node = pair.Value;
+            if (!IsInstanceValid(node) || !node.Visible)
+            {
+                continue;
+            }
+            if (viewportRect.HasPoint(_cam.UnprojectPosition(node.GlobalPosition)))
+            {
+                result.Add(pair.Key);
+            }
+        }
+        return result;
+    }
+
+    private Rect2 ToViewportRect(Rect2 localRect)
+    {
+        Vector2 scale = Size.X > 4f && _vp.Size.X > 4f ? _vp.Size / Size : Vector2.One;
+        return new Rect2(localRect.Position * scale, localRect.Size * scale);
+    }
+
+    private void EnsureMarquee()
+    {
+        if (_marquee != null && IsInstanceValid(_marquee))
+        {
+            return;
+        }
+        _marquee = new SelectionMarquee { Name = "SelectionMarquee" };
+        AddChild(_marquee);
+    }
+
+    public bool UpdateMarquee(Vector2 local)
+    {
+        if (!_marqueePending)
+        {
+            return false;
+        }
+        if (!_marqueeActive && local.DistanceTo(_marqueeOrigin) > 4f)
+        {
+            _marqueeActive = true;
+        }
+        if (!_marqueeActive)
+        {
+            return false;
+        }
+        EnsureMarquee();
+        _marquee.ShowRect(MarqueeRect(local));
+        return true;
+    }
+
+    private Rect2 MarqueeRect(Vector2 current)
+    {
+        Vector2 min = new(Mathf.Min(_marqueeOrigin.X, current.X), Mathf.Min(_marqueeOrigin.Y, current.Y));
+        return new Rect2(min, (current - _marqueeOrigin).Abs());
     }
 
     public bool PickDoodad(Vector2 local, out DoodadPlacement entry)
@@ -1439,8 +1594,8 @@ public partial class ViewportPanel : SubViewportContainer
         }
 
         float cellSize = CellSize * 0.25f;
-        float cellX = (_terrain.OffsetX - hit.X) / cellSize;
-        float cellY = (_terrain.OffsetY + hit.Z) / cellSize;
+        float cellX = -hit.X / cellSize;
+        float cellY = hit.Z / cellSize;
         int centerX = (int)MathF.Floor(cellX + 0.5f);
         int centerY = (int)MathF.Floor(cellY + 0.5f);
         int size = Mathf.Clamp(_pathingPreviewSize, 1, 64);
@@ -2019,8 +2174,6 @@ public partial class ViewportPanel : SubViewportContainer
         _vp.AddChild(_ring);
         SetBrushSize(5f);
 
-        _unitSelectionCircle = new UnitSelectionCircle { Name = "UnitSelectionCircle" };
-        _vp.AddChild(_unitSelectionCircle);
     }
 
     public void SetBrushSize(float cells)
@@ -2498,6 +2651,7 @@ public partial class ViewportPanel : SubViewportContainer
         switch (@event)
         {
             case InputEventMouseButton mb when mb.ButtonIndex == MouseButton.Left && mb.Pressed:
+                CancelMarquee();
                 if (PickHover(GetLocalMousePosition(), out Vector3 pressedHit, out Vector2I pressedTile))
                 {
                     WorldPressed?.Invoke(pressedHit);
@@ -2506,11 +2660,28 @@ public partial class ViewportPanel : SubViewportContainer
                 }
                 break;
             case InputEventMouseButton mb when mb.ButtonIndex == MouseButton.Left && !mb.Pressed:
+                if (_marqueeActive)
+                {
+                    Rect2 rect = MarqueeRect(GetLocalMousePosition());
+                    _marqueeActive = false;
+                    _marqueePending = false;
+                    _marquee?.Clear();
+                    MarqueeReleased?.Invoke(rect);
+                    AcceptEvent();
+                    break;
+                }
+                _marqueePending = false;
+                _marquee?.Clear();
                 WorldReleased?.Invoke();
                 BrushReleased?.Invoke();
                 AcceptEvent();
                 break;
             case InputEventMouseMotion mm when (mm.ButtonMask & MouseButtonMask.Left) != 0:
+                if (UpdateMarquee(GetLocalMousePosition()))
+                {
+                    AcceptEvent();
+                    break;
+                }
                 if (PickHover(GetLocalMousePosition(), out Vector3 draggedHit, out Vector2I draggedTile))
                 {
                     WorldDragged?.Invoke(draggedHit);

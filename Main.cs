@@ -76,6 +76,7 @@ public partial class Main : Control
     private bool _pressOpenCheck;
     private bool _flattenCliffCheck;
     private bool _brushProbe;
+    private bool _marqueeCheck;
 
     public override void _Ready()
     {
@@ -122,6 +123,28 @@ public partial class Main : Control
     }
 
     public void RunHotkeyInputProbe() => HotkeyProbe.RunInputPath(this);
+
+    private void RunMarqueeCheck()
+    {
+        if (_currentMap == null || _view == null)
+        {
+            GD.Print("[MARQUEE] 没有地图");
+            return;
+        }
+        var full = new Rect2(Vector2.Zero, _view.Size);
+        int units = _view.PickUnitsInRect(full).Count;
+        int doodads = _view.PickDoodadsInRect(full).Count;
+        _unitEditor?.SelectInRect(full, false);
+        int unitSelected = _unitEditor?.Selection.Count ?? 0;
+        _doodadEditor?.SelectInRect(full, false);
+        int doodadSelected = _doodadEditor?.Selection.Count ?? 0;
+        bool rings = _view.UnitSelectionVisible;
+        _view.BeginMarquee(new Vector2(120f, 140f));
+        bool active = _view.UpdateMarquee(new Vector2(_view.Size.X * 0.75f, _view.Size.Y * 0.8f));
+        GD.Print($"[MARQUEE] 视口 {_view.Size} 单位节点 {units} 装饰物节点 {doodads} "
+            + $"单位框选 {unitSelected} 装饰物框选 {doodadSelected} 选中圈={(rings ? "有" : "无")} 框选矩形={(active ? "有" : "无")}");
+        GD.Print($"[MARQUEE] 结论={(active && rings ? "通过" : "失败")}");
+    }
 
     private void RunBrushProbe()
     {
@@ -341,6 +364,7 @@ public partial class Main : Control
         _view.WorldPressed += OnWorldPressed;
         _view.WorldDragged += OnWorldDragged;
         _view.WorldReleased += OnWorldReleased;
+        _view.MarqueeReleased += OnMarqueeReleased;
         _ribbon.MinimapToggled += SetMinimapVisible;
         _ribbon.LightingToggled += _view.SetLighting;
         _ribbon.UnitsToggled += on =>
@@ -793,9 +817,6 @@ public partial class Main : Control
             case "ui.players":
                 OpenWindow("players");
                 return;
-            case "ui.model":
-                OpenWindow("model");
-                return;
             case "ui.hierarchy":
                 OpenWindow("hierarchy");
                 return;
@@ -813,9 +834,6 @@ public partial class Main : Control
                 return;
             case "file.save_as":
                 SaveCurrentMap(true);
-                return;
-            case "file.exit":
-                GetTree().Quit();
                 return;
             case "view.reset_camera":
                 _view.ResetCamera();
@@ -1223,22 +1241,53 @@ public partial class Main : Control
         }
         if (_doodadEditor != null && _doodadEditor.Placing)
         {
-            _doodadEditor.Press(world, Input.IsKeyPressed(Key.Shift), Input.IsKeyPressed(Key.Ctrl));
-            return;
-        }
-        if (_unitEditor == null || !_unitEditor.Placing)
-        {
-            if (!TerrainBrushActive)
+            if (!_doodadEditor.Press(world, Input.IsKeyPressed(Key.Shift), Input.IsKeyPressed(Key.Ctrl)))
             {
-                _unitEditor?.SelectAtPoint(world);
+                _view.BeginMarquee();
             }
             return;
         }
-
-        bool placed = _unitEditor.HandleClick(world, Input.IsKeyPressed(Key.Ctrl));
-        if (!placed && !string.IsNullOrEmpty(_unitEditor.SelectedId) && _unitEditor.PlacementError != null)
+        if (_unitEditor == null)
         {
-            ShowToast(_unitEditor.PlacementError);
+            return;
+        }
+        if (!_unitEditor.Placing)
+        {
+            if (TerrainBrushActive)
+            {
+                return;
+            }
+            if (!_unitEditor.SelectAtPoint(world))
+            {
+                _view.BeginMarquee();
+            }
+            return;
+        }
+        if (!_unitEditor.PressUnit(world, Input.IsKeyPressed(Key.Ctrl)))
+        {
+            _view.BeginMarquee();
+        }
+    }
+
+    private void OnMarqueeReleased(Rect2 rect)
+    {
+        if (rect.Size.X < 4f || rect.Size.Y < 4f)
+        {
+            return;
+        }
+        bool additive = Input.IsKeyPressed(Key.Shift);
+        if (_doodadEditor != null && _doodadEditor.Placing)
+        {
+            _doodadEditor.CancelPendingPlace();
+            _doodadEditor.SelectInRect(rect, additive);
+            ShowToast($"框选 {_doodadEditor.Selection.Count} 个装饰物");
+            return;
+        }
+        if (_unitEditor != null)
+        {
+            _unitEditor.CancelPendingPlace();
+            _unitEditor.SelectInRect(rect, additive);
+            ShowToast($"框选 {_unitEditor.Selection.Count} 个目标");
         }
     }
 
@@ -1417,6 +1466,7 @@ public partial class Main : Control
         int before = _unitEditor.Units?.Entries.Count ?? -1;
         MoveMouseAwayFromUnits();
         OnWorldPressed(world);
+        OnWorldReleased();
         int after = _unitEditor.Units?.Entries.Count ?? -1;
         GD.Print($"[UNITPLACE] target tile=({tile.X:0},{tile.Y:0}) world=({world.X:0},{world.Y:0},{world.Z:0}) "
             + $"check={check ?? "none"} placed={(after == before + 1)} error={_unitEditor.PlacementError ?? "none"} "
@@ -1470,6 +1520,15 @@ public partial class Main : Control
         if (_doodadEditor != null && _doodadEditor.Placing)
         {
             _doodadEditor.Release();
+            return;
+        }
+        if (_unitEditor != null && _unitEditor.Placing)
+        {
+            bool placed = _unitEditor.ReleaseUnit();
+            if (!placed && !string.IsNullOrEmpty(_unitEditor.SelectedId) && _unitEditor.PlacementError != null)
+            {
+                ShowToast(_unitEditor.PlacementError);
+            }
         }
     }
 
@@ -1978,6 +2037,10 @@ public partial class Main : Control
             {
                 _clickCheck = a.Substring("--click-check=".Length);
             }
+            else if (a == "--marquee-check")
+            {
+                _marqueeCheck = true;
+            }
             else if (a == "--brush-probe")
             {
                 _brushProbe = true;
@@ -2278,6 +2341,12 @@ public partial class Main : Control
             GetTree().CreateTimer(0.35).Timeout += RunBrushProbe;
         }
 
+        if (_marqueeCheck)
+        {
+            _marqueeCheck = false;
+            GetTree().CreateTimer(0.35).Timeout += RunMarqueeCheck;
+        }
+
         if (_flattenCliffCheck)
         {
             _flattenCliffCheck = false;
@@ -2344,7 +2413,7 @@ public partial class Main : Control
             "ui.terrain", "ui.terrain", "ui.doodads", "ui.doodads", "ui.pathing", "ui.pathing",
             "ui.units", "ui.units", "ui.items", "ui.items", "ui.regions", "ui.regions",
             "ui.trigger", "ui.import", "ui.tilesetter", "ui.tilepather", "ui.tilepicker",
-            "ui.objecteditor", "ui.players", "ui.model", "ui.hierarchy",
+            "ui.objecteditor", "ui.players", "ui.hierarchy",
             "edit.undo", "edit.redo", "view.reset_camera", "view.switch_camera",
             "terrain.cliff.压平", "terrain.deform.抬升", "doodad.select", "region.add",
         };
