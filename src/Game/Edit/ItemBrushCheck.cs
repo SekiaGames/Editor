@@ -27,8 +27,8 @@ public static class ItemBrushCheck
         int centerY = terrain.Height / 2;
         float mapX = centerX * MapWorldBuilder.CellSize + MapWorldBuilder.CellSize * 0.5f;
         float mapY = centerY * MapWorldBuilder.CellSize + MapWorldBuilder.CellSize * 0.5f;
-        float worldX = terrain.OffsetX - mapX;
-        float worldZ = mapY - terrain.OffsetY;
+        float worldX = -mapX;
+        float worldZ = mapY;
         Vector3 world = new(worldX, MapWorldBuilder.HeightAt(terrain, worldX, worldZ), worldZ);
 
         bool placed = editor.PlaceAt(world);

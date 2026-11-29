@@ -6,6 +6,7 @@ using WorldEdit.Core.Formats.W3x;
 using WorldEdit.Core.Map;
 using WorldEdit.Core.Tools;
 using WorldEdit.Edit;
+using WorldEdit.World;
 
 namespace WorldEdit;
 
@@ -68,6 +69,7 @@ public partial class Main : Control
     private bool _hotkeyTest;
     private bool _doodadBrushCheck;
     private bool _itemBrushCheck;
+    private bool _unitPlaceCheck;
 
     public override void _Ready()
     {
@@ -701,6 +703,15 @@ public partial class Main : Control
                 GetTree().Quit();
                 return;
             }
+            if (_unitPlaceCheck)
+            {
+                _unitPlaceCheck = false;
+                RunUnitPlaceCheck(document);
+                if (_shotPath == null)
+                {
+                    GetTree().Quit();
+                }
+            }
             if (_paletteId == "terrain" || _paletteId == "units" || _paletteId == "items"
                 || _paletteId == "doodads" || _paletteId == "pathing")
             {
@@ -999,6 +1010,42 @@ public partial class Main : Control
         {
             ShowToast(_unitEditor.PlacementError);
         }
+    }
+
+    private void RunUnitPlaceCheck(MapDocument document)
+    {
+        W3eTerrain terrain = document.Terrain;
+        _unitEditor.SelectUnit("hfoo", false);
+        _unitEditor.SetAddMode(true);
+        _unitEditor.Placing = true;
+        Vector2 tile = _view.TargetTile;
+        Vector3 world = new Vector3(
+            -tile.X * MapWorldBuilder.CellSize,
+            _view.TargetHeight,
+            tile.Y * MapWorldBuilder.CellSize);
+        if (document.Pathing != null)
+        {
+            int cx = (int)(-world.X / (MapWorldBuilder.CellSize * 0.25f));
+            int cy = (int)(world.Z / (MapWorldBuilder.CellSize * 0.25f));
+            var line = new System.Text.StringBuilder();
+            for (int y = cy - 2; y <= cy + 2; y++)
+            {
+                for (int x = cx - 2; x <= cx + 2; x++)
+                {
+                    line.Append(document.Pathing.At(x, y).ToString("X2")).Append(' ');
+                }
+                line.Append('|');
+            }
+            GD.Print($"[UNITPLACE] path cell=({cx},{cy}) grid {line}");
+        }
+        string check = _unitEditor.CheckPlacement(world);
+        int before = _unitEditor.Units?.Entries.Count ?? -1;
+        OnWorldPressed(world);
+        int after = _unitEditor.Units?.Entries.Count ?? -1;
+        GD.Print($"[UNITPLACE] target tile=({tile.X:0},{tile.Y:0}) world=({world.X:0},{world.Y:0},{world.Z:0}) "
+            + $"check={check ?? "none"} placed={(after == before + 1)} error={_unitEditor.PlacementError ?? "none"} "
+            + $"units={before}->{after} nodes={_view.UnitNodeCount} screen={_view.WorldToScreen(world)}");
+        OnUnitBrushChanged();
     }
 
     private void OnUnitBrushChanged()
@@ -1533,6 +1580,10 @@ public partial class Main : Control
             else if (a == "--item-brush-check")
             {
                 _itemBrushCheck = true;
+            }
+            else if (a == "--unit-place-check")
+            {
+                _unitPlaceCheck = true;
             }
             else if (a == "--hotkey-input-test")
             {

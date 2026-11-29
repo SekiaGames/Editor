@@ -195,9 +195,11 @@ public sealed class UnitEditController
         W3eTerrain terrain = Terrain;
         float mapX = terrain.OffsetX - world.X;
         float mapY = terrain.OffsetY + world.Z;
+        float localX = mapX - terrain.OffsetX;
+        float localY = mapY - terrain.OffsetY;
         float limitX = Math.Max(0, terrain.Width - 1) * MapWorldBuilder.CellSize;
         float limitY = Math.Max(0, terrain.Height - 1) * MapWorldBuilder.CellSize;
-        if (mapX < 0f || mapY < 0f || mapX > limitX || mapY > limitY)
+        if (localX < 0f || localY < 0f || localX > limitX || localY > limitY)
         {
             return false;
         }
@@ -260,8 +262,8 @@ public sealed class UnitEditController
             return null;
         }
         const float cell = MapWorldBuilder.CellSize * 0.25f;
-        float px = mapX / cell;
-        float py = mapY / cell;
+        float px = (mapX - Terrain.OffsetX) / cell;
+        float py = (mapY - Terrain.OffsetY) / cell;
         float cells = radius / cell;
         int minX = Mathf.FloorToInt(px - cells);
         int minY = Mathf.FloorToInt(py - cells);

@@ -1263,20 +1263,7 @@ public static class Palettes
 
         void SetSelectedVisual(Button button, bool selected)
         {
-            if (selected)
-            {
-                button.AddThemeStyleboxOverride("normal", UiTheme.Box(Color.FromHtml("ffd9d9"), Color.FromHtml("d94b4b"), 2, 2));
-                button.AddThemeStyleboxOverride("hover", UiTheme.Box(Color.FromHtml("ffe3e3"), Color.FromHtml("d94b4b"), 2, 2));
-                button.AddThemeStyleboxOverride("pressed", UiTheme.Box(Color.FromHtml("ffcccc"), Color.FromHtml("b03030"), 2, 2));
-                button.Modulate = new Color(1f, 0.35f, 0.35f);
-            }
-            else
-            {
-                button.AddThemeStyleboxOverride("normal", UnitIconStyle(UiTheme.Border, 2));
-                button.AddThemeStyleboxOverride("hover", UnitIconStyle(UiTheme.Accent, 2));
-                button.AddThemeStyleboxOverride("pressed", UnitIconStyle(UiTheme.AccentDark, 2));
-                button.Modulate = Colors.White;
-            }
+            button.Modulate = selected ? new Color(1f, 0.35f, 0.35f) : Colors.White;
         }
 
         void SelectUnit(string id, string name)
@@ -1374,6 +1361,9 @@ public static class Palettes
                         CustomMinimumSize = new Vector2(42, 42),
                     };
                     button.AddThemeConstantOverride("icon_max_width", 40);
+                    button.AddThemeStyleboxOverride("normal", UnitIconStyle(UiTheme.Border, 2));
+                    button.AddThemeStyleboxOverride("hover", UnitIconStyle(UiTheme.Accent, 2));
+                    button.AddThemeStyleboxOverride("pressed", UnitIconStyle(UiTheme.Accent, 2));
                     SetSelectedVisual(button, entry.Id == currentId);
                     ObjectTreeEntry captured = entry;
                     button.Pressed += () => SelectUnit(captured.Id, captured.Name);

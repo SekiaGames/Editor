@@ -789,16 +789,12 @@ public partial class ViewportPanel : SubViewportContainer
         instance.Name = "UnitBrushPreview";
         ModelLibrary.ApplyMissingMaterials(instance, model.ScenePath);
         ApplyUnitTextureFilter(instance);
-        foreach (Node child in instance.FindChildren("*", "MeshInstance3D", true, false))
-        {
-            if (child is MeshInstance3D mesh)
-            {
-                mesh.Transparency = 0.55f;
-                mesh.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
-            }
-        }
         instance.Visible = false;
-        if (_mapRoot != null && IsInstanceValid(_mapRoot))
+        if (_unitsRoot != null && IsInstanceValid(_unitsRoot))
+        {
+            _unitsRoot.AddChild(instance);
+        }
+        else if (_mapRoot != null && IsInstanceValid(_mapRoot))
         {
             _mapRoot.AddChild(instance);
         }
@@ -978,6 +974,8 @@ public partial class ViewportPanel : SubViewportContainer
     }
 
     public IReadOnlyCollection<DoodadPlacement> DoodadEntries => _doodadNodes.Keys;
+
+    public int UnitNodeCount => _unitNodes.Count;
 
     private void EnsureDoodadsRoot()
     {
