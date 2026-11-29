@@ -12,9 +12,12 @@ public partial class MinimapPanel : PanelContainer
 {
     private const int MapTexSize = 256;
 
+    private static readonly Color GroundFallback = new(0.3f, 0.4f, 0.25f);
+    private static readonly (int X, int Y)[] TileCorners = { (-1, -1), (-1, 0), (0, -1), (0, 0) };
+
     private TextureButton _view;
     private W3eTerrain _terrain;
-    private Rect2 _contentUv = new(0f, 0f, 1f, 1f);
+    private Vector2I _mapImageSize = new(MapTexSize, MapTexSize);
 
     public event Action<Vector2> MapClicked;
 
@@ -44,8 +47,8 @@ public partial class MinimapPanel : PanelContainer
         _view = new TextureButton
         {
             TextureNormal = BuildPlaceholder(),
-            StretchMode = TextureButton.StretchModeEnum.Scale,
-            IgnoreTextureSize = false,
+            StretchMode = TextureButton.StretchModeEnum.KeepAspectCentered,
+            IgnoreTextureSize = true,
             TooltipText = "小地图（点击移动相机）",
             CustomMinimumSize = new Vector2(MapTexSize, MapTexSize),
         };
@@ -61,22 +64,11 @@ public partial class MinimapPanel : PanelContainer
         }
 
         _terrain = document.Terrain;
-        Image image = LoadMinimapImage(document);
-        if (image != null)
+        RefreshTerrain();
+        if (_terrain != null)
         {
-            if (image.GetFormat() != Image.Format.Rgba8)
-            {
-                image.Convert(Image.Format.Rgba8);
-            }
-            _contentUv = ContentUv(image);
-            _view.TextureNormal = ImageTexture.CreateFromImage(image);
-            GD.Print($"[MINIMAP] 底图 {image.GetWidth()}x{image.GetHeight()} 有效区 {_contentUv}");
-            return;
+            GD.Print($"[MINIMAP] 地形小地图 {_terrain.Width}x{_terrain.Height} 格点");
         }
-
-        _contentUv = new Rect2(0f, 0f, 1f, 1f);
-        _view.TextureNormal = _terrain != null ? BuildFromTerrain(_terrain) : BuildPlaceholder();
-        GD.PushWarning("[MINIMAP] 包内没有 war3mapMap.png，使用地形色块");
     }
 
     public void RefreshTerrain()
@@ -85,7 +77,7 @@ public partial class MinimapPanel : PanelContainer
         {
             return;
         }
-        _contentUv = new Rect2(0f, 0f, 1f, 1f);
+        _mapImageSize = new Vector2I(Math.Max(1, _terrain.Width), Math.Max(1, _terrain.Height));
         _view.TextureNormal = BuildFromTerrain(_terrain);
     }
 
@@ -96,30 +88,8 @@ public partial class MinimapPanel : PanelContainer
             return;
         }
         _terrain = null;
-        _contentUv = new Rect2(0f, 0f, 1f, 1f);
+        _mapImageSize = new Vector2I(MapTexSize, MapTexSize);
         _view.TextureNormal = BuildPlaceholder();
-    }
-
-    private static Image LoadMinimapImage(MapDocument document)
-    {
-        foreach (string name in new[] { "war3mapMap.png", "war3mapPreview.png" })
-        {
-            byte[] data = document.Find(name);
-            if (data == null)
-            {
-                continue;
-            }
-            var image = new Image();
-            if (image.LoadPngFromBuffer(data) != Error.Ok)
-            {
-                continue;
-            }
-            if (image.GetWidth() > 0 && image.GetHeight() > 0)
-            {
-                return image;
-            }
-        }
-        return null;
     }
 
     private void OnPressed()
@@ -140,10 +110,12 @@ public partial class MinimapPanel : PanelContainer
             return;
         }
 
-        float u = (local.X / size.X - _contentUv.Position.X) / Mathf.Max(0.0001f, _contentUv.Size.X);
-        float v = (local.Y / size.Y - _contentUv.Position.Y) / Mathf.Max(0.0001f, _contentUv.Size.Y);
-        u = Mathf.Clamp(u, 0f, 1f);
-        v = Mathf.Clamp(v, 0f, 1f);
+        float scale = Mathf.Min(size.X / _mapImageSize.X, size.Y / _mapImageSize.Y);
+        var content = new Vector2(_mapImageSize.X * scale, _mapImageSize.Y * scale);
+        Vector2 origin = (size - content) * 0.5f;
+
+        float u = Mathf.Clamp((local.X - origin.X) / content.X, 0f, 1f);
+        float v = Mathf.Clamp((local.Y - origin.Y) / content.Y, 0f, 1f);
 
         var tile = new Vector2(
             u * (_terrain.Width - 1),
@@ -158,147 +130,183 @@ public partial class MinimapPanel : PanelContainer
             War3TerrainConfig.SetCurrent(War3TerrainConfig.Load(terrain));
             TerrainTextureLoader.SetBlightTileset(terrain.Tileset);
         }
-        int tilesX = Mathf.Max(1, terrain.Width - 1);
-        int tilesY = Mathf.Max(1, terrain.Height - 1);
-        var image = Image.CreateEmpty(MapTexSize, MapTexSize, false, Image.Format.Rgb8);
-        image.Fill(Colors.Black);
 
-        float scale = Mathf.Min(MapTexSize / (float)tilesX, MapTexSize / (float)tilesY);
-        int drawW = Mathf.Max(1, (int)(tilesX * scale));
-        int drawH = Mathf.Max(1, (int)(tilesY * scale));
-        int offsetX = (MapTexSize - drawW) / 2;
-        int offsetY = (MapTexSize - drawH) / 2;
+        War3TerrainConfig config = War3TerrainConfig.Current;
+        int columns = Math.Max(1, terrain.Width);
+        int rows = Math.Max(1, terrain.Height);
+        int tilesX = Math.Max(1, terrain.Width - 1);
+        int tilesY = Math.Max(1, terrain.Height - 1);
 
-        var palette = new Dictionary<string, Color>();
-        Color TileColor(string tileId)
+        var cliff = new bool[tilesX * tilesY];
+        for (int y = 0; y < tilesY; y++)
         {
-            if (palette.TryGetValue(tileId, out Color cached))
+            for (int x = 0; x < tilesX; x++)
             {
-                return cached;
+                int layer = Corner(terrain, x, y).LayerHeight;
+                cliff[y * tilesX + x] = layer != Corner(terrain, x + 1, y).LayerHeight
+                    || layer != Corner(terrain, x, y + 1).LayerHeight
+                    || layer != Corner(terrain, x + 1, y + 1).LayerHeight;
             }
-            Color color = new(0.3f, 0.4f, 0.25f);
-            string path = War3TerrainConfig.Current?.Ground(tileId)?.TexturePath;
-            Image source = path != null ? War3Assets.LoadImageOrNull(path) : null;
-            if (source != null)
-            {
-                Image small = (Image)source.Duplicate();
-                small.Resize(1, 1, Image.Interpolation.Bilinear);
-                color = small.GetPixel(0, 0);
-            }
-            palette[tileId] = color;
-            return color;
         }
 
-        var water = new Color(0.12f, 0.28f, 0.45f);
-        var counts = new Dictionary<string, int>();
+        var palette = new Dictionary<string, Color>(StringComparer.OrdinalIgnoreCase);
+        float waterOffset = MapWorldBuilder.WaterDisplayOffset(terrain.Tileset);
+        var image = Image.CreateEmpty(columns, rows, false, Image.Format.Rgba8);
 
-        for (int py = 0; py < drawH; py++)
+        for (int y = 0; y < rows; y++)
         {
-            int ty = (drawH - 1 - py) * tilesY / drawH;
-            if (ty >= tilesY)
+            int py = rows - 1 - y;
+            for (int x = 0; x < columns; x++)
             {
-                ty = tilesY - 1;
-            }
-            for (int px = 0; px < drawW; px++)
-            {
-                int tx = px * tilesX / drawW;
-                W3eTerrain.Corner c00 = terrain.Corners[ty * terrain.Width + tx];
-                W3eTerrain.Corner c10 = terrain.Corners[ty * terrain.Width + tx + 1];
-                W3eTerrain.Corner c01 = terrain.Corners[(ty + 1) * terrain.Width + tx];
-                W3eTerrain.Corner c11 = terrain.Corners[(ty + 1) * terrain.Width + tx + 1];
+                W3eTerrain.Corner corner = Corner(terrain, x, y);
+                Color color = IsCliffPixel(cliff, tilesX, tilesY, x, y)
+                    ? CliffColor(config, terrain, corner.CliffTexture, palette)
+                    : GroundColor(config, terrain, RealTileTexture(terrain, cliff, tilesX, tilesY, x, y), palette);
 
-                int wet = (c00.HasWater ? 1 : 0) + (c10.HasWater ? 1 : 0) + (c01.HasWater ? 1 : 0) + (c11.HasWater ? 1 : 0);
-                Color color;
-                if (wet >= 3)
+                float groundHeight = corner.HeightWorld + corner.LayerHeight - 2f;
+                float waterHeight = corner.WaterWorld + waterOffset;
+                if (corner.HasWater && waterHeight > groundHeight)
                 {
-                    color = water;
-                }
-                else
-                {
-                    counts.Clear();
-                    Count(counts, terrain, c00.GroundTexture);
-                    Count(counts, terrain, c10.GroundTexture);
-                    Count(counts, terrain, c01.GroundTexture);
-                    Count(counts, terrain, c11.GroundTexture);
-
-                    string best = null;
-                    int bestCount = 0;
-                    foreach (KeyValuePair<string, int> pair in counts)
+                    if (waterHeight - groundHeight > 0.5f)
                     {
-                        if (pair.Value > bestCount)
-                        {
-                            bestCount = pair.Value;
-                            best = pair.Key;
-                        }
+                        color = color * 0.5625f + new Color(0f, 0f, 80f / 255f, 112f / 255f);
                     }
-                    color = best != null ? TileColor(best) : water;
+                    else
+                    {
+                        color = color * 0.75f + new Color(0f, 0f, 48f / 255f, 64f / 255f);
+                    }
                 }
-
-                image.SetPixel(offsetX + px, offsetY + py, color);
+                image.SetPixel(x, py, color);
             }
         }
 
         return ImageTexture.CreateFromImage(image);
     }
 
-    private static void Count(Dictionary<string, int> counts, W3eTerrain terrain, int groundTexture)
-    {
-        if (groundTexture < 0 || groundTexture >= terrain.GroundTextures.Count)
-        {
-            return;
-        }
-        string id = terrain.GroundTextures[groundTexture];
-        counts[id] = counts.GetValueOrDefault(id) + 1;
-    }
+    private static W3eTerrain.Corner Corner(W3eTerrain terrain, int x, int y)
+        => terrain.Corners[y * terrain.Width + x];
 
-    private static Rect2 ContentUv(Image image)
-    {
-        int width = image.GetWidth();
-        int height = image.GetHeight();
-        byte[] pixels = image.GetData();
-        int channels = image.GetFormat() == Image.Format.Rgba8 ? 4 : 3;
-        int top = 0, bottom = height - 1, left = 0, right = width - 1;
+    private static bool CliffAt(bool[] cliff, int tilesX, int tilesY, int x, int y)
+        => x >= 0 && y >= 0 && x < tilesX && y < tilesY && cliff[y * tilesX + x];
 
-        while (top < height && RowIsBlank(pixels, width, channels, top)) top++;
-        while (bottom > top && RowIsBlank(pixels, width, channels, bottom)) bottom--;
-        while (left < width && ColumnIsBlank(pixels, width, height, channels, left)) left++;
-        while (right > left && ColumnIsBlank(pixels, width, height, channels, right)) right--;
-        if (right <= left || bottom <= top)
-        {
-            return new Rect2(0f, 0f, 1f, 1f);
-        }
-        return new Rect2(
-            left / (float)width,
-            top / (float)height,
-            (right - left + 1) / (float)width,
-            (bottom - top + 1) / (float)height);
-    }
+    private static bool IsCliffPixel(bool[] cliff, int tilesX, int tilesY, int x, int y)
+        => CliffAt(cliff, tilesX, tilesY, x, y)
+            || CliffAt(cliff, tilesX, tilesY, x - 1, y)
+            || CliffAt(cliff, tilesX, tilesY, x, y - 1)
+            || CliffAt(cliff, tilesX, tilesY, x - 1, y - 1);
 
-    private static bool RowIsBlank(byte[] pixels, int width, int channels, int row)
+    private static int RealTileTexture(W3eTerrain terrain, bool[] cliff, int tilesX, int tilesY, int x, int y)
     {
-        int start = row * width * channels;
-        for (int x = 0; x < width; x++)
+        foreach ((int dx, int dy) in TileCorners)
         {
-            int index = start + x * channels;
-            if (pixels[index] > 8 || pixels[index + 1] > 8 || pixels[index + 2] > 8)
+            int nx = x + dx;
+            int ny = y + dy;
+            if (nx < 0 || ny < 0 || nx >= terrain.Width || ny >= terrain.Height)
             {
-                return false;
+                continue;
+            }
+            bool cliffCell = CliffAt(cliff, tilesX, tilesY, nx, ny);
+            if (cliffCell && IsRampEntrance(terrain, nx, ny))
+            {
+                break;
+            }
+            W3eTerrain.Corner corner = Corner(terrain, nx, ny);
+            if (corner.Ramp || cliffCell)
+            {
+                return CliffGroundTexture(War3TerrainConfig.Current, terrain, corner.CliffTexture,
+                    Corner(terrain, x, y).GroundTexture);
             }
         }
-        return true;
+
+        W3eTerrain.Corner baseCorner = Corner(terrain, x, y);
+        return baseCorner.Blight ? -1 : baseCorner.GroundTexture;
     }
 
-    private static bool ColumnIsBlank(byte[] pixels, int width, int height, int channels, int column)
+    private static bool IsRampEntrance(W3eTerrain terrain, int x, int y)
     {
-        for (int y = 0; y < height; y++)
+        if (x >= terrain.Width - 1 || y >= terrain.Height - 1)
         {
-            int index = (y * width + column) * channels;
-            if (pixels[index] > 8 || pixels[index + 1] > 8 || pixels[index + 2] > 8)
+            return false;
+        }
+        W3eTerrain.Corner bottomLeft = Corner(terrain, x, y);
+        W3eTerrain.Corner bottomRight = Corner(terrain, x + 1, y);
+        W3eTerrain.Corner topLeft = Corner(terrain, x, y + 1);
+        W3eTerrain.Corner topRight = Corner(terrain, x + 1, y + 1);
+        return bottomLeft.Ramp && topLeft.Ramp && bottomRight.Ramp && topRight.Ramp
+            && !(bottomLeft.LayerHeight == topRight.LayerHeight
+                && topLeft.LayerHeight == bottomRight.LayerHeight);
+    }
+
+    private static int CliffGroundTexture(War3TerrainConfig config, W3eTerrain terrain, int cliffIndex,
+        int fallback)
+    {
+        if (config == null || terrain.CliffTextures.Count == 0)
+        {
+            return fallback;
+        }
+        int index = cliffIndex == 15 ? 1 : cliffIndex;
+        index = Math.Clamp(index, 0, terrain.CliffTextures.Count - 1);
+        string groundId = config.Cliff(terrain.CliffTextures[index])?.GroundTile;
+        if (string.IsNullOrEmpty(groundId))
+        {
+            return fallback;
+        }
+        for (int i = 0; i < terrain.GroundTextures.Count; i++)
+        {
+            if (string.Equals(terrain.GroundTextures[i], groundId, StringComparison.OrdinalIgnoreCase))
             {
-                return false;
+                return i;
             }
         }
-        return true;
+        return fallback;
+    }
+
+    private static Color GroundColor(War3TerrainConfig config, W3eTerrain terrain, int groundIndex,
+        Dictionary<string, Color> palette)
+    {
+        if (groundIndex < 0)
+        {
+            return TextureColor(palette, config?.BlightTexturePath);
+        }
+        if (groundIndex >= terrain.GroundTextures.Count)
+        {
+            return TextureColor(palette, null);
+        }
+        return TextureColor(palette, config?.Ground(terrain.GroundTextures[groundIndex])?.TexturePath);
+    }
+
+    private static Color CliffColor(War3TerrainConfig config, W3eTerrain terrain, int cliffIndex,
+        Dictionary<string, Color> palette)
+    {
+        if (terrain.CliffTextures.Count == 0)
+        {
+            return TextureColor(palette, null);
+        }
+        int index = Math.Clamp(Math.Min(1, cliffIndex), 0, terrain.CliffTextures.Count - 1);
+        return TextureColor(palette, config?.Cliff(terrain.CliffTextures[index])?.TexturePath);
+    }
+
+    private static Color TextureColor(Dictionary<string, Color> palette, string path)
+    {
+        if (string.IsNullOrEmpty(path))
+        {
+            return GroundFallback;
+        }
+        if (palette.TryGetValue(path, out Color cached))
+        {
+            return cached;
+        }
+        Color color = GroundFallback;
+        Image source = War3Assets.LoadImageOrNull(path);
+        if (source != null)
+        {
+            int size = Math.Max(1, Math.Min(source.GetHeight() / 4, source.GetWidth()));
+            Image region = source.GetRegion(new Rect2I(0, 0, size, size));
+            region.Resize(1, 1, Image.Interpolation.Bilinear);
+            color = region.GetPixel(0, 0);
+        }
+        palette[path] = color;
+        return color;
     }
 
     private static Texture2D BuildPlaceholder()
