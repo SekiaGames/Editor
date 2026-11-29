@@ -6,6 +6,7 @@ using WorldEdit.Core.Formats.W3x;
 using WorldEdit.Core.Map;
 using WorldEdit.Edit;
 using WorldEdit.World;
+using WorldEditor.Game;
 
 namespace WorldEdit;
 
@@ -90,7 +91,7 @@ public partial class ViewportPanel : SubViewportContainer
     private readonly Dictionary<DoodadPlacement, int> _doodadVariations = new();
     private readonly Dictionary<DoodadPlacement, Node3D> _doodadSelectionNodes = new();
     private readonly Dictionary<UnitPlacement, Node3D> _unitNodes = new();
-    private Node3D _unitSelectionRing;
+    private UnitSelectionCircle _unitSelectionCircle;
     private TorusMesh _doodadRingMesh;
     private StandardMaterial3D _doodadRingMaterial;
     private Node3D _doodadPreviewNode;
@@ -109,7 +110,6 @@ public partial class ViewportPanel : SubViewportContainer
     private Node3D _unitBrushPreview;
     private string _unitBrushPreviewId;
     private bool _unitBrushPreviewItem;
-    private TorusMesh _unitSelectionMesh;
     private bool _brushCursorEnabled = true;
 
     public const float HiveWeFov = 50.705f;
@@ -728,10 +728,17 @@ public partial class ViewportPanel : SubViewportContainer
         instance.Scale = Vector3.One * model.Scale;
         instance.Name = $"{entry.Id}_{_unitNodes.Count}";
         ModelLibrary.ApplyMissingMaterials(instance, model.ScenePath);
+        ApplyUnitTeamColor(instance, entry);
         holder.AddChild(instance);
         _unitNodes[entry] = instance;
         return instance;
     }
+
+    private static void ApplyUnitTeamColor(Node3D unit, UnitPlacement entry)
+        => UnitTeamColor.Apply(unit, TeamColorStyle.IndexFor(
+            (int)entry.Player,
+            entry.CustomTeamColor,
+            UnitPlacementStyle.TeamColor(entry.Id, entry.IsItem)));
 
     public void AddUnit(UnitPlacement entry)
     {
@@ -827,6 +834,8 @@ public partial class ViewportPanel : SubViewportContainer
         _unitBrushPreviewItem = false;
     }
 
+    public uint ViewPlayer { get; set; }
+
     public bool PickUnit(Vector3 world, out UnitPlacement entry)
     {
         entry = null;
@@ -858,7 +867,8 @@ public partial class ViewportPanel : SubViewportContainer
     public void ShowUnitSelection(UnitPlacement entry)
     {
         if (entry == null
-            || _unitSelectionRing == null
+            || _unitSelectionCircle == null
+            || _terrain == null
             || !_unitNodes.TryGetValue(entry, out Node3D node)
             || !IsInstanceValid(node))
         {
@@ -866,15 +876,19 @@ public partial class ViewportPanel : SubViewportContainer
             return;
         }
 
-        _unitSelectionRing.Position = new Vector3(node.Position.X, node.Position.Y + 1.2f, node.Position.Z);
-        _unitSelectionRing.Visible = true;
+        float radius = UnitPlacementStyle.SelectionDiameter(entry.Id, entry.IsItem) * 0.5f;
+        _unitSelectionCircle.Show(
+            _terrain,
+            new Vector3(node.Position.X, node.Position.Y, node.Position.Z),
+            radius,
+            SelectionCircleMesh.ColorFor(entry.Player != ViewPlayer));
     }
 
     public void HideUnitSelection()
     {
-        if (_unitSelectionRing != null && IsInstanceValid(_unitSelectionRing))
+        if (_unitSelectionCircle != null && IsInstanceValid(_unitSelectionCircle))
         {
-            _unitSelectionRing.Visible = false;
+            _unitSelectionCircle.Hide();
         }
     }
 
@@ -1901,31 +1915,8 @@ public partial class ViewportPanel : SubViewportContainer
         _vp.AddChild(_ring);
         SetBrushSize(5f);
 
-        _unitSelectionMesh = new TorusMesh
-        {
-            InnerRadius = CellSize * 0.5f,
-            OuterRadius = CellSize * 0.78f,
-            Rings = 48,
-            RingSegments = 6,
-        };
-        var selectionMaterial = new StandardMaterial3D
-        {
-            ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
-            AlbedoColor = new Color(0.06f, 1f, 0.35f, 0.95f),
-            NoDepthTest = true,
-            CullMode = BaseMaterial3D.CullModeEnum.Disabled,
-        };
-        var selectionMesh = new MeshInstance3D
-        {
-            Mesh = _unitSelectionMesh,
-            MaterialOverride = selectionMaterial,
-            Name = "UnitSelectionRing",
-            RotationDegrees = new Vector3(-90, 0, 0),
-        };
-        _unitSelectionRing = new Node3D { Name = "UnitSelectionCursor" };
-        _unitSelectionRing.AddChild(selectionMesh);
-        _unitSelectionRing.Visible = false;
-        _vp.AddChild(_unitSelectionRing);
+        _unitSelectionCircle = new UnitSelectionCircle { Name = "UnitSelectionCircle" };
+        _vp.AddChild(_unitSelectionCircle);
     }
 
     public void SetBrushSize(float cells)

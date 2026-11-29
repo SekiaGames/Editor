@@ -671,6 +671,7 @@ public partial class Main : Control
             _terrainEditor.SettingsChanged += OnTerrainSettingsChanged;
             _terrainEditor.HistoryChanged += OnTerrainHistoryChanged;
             _unitEditor = new UnitEditController(document, _view);
+            _view.ViewPlayer = _unitEditor.Player;
             _unitEditor.Changed += OnUnitBrushChanged;
             _doodadEditor = new DoodadEditController(document, _view);
             _pathingEditor = new PathingEditController(document, _view);
@@ -1054,6 +1055,7 @@ public partial class Main : Control
         {
             return;
         }
+        _view.ViewPlayer = _unitEditor.Player;
         if (_unitEditor.Placing && !_unitEditor.SelectedIsItem && !string.IsNullOrEmpty(_unitEditor.SelectedId))
         {
             _view.SetUnitBrushPreview(_unitEditor.SelectedId, false);
