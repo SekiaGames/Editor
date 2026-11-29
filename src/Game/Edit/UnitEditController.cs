@@ -154,18 +154,34 @@ public sealed class UnitEditController
             return false;
         }
 
-        if (!forcePlace && _view.PickUnitUnderMouse(out UnitPlacement hit))
+        if (!forcePlace && SelectAtPoint(world))
         {
-            SelectEntry(hit);
             return true;
         }
 
         if (!AddMode && !forcePlace)
         {
-            return SelectAt(world);
+            return false;
         }
 
         return PlaceAt(world);
+    }
+
+    public bool SelectAtPoint(Vector3 world)
+    {
+        if (Units == null || Terrain == null)
+        {
+            return false;
+        }
+
+        if (_view.PickUnitUnderMouse(out UnitPlacement hit) || _view.PickUnit(world, out hit, 1.25f))
+        {
+            SelectEntry(hit);
+            return true;
+        }
+
+        ClearSelection();
+        return false;
     }
 
     public bool SelectAt(Vector3 world)
@@ -189,6 +205,18 @@ public sealed class UnitEditController
         _selected = entry;
         _view.ShowUnitSelection(entry);
         PlacementError = null;
+        Changed?.Invoke();
+    }
+
+    public void ClearSelection()
+    {
+        if (_selected == null)
+        {
+            return;
+        }
+
+        _selected = null;
+        _view?.HideUnitSelection();
         Changed?.Invoke();
     }
 

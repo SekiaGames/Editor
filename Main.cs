@@ -71,6 +71,7 @@ public partial class Main : Control
     private bool _doodadBrushCheck;
     private bool _itemBrushCheck;
     private bool _unitPlaceCheck;
+    private string _clickCheck;
 
     public override void _Ready()
     {
@@ -751,6 +752,13 @@ public partial class Main : Control
                 OpenPalette(reopen);
             }
 
+            if (_clickCheck != null)
+            {
+                string target = _clickCheck;
+                _clickCheck = null;
+                GetTree().CreateTimer(0.25).Timeout += () => RunClickCheck(target);
+            }
+
             if (document.Terrain != null)
             {
                 _minimap.LoadMap(document);
@@ -1033,6 +1041,10 @@ public partial class Main : Control
         }
         if (_unitEditor == null || !_unitEditor.Placing)
         {
+            if (!TerrainBrushActive)
+            {
+                _unitEditor?.SelectAtPoint(world);
+            }
             return;
         }
 
@@ -1041,6 +1053,111 @@ public partial class Main : Control
         {
             ShowToast(_unitEditor.PlacementError);
         }
+    }
+
+    private void MoveMouseAwayFromUnits()
+    {
+        Vector2[] candidates =
+        {
+            new(8f, _view.Size.Y - 8f),
+            new(_view.Size.X - 8f, _view.Size.Y - 8f),
+            new(8f, 8f),
+        };
+        foreach (Vector2 candidate in candidates)
+        {
+            Vector2 windowPoint = _view.GetGlobalRect().Position + candidate;
+            Input.WarpMouse(windowPoint);
+            GetViewport().PushInput(new InputEventMouseMotion
+            {
+                Position = windowPoint,
+                GlobalPosition = windowPoint,
+            });
+            if (!_view.PickUnitUnderMouse(out _))
+            {
+                return;
+            }
+        }
+    }
+
+    private void RunClickCheck(string pickId)
+    {
+        if (_unitEditor?.Units == null || _currentMap?.Terrain == null)
+        {
+            GD.Print("[CLICK] 没有地图或单位控制器");
+            return;
+        }
+
+        string brushType = null;
+        if (pickId.Contains(':'))
+        {
+            string[] parts = pickId.Split(':');
+            brushType = parts[0];
+            pickId = parts[1];
+        }
+        if (!string.IsNullOrEmpty(brushType))
+        {
+            _unitEditor.SetAddMode(true);
+            _unitEditor.SelectUnit(brushType, false);
+        }
+
+        W3eTerrain terrain = _currentMap.Terrain;
+        WorldEdit.Core.Formats.W3x.UnitPlacement target = null;
+        Vector2 local = Vector2.Zero;
+        Rect2 rect = new(Vector2.Zero, _view.Size);
+        foreach (WorldEdit.Core.Formats.W3x.UnitPlacement entry in _unitEditor.Units.Entries)
+        {
+            if (entry.IsItem || entry.Id == "sloc")
+            {
+                continue;
+            }
+            if (!string.IsNullOrEmpty(pickId) && pickId != "*" && entry.Id != pickId)
+            {
+                continue;
+            }
+            var world = new Vector3(-(entry.X - terrain.OffsetX), entry.Z + 40f, entry.Y - terrain.OffsetY);
+            Vector2 screen = _view.WorldToScreen(world);
+            if (!rect.HasPoint(screen))
+            {
+                continue;
+            }
+            target = entry;
+            local = screen;
+            break;
+        }
+
+        if (target == null)
+        {
+            GD.Print($"[CLICK] 屏幕上没找到单位 目标={pickId}");
+            return;
+        }
+
+        Vector2 windowPoint = _view.GetGlobalRect().Position + local;
+        Input.WarpMouse(windowPoint);
+        GetViewport().PushInput(new InputEventMouseMotion
+        {
+            Position = windowPoint,
+            GlobalPosition = windowPoint,
+        });
+        GetViewport().PushInput(new InputEventMouseButton
+        {
+            ButtonIndex = MouseButton.Left,
+            ButtonMask = MouseButtonMask.Left,
+            Pressed = true,
+            Position = windowPoint,
+            GlobalPosition = windowPoint,
+        });
+        GetViewport().PushInput(new InputEventMouseButton
+        {
+            ButtonIndex = MouseButton.Left,
+            Pressed = false,
+            Position = windowPoint,
+            GlobalPosition = windowPoint,
+        });
+
+        GD.Print($"[CLICK] 目标={target.Id} 视口内坐标={local} 窗口坐标={windowPoint} "
+            + $"鼠标局部={_view.GetLocalMousePosition()} 笔刷={_paletteId ?? "无"} 放置中={_unitEditor.Placing}");
+        GD.Print($"[CLICK] 结果 选中={_unitEditor.Selected?.Id ?? "none"} 选中圈={_view.UnitSelectionVisible} "
+            + $"单位数={_unitEditor.PlacedCount}");
     }
 
     private void RunUnitPlaceCheck(MapDocument document)
@@ -1071,6 +1188,7 @@ public partial class Main : Control
         }
         string check = _unitEditor.CheckPlacement(world);
         int before = _unitEditor.Units?.Entries.Count ?? -1;
+        MoveMouseAwayFromUnits();
         OnWorldPressed(world);
         int after = _unitEditor.Units?.Entries.Count ?? -1;
         GD.Print($"[UNITPLACE] target tile=({tile.X:0},{tile.Y:0}) world=({world.X:0},{world.Y:0},{world.Z:0}) "
@@ -1621,6 +1739,10 @@ public partial class Main : Control
             else if (a == "--unit-place-check")
             {
                 _unitPlaceCheck = true;
+            }
+            else if (a.StartsWith("--click-check="))
+            {
+                _clickCheck = a.Substring("--click-check=".Length);
             }
             else if (a == "--hotkey-input-test")
             {

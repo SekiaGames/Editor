@@ -837,11 +837,11 @@ public partial class ViewportPanel : SubViewportContainer
 
     public uint ViewPlayer { get; set; }
 
-    public bool PickUnit(Vector3 world, out UnitPlacement entry)
+    public bool PickUnit(Vector3 world, out UnitPlacement entry, float limitCells = 0.9f)
     {
         entry = null;
         float best = float.MaxValue;
-        float limit = CellSize * 0.9f;
+        float limit = CellSize * limitCells;
         foreach (KeyValuePair<UnitPlacement, Node3D> pair in _unitNodes)
         {
             Node3D node = pair.Value;
@@ -1606,7 +1606,6 @@ public partial class ViewportPanel : SubViewportContainer
     private static Image BuildPathingImage(W3mPathing pathing, PathingLayer layers, out int ground, out int building, out int flying)
     {
         var groundColor = new Color(1f, 0.1f, 0.06f, 0.5f);
-        var walkableColor = new Color(0.2f, 1f, 0.3f, 0.24f);
         var buildingColor = new Color(0.2f, 0.45f, 1f, 0.45f);
         var flyingColor = new Color(1f, 0.85f, 0.1f, 0.4f);
 
@@ -1635,9 +1634,7 @@ public partial class ViewportPanel : SubViewportContainer
                     flying++;
                 }
 
-                Color color = (layers & PathingLayer.Ground) != 0 && !blockedGround
-                    ? new Color(walkableColor.R, walkableColor.G, walkableColor.B, ((x + y) & 1) == 0 ? 0.05f : 0.16f)
-                    : Colors.Transparent;
+                Color color = Colors.Transparent;
                 if (blockedFlying && (layers & PathingLayer.Flying) != 0)
                 {
                     color = flyingColor;
@@ -1697,7 +1694,7 @@ public partial class ViewportPanel : SubViewportContainer
         int startY = chunkRow * MapWorldBuilder.ChunkTiles;
         int endX = Math.Min(startX + MapWorldBuilder.ChunkTiles, terrain.Width - 1);
         int endY = Math.Min(startY + MapWorldBuilder.ChunkTiles, terrain.Height - 1);
-        const float lift = 2f;
+        const float lift = 6f;
         float spanX = Mathf.Max(1, terrain.Width - 1);
         float spanY = Mathf.Max(1, terrain.Height - 1);
 
@@ -1718,10 +1715,10 @@ public partial class ViewportPanel : SubViewportContainer
                 var p01 = new Vector3(-x0, MapWorldBuilder.SurfaceHeightAt(terrain, -x0, z1) + lift, z1);
                 var p11 = new Vector3(-x1, MapWorldBuilder.SurfaceHeightAt(terrain, -x1, z1) + lift, z1);
 
-                var uv00 = new Vector2(x / spanX, y / spanY);
-                var uv10 = new Vector2((x + 1) / spanX, y / spanY);
-                var uv01 = new Vector2(x / spanX, (y + 1) / spanY);
-                var uv11 = new Vector2((x + 1) / spanX, (y + 1) / spanY);
+                var uv00 = new Vector2(x / spanX, 1f - y / spanY);
+                var uv10 = new Vector2((x + 1) / spanX, 1f - y / spanY);
+                var uv01 = new Vector2(x / spanX, 1f - (y + 1) / spanY);
+                var uv11 = new Vector2((x + 1) / spanX, 1f - (y + 1) / spanY);
 
                 AddOverlayVertex(st, p11, uv11);
                 AddOverlayVertex(st, p10, uv10);
