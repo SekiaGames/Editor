@@ -53,7 +53,20 @@ public static class PathingFootprint
     public static void Stamp(byte[] bits, int width, int height, DoodadPathingMask mask, int rotationDegrees,
         float worldX, float worldY)
     {
-        if (mask == null || bits == null || mask.Cells == null)
+        VisitCells(mask, rotationDegrees, worldX, worldY, (cellX, cellY, value) =>
+        {
+            if (cellX < 0 || cellY < 0 || cellX >= width || cellY >= height)
+            {
+                return;
+            }
+            bits[cellY * width + cellX] |= ToPathingBits(value);
+        });
+    }
+
+    public static void VisitCells(DoodadPathingMask mask, int rotationDegrees, float worldX, float worldY,
+        Action<int, int, DoodadPathingBits> visit)
+    {
+        if (mask == null || mask.Cells == null || visit == null)
         {
             return;
         }
@@ -88,13 +101,7 @@ public static class PathingFootprint
                         y = mask.Width - 1 - i;
                         break;
                 }
-                int cellX = centerX + x - rotatedWidth / 2;
-                int cellY = centerY + y - rotatedHeight / 2;
-                if (cellX < 0 || cellY < 0 || cellX >= width || cellY >= height)
-                {
-                    continue;
-                }
-                bits[cellY * width + cellX] |= ToPathingBits(value);
+                visit(centerX + x - rotatedWidth / 2, centerY + y - rotatedHeight / 2, value);
             }
         }
     }

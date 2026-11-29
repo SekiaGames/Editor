@@ -30,6 +30,7 @@ public sealed record W3iForce(int Flags, uint PlayerMask, string Name)
     public const int AlliedVictoryFlag = 2;
     public const int SharedVisionFlag = 8;
     public const int SharedControlFlag = 16;
+    public const int SharedAdvancedControlFlag = 32;
 
     public bool ContainsPlayer(int playerId)
     {
@@ -39,7 +40,8 @@ public sealed record W3iForce(int Flags, uint PlayerMask, string Name)
 
 public sealed class W3iEnvironment
 {
-    public bool UseTerrainFog { get; init; }
+    public int FogStyle { get; init; }
+    public bool UseTerrainFog => FogStyle != 0;
     public float FogHeightStart { get; init; }
     public float FogHeightEnd { get; init; }
     public float FogDensity { get; init; }
@@ -56,6 +58,10 @@ public sealed class W3iInfo
     public const int MaskedAreasPartiallyVisibleFlag = 0x0010;
     public const int FixedPlayerSettingsFlag = 0x0020;
     public const int CustomForcesFlag = 0x0040;
+    public const int HideMinimapPreviewFlag = 0x0001;
+    public const int CliffShoreWavesFlag = 0x0800;
+    public const int RollingShoreWavesFlag = 0x1000;
+    public const int ItemClassificationFlag = 0x8000;
 
     public int FormatVersion { get; private set; }
     public int SaveCount { get; private set; }
@@ -230,7 +236,7 @@ public sealed class W3iInfo
 
     private static W3iEnvironment ReadEnvironment(W3xBinaryReader reader)
     {
-        bool useFog = reader.I32() != 0;
+        int fogStyle = reader.I32();
         float fogStart = reader.F32();
         float fogEnd = reader.F32();
         float fogDensity = reader.F32();
@@ -241,7 +247,7 @@ public sealed class W3iInfo
         byte[] water = reader.Bytes(4);
         return new W3iEnvironment
         {
-            UseTerrainFog = useFog,
+            FogStyle = fogStyle,
             FogHeightStart = fogStart,
             FogHeightEnd = fogEnd,
             FogDensity = fogDensity,
@@ -367,6 +373,152 @@ public sealed class W3iInfo
         NameRef = name ?? "";
     }
 
+    public void SetAuthorRef(string author)
+    {
+        AuthorRef = author ?? "";
+    }
+
+    public void SetDescriptionRef(string description)
+    {
+        DescriptionRef = description ?? "";
+    }
+
+    public void SetPlayersRef(string players)
+    {
+        PlayersRef = players ?? "";
+    }
+
+    public void SetFlags(int flags)
+    {
+        Flags = flags;
+    }
+
+    public void SetFlag(int mask, bool on)
+    {
+        Flags = on ? Flags | mask : Flags & ~mask;
+    }
+
+    public void SetTileset(char tileset)
+    {
+        Tileset = tileset;
+    }
+
+    public void SetCampaignBackground(int value)
+    {
+        CampaignBackground = value;
+    }
+
+    public void SetGameDataSet(int value)
+    {
+        GameDataSet = value;
+    }
+
+    public void SetLoadingScreen(string model, string text, string title, string subtitle)
+    {
+        if (!string.IsNullOrEmpty(model))
+        {
+            EnsureModernFormat();
+        }
+        LoadingScreenModel = model ?? "";
+        LoadingScreenText = text ?? "";
+        LoadingScreenTitle = title ?? "";
+        LoadingScreenSubtitle = subtitle ?? "";
+    }
+
+    public void SetLoadingScreenTexts(string text, string title, string subtitle)
+    {
+        LoadingScreenText = text ?? "";
+        LoadingScreenTitle = title ?? "";
+        LoadingScreenSubtitle = subtitle ?? "";
+    }
+
+    public void SetEnvironment(W3iEnvironment environment)
+    {
+        EnsureModernFormat();
+        Environment = environment ?? new W3iEnvironment();
+    }
+
+    private void EnsureModernFormat()
+    {
+        if (FormatVersion > 24)
+        {
+            return;
+        }
+        FormatVersion = 25;
+    }
+
+    public void ReplacePlayers(IEnumerable<W3iPlayer> players)
+    {
+        Players.Clear();
+        if (players != null)
+        {
+            Players.AddRange(players);
+        }
+        _hasPlayersSection = Players.Count > 0;
+    }
+
+    public void ReplaceForces(IEnumerable<W3iForce> forces)
+    {
+        Forces.Clear();
+        if (forces != null)
+        {
+            Forces.AddRange(forces);
+        }
+        _hasForcesSection = Forces.Count > 0;
+        if (Forces.Count > 0)
+        {
+            Flags |= CustomForcesFlag;
+        }
+        else
+        {
+            Flags &= ~CustomForcesFlag;
+        }
+    }
+
+    public void SetPlayableArea(int unplayableLeft, int unplayableRight, int unplayableBottom, int unplayableTop,
+        int terrainWidth, int terrainHeight, float offsetX, float offsetY)
+    {
+        CameraBoundsComplements[0] = Math.Max(0, unplayableLeft);
+        CameraBoundsComplements[1] = Math.Max(0, unplayableRight);
+        CameraBoundsComplements[2] = Math.Max(0, unplayableBottom);
+        CameraBoundsComplements[3] = Math.Max(0, unplayableTop);
+        PlayableWidth = Math.Max(0, terrainWidth - 1 - CameraBoundsComplements[0] - CameraBoundsComplements[1]);
+        PlayableHeight = Math.Max(0, terrainHeight - 1 - CameraBoundsComplements[2] - CameraBoundsComplements[3]);
+
+        float left = (CameraBoundsComplements[0] + 4) * 128f + offsetX;
+        float bottom = (CameraBoundsComplements[2] + 2) * 128f + offsetY;
+        float right = (terrainWidth - 1 - CameraBoundsComplements[1] - 4) * 128f + offsetX;
+        float top = (terrainHeight - 1 - CameraBoundsComplements[3] - 2) * 128f + offsetY;
+        CameraBounds[0] = left;
+        CameraBounds[1] = bottom;
+        CameraBounds[2] = right;
+        CameraBounds[3] = top;
+        CameraBounds[4] = left;
+        CameraBounds[5] = top;
+        CameraBounds[6] = right;
+        CameraBounds[7] = bottom;
+    }
+
+    public static W3iInfo CreateDefault(char tileset, int terrainWidth, int terrainHeight, float offsetX, float offsetY)
+    {
+        var info = new W3iInfo
+        {
+            FormatVersion = 25,
+            SaveCount = 1,
+            EditorVersion = 6061,
+            NameRef = "Just another Warcraft III map",
+            AuthorRef = "Unknown",
+            DescriptionRef = "Nondescript",
+            PlayersRef = "Any",
+            Tileset = tileset,
+            CampaignBackground = -1,
+            GameDataSet = 0,
+            Missing = false,
+        };
+        info.SetPlayableArea(0, 0, 0, 0, terrainWidth, terrainHeight, offsetX, offsetY);
+        return info;
+    }
+
     public byte[] ToBytes()
     {
         var writer = new W3xBinaryWriter();
@@ -420,7 +572,7 @@ public sealed class W3iInfo
 
         if (FormatVersion > 24)
         {
-            writer.I32(Environment.UseTerrainFog ? 1 : 0);
+            writer.I32(Environment.FogStyle);
             writer.F32(Environment.FogHeightStart);
             writer.F32(Environment.FogHeightEnd);
             writer.F32(Environment.FogDensity);

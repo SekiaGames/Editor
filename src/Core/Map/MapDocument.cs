@@ -9,6 +9,17 @@ namespace WorldEdit.Core.Map;
 
 public sealed class MapDocument
 {
+    public enum InfoText
+    {
+        Name,
+        Author,
+        Description,
+        SuggestedPlayers,
+        LoadingText,
+        LoadingTitle,
+        LoadingSubtitle,
+    }
+
     public sealed class Entry
     {
         public string Name;
@@ -24,6 +35,7 @@ public sealed class MapDocument
     public W3oUnits Units { get; private set; }
     public W3oDoodads Doodads { get; private set; }
     public W3mPathing Pathing { get; private set; }
+    public W3rRegions Regions { get; private set; }
     public Dictionary<string, W3xObjectData> ObjectData { get; } = new(StringComparer.OrdinalIgnoreCase);
     public W3xImports Imports { get; private set; }
     public string MapName { get; private set; }
@@ -97,6 +109,46 @@ public sealed class MapDocument
         return document;
     }
 
+    public static MapDocument CreateNew(string mapName, int widthTiles, int heightTiles, char tileset,
+        IReadOnlyList<string> groundTextures, IReadOnlyList<string> cliffTextures)
+    {
+        int tilesX = Math.Clamp(widthTiles, 16, 480);
+        int tilesY = Math.Clamp(heightTiles, 16, 480);
+        W3eTerrain terrain = W3eTerrain.Create(tilesX + 1, tilesY + 1, tileset, groundTextures);
+        terrain.SetOffset(-tilesX * 64f, -tilesY * 64f);
+        if (cliffTextures != null)
+        {
+            foreach (string cliffId in cliffTextures)
+            {
+                if (!string.IsNullOrWhiteSpace(cliffId) && !terrain.CliffTextures.Contains(cliffId))
+                {
+                    terrain.CliffTextures.Add(cliffId);
+                }
+            }
+        }
+        W3eTerrain.Corner flat = W3eTerrain.FlatCorner(0);
+        for (int y = 0; y < terrain.Height; y++)
+        {
+            for (int x = 0; x < terrain.Width; x++)
+            {
+                terrain.SetCorner(x, y, flat);
+            }
+        }
+
+        W3iInfo info = W3iInfo.CreateDefault(tileset, terrain.Width, terrain.Height, terrain.OffsetX, terrain.OffsetY);
+        info.SetNameRef(string.IsNullOrWhiteSpace(mapName) ? "未命名地图" : mapName);
+        info.SetPlayableArea(6, 6, 4, 8, terrain.Width, terrain.Height, terrain.OffsetX, terrain.OffsetY);
+
+        var document = new MapDocument();
+        document.Entries.Add(new Entry { Name = "war3map.w3e", Data = terrain.ToBytes() });
+        document.Entries.Add(new Entry { Name = "war3map.w3i", Data = info.ToBytes() });
+        document.Entries.Add(new Entry { Name = "war3map.wpm", Data = W3mPathing.ForTerrain(terrain).ToBytes() });
+        document.Entries.Add(new Entry { Name = "war3mapUnits.doo", Data = W3oUnits.Create().ToBytes() });
+        document.Entries.Add(new Entry { Name = "war3map.doo", Data = W3oDoodads.Create().ToBytes() });
+        document.Build();
+        return document;
+    }
+
     private void Build()
     {
         byte[] w3i = Find("war3map.w3i");
@@ -156,6 +208,19 @@ public sealed class MapDocument
             }
         }
         StripObjectPathing();
+
+        byte[] regionData = Find("war3map.w3r");
+        if (regionData != null)
+        {
+            try
+            {
+                Regions = W3rRegions.Parse(regionData);
+            }
+            catch (Exception exception)
+            {
+                Warnings.Add($"war3map.w3r 解析失败: {exception.Message}");
+            }
+        }
 
         string resolved = wts != null ? Info.ResolveName(WtsDocument.Parse(wts)) : Info.NameRef;
         if (string.IsNullOrWhiteSpace(resolved) || resolved.StartsWith("TRIGSTR_", StringComparison.OrdinalIgnoreCase))
@@ -234,6 +299,11 @@ public sealed class MapDocument
         return id;
     }
 
+    public void EnsureRegions()
+    {
+        Regions ??= new W3rRegions();
+    }
+
     public void Release()
     {
         Entries.Clear();
@@ -250,6 +320,7 @@ public sealed class MapDocument
         History.Clear();
         MapName = null;
         SourcePath = null;
+        Regions = null;
         _objectPathing = null;
         _objectPathingDirty = true;
     }
@@ -314,42 +385,161 @@ public sealed class MapDocument
 
     public void SetMapName(string name)
     {
-        int stringId = W3iInfo.ExtractStringId(Info.NameRef);
+        SetInfoText(InfoText.Name, name);
+    }
+
+    public void EnsureInfo()
+    {
+        if (Info != null && !Info.Missing)
+        {
+            return;
+        }
+        Info = W3iInfo.CreateDefault(Terrain?.Tileset ?? 'L',
+            Terrain?.Width ?? 0, Terrain?.Height ?? 0,
+            Terrain?.OffsetX ?? 0f, Terrain?.OffsetY ?? 0f);
+    }
+
+    public string InfoTextValue(InfoText slot, WtsDocument strings)
+    {
+        string reference = InfoReference(slot);
+        return W3iInfo.Resolve(reference, strings);
+    }
+
+    public void SetInfoText(InfoText slot, string text)
+    {
+        EnsureInfo();
+        string value = text ?? "";
+        string reference = InfoReference(slot);
+        int stringId = W3iInfo.ExtractStringId(reference);
         bool updatedWts = false;
         if (stringId >= 0)
         {
-            foreach (var entry in Entries)
+            foreach (Entry entry in Entries)
             {
                 if (entry.Name == null || !entry.Name.EndsWith("war3map.wts", StringComparison.OrdinalIgnoreCase))
                 {
                     continue;
                 }
-                var strings = WtsDocument.Parse(entry.Data);
+                WtsDocument strings = WtsDocument.Parse(entry.Data);
                 if (strings.Get(stringId) == null)
                 {
                     continue;
                 }
-                strings.Set(stringId, name);
+                strings.Set(stringId, value);
                 entry.Data = strings.ToBytes();
                 updatedWts = true;
             }
         }
 
-        if (!updatedWts && Info != null && !Info.Missing)
+        if (!updatedWts)
         {
-            Info.SetNameRef(name);
-            Replace("war3map.w3i", Info.ToBytes());
-        }
-        else if (!updatedWts)
-        {
-            throw new InvalidOperationException("没有可修改的地图名称字段");
+            ApplyInfoReference(slot, value);
         }
 
-        if (Manifest != null)
+        if (slot == InfoText.Name)
         {
-            Manifest.Name = name;
+            if (Manifest != null)
+            {
+                Manifest.Name = value;
+            }
+            MapName = value;
         }
-        MapName = name;
+    }
+
+    private string InfoReference(InfoText slot)
+    {
+        return slot switch
+        {
+            InfoText.Name => Info.NameRef,
+            InfoText.Author => Info.AuthorRef,
+            InfoText.Description => Info.DescriptionRef,
+            InfoText.SuggestedPlayers => Info.PlayersRef,
+            InfoText.LoadingText => Info.LoadingScreenText,
+            InfoText.LoadingTitle => Info.LoadingScreenTitle,
+            InfoText.LoadingSubtitle => Info.LoadingScreenSubtitle,
+            _ => "",
+        };
+    }
+
+    private void ApplyInfoReference(InfoText slot, string value)
+    {
+        switch (slot)
+        {
+            case InfoText.Name:
+                Info.SetNameRef(value);
+                break;
+            case InfoText.Author:
+                Info.SetAuthorRef(value);
+                break;
+            case InfoText.Description:
+                Info.SetDescriptionRef(value);
+                break;
+            case InfoText.SuggestedPlayers:
+                Info.SetPlayersRef(value);
+                break;
+            case InfoText.LoadingText:
+                Info.SetLoadingScreenTexts(value, Info.LoadingScreenTitle, Info.LoadingScreenSubtitle);
+                break;
+            case InfoText.LoadingTitle:
+                Info.SetLoadingScreenTexts(Info.LoadingScreenText, value, Info.LoadingScreenSubtitle);
+                break;
+            case InfoText.LoadingSubtitle:
+                Info.SetLoadingScreenTexts(Info.LoadingScreenText, Info.LoadingScreenTitle, value);
+                break;
+        }
+    }
+
+    public void SetInfoFlag(int mask, bool on)
+    {
+        EnsureInfo();
+        Info.SetFlag(mask, on);
+    }
+
+    public void SetInfoEnvironment(W3iEnvironment environment)
+    {
+        EnsureInfo();
+        Info.SetEnvironment(environment);
+    }
+
+    public void SetCampaignBackground(int value)
+    {
+        EnsureInfo();
+        Info.SetCampaignBackground(value);
+    }
+
+    public void SetGameDataSet(int value)
+    {
+        EnsureInfo();
+        Info.SetGameDataSet(value);
+    }
+
+    public void SetLoadingScreenModel(string model)
+    {
+        EnsureInfo();
+        Info.SetLoadingScreen(model, Info.LoadingScreenText, Info.LoadingScreenTitle, Info.LoadingScreenSubtitle);
+    }
+
+    public void SetPlayableArea(int unplayableLeft, int unplayableRight, int unplayableBottom, int unplayableTop)
+    {
+        if (Terrain == null)
+        {
+            return;
+        }
+        EnsureInfo();
+        Info.SetPlayableArea(unplayableLeft, unplayableRight, unplayableBottom, unplayableTop,
+            Terrain.Width, Terrain.Height, Terrain.OffsetX, Terrain.OffsetY);
+    }
+
+    public void SetPlayers(System.Collections.Generic.IEnumerable<W3iPlayer> players)
+    {
+        EnsureInfo();
+        Info.ReplacePlayers(players);
+    }
+
+    public void SetForces(System.Collections.Generic.IEnumerable<W3iForce> forces)
+    {
+        EnsureInfo();
+        Info.ReplaceForces(forces);
     }
 
     public void Save(string path)
@@ -410,6 +600,10 @@ public sealed class MapDocument
         if (Pathing != null)
         {
             Replace("war3map.wpm", Pathing.ToBytes(ObjectPathing()));
+        }
+        if (Regions != null && (Regions.Loaded || Regions.Regions.Count > 0))
+        {
+            Replace("war3map.w3r", Regions.ToBytes());
         }
         if (Imports != null)
         {

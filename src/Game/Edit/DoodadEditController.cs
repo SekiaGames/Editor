@@ -149,6 +149,7 @@ public sealed class DoodadEditController
         if (_placing && Definition != null)
         {
             _view.SetDoodadBrushPreview(Definition, Mask, Angle);
+            _view.SetDoodadBrushModel(SelectedId, (uint)Variation, Angle, UniformScale);
         }
         else
         {

@@ -225,15 +225,9 @@ public static class Palettes
             if (settings != null) settings.Shape = TerrainBrushShape.Square;
             Notify();
         });
-        var diamond = BrushShape("diamond", "菱形笔刷", settings?.Shape == TerrainBrushShape.Diamond, () =>
-        {
-            if (settings != null) settings.Shape = TerrainBrushShape.Diamond;
-            Notify();
-        });
-        Exclusive(circle, square, diamond);
+        Exclusive(circle, square);
         shapes.AddChild(circle);
         shapes.AddChild(square);
-        shapes.AddChild(diamond);
         shapes.AddChild(W.Spacer());
         root.AddChild(shapes);
 
@@ -596,6 +590,22 @@ public static class Palettes
         var root = W.Col(4);
         bool hasMap = editor?.Doodads != null || editor?.Terrain != null;
 
+        IReadOnlyList<(string Key, string Name)> styles = DoodadPaletteData.Tilesets();
+        var styleCombo = W.Combo();
+        int defaultStyle = 0;
+        char mapTileset = editor?.Terrain?.Tileset ?? 'L';
+        for (int index = 0; index < styles.Count; index++)
+        {
+            string label = ObjectFieldSchema.Localize(styles[index].Name);
+            styleCombo.AddItem(label.Length == 0 ? styles[index].Key : label);
+            if (char.ToUpperInvariant(styles[index].Key[0]) == char.ToUpperInvariant(mapTileset))
+            {
+                defaultStyle = index;
+            }
+        }
+        styleCombo.Selected = defaultStyle;
+        root.AddChild(styleCombo);
+
         var typeCombo = W.Combo();
         typeCombo.AddItem("全部类别");
         typeCombo.SetItemMetadata(0, "");
@@ -610,15 +620,6 @@ public static class Palettes
             }
         }
         root.AddChild(typeCombo);
-
-        var tilesetCombo = W.Combo();
-        tilesetCombo.AddItem("全部地形");
-        IReadOnlyList<(string Key, string Name)> tilesets = DoodadPaletteData.Tilesets();
-        for (int index = 0; index < tilesets.Count; index++)
-        {
-            tilesetCombo.AddItem($"{tilesets[index].Name} ({tilesets[index].Key})");
-        }
-        root.AddChild(tilesetCombo);
 
         var search = W.Edit("搜索装饰物/可破坏物...");
         root.AddChild(search);
@@ -658,8 +659,8 @@ public static class Palettes
         {
             string query = search.Text.Trim();
             string category = typeCombo.GetItemMetadata(typeCombo.Selected).AsString();
-            string tileset = tilesetCombo.Selected > 0 && tilesetCombo.Selected - 1 < tilesets.Count
-                ? tilesets[tilesetCombo.Selected - 1].Key
+            string tileset = styleCombo.Selected >= 0 && styleCombo.Selected < styles.Count
+                ? styles[styleCombo.Selected].Key
                 : "";
 
             visible.Clear();
@@ -735,7 +736,7 @@ public static class Palettes
         };
         search.TextChanged += _ => RefreshList();
         typeCombo.ItemSelected += _ => RefreshList();
-        tilesetCombo.ItemSelected += _ => RefreshList();
+        styleCombo.ItemSelected += _ => RefreshList();
         RefreshList();
         if (editor != null && visible.Count > 0)
         {
@@ -1115,7 +1116,7 @@ public static class Palettes
 
     private static readonly Dictionary<string, Texture2D> UnitIconCache = new(StringComparer.OrdinalIgnoreCase);
 
-    public static Control BuildUnits(UnitEditController editor, ObjectEditorController objects)
+    public static Control BuildUnits(UnitEditController editor, ObjectEditorController objects, bool startItems = false)
     {
         var root = W.Col(4);
         if (editor == null)
@@ -1159,9 +1160,12 @@ public static class Palettes
             }
         }
         playerIds.Add(24);
-        playerNames.Add("中立敌对");
+        playerNames.Add(NeutralHostileName);
         playerIds.Add(27);
-        playerNames.Add("中立被动");
+        playerNames.Add(NeutralPassiveName);
+        const uint ItemModePlayer = uint.MaxValue;
+        playerIds.Add(ItemModePlayer);
+        playerNames.Add("物品");
 
         var playerRow = W.Row(6);
         var playerCombo = W.Combo(playerNames.ToArray());
@@ -1173,38 +1177,49 @@ public static class Palettes
         {
             editor.SetPlayer(playerIds[0]);
         }
-        playerCombo.ItemSelected += index =>
-        {
-            if (index < 0 || index >= playerIds.Count)
-            {
-                return;
-            }
-            uint id = playerIds[(int)index];
-            colorSwatch.AddThemeStyleboxOverride("panel", UiTheme.Box(PlayerColor(id), UiTheme.Border, 1));
-            editor.SetPlayer(id);
-        };
         playerRow.AddChild(playerCombo);
         playerRow.AddChild(colorSwatch);
         root.AddChild(playerRow);
 
-        IReadOnlyList<(string Key, string Label)> races = ObjectFieldSchema.EnumValues("unitRace");
+        IReadOnlyList<(string Key, string Label)> raceEnums = ObjectFieldSchema.EnumValues("unitRace");
+        var raceLabels = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach ((string key, string label) in raceEnums)
+        {
+            raceLabels[key] = label;
+        }
+        var races = new List<(string Key, string Label)>
+        {
+            ("human", RaceLabelFor(raceLabels, "human", "人类")),
+            ("orc", RaceLabelFor(raceLabels, "orc", "兽族")),
+            ("undead", RaceLabelFor(raceLabels, "undead", "亡灵")),
+            ("nightelf", RaceLabelFor(raceLabels, "nightelf", "暗夜精灵")),
+            ("neutral", LocalizedText("WESTRING_RACE_NEUTRAL", "中立")),
+        };
         var raceRow = W.Row(4);
         var raceCombo = W.Combo();
-        raceCombo.AddItem("全部");
-        raceCombo.SetItemMetadata(0, "");
-        int humanIndex = 1;
         for (int index = 0; index < races.Count; index++)
         {
             raceCombo.AddItem(races[index].Label);
-            raceCombo.SetItemMetadata(index + 1, races[index].Key);
-            if (races[index].Key == "human")
-            {
-                humanIndex = index + 1;
-            }
+            raceCombo.SetItemMetadata(index, races[index].Key);
         }
-        raceCombo.Selected = humanIndex;
+        raceCombo.Selected = 0;
         raceRow.AddChild(raceCombo);
         root.AddChild(raceRow);
+
+        var itemClassRow = W.Row(4);
+        var itemClassCombo = W.Combo();
+        itemClassCombo.AddItem("全部类型");
+        itemClassCombo.SetItemMetadata(0, "");
+        IReadOnlyList<(string Key, string Name)> itemClasses = ItemPaletteData.Classes();
+        for (int index = 0; index < itemClasses.Count; index++)
+        {
+            itemClassCombo.AddItem(itemClasses[index].Name);
+            itemClassCombo.SetItemMetadata(index + 1, itemClasses[index].Key);
+        }
+        itemClassCombo.Selected = 0;
+        itemClassRow.AddChild(itemClassCombo);
+        itemClassRow.Visible = false;
+        root.AddChild(itemClassRow);
 
         var brushTitle = W.L("单位", 13);
         root.AddChild(brushTitle);
@@ -1224,7 +1239,12 @@ public static class Palettes
         var iconButtons = new Dictionary<string, Button>(StringComparer.OrdinalIgnoreCase);
         string currentId = null;
         string currentName = null;
-        string selectedRace = races.Count > 0 && humanIndex > 0 ? "human" : "";
+        string selectedRace = "human";
+        string neutralFilter = null;
+        bool itemMode = false;
+        string currentItemId = null;
+        string lastUnitId = !editor.SelectedIsItem && !string.IsNullOrEmpty(editor.SelectedId) ? editor.SelectedId : "hfoo";
+        var visibleItems = new List<ItemPaletteRow>();
 
         var visibleIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var campaignById = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
@@ -1245,6 +1265,14 @@ public static class Palettes
 
         void UpdateTitle()
         {
+            if (itemMode)
+            {
+                brushTitle.Text = currentItemId == null ? "物品" : $"物品：{currentName}";
+                status.Text = currentItemId == null
+                    ? "点击物品图标开始放置；再次点击同一图标取消"
+                    : $"放置 {currentName}（{currentItemId}）· 左键放置，点已有物品选中";
+                return;
+            }
             brushTitle.Text = currentId == null ? "单位" : $"单位：{currentName}";
             status.Text = currentId == null
                 ? "点击图标开始放置；点已有单位可选中，再次点击同一图标或关闭窗口取消"
@@ -1254,6 +1282,21 @@ public static class Palettes
         void SetSelectedVisual(Button button, bool selected)
         {
             button.Modulate = selected ? new Color(1f, 0.35f, 0.35f) : Colors.White;
+        }
+
+        string UnitNameOf(string id)
+        {
+            if (objects != null)
+            {
+                foreach (ObjectTreeEntry entry in objects.Tree(ObjectCategory.Unit))
+                {
+                    if (string.Equals(entry.Id, id, StringComparison.OrdinalIgnoreCase))
+                    {
+                        return entry.Name;
+                    }
+                }
+            }
+            return id;
         }
 
         void SelectUnit(string id, string name)
@@ -1268,15 +1311,42 @@ public static class Palettes
                 return;
             }
             currentId = id;
+            currentItemId = null;
             currentName = name;
+            lastUnitId = id;
             editor.SetAddMode(true);
             editor.SelectUnit(id, false);
+            UpdateTitle();
+        }
+
+        void SelectItem(ItemPaletteRow row)
+        {
+            if (row == null)
+            {
+                return;
+            }
+            foreach ((string key, Button button) in iconButtons)
+            {
+                SetSelectedVisual(button, key == row.Id);
+            }
+            if (currentItemId == row.Id)
+            {
+                CancelBrush();
+                return;
+            }
+            currentItemId = row.Id;
+            currentId = null;
+            currentName = row.Name;
+            itemMode = true;
+            editor.SetAddMode(true);
+            editor.SelectItem(row.Id);
             UpdateTitle();
         }
 
         void CancelBrush()
         {
             currentId = null;
+            currentItemId = null;
             currentName = null;
             foreach (Button button in iconButtons.Values)
             {
@@ -1284,6 +1354,133 @@ public static class Palettes
             }
             editor.CancelUnitBrush();
             UpdateTitle();
+        }
+
+        void EnterItemMode()
+        {
+            itemMode = true;
+            currentId = null;
+            raceRow.Visible = false;
+            itemClassRow.Visible = true;
+            colorSwatch.Visible = false;
+            editor.SetAddMode(true);
+            RebuildSections();
+            if (currentItemId == null && visibleItems.Count > 0)
+            {
+                SelectItem(visibleItems[0]);
+            }
+            UpdateTitle();
+        }
+
+        void EnterUnitMode(uint playerId)
+        {
+            itemMode = false;
+            currentItemId = null;
+            raceRow.Visible = true;
+            itemClassRow.Visible = false;
+            colorSwatch.Visible = playerId != 24 && playerId != 27;
+            colorSwatch.AddThemeStyleboxOverride("panel", UiTheme.Box(PlayerColor(playerId), UiTheme.Border, 1));
+            editor.SetPlayer(playerId);
+            if (playerId == 24)
+            {
+                selectedRace = "neutral";
+                neutralFilter = "hostile";
+            }
+            else if (playerId == 27)
+            {
+                selectedRace = "neutral";
+                neutralFilter = "passive";
+            }
+            else
+            {
+                selectedRace = PlayerRaceKey(playerId);
+                neutralFilter = null;
+            }
+            SelectRace(selectedRace);
+            RebuildSections();
+            SelectUnit(lastUnitId, UnitNameOf(lastUnitId));
+        }
+
+        void SelectRace(string raceKey)
+        {
+            for (int index = 0; index < races.Count; index++)
+            {
+                if (races[index].Key == raceKey)
+                {
+                    raceCombo.Selected = index;
+                    return;
+                }
+            }
+            raceCombo.Selected = 0;
+        }
+
+        string PlayerRaceKey(uint playerId)
+        {
+            if (document.Info != null)
+            {
+                foreach (W3iPlayer player in document.Info.Players)
+                {
+                    if ((uint)player.Id != playerId)
+                    {
+                        continue;
+                    }
+                    return player.Race switch
+                    {
+                        2 => "orc",
+                        3 => "undead",
+                        4 => "nightelf",
+                        _ => "human",
+                    };
+                }
+            }
+            return "human";
+        }
+
+        void RebuildItemSections()
+        {
+            if (objects == null)
+            {
+                return;
+            }
+            visibleItems.Clear();
+            string itemClass = itemClassCombo.GetItemMetadata(itemClassCombo.Selected).AsString();
+            foreach (ItemPaletteRow row in ItemPaletteData.Rows())
+            {
+                if (!string.IsNullOrEmpty(itemClass)
+                    && !string.Equals(row.Class, itemClass, StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+                visibleItems.Add(row);
+            }
+            visibleItems.Sort((left, right) => string.CompareOrdinal(left.Name, right.Name));
+            if (visibleItems.Count == 0)
+            {
+                return;
+            }
+            var grid = W.Grid(6, 2);
+            foreach (ItemPaletteRow row in visibleItems)
+            {
+                Texture2D icon = UnitIcon(objects, row.Id, ObjectCategory.Item);
+                var button = new Button
+                {
+                    Icon = icon,
+                    TooltipText = $"{row.Name}\n{row.Id}",
+                    ExpandIcon = false,
+                    FocusMode = Control.FocusModeEnum.None,
+                    CustomMinimumSize = new Vector2(42, 42),
+                };
+                button.AddThemeConstantOverride("icon_max_width", 40);
+                button.AddThemeStyleboxOverride("normal", UnitIconStyle(UiTheme.Border, 2));
+                button.AddThemeStyleboxOverride("hover", UnitIconStyle(UiTheme.Accent, 2));
+                button.AddThemeStyleboxOverride("pressed", UnitIconStyle(UiTheme.Accent, 2));
+                SetSelectedVisual(button, row.Id == currentItemId);
+                ItemPaletteRow captured = row;
+                button.Pressed += () => SelectItem(captured);
+                iconButtons[row.Id] = button;
+                grid.AddChild(button);
+            }
+            sections.AddChild(grid);
         }
 
         void RebuildSections()
@@ -1294,6 +1491,12 @@ public static class Palettes
                 child.QueueFree();
             }
             iconButtons.Clear();
+
+            if (itemMode)
+            {
+                RebuildItemSections();
+                return;
+            }
 
             if (objects == null)
             {
@@ -1308,8 +1511,23 @@ public static class Palettes
                 {
                     continue;
                 }
-                if (!string.IsNullOrEmpty(selectedRace)
-                    && !string.Equals(entry.Race, selectedRace, StringComparison.OrdinalIgnoreCase))
+                string bucket = UnitRaceBucket(entry.Race);
+                if (selectedRace == "neutral")
+                {
+                    if (bucket != "neutral-hostile" && bucket != "neutral-passive")
+                    {
+                        continue;
+                    }
+                    if (neutralFilter == "hostile" && bucket != "neutral-hostile")
+                    {
+                        continue;
+                    }
+                    if (neutralFilter == "passive" && bucket != "neutral-passive")
+                    {
+                        continue;
+                    }
+                }
+                else if (!string.Equals(bucket, selectedRace, StringComparison.OrdinalIgnoreCase))
                 {
                     continue;
                 }
@@ -1318,25 +1536,18 @@ public static class Palettes
                 {
                     continue;
                 }
-                if (!bySub.TryGetValue(entry.Sub, out List<ObjectTreeEntry> entries))
+                string groupKey = selectedRace == "neutral" ? bucket : entry.Sub;
+                if (!bySub.TryGetValue(groupKey, out List<ObjectTreeEntry> entries))
                 {
                     entries = new List<ObjectTreeEntry>();
-                    bySub[entry.Sub] = entries;
+                    bySub[groupKey] = entries;
                 }
                 entries.Add(entry);
             }
 
-            foreach (string sub in new[] { "unit", "hero", "building", "special" })
+            void AddEntriesGrid(List<ObjectTreeEntry> entries)
             {
-                if (!bySub.TryGetValue(sub, out List<ObjectTreeEntry> entries) || entries.Count == 0)
-                {
-                    continue;
-                }
                 entries.Sort((left, right) => string.CompareOrdinal(left.Name, right.Name));
-                if (sub != "unit")
-                {
-                    sections.AddChild(W.L(SubLabel(sub), 12, UiTheme.HeaderText));
-                }
                 var grid = W.Grid(6, 2);
                 foreach (ObjectTreeEntry entry in entries)
                 {
@@ -1361,24 +1572,119 @@ public static class Palettes
                 }
                 sections.AddChild(grid);
             }
+
+            if (selectedRace == "neutral")
+            {
+                foreach ((string key, string label) in new[]
+                         {
+                             ("neutral-hostile", NeutralHostileName),
+                             ("neutral-passive", NeutralPassiveName),
+                         })
+                {
+                    if (!bySub.TryGetValue(key, out List<ObjectTreeEntry> entries) || entries.Count == 0)
+                    {
+                        continue;
+                    }
+                    sections.AddChild(W.L(label, 12, UiTheme.HeaderText));
+                    AddEntriesGrid(entries);
+                }
+                return;
+            }
+
+            foreach (string sub in new[] { "unit", "hero", "building", "special" })
+            {
+                if (!bySub.TryGetValue(sub, out List<ObjectTreeEntry> entries) || entries.Count == 0)
+                {
+                    continue;
+                }
+                if (sub != "unit")
+                {
+                    sections.AddChild(W.L(SubLabel(sub), 12, UiTheme.HeaderText));
+                }
+                AddEntriesGrid(entries);
+            }
         }
 
         raceCombo.ItemSelected += index =>
         {
-            if (index < 0)
+            if (index < 0 || itemMode)
             {
                 return;
             }
             CancelBrush();
+            neutralFilter = null;
             selectedRace = raceCombo.GetItemMetadata((int)index).AsString();
             RebuildSections();
         };
+        itemClassCombo.ItemSelected += _ =>
+        {
+            if (!itemMode)
+            {
+                return;
+            }
+            RebuildSections();
+            bool stillVisible = visibleItems.Exists(row => row.Id == currentItemId);
+            if (!stillVisible && visibleItems.Count > 0)
+            {
+                SelectItem(visibleItems[0]);
+            }
+        };
+        playerCombo.ItemSelected += index =>
+        {
+            if (index < 0 || index >= playerIds.Count)
+            {
+                return;
+            }
+            uint id = playerIds[(int)index];
+            if (id == ItemModePlayer)
+            {
+                EnterItemMode();
+            }
+            else
+            {
+                EnterUnitMode(id);
+            }
+        };
         RebuildSections();
         UpdateTitle();
+        if (startItems)
+        {
+            playerCombo.Selected = playerIds.IndexOf(ItemModePlayer);
+            EnterItemMode();
+        }
+        else if (playerIndex >= 0 && playerIndex < playerIds.Count)
+        {
+            uint initialPlayer = playerIds[playerIndex];
+            if (initialPlayer == 24)
+            {
+                selectedRace = "neutral";
+                neutralFilter = "hostile";
+            }
+            else if (initialPlayer == 27)
+            {
+                selectedRace = "neutral";
+                neutralFilter = "passive";
+            }
+            else
+            {
+                selectedRace = PlayerRaceKey(initialPlayer);
+                neutralFilter = null;
+            }
+            SelectRace(selectedRace);
+            RebuildSections();
+        }
         if (editor != null)
         {
             void OnChanged()
             {
+                if (itemMode)
+                {
+                    if (!string.IsNullOrEmpty(editor.SelectedId) && currentItemId == null)
+                    {
+                        CancelBrush();
+                    }
+                    return;
+                }
                 if (!string.IsNullOrEmpty(editor.SelectedId) && currentId == null)
                 {
                     CancelBrush();
@@ -1388,6 +1694,38 @@ public static class Palettes
             status.TreeExiting += () => editor.Changed -= OnChanged;
         }
         return root;
+    }
+
+    private static readonly string NeutralHostileName = LocalizedText("WESTRING_NEUTRAL_HOSTILE", "中立敌对");
+    private static readonly string NeutralPassiveName = LocalizedText("WESTRING_NEUTRAL_PASSIVE", "中立无敌意");
+
+    private static string LocalizedText(string key, string fallback)
+    {
+        if (War3Texts.TryGet("UIWorldEditStrings", key, out string value)
+            && !string.IsNullOrWhiteSpace(value)
+            && !value.StartsWith("WESTRING", StringComparison.OrdinalIgnoreCase))
+        {
+            return value.Replace("&", "");
+        }
+        return fallback;
+    }
+
+    private static string RaceLabelFor(IReadOnlyDictionary<string, string> labels, string key, string fallback)
+    {
+        return labels.TryGetValue(key, out string label) && !string.IsNullOrWhiteSpace(label) ? label : fallback;
+    }
+
+    private static string UnitRaceBucket(string race)
+    {
+        return race?.ToLowerInvariant() switch
+        {
+            "human" => "human",
+            "orc" => "orc",
+            "undead" => "undead",
+            "nightelf" => "nightelf",
+            "creeps" or "demon" or "naga" => "neutral-hostile",
+            _ => "neutral-passive",
+        };
     }
 
     private static string SubLabel(string sub)
@@ -1411,13 +1749,13 @@ public static class Palettes
         return box;
     }
 
-    private static Texture2D UnitIcon(ObjectEditorController objects, string id)
+    private static Texture2D UnitIcon(ObjectEditorController objects, string id, ObjectCategory category = ObjectCategory.Unit)
     {
-        string art = objects.IconPath(ObjectCategory.Unit, id);
+        string art = objects.IconPath(category, id);
         string path = ModelLibrary.FindImage(art);
         if (path == null)
         {
-            return W.Icon("units32x32");
+            return W.Icon(category == ObjectCategory.Item ? "doodads32x32" : "units32x32");
         }
         if (UnitIconCache.TryGetValue(path, out Texture2D cached))
         {
@@ -1480,165 +1818,30 @@ public static class Palettes
             9 => "浅蓝",
             10 => "棕色",
             11 => "深绿",
-            24 => "中立敌对",
-            27 => "中立被动",
+            24 => "暗红",
+            27 => "灰色",
             _ => "灰色",
         };
     }
 
-    public static Control BuildItems(UnitEditController editor)
-{
-    var root = W.Col(6);
-    root.AddChild(W.Dim("选物品后开「添加物品」:左键连续放置;关掉则左键点选 · Delete 删除"));
-
-    var classCombo = W.Combo();
-    classCombo.AddItem("全部类型");
-    classCombo.SetItemMetadata(0, "");
-    IReadOnlyList<(string Key, string Name)> classes = ItemPaletteData.Classes();
-    for (int index = 0; index < classes.Count; index++)
-    {
-        classCombo.AddItem(classes[index].Name);
-        classCombo.SetItemMetadata(index + 1, classes[index].Key);
-    }
-    root.AddChild(classCombo);
-
-    var addButton = W.B("添加物品", "doodads32x32", "开:左键在点击处放置;关:左键点选已有物品", true);
-    addButton.ButtonPressed = editor?.AddMode ?? true;
-    addButton.Toggled += on => editor?.SetAddMode(on);
-    root.AddChild(addButton);
-
-    var search = W.Edit("搜索物品...");
-    root.AddChild(search);
-
-    var list = new ItemList { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
-    root.AddChild(list);
-
-    var rows = ItemPaletteData.Rows();
-    var visible = new List<ItemPaletteRow>();
-    string selectedName = "";
-
-    void Refresh()
-    {
-        visible.Clear();
-        string query = search.Text.Trim();
-        string itemClass = classCombo.GetItemMetadata(classCombo.Selected).AsString();
-        foreach (ItemPaletteRow row in rows)
-        {
-            if (!string.IsNullOrEmpty(itemClass)
-                && !string.Equals(row.Class, itemClass, StringComparison.OrdinalIgnoreCase))
-            {
-                continue;
-            }
-            if (query.Length > 0
-                && row.Name.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0
-                && row.Id.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0)
-            {
-                continue;
-            }
-            visible.Add(row);
-        }
-
-        visible.Sort((left, right) => string.CompareOrdinal(left.Name, right.Name));
-        list.Clear();
-        foreach (ItemPaletteRow row in visible)
-        {
-            list.AddItem($"{row.Name}   {row.Id}");
-        }
-    }
-
-    list.ItemSelected += index =>
-    {
-        if (editor == null || index < 0 || index >= visible.Count)
-        {
-            return;
-        }
-        ItemPaletteRow row = visible[(int)index];
-        selectedName = row.Name;
-        editor.SelectItem(row.Id);
-    };
-    search.TextChanged += _ => Refresh();
-    classCombo.ItemSelected += _ => Refresh();
-    Refresh();
-    if (editor != null && visible.Count > 0)
-    {
-        list.Select(0);
-        selectedName = visible[0].Name;
-        editor.SelectItem(visible[0].Id);
-    }
-
-    var footer = W.Row(6);
-    var status = W.Dim("");
-    var deleteButton = W.B("删除选中", "exit32x32");
-    deleteButton.Pressed += () => editor?.DeleteSelected();
-    footer.AddChild(deleteButton);
-    footer.AddChild(status);
-    root.AddChild(footer);
-
-    void UpdateStatus()
-    {
-        string name = string.IsNullOrEmpty(selectedName) ? (editor?.SelectedId ?? "-") : selectedName;
-        string mode = editor == null ? "" : editor.AddMode ? "放置" : "选择";
-        status.Text = $"{mode}:{name} · 地图内 {editor?.ItemCount ?? 0} 个物品";
-    }
-
-    if (editor != null)
-    {
-        editor.Changed += UpdateStatus;
-        status.TreeExiting += () => editor.Changed -= UpdateStatus;
-    }
-    UpdateStatus();
-    return root;
-}
-
-private static List<(string Id, string Race, string Name)> LoadUnitPaletteRows()
-    {
-        var rows = new List<(string Id, string Race, string Name)>();
-        SlkTable unitTable = War3Tables.UnitData();
-        var raceById = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        foreach (int row in unitTable.DataRows)
-        {
-            string id = unitTable.Get(row, "unitID");
-            if (!string.IsNullOrEmpty(id))
-            {
-                raceById[id] = unitTable.Get(row, "race");
-            }
-        }
-
-        SlkTable ui = War3Tables.UnitUI();
-        foreach (int row in ui.DataRows)
-        {
-            string id = ui.Get(row, "unitUIID");
-            if (string.IsNullOrEmpty(id) || ui.GetInt(row, "inEditor", 1) == 0 || ui.GetInt(row, "hiddenInEditor", 0) != 0)
-            {
-                continue;
-            }
-
-            string race = raceById.TryGetValue(id, out string known) ? known : null;
-            string name = War3Texts.TryGet(UnitEditController.RaceTextTable(race), id + ".Name", out string resolved)
-                ? resolved
-                : ui.Get(row, "name") ?? id;
-            rows.Add((id, race ?? "", name));
-        }
-
-        return rows;
-    }
-
-    public static Control BuildRegions()
+    public static Control BuildRegions(RegionEditController editor)
     {
         var root = W.Col(6);
-        root.AddChild(W.Dim("Region · 0.6 只读写 w3r，没有界面"));
-        var list = new ItemList { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
-        foreach (var (name, kind) in new[] { ("出生点_玩家1", "矩形"), ("刷怪区_北", "矩形"), ("Boss 房间", "圆形") })
+        if (editor == null)
         {
-            list.AddItem($"{name}  ({kind})");
+            root.AddChild(W.Dim("先打开一张地图才能编辑区域"));
+            return root;
         }
+
+        root.AddChild(W.Dim("在地形上按住左键拖出矩形即可新建区域"));
+        var list = new ItemList { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+        list.CustomMinimumSize = new Vector2(0, 220);
         root.AddChild(list);
 
         var btns = W.Row(4);
-        var add = W.B("新建", "new32x32");
-        var del = W.B("删除", "exit32x32");
-        add.Pressed += () => Stub.Fire("region.add");
-        del.Pressed += () => Stub.Fire("region.remove");
+        var add = W.B("新建", "new32x32", "在地形上拖拽放置", true);
+        add.ButtonPressed = editor.Placing;
+        var del = W.B("删除", "exit32x32", "删除选中区域");
         btns.AddChild(add);
         btns.AddChild(del);
         btns.AddChild(W.Spacer());
@@ -1646,12 +1849,180 @@ private static List<(string Id, string Race, string Name)> LoadUnitPaletteRows()
 
         var nameRow = W.Row(6);
         nameRow.AddChild(W.L("名称", 11, UiTheme.TextDim));
-        nameRow.AddChild(W.Edit("region_1"));
+        var nameEdit = W.Edit("区域名称");
+        nameEdit.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+        nameRow.AddChild(nameEdit);
         root.AddChild(nameRow);
+
+        var bounds = W.Grid(2, 6);
+        SpinBox leftSpin = RegionBoundSpin("左");
+        SpinBox bottomSpin = RegionBoundSpin("下");
+        SpinBox rightSpin = RegionBoundSpin("右");
+        SpinBox topSpin = RegionBoundSpin("上");
+        bounds.AddChild(W.L("左边界", 11, UiTheme.TextDim));
+        bounds.AddChild(leftSpin);
+        bounds.AddChild(W.L("下边界", 11, UiTheme.TextDim));
+        bounds.AddChild(bottomSpin);
+        bounds.AddChild(W.L("右边界", 11, UiTheme.TextDim));
+        bounds.AddChild(rightSpin);
+        bounds.AddChild(W.L("上边界", 11, UiTheme.TextDim));
+        bounds.AddChild(topSpin);
+        root.AddChild(bounds);
+
         var colorRow = W.Row(6);
         colorRow.AddChild(W.L("颜色", 11, UiTheme.TextDim));
-        colorRow.AddChild(W.Combo("蓝色", "红色", "绿色", "黄色"));
+        var colorButton = new ColorPickerButton { CustomMinimumSize = new Vector2(84, 26), EditAlpha = false };
+        colorRow.AddChild(colorButton);
+        colorRow.AddChild(W.Spacer());
         root.AddChild(colorRow);
+        var blockCamera = W.Check("阻止相机进入");
+        root.AddChild(blockCamera);
+
+        bool loading = false;
+
+        string RegionLabel(W3rRegion region)
+        {
+            string name = string.IsNullOrEmpty(region.Name) ? "(未命名)" : region.Name;
+            return $"{name}  [{(int)region.Left},{(int)region.Bottom}]-{(int)region.Right},{(int)region.Top}]";
+        }
+
+        void RefreshList()
+        {
+            loading = true;
+            list.Clear();
+            int selectedIndex = -1;
+            IReadOnlyList<W3rRegion> regions = editor.Regions.Regions;
+            for (int index = 0; index < regions.Count; index++)
+            {
+                list.AddItem(RegionLabel(regions[index]));
+                list.SetItemMetadata(index, index);
+                if (regions[index] == editor.Selected)
+                {
+                    selectedIndex = index;
+                }
+            }
+            if (selectedIndex >= 0)
+            {
+                list.Select(selectedIndex);
+            }
+            loading = false;
+            LoadSelected();
+        }
+
+        void LoadSelected()
+        {
+            loading = true;
+            W3rRegion region = editor.Selected;
+            bool has = region != null;
+            nameEdit.Editable = has;
+            leftSpin.Editable = has;
+            bottomSpin.Editable = has;
+            rightSpin.Editable = has;
+            topSpin.Editable = has;
+            colorButton.Disabled = !has;
+            blockCamera.Disabled = !has;
+            if (has)
+            {
+                nameEdit.Text = region.Name ?? "";
+                leftSpin.Value = region.Left;
+                bottomSpin.Value = region.Bottom;
+                rightSpin.Value = region.Right;
+                topSpin.Value = region.Top;
+                colorButton.Color = RegionColor(region);
+                blockCamera.ButtonPressed = region.BlockCamera != 0;
+            }
+            loading = false;
+        }
+
+        add.Toggled += on => editor.Placing = on;
+        del.Pressed += () => editor.DeleteSelected();
+        list.ItemSelected += index =>
+        {
+            if (loading)
+            {
+                return;
+            }
+            int target = (int)index;
+            IReadOnlyList<W3rRegion> regions = editor.Regions.Regions;
+            if (target >= 0 && target < regions.Count)
+            {
+                editor.Select(regions[target]);
+            }
+            LoadSelected();
+        };
+        nameEdit.TextChanged += _ =>
+        {
+            if (!loading)
+            {
+                editor.SetName(editor.Selected, nameEdit.Text);
+            }
+        };
+        leftSpin.ValueChanged += _ => CommitBounds();
+        bottomSpin.ValueChanged += _ => CommitBounds();
+        rightSpin.ValueChanged += _ => CommitBounds();
+        topSpin.ValueChanged += _ => CommitBounds();
+        colorButton.ColorChanged += color =>
+        {
+            if (!loading)
+            {
+                editor.SetColor(editor.Selected, RegionColorBytes(color));
+            }
+        };
+        blockCamera.Toggled += on =>
+        {
+            if (!loading)
+            {
+                editor.SetBlockCamera(editor.Selected, on);
+            }
+        };
+        editor.Changed += RefreshList;
+        editor.SelectionChanged += LoadSelected;
+        root.TreeExiting += () =>
+        {
+            editor.Changed -= RefreshList;
+            editor.SelectionChanged -= LoadSelected;
+        };
+
+        void CommitBounds()
+        {
+            if (loading)
+            {
+                return;
+            }
+            editor.SetBounds(editor.Selected, (float)leftSpin.Value, (float)bottomSpin.Value,
+                (float)rightSpin.Value, (float)topSpin.Value);
+        }
+
+        RefreshList();
         return root;
+    }
+
+    private static SpinBox RegionBoundSpin(string label)
+    {
+        SpinBox spin = W.Spin(-100000, 100000, 32, 0);
+        spin.TooltipText = label;
+        spin.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+        return spin;
+    }
+
+    private static Color RegionColor(W3rRegion region)
+    {
+        byte[] bgra = region?.ColorBgra;
+        if (bgra == null || bgra.Length < 4)
+        {
+            return new Color(1f, 0.2f, 0.2f);
+        }
+        return new Color(bgra[2] / 255f, bgra[1] / 255f, bgra[0] / 255f);
+    }
+
+    private static byte[] RegionColorBytes(Color color)
+    {
+        return new[]
+        {
+            (byte)Math.Clamp(Math.Round(color.B * 255f), 0, 255),
+            (byte)Math.Clamp(Math.Round(color.G * 255f), 0, 255),
+            (byte)Math.Clamp(Math.Round(color.R * 255f), 0, 255),
+            (byte)255,
+        };
     }
 }

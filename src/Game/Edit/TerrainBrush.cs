@@ -141,7 +141,7 @@ public sealed class TerrainBrush
 
     private void ApplyTexture()
     {
-        int radius = Mathf.CeilToInt(_settings.RadiusCells);
+        int radius = _settings.Extent;
         for (int y = _centerY - radius; y <= _centerY + radius; y++)
         {
             for (int x = _centerX - radius; x <= _centerX + radius; x++)
@@ -173,7 +173,7 @@ public sealed class TerrainBrush
 
     private void ApplyHeight()
     {
-        int radius = Mathf.CeilToInt(_settings.RadiusCells);
+        int radius = _settings.Extent;
         var heights = new Dictionary<int, float>();
         for (int y = _centerY - radius; y <= _centerY + radius; y++)
         {
@@ -288,7 +288,7 @@ public sealed class TerrainBrush
         }
         layer = Mathf.Clamp(layer, 0, 15);
 
-        int radius = Mathf.CeilToInt(_settings.RadiusCells);
+        int radius = _settings.Extent;
         for (int y = _centerY - radius; y <= _centerY + radius; y++)
         {
             for (int x = _centerX - radius; x <= _centerX + radius; x++)

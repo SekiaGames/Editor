@@ -86,6 +86,16 @@ public sealed class W3oUnits
 
     public readonly List<UnitPlacement> Entries = new();
 
+    public static W3oUnits Create()
+    {
+        return new W3oUnits
+        {
+            Version = 8,
+            SubVersion = 11,
+            GameVersion = 0,
+        };
+    }
+
     public IEnumerable<UnitPlacement> Units
     {
         get

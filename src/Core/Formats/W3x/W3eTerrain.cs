@@ -64,6 +64,12 @@ public sealed class W3eTerrain
         Corners[y * Width + x] = corner;
     }
 
+    public void SetOffset(float offsetX, float offsetY)
+    {
+        OffsetX = offsetX;
+        OffsetY = offsetY;
+    }
+
     public static Corner FlatCorner(int texture, int variation = 0, int layer = 2, bool ramp = false, bool blight = false)
     {
         int flags = texture & 0x0F;

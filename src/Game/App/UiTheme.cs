@@ -32,7 +32,11 @@ public static class UiTheme
         {
             _font ??= new SystemFont
             {
-                FontNames = new[] { "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", "sans-serif" },
+                FontNames = new[]
+                {
+                    "Hiragino Sans GB", "Heiti SC", "STHeiti", "Microsoft YaHei UI", "Microsoft YaHei",
+                    "Noto Sans CJK SC", "Segoe UI", "sans-serif",
+                },
                 AllowSystemFallback = true,
             };
             return _font;

@@ -4,7 +4,6 @@ public enum TerrainBrushShape
 {
     Circle,
     Square,
-    Diamond,
 }
 
 public enum TerrainHeightMode
@@ -48,16 +47,23 @@ public sealed class TerrainBrushSettings
     public bool WaterPathing { get; set; } = true;
     public bool UpdateDoodadZ { get; set; } = true;
 
-    public float RadiusCells => Size * 0.5f;
+    public int Extent => System.Math.Max(1, Size);
 
-    public bool Contains(int dx, int dy)
+    public float RadiusCells => System.Math.Max(1, Size);
+
+    public bool Contains(int dx, int dy) => Contains(Shape, Size, dx, dy);
+
+    public static bool Contains(TerrainBrushShape shape, int size, int dx, int dy)
     {
-        float half = RadiusCells;
-        return Shape switch
+        int extent = System.Math.Max(1, size);
+        if (extent == 1)
         {
-            TerrainBrushShape.Square => System.Math.Abs(dx) <= half && System.Math.Abs(dy) <= half,
-            TerrainBrushShape.Diamond => System.Math.Abs(dx) + System.Math.Abs(dy) <= half,
-            _ => dx * dx + dy * dy <= half * half,
-        };
+            return dx == 0 && dy == 0;
+        }
+        if (shape == TerrainBrushShape.Square)
+        {
+            return dx >= -extent && dx <= extent - 1 && dy >= -extent && dy <= extent - 1;
+        }
+        return dx * dx + dy * dy <= extent * extent;
     }
 }

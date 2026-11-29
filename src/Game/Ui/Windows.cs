@@ -2,6 +2,9 @@ using Godot;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using WorldEdit.Assets;
+using WorldEdit.Assets.Generated;
+using WorldEdit.Core.Formats.Slk;
 using WorldEdit.Core.Formats.W3x;
 using WorldEdit.Core.Map;
 using WorldEdit.Edit;
@@ -99,7 +102,69 @@ public static class Windows
     public sealed class MapInfoView
     {
         public Control Root;
-        public LineEdit Name;
+        public Action Apply;
+    }
+
+    public sealed class NewMapView
+    {
+        public Control Root;
+        public Func<(string Name, int Width, int Height, char Tileset)> Value;
+    }
+
+    public static NewMapView NewMap()
+    {
+        var view = new NewMapView();
+        var col = W.Col(8);
+        col.CustomMinimumSize = new Vector2(420, 0);
+
+        var nameEdit = W.Edit("地图名称", "未命名地图");
+        var width = W.Spin(16, 480, 1, 64);
+        var height = W.Spin(16, 480, 1, 64);
+        var sizeRow = W.Row(6);
+        sizeRow.AddChild(Field("宽（格）", width, 64));
+        sizeRow.AddChild(Field("高（格）", height, 64));
+
+        var tilesetCombo = W.Combo();
+        var letters = new List<char>();
+        foreach ((char letter, string label) in NewMapDefaults.Tilesets())
+        {
+            letters.Add(letter);
+            tilesetCombo.AddItem(label);
+            tilesetCombo.SetItemMetadata(tilesetCombo.ItemCount - 1, letter.ToString());
+        }
+        int defaultIndex = 0;
+        for (int index = 0; index < letters.Count; index++)
+        {
+            if (letters[index] == 'L')
+            {
+                defaultIndex = index;
+                break;
+            }
+        }
+        tilesetCombo.Selected = defaultIndex;
+
+        col.AddChild(Field("名称", nameEdit));
+        col.AddChild(sizeRow);
+        col.AddChild(Field("地形集", tilesetCombo));
+        col.AddChild(W.Dim("新建地图会生成 war3map.w3e / w3i / wpm / doo；地表纹理和悬崖取所选地形集的默认集合。"));
+        col.AddChild(W.Spacer());
+
+        view.Root = col;
+        view.Value = () =>
+        {
+            string name = nameEdit.Text.Trim();
+            if (name.Length == 0)
+            {
+                name = "未命名地图";
+            }
+            char tileset = letters.Count > 0 ? letters[0] : 'L';
+            if (tilesetCombo.Selected >= 0 && tilesetCombo.Selected < letters.Count)
+            {
+                tileset = letters[tilesetCombo.Selected];
+            }
+            return (name, Mathf.Clamp((int)width.Value, 16, 480), Mathf.Clamp((int)height.Value, 16, 480), tileset);
+        };
+        return view;
     }
 
     public static MapInfoView MapInfo(MapDocument document)
@@ -108,109 +173,321 @@ public static class Windows
         var tabs = new TabContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
         tabs.CustomMinimumSize = new Vector2(680, 440);
 
+        WtsDocument strings = ParseStrings(document);
+        W3iInfo info = document?.Info;
+        string Text(string reference) => W3iInfo.Resolve(reference, strings);
+
         var desc = W.Col(8);
-        var nameEdit = W.Edit("", document?.MapName ?? "");
+        var nameEdit = W.Edit("", document == null ? "" : Text(info.NameRef));
         nameEdit.Editable = document != null;
-        nameEdit.TooltipText = document == null ? "先打开一张地图" : "改名会写进 war3map.wts，保存后生效";
-        view.Name = nameEdit;
         desc.AddChild(Field("地图名称", nameEdit));
-        desc.AddChild(Field("建议玩家", W.Edit("", "2")));
+        var suggestedEdit = W.Edit("", info == null ? "" : Text(info.PlayersRef));
+        desc.AddChild(Field("建议玩家", suggestedEdit));
         var descBox = new TextEdit
         {
             CustomMinimumSize = new Vector2(0, 110),
             SizeFlagsVertical = Control.SizeFlags.ExpandFill,
-            Text = "[打桩] 地图描述占位文本。",
+            Text = info == null ? "" : Text(info.DescriptionRef),
         };
         descBox.AddThemeFontSizeOverride("font_size", 12);
+        descBox.Editable = document != null;
         desc.AddChild(W.L("描述", 12, UiTheme.TextDim));
         desc.AddChild(descBox);
-        desc.AddChild(Field("作者", W.Edit("", "Sekia")));
+        var authorEdit = W.Edit("", info == null ? "" : Text(info.AuthorRef));
+        authorEdit.Editable = document != null;
+        desc.AddChild(Field("作者", authorEdit));
         var meta = W.Row(24);
-        meta.AddChild(W.L("地图版本：28", 12, UiTheme.TextDim));
-        meta.AddChild(W.L("编辑器版本：6061", 12, UiTheme.TextDim));
+        meta.AddChild(W.L($"地图版本：{info?.FormatVersion ?? 0}", 12, UiTheme.TextDim));
+        meta.AddChild(W.L($"编辑器版本：{info?.EditorVersion ?? 0}", 12, UiTheme.TextDim));
         desc.AddChild(meta);
         tabs.AddChild(desc);
         tabs.SetTabTitle(0, "描述");
 
         var load = W.Col(8);
-        var radios = W.Col(4);
-        radios.AddChild(new CheckBox { Text = "使用默认画面", ButtonPressed = true });
-        radios.AddChild(new CheckBox { Text = "使用战役画面" });
-        radios.AddChild(new CheckBox { Text = "使用导入的文件" });
-        load.AddChild(radios);
-        load.AddChild(Field("战役画面", W.Combo("(无)", "人类战役", "兽族战役", "不死族战役")));
-        load.AddChild(Field("导入文件", W.Combo("(无)")));
-        load.AddChild(Field("标题", W.Edit("", "洛丹伦的夏天")));
-        load.AddChild(Field("副标题", W.Edit("", "")));
-        load.AddChild(W.L("载入文本", 12, UiTheme.TextDim));
-        load.AddChild(new TextEdit
+        var source = W.Combo("默认画面", "战役画面", "导入文件");
+        var sourceIndex = 0;
+        if (info != null && !string.IsNullOrEmpty(info.LoadingScreenModel))
+        {
+            sourceIndex = 2;
+        }
+        else if (info != null && info.CampaignBackground >= 0)
+        {
+            sourceIndex = 1;
+        }
+        source.Selected = sourceIndex;
+        load.AddChild(Field("画面来源", source));
+
+        var campaign = W.Combo();
+        var campaignIndexes = new List<int>();
+        campaignIndexes.Add(-1);
+        campaign.AddItem("(无)");
+        foreach (KeyValuePair<string, string> pair in War3Texts.Get("UIWorldEditData"))
+        {
+            if (!pair.Key.StartsWith("LoadingScreens.", StringComparison.OrdinalIgnoreCase)
+                || pair.Key.EndsWith("NumScreens", StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+            string tail = pair.Key["LoadingScreens.".Length..];
+            if (!int.TryParse(tail, out int screenIndex))
+            {
+                continue;
+            }
+            string[] parts = pair.Value.Split(',');
+            string label = ObjectFieldSchema.Localize(parts.Length > 1 ? parts[1].Trim() : pair.Value);
+            campaignIndexes.Add(screenIndex);
+            campaign.AddItem($"{screenIndex:00} {label}");
+        }
+        int selectedScreen = info == null ? -1 : info.CampaignBackground;
+        for (int index = 0; index < campaignIndexes.Count; index++)
+        {
+            if (campaignIndexes[index] == selectedScreen)
+            {
+                campaign.Selected = index;
+                break;
+            }
+        }
+        load.AddChild(Field("战役画面", campaign));
+        var modelEdit = W.Edit("war3map导入模型路径", info?.LoadingScreenModel ?? "");
+        load.AddChild(Field("导入文件", modelEdit));
+        var titleEdit = W.Edit("", info == null ? "" : Text(info.LoadingScreenTitle));
+        var subtitleEdit = W.Edit("", info == null ? "" : Text(info.LoadingScreenSubtitle));
+        var textBox = new TextEdit
         {
             CustomMinimumSize = new Vector2(0, 80),
             SizeFlagsVertical = Control.SizeFlags.ExpandFill,
-            Text = "[打桩]",
-        });
+            Text = info == null ? "" : Text(info.LoadingScreenText),
+        };
+        textBox.AddThemeFontSizeOverride("font_size", 12);
+        load.AddChild(Field("标题", titleEdit));
+        load.AddChild(Field("副标题", subtitleEdit));
+        load.AddChild(W.L("载入文本", 12, UiTheme.TextDim));
+        load.AddChild(textBox);
+        var datasetCombo = W.Combo("标准", "资料片");
+        datasetCombo.Selected = Math.Clamp(info?.GameDataSet ?? 0, 0, 1);
+        load.AddChild(Field("数据集", datasetCombo));
         tabs.AddChild(load);
         tabs.SetTabTitle(1, "载入画面");
 
         var opts = W.Col(8);
         var flags = W.Col(2);
-        flags.AddChild(new CheckBox { Text = "近战地图" });
-        flags.AddChild(new CheckBox { Text = "预览时隐藏小地图" });
-        flags.AddChild(new CheckBox { Text = "遮蔽区域半可见" });
-        flags.AddChild(new CheckBox { Text = "悬崖岸边显示水波", ButtonPressed = true });
-        flags.AddChild(new CheckBox { Text = "缓坡显示水波", ButtonPressed = true });
-        flags.AddChild(new CheckBox { Text = "使用物品分类系统" });
+        var melee = W.Check("近战地图");
+        var hideMinimap = W.Check("预览时隐藏小地图");
+        var masked = W.Check("遮蔽区域半可见");
+        var cliffWaves = W.Check("悬崖岸边显示水波");
+        var rollingWaves = W.Check("缓坡显示水波");
+        var itemClassification = W.Check("使用物品分类系统");
+        var fixedPlayers = W.Check("固定玩家设置");
+        flags.AddChild(melee);
+        flags.AddChild(hideMinimap);
+        flags.AddChild(masked);
+        flags.AddChild(cliffWaves);
+        flags.AddChild(rollingWaves);
+        flags.AddChild(itemClassification);
+        flags.AddChild(fixedPlayers);
         opts.AddChild(flags);
 
+        bool HasFlag(int mask) => info != null && (info.Flags & mask) != 0;
+        melee.ButtonPressed = HasFlag(W3iInfo.MeleeMapFlag);
+        hideMinimap.ButtonPressed = HasFlag(W3iInfo.HideMinimapPreviewFlag);
+        masked.ButtonPressed = HasFlag(W3iInfo.MaskedAreasPartiallyVisibleFlag);
+        cliffWaves.ButtonPressed = HasFlag(W3iInfo.CliffShoreWavesFlag);
+        rollingWaves.ButtonPressed = HasFlag(W3iInfo.RollingShoreWavesFlag);
+        itemClassification.ButtonPressed = HasFlag(W3iInfo.ItemClassificationFlag);
+        fixedPlayers.ButtonPressed = HasFlag(W3iInfo.FixedPlayerSettingsFlag);
+
+        W3iEnvironment environment = info?.Environment ?? new W3iEnvironment();
         var fog = W.Col(6);
         var fogRow1 = W.Row(10);
-        fogRow1.AddChild(Field("风格", W.Combo("线性", "指数", "指数平方"), 48));
-        fogRow1.AddChild(Field("颜色", W.B("选择颜色…"), 48));
+        var fogStyle = W.Combo("无", "线性", "指数", "指数平方");
+        fogStyle.Selected = Math.Clamp(environment.FogStyle, 0, 3);
+        var fogColor = ColorPickerButtonFromBgra(environment.FogColorBgra);
+        fogRow1.AddChild(Field("风格", fogStyle, 48));
+        fogRow1.AddChild(Field("颜色", fogColor, 48));
         fog.AddChild(fogRow1);
         var fogRow2 = W.Row(10);
-        fogRow2.AddChild(Field("Z 起点", W.Spin(-10000, 10000, 1, 0), 56));
-        fogRow2.AddChild(Field("Z 终点", W.Spin(-10000, 10000, 1, 5000), 56));
-        fogRow2.AddChild(Field("密度", W.Spin(0, 1, 0.01, 0.5), 40));
+        var fogStart = W.Spin(-10000, 10000, 1, environment.FogHeightStart);
+        var fogEnd = W.Spin(-10000, 10000, 1, environment.FogHeightEnd);
+        var fogDensity = W.Spin(0, 1, 0.01, environment.FogDensity);
+        fogRow2.AddChild(Field("Z 起点", fogStart, 56));
+        fogRow2.AddChild(Field("Z 终点", fogEnd, 56));
+        fogRow2.AddChild(Field("密度", fogDensity, 40));
         fog.AddChild(fogRow2);
         opts.AddChild(W.Group("地形雾", fog));
 
         var env = W.Col(6);
-        env.AddChild(Field("全局天气", W.Combo("无", "小雨", "暴雨", "雪")));
-        env.AddChild(Field("声音环境", W.Combo("默认", "森林", "洞穴", "城市")));
-        env.AddChild(Field("光照环境", W.Combo("默认", "白天", "黄昏", "夜晚")));
-        env.AddChild(Field("数据集", W.Combo("标准", "资料片")));
-        env.AddChild(Field("水体着色", W.B("选择颜色…")));
+        var weatherCombo = W.Combo();
+        var weatherIds = new List<string> { "" };
+        weatherCombo.AddItem("无");
+        SlkTable weatherTable = War3Tables.Get("TerrainArtWeather");
+        if (weatherTable != null)
+        {
+            foreach (int row in weatherTable.DataRows)
+            {
+                string weatherId = (weatherTable.Get(row, "effectID") ?? "").Trim();
+                if (weatherId.Length != 4)
+                {
+                    continue;
+                }
+                weatherIds.Add(weatherId);
+                string label = ObjectFieldSchema.Localize(weatherTable.Get(row, "name") ?? weatherId);
+                weatherCombo.AddItem(label.Length == 0 ? weatherId : label);
+            }
+        }
+        int weatherIndex = weatherIds.FindIndex(id =>
+            string.Equals(id, environment.GlobalWeather, StringComparison.OrdinalIgnoreCase));
+        weatherCombo.Selected = Math.Max(0, weatherIndex);
+        env.AddChild(Field("全局天气", weatherCombo));
+        var soundEdit = W.Edit("环境音效 ID", environment.SoundEnvironment);
+        env.AddChild(Field("声音环境", soundEdit));
+        var lightEdit = W.Edit("地形集字母，留空=默认", environment.LightEnvTileset == '\0' ? "" : environment.LightEnvTileset.ToString());
+        env.AddChild(Field("光照环境", lightEdit));
+        var waterColor = ColorPickerButtonFromBgra(environment.WaterVertexColorBgra);
+        env.AddChild(Field("水体着色", waterColor));
         opts.AddChild(W.Group("环境", env));
         opts.AddChild(W.Spacer());
         tabs.AddChild(opts);
         tabs.SetTabTitle(2, "选项");
 
         var size = W.Col(8);
-        size.AddChild(Banner("HiveWE 0.6 的这个页签只有一个「?」标签，尺寸与相机边界没有实现。这里是按官方 WE 的字段预排的界面。"));
+        int mapTilesX = Math.Max(0, (document?.Terrain?.Width ?? 1) - 1);
+        int mapTilesY = Math.Max(0, (document?.Terrain?.Height ?? 1) - 1);
+        size.AddChild(W.Dim($"地图尺寸：{mapTilesX} × {mapTilesY}（地形尺寸修改不在本对话框）"));
         var grid = W.Grid(2, 8);
-        grid.AddChild(W.L("左边界", 12, UiTheme.TextDim));
-        grid.AddChild(W.Spin(0, 480, 32, 32));
-        grid.AddChild(W.L("下边界", 12, UiTheme.TextDim));
-        grid.AddChild(W.Spin(0, 480, 32, 32));
-        grid.AddChild(W.L("右边界", 12, UiTheme.TextDim));
-        grid.AddChild(W.Spin(0, 480, 32, 32));
-        grid.AddChild(W.L("上边界", 12, UiTheme.TextDim));
-        grid.AddChild(W.Spin(0, 480, 32, 32));
-        grid.AddChild(W.L("可玩区域 左", 12, UiTheme.TextDim));
-        grid.AddChild(W.Spin(0, 480, 16, 0));
-        grid.AddChild(W.L("可玩区域 下", 12, UiTheme.TextDim));
-        grid.AddChild(W.Spin(0, 480, 16, 0));
-        grid.AddChild(W.L("可玩区域 右", 12, UiTheme.TextDim));
-        grid.AddChild(W.Spin(0, 480, 16, 0));
-        grid.AddChild(W.L("可玩区域 上", 12, UiTheme.TextDim));
-        grid.AddChild(W.Spin(0, 480, 16, 0));
+        int leftOffset = info == null ? 0 : info.CameraBoundsComplements[0];
+        int rightOffset = info == null ? 0 : info.CameraBoundsComplements[1];
+        int bottomOffset = info == null ? 0 : info.CameraBoundsComplements[2];
+        int topOffset = info == null ? 0 : info.CameraBoundsComplements[3];
+        SpinBox leftSpin = OffsetSpin("不可玩 左", leftOffset, mapTilesX);
+        SpinBox rightSpin = OffsetSpin("不可玩 右", rightOffset, mapTilesX);
+        SpinBox bottomSpin = OffsetSpin("不可玩 下", bottomOffset, mapTilesY);
+        SpinBox topSpin = OffsetSpin("不可玩 上", topOffset, mapTilesY);
+        grid.AddChild(W.L("左边界不可玩", 12, UiTheme.TextDim));
+        grid.AddChild(leftSpin);
+        grid.AddChild(W.L("右边界不可玩", 12, UiTheme.TextDim));
+        grid.AddChild(rightSpin);
+        grid.AddChild(W.L("下边界不可玩", 12, UiTheme.TextDim));
+        grid.AddChild(bottomSpin);
+        grid.AddChild(W.L("上边界不可玩", 12, UiTheme.TextDim));
+        grid.AddChild(topSpin);
         size.AddChild(grid);
+        var playableLabel = W.L("", 12, UiTheme.TextDim);
+        void UpdatePlayableLabel()
+        {
+            int width = Math.Max(0, mapTilesX - (int)leftSpin.Value - (int)rightSpin.Value);
+            int height = Math.Max(0, mapTilesY - (int)bottomSpin.Value - (int)topSpin.Value);
+            playableLabel.Text = $"可玩区域：{width} × {height}";
+        }
+        leftSpin.ValueChanged += _ => UpdatePlayableLabel();
+        rightSpin.ValueChanged += _ => UpdatePlayableLabel();
+        bottomSpin.ValueChanged += _ => UpdatePlayableLabel();
+        topSpin.ValueChanged += _ => UpdatePlayableLabel();
+        UpdatePlayableLabel();
+        size.AddChild(playableLabel);
         size.AddChild(W.Spacer());
         tabs.AddChild(size);
         tabs.SetTabTitle(3, "尺寸与边界");
 
         view.Root = tabs;
+        view.Apply = () =>
+        {
+            if (document == null)
+            {
+                return;
+            }
+            document.SetInfoText(MapDocument.InfoText.Name, nameEdit.Text);
+            document.SetInfoText(MapDocument.InfoText.SuggestedPlayers, suggestedEdit.Text);
+            document.SetInfoText(MapDocument.InfoText.Description, descBox.Text);
+            document.SetInfoText(MapDocument.InfoText.Author, authorEdit.Text);
+            document.SetInfoText(MapDocument.InfoText.LoadingTitle, titleEdit.Text);
+            document.SetInfoText(MapDocument.InfoText.LoadingSubtitle, subtitleEdit.Text);
+            document.SetInfoText(MapDocument.InfoText.LoadingText, textBox.Text);
+            document.SetLoadingScreenModel(source.Selected == 2 ? modelEdit.Text : "");
+
+            int background = -1;
+            if (source.Selected == 1 && campaign.Selected >= 0 && campaign.Selected < campaignIndexes.Count)
+            {
+                background = campaignIndexes[campaign.Selected];
+            }
+            document.SetCampaignBackground(source.Selected == 0 ? -1 : background);
+            document.SetGameDataSet(datasetCombo.Selected);
+
+            document.SetInfoFlag(W3iInfo.MeleeMapFlag, melee.ButtonPressed);
+            document.SetInfoFlag(W3iInfo.HideMinimapPreviewFlag, hideMinimap.ButtonPressed);
+            document.SetInfoFlag(W3iInfo.MaskedAreasPartiallyVisibleFlag, masked.ButtonPressed);
+            document.SetInfoFlag(W3iInfo.CliffShoreWavesFlag, cliffWaves.ButtonPressed);
+            document.SetInfoFlag(W3iInfo.RollingShoreWavesFlag, rollingWaves.ButtonPressed);
+            document.SetInfoFlag(W3iInfo.ItemClassificationFlag, itemClassification.ButtonPressed);
+            document.SetInfoFlag(W3iInfo.FixedPlayerSettingsFlag, fixedPlayers.ButtonPressed);
+
+            string light = lightEdit.Text.Trim();
+            document.SetInfoEnvironment(new W3iEnvironment
+            {
+                FogStyle = fogStyle.Selected,
+                FogHeightStart = (float)fogStart.Value,
+                FogHeightEnd = (float)fogEnd.Value,
+                FogDensity = (float)fogDensity.Value,
+                FogColorBgra = BgraFromColor(fogColor.Color),
+                GlobalWeather = weatherIds.Count == 0 ? "" : weatherIds[Math.Clamp(weatherCombo.Selected, 0, weatherIds.Count - 1)],
+                SoundEnvironment = soundEdit.Text.Trim(),
+                LightEnvTileset = light.Length > 0 ? light[0] : '\0',
+                WaterVertexColorBgra = BgraFromColor(waterColor.Color),
+            });
+
+            document.SetPlayableArea((int)leftSpin.Value, (int)rightSpin.Value,
+                (int)bottomSpin.Value, (int)topSpin.Value);
+        };
         return view;
+    }
+
+    private static SpinBox OffsetSpin(string label, int value, int mapTiles)
+    {
+        SpinBox spin = W.Spin(0, Math.Max(0, mapTiles), 1, value);
+        spin.TooltipText = label;
+        return spin;
+    }
+
+    private static WtsDocument ParseStrings(MapDocument document)
+    {
+        byte[] data = document?.Find("war3map.wts");
+        if (data == null)
+        {
+            return null;
+        }
+        try
+        {
+            return WtsDocument.Parse(data);
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    private static ColorPickerButton ColorPickerButtonFromBgra(byte[] bgra)
+    {
+        var button = new ColorPickerButton
+        {
+            CustomMinimumSize = new Vector2(84, 26),
+            EditAlpha = false,
+        };
+        byte[] bytes = bgra ?? new byte[4];
+        button.Color = new Color(
+            (bytes.Length > 2 ? bytes[2] : (byte)0) / 255f,
+            (bytes.Length > 1 ? bytes[1] : (byte)0) / 255f,
+            bytes.Length > 0 ? bytes[0] / 255f : 0f);
+        return button;
+    }
+
+    private static byte[] BgraFromColor(Color color)
+    {
+        return new[]
+        {
+            (byte)Math.Clamp(Math.Round(color.B * 255f), 0, 255),
+            (byte)Math.Clamp(Math.Round(color.G * 255f), 0, 255),
+            (byte)Math.Clamp(Math.Round(color.R * 255f), 0, 255),
+            (byte)255,
+        };
     }
 
     public static Control TriggerEditor()
@@ -380,46 +657,60 @@ public static class Windows
         var col = W.Col(8);
         col.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
 
-        var undoPad = new ShortcutPad(
-            () => new InputEventKey
-            {
-                Keycode = EditorHotkeys.UndoKey,
-                CtrlPressed = EditorHotkeys.UndoCtrl,
-                ShiftPressed = EditorHotkeys.UndoShift,
-                AltPressed = EditorHotkeys.UndoAlt,
-                MetaPressed = EditorHotkeys.UndoMeta,
-            },
-            EditorHotkeys.SetUndo);
-        Windows.UndoPad = undoPad;
-        col.AddChild(Field("撤销", undoPad, 116));
+        var scroll = new ScrollContainer
+        {
+            SizeFlagsVertical = Control.SizeFlags.ExpandFill,
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+            HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled,
+        };
+        var grid = W.Grid(2, 6);
+        grid.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+        var pads = new List<(EditorAction Action, ShortcutPad Pad)>();
 
-        var redoPad = new ShortcutPad(
-            () => new InputEventKey
+        foreach (EditorAction action in EditorHotkeys.Actions)
+        {
+            grid.AddChild(W.L(EditorHotkeys.Label(action), 12, UiTheme.TextDim));
+            var row = W.Row(4);
+            EditorAction captured = action;
+            var pad = new ShortcutPad(
+                () => EditorHotkeys.Get(captured),
+                key => EditorHotkeys.Set(captured, key));
+            pad.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+            if (action == EditorAction.Undo)
             {
-                Keycode = EditorHotkeys.RedoKey,
-                CtrlPressed = EditorHotkeys.RedoCtrl,
-                ShiftPressed = EditorHotkeys.RedoShift,
-                AltPressed = EditorHotkeys.RedoAlt,
-                MetaPressed = EditorHotkeys.RedoMeta,
-            },
-            EditorHotkeys.SetRedo);
-        col.AddChild(Field("重做", redoPad, 116));
+                Windows.UndoPad = pad;
+            }
+            var clear = W.B("清除");
+            clear.CustomMinimumSize = new Vector2(52, 26);
+            clear.Pressed += pad.ClearBinding;
+            var resetOne = W.B("默认");
+            resetOne.CustomMinimumSize = new Vector2(52, 26);
+            resetOne.Pressed += () =>
+            {
+                EditorHotkeys.ResetDefault(captured);
+                pad.Refresh();
+            };
+            row.AddChild(pad);
+            row.AddChild(clear);
+            row.AddChild(resetOne);
+            grid.AddChild(row);
+            pads.Add((action, pad));
+        }
+
+        scroll.AddChild(grid);
+        col.AddChild(scroll);
 
         var buttons = W.Row(6);
-        var clearUndo = W.B("清除撤销键");
-        clearUndo.Pressed += undoPad.ClearBinding;
-        var clearRedo = W.B("清除重做键");
-        clearRedo.Pressed += redoPad.ClearBinding;
-        var reset = W.B("恢复默认");
-        reset.Pressed += () =>
+        var resetAll = W.B("恢复全部默认");
+        resetAll.Pressed += () =>
         {
             EditorHotkeys.ResetDefaults();
-            undoPad.Refresh();
-            redoPad.Refresh();
+            foreach ((EditorAction _, ShortcutPad pad) in pads)
+            {
+                pad.Refresh();
+            }
         };
-        buttons.AddChild(clearUndo);
-        buttons.AddChild(clearRedo);
-        buttons.AddChild(reset);
+        buttons.AddChild(resetAll);
         buttons.AddChild(W.Spacer());
         col.AddChild(buttons);
 
@@ -887,24 +1178,380 @@ public static class Windows
         return ObjectEditorView.Build(editor);
     }
 
-    public static Control Players()
+    public static Control Players(MapDocument document)
     {
-        var col = W.Col(8);
-        col.CustomMinimumSize = new Vector2(720, 470);
-        col.AddChild(Banner("玩家与队伍（Forces）在 0.6 里只有数据读写，没有编辑界面。这里按官方 WE 的「玩家属性」预排。"));
-        var tree = W.MakeTree(4, "槽位", "控制者", "种族", "固定出生点");
-        tree.CustomMinimumSize = new Vector2(0, 380);
-        var r = tree.CreateItem();
-        for (int i = 0; i < 12; i++)
+        if (document == null)
         {
-            var it = tree.CreateItem(r);
-            it.SetText(0, $"玩家 {i + 1}");
-            it.SetText(1, i == 0 ? "用户" : "计算机");
-            it.SetText(2, "人类");
-            it.SetText(3, i == 0 ? "是" : "否");
+            var empty = W.Col(6);
+            empty.AddChild(W.Dim("先打开一张地图才能编辑玩家与队伍"));
+            return empty;
         }
-        col.AddChild(tree);
-        return col;
+
+        document.EnsureInfo();
+        WtsDocument strings = ParseStrings(document);
+        string ResolveText(string reference) => W3iInfo.Resolve(reference, strings);
+        var root = W.Row(0);
+        root.CustomMinimumSize = new Vector2(840, 500);
+
+        var left = W.Col(6);
+        left.CustomMinimumSize = new Vector2(420, 0);
+        left.AddChild(W.L("玩家", 13, UiTheme.HeaderText));
+        var playerTree = W.MakeTree(5, "槽位", "名称", "控制者", "种族", "固定出生点");
+        playerTree.CustomMinimumSize = new Vector2(0, 240);
+        left.AddChild(playerTree);
+        var forceTitle = W.Row(8);
+        forceTitle.AddChild(W.L("队伍", 13, UiTheme.HeaderText));
+        var addForce = W.B("新增队伍", "new32x32");
+        var removeForce = W.B("删除队伍", "exit32x32");
+        forceTitle.AddChild(W.Spacer());
+        forceTitle.AddChild(addForce);
+        forceTitle.AddChild(removeForce);
+        left.AddChild(forceTitle);
+        var forceTree = W.MakeTree(3, "队伍", "玩家", "规则");
+        forceTree.SizeFlagsVertical = Control.SizeFlags.ExpandFill;
+        left.AddChild(forceTree);
+        root.AddChild(left);
+
+        var right = W.Col(6);
+        right.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+
+        var playerBody = W.Col(4);
+        var playerName = W.Edit("玩家名");
+        var playerController = W.Combo("用户", "电脑", "中立敌对", "可救援");
+        var playerRace = W.Combo("随机", "人类", "兽族", "亡灵", "暗夜精灵");
+        var playerFixed = W.Check("固定出生点");
+        var playerStartX = W.Spin(-100000, 100000, 32, 0);
+        var playerStartY = W.Spin(-100000, 100000, 32, 0);
+        var playerStartRow = W.Row(6);
+        playerStartRow.AddChild(Field("起点 X", playerStartX, 44));
+        playerStartRow.AddChild(Field("起点 Y", playerStartY, 44));
+        playerBody.AddChild(Field("名称", playerName));
+        playerBody.AddChild(Field("控制者", playerController));
+        playerBody.AddChild(Field("种族", playerRace));
+        playerBody.AddChild(playerFixed);
+        playerBody.AddChild(playerStartRow);
+        right.AddChild(W.Group("玩家属性", playerBody));
+
+        var forceBody = W.Col(4);
+        var forceName = W.Edit("队伍名称");
+        var forceRules = W.Row(10);
+        var allied = W.Check("结盟");
+        var alliedVictory = W.Check("结盟胜利");
+        var sharedVision = W.Check("共享视野");
+        var sharedControl = W.Check("共享单位控制");
+        var sharedAdvanced = W.Check("共享高级单位控制");
+        forceRules.AddChild(allied);
+        forceRules.AddChild(alliedVictory);
+        forceRules.AddChild(sharedVision);
+        forceRules.AddChild(sharedControl);
+        forceRules.AddChild(sharedAdvanced);
+        var slotGrid = W.Grid(6, 4);
+        var slotChecks = new CheckBox[12];
+        for (int slot = 0; slot < slotChecks.Length; slot++)
+        {
+            slotChecks[slot] = W.Check($"玩家 {slot + 1}");
+            slotGrid.AddChild(slotChecks[slot]);
+        }
+        forceBody.AddChild(Field("名称", forceName));
+        forceBody.AddChild(forceRules);
+        forceBody.AddChild(W.L("成员", 12, UiTheme.TextDim));
+        forceBody.AddChild(slotGrid);
+        right.AddChild(W.Group("队伍属性", forceBody));
+        right.AddChild(W.Spacer());
+        root.AddChild(right);
+
+        bool loading = false;
+        int playerIndex = -1;
+        int forceIndex = -1;
+
+        string ControllerLabel(int controller) => controller switch
+        {
+            1 => "用户",
+            2 => "电脑",
+            3 => "中立敌对",
+            4 => "可救援",
+            _ => $"控制者 {controller}",
+        };
+
+        string RaceLabel(int race) => race switch
+        {
+            0 => "随机",
+            1 => "人类",
+            2 => "兽族",
+            3 => "亡灵",
+            4 => "暗夜精灵",
+            _ => $"种族 {race}",
+        };
+
+        void RefreshPlayers()
+        {
+            loading = true;
+            playerTree.Clear();
+            TreeItem treeRoot = playerTree.CreateItem();
+            TreeItem restore = null;
+            IReadOnlyList<W3iPlayer> players = document.Info.Players;
+            for (int index = 0; index < players.Count; index++)
+            {
+                W3iPlayer player = players[index];
+                TreeItem item = playerTree.CreateItem(treeRoot);
+                item.SetText(0, $"玩家 {player.Id + 1}");
+                item.SetText(1, string.IsNullOrEmpty(player.Name) ? "(未设置)" : ResolveText(player.Name));
+                item.SetText(2, ControllerLabel(player.Controller));
+                item.SetText(3, RaceLabel(player.Race));
+                item.SetText(4, player.FixedStartPosition ? "是" : "否");
+                item.SetMetadata(0, index);
+                if (index == playerIndex)
+                {
+                    restore = item;
+                }
+            }
+            loading = false;
+            if (restore != null)
+            {
+                restore.Select(0);
+            }
+        }
+
+        void RefreshForces()
+        {
+            loading = true;
+            forceTree.Clear();
+            TreeItem treeRoot = forceTree.CreateItem();
+            TreeItem restore = null;
+            IReadOnlyList<W3iForce> forces = document.Info.Forces;
+            for (int index = 0; index < forces.Count; index++)
+            {
+                W3iForce force = forces[index];
+                TreeItem item = forceTree.CreateItem(treeRoot);
+                item.SetText(0, string.IsNullOrEmpty(force.Name) ? $"队伍 {index + 1}" : ResolveText(force.Name));
+                var members = new List<string>();
+                for (int slot = 0; slot < 12; slot++)
+                {
+                    if (force.ContainsPlayer(slot))
+                    {
+                        members.Add((slot + 1).ToString());
+                    }
+                }
+                item.SetText(1, members.Count == 0 ? "(空)" : string.Join(",", members));
+                var rules = new List<string>();
+                if ((force.Flags & W3iForce.AlliedFlag) != 0) rules.Add("结盟");
+                if ((force.Flags & W3iForce.AlliedVictoryFlag) != 0) rules.Add("结盟胜利");
+                if ((force.Flags & W3iForce.SharedVisionFlag) != 0) rules.Add("共享视野");
+                if ((force.Flags & W3iForce.SharedControlFlag) != 0) rules.Add("共享单位");
+                if ((force.Flags & W3iForce.SharedAdvancedControlFlag) != 0) rules.Add("共享高级单位");
+                item.SetText(2, rules.Count == 0 ? "" : string.Join(" / ", rules));
+                item.SetMetadata(0, index);
+                if (index == forceIndex)
+                {
+                    restore = item;
+                }
+            }
+            loading = false;
+            if (restore != null)
+            {
+                restore.Select(0);
+            }
+        }
+
+        playerTree.ItemSelected += () =>
+        {
+            if (loading)
+            {
+                return;
+            }
+            TreeItem item = playerTree.GetSelected();
+            if (item == null)
+            {
+                return;
+            }
+            playerIndex = item.GetMetadata(0).AsInt32();
+            LoadPlayer(playerIndex);
+        };
+
+        forceTree.ItemSelected += () =>
+        {
+            if (loading)
+            {
+                return;
+            }
+            TreeItem item = forceTree.GetSelected();
+            if (item == null)
+            {
+                return;
+            }
+            forceIndex = item.GetMetadata(0).AsInt32();
+            LoadForce(forceIndex);
+        };
+
+        addForce.Pressed += () =>
+        {
+            var forces = new List<W3iForce>(document.Info.Forces);
+            forces.Add(new W3iForce(0, 0, $"队伍 {forces.Count + 1}"));
+            document.SetForces(forces);
+            forceIndex = forces.Count - 1;
+            RefreshForces();
+            LoadForce(forceIndex);
+        };
+
+        removeForce.Pressed += () =>
+        {
+            var forces = new List<W3iForce>(document.Info.Forces);
+            if (forceIndex < 0 || forceIndex >= forces.Count)
+            {
+                return;
+            }
+            forces.RemoveAt(forceIndex);
+            document.SetForces(forces);
+            forceIndex = -1;
+            RefreshForces();
+            LoadForce(-1);
+        };
+
+        void LoadPlayer(int index)
+        {
+            loading = true;
+            bool has = index >= 0 && index < document.Info.Players.Count;
+            playerName.Editable = has;
+            playerController.Disabled = !has;
+            playerRace.Disabled = !has;
+            playerFixed.Disabled = !has;
+            playerStartX.Editable = has;
+            playerStartY.Editable = has;
+            if (has)
+            {
+                W3iPlayer player = document.Info.Players[index];
+                playerName.Text = ResolveText(player.Name);
+                playerController.Selected = Math.Clamp(player.Controller - 1, 0, 3);
+                playerRace.Selected = Math.Clamp(player.Race, 0, 4);
+                playerFixed.ButtonPressed = player.FixedStartPosition;
+                playerStartX.Value = player.StartX;
+                playerStartY.Value = player.StartY;
+            }
+            loading = false;
+        }
+
+        void LoadForce(int index)
+        {
+            loading = true;
+            bool has = index >= 0 && index < document.Info.Forces.Count;
+            forceName.Editable = has;
+            allied.Disabled = !has;
+            alliedVictory.Disabled = !has;
+            sharedVision.Disabled = !has;
+            sharedControl.Disabled = !has;
+            sharedAdvanced.Disabled = !has;
+            foreach (CheckBox slotCheck in slotChecks)
+            {
+                slotCheck.Disabled = !has;
+            }
+            if (has)
+            {
+                W3iForce force = document.Info.Forces[index];
+                forceName.Text = ResolveText(force.Name);
+                allied.ButtonPressed = (force.Flags & W3iForce.AlliedFlag) != 0;
+                alliedVictory.ButtonPressed = (force.Flags & W3iForce.AlliedVictoryFlag) != 0;
+                sharedVision.ButtonPressed = (force.Flags & W3iForce.SharedVisionFlag) != 0;
+                sharedControl.ButtonPressed = (force.Flags & W3iForce.SharedControlFlag) != 0;
+                sharedAdvanced.ButtonPressed = (force.Flags & W3iForce.SharedAdvancedControlFlag) != 0;
+                for (int slot = 0; slot < slotChecks.Length; slot++)
+                {
+                    slotChecks[slot].ButtonPressed = force.ContainsPlayer(slot);
+                }
+            }
+            loading = false;
+        }
+
+        void CommitPlayer()
+        {
+            if (loading || playerIndex < 0 || playerIndex >= document.Info.Players.Count)
+            {
+                return;
+            }
+            W3iPlayer player = document.Info.Players[playerIndex];
+            var players = new List<W3iPlayer>(document.Info.Players);
+            string submittedName = playerName.Text;
+            string nameValue = string.Equals(submittedName, ResolveText(player.Name), StringComparison.Ordinal)
+                ? player.Name
+                : submittedName;
+            players[playerIndex] = new W3iPlayer(
+                player.Id,
+                Math.Clamp(playerController.Selected + 1, 1, 4),
+                Math.Max(0, playerRace.Selected),
+                playerFixed.ButtonPressed ? W3iPlayer.FixedStartPositionFlag : 0,
+                nameValue,
+                (float)playerStartX.Value,
+                (float)playerStartY.Value,
+                player.AllyLow,
+                player.AllyHigh,
+                player.EnemyLow,
+                player.EnemyHigh);
+            document.SetPlayers(players);
+            RefreshPlayers();
+        }
+
+        void CommitForce()
+        {
+            if (loading || forceIndex < 0 || forceIndex >= document.Info.Forces.Count)
+            {
+                return;
+            }
+            uint mask = 0;
+            for (int slot = 0; slot < slotChecks.Length; slot++)
+            {
+                if (slotChecks[slot].ButtonPressed)
+                {
+                    mask |= 1u << slot;
+                }
+            }
+            int flags = 0;
+            if (allied.ButtonPressed) flags |= W3iForce.AlliedFlag;
+            if (alliedVictory.ButtonPressed) flags |= W3iForce.AlliedVictoryFlag;
+            if (sharedVision.ButtonPressed) flags |= W3iForce.SharedVisionFlag;
+            if (sharedControl.ButtonPressed) flags |= W3iForce.SharedControlFlag;
+            if (sharedAdvanced.ButtonPressed) flags |= W3iForce.SharedAdvancedControlFlag;
+            var forces = new List<W3iForce>(document.Info.Forces);
+            W3iForce original = document.Info.Forces[forceIndex];
+            string submittedName = forceName.Text;
+            string nameValue = string.Equals(submittedName, ResolveText(original.Name), StringComparison.Ordinal)
+                ? original.Name
+                : submittedName;
+            forces[forceIndex] = new W3iForce(flags, mask, nameValue);
+            document.SetForces(forces);
+            RefreshForces();
+        }
+
+        playerName.TextChanged += _ => CommitPlayer();
+        playerController.ItemSelected += _ => CommitPlayer();
+        playerRace.ItemSelected += _ => CommitPlayer();
+        playerFixed.Toggled += _ => CommitPlayer();
+        playerStartX.ValueChanged += _ => CommitPlayer();
+        playerStartY.ValueChanged += _ => CommitPlayer();
+        forceName.TextChanged += _ => CommitForce();
+        allied.Toggled += _ => CommitForce();
+        alliedVictory.Toggled += _ => CommitForce();
+        sharedVision.Toggled += _ => CommitForce();
+        sharedControl.Toggled += _ => CommitForce();
+        sharedAdvanced.Toggled += _ => CommitForce();
+        foreach (CheckBox slotCheck in slotChecks)
+        {
+            slotCheck.Toggled += _ => CommitForce();
+        }
+
+        RefreshPlayers();
+        RefreshForces();
+        if (document.Info.Players.Count > 0)
+        {
+            playerIndex = 0;
+            RefreshPlayers();
+            LoadPlayer(0);
+        }
+        if (document.Info.Forces.Count > 0)
+        {
+            forceIndex = 0;
+            RefreshForces();
+            LoadForce(0);
+        }
+        return root;
     }
 
     public static Control ModelPreview()
@@ -1086,7 +1733,7 @@ public static class Windows
         {
             <= 11 => $"玩家 {player + 1}",
             24 => "中立敌对",
-            27 => "中立被动",
+            27 => "中立无敌意",
             _ => $"玩家 {player}",
         };
     }

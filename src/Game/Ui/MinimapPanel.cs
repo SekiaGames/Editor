@@ -125,6 +125,11 @@ public partial class MinimapPanel : PanelContainer
 
     public static Texture2D BuildFromTerrain(W3eTerrain terrain)
     {
+        return ImageTexture.CreateFromImage(BuildTerrainImage(terrain));
+    }
+
+    public static Image BuildTerrainImage(W3eTerrain terrain)
+    {
         if (War3TerrainConfig.Current == null)
         {
             War3TerrainConfig.SetCurrent(War3TerrainConfig.Load(terrain));
@@ -180,7 +185,25 @@ public partial class MinimapPanel : PanelContainer
             }
         }
 
-        return ImageTexture.CreateFromImage(image);
+        return image;
+    }
+
+    public static byte[] BuildMapPreviewPng(W3eTerrain terrain)
+    {
+        const int canvasSize = 256;
+        Image content = BuildTerrainImage(terrain);
+        int tileWidth = Math.Max(1, terrain.Width - 1);
+        int tileHeight = Math.Max(1, terrain.Height - 1);
+        int span = Math.Max(tileWidth, tileHeight);
+        int contentWidth = Math.Max(1, (int)MathF.Round(tileWidth * (float)canvasSize / span));
+        int contentHeight = Math.Max(1, (int)MathF.Round(tileHeight * (float)canvasSize / span));
+        content.Resize(contentWidth, contentHeight, Image.Interpolation.Bilinear);
+
+        var canvas = Image.CreateEmpty(canvasSize, canvasSize, false, Image.Format.Rgba8);
+        canvas.Fill(Colors.Black);
+        canvas.BlitRect(content, new Rect2I(0, 0, contentWidth, contentHeight),
+            new Vector2I((canvasSize - contentWidth) / 2, (canvasSize - contentHeight) / 2));
+        return canvas.SavePngToBuffer();
     }
 
     private static W3eTerrain.Corner Corner(W3eTerrain terrain, int x, int y)

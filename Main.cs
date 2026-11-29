@@ -57,6 +57,7 @@ public partial class Main : Control
     private UnitEditController _unitEditor;
     private DoodadEditController _doodadEditor;
     private PathingEditController _pathingEditor;
+    private RegionEditController _regionEditor;
     private ObjectEditor.ObjectEditorController _objectEditor;
     private string _mapDisplayName = "未打开地图";
     private string _lastTitle;
@@ -441,8 +442,8 @@ public partial class Main : Control
             _view.SetPathingVisible(layer, on);
             ShowToast($"{ViewportPanel.LayerName(layer)}寻路 {(on ? "开" : "关")}");
         };
-        _ribbon.BrushToggled += _view.SetBrushVisible;
         _ribbon.WireframeToggled += _view.SetWireframe;
+        _ribbon.GridToggled += SetGridVisible;
         _view.CameraChanged += UpdateWindowTitle;
         viewWrap.AddChild(_view);
         _ribbon.SetUnitsToggle(_view.UnitsVisible);
@@ -453,7 +454,6 @@ public partial class Main : Control
         _ribbon.SetPathingToggle(PathingLayer.Ground, _view.PathingVisible(PathingLayer.Ground));
         _ribbon.SetPathingToggle(PathingLayer.Building, _view.PathingVisible(PathingLayer.Building));
         _ribbon.SetPathingToggle(PathingLayer.Flying, _view.PathingVisible(PathingLayer.Flying));
-        _ribbon.SetBrushToggle(_view.BrushVisible);
         _ribbon.SetWireframeToggle(_view.Wireframe);
 
         _minimap = new MinimapPanel();
@@ -525,64 +525,52 @@ public partial class Main : Control
         parent.AddChild(_toast);
     }
 
-    private (string Title, Vector2I Size, System.Func<Control> Body, System.Func<Control> Strip) PaletteDef(string id)
+    private static readonly (string Id, string Label)[] BrushPages =
     {
-        return id switch
-        {
-            "terrain" => ("地形笔刷", new Vector2I(284, 592),
-                () => Palettes.BuildTerrain(_terrainEditor),
-                () => Palettes.BuildTerrainRibbon(_terrainEditor)),
-            "doodads" => ("装饰物笔刷", new Vector2I(300, 620),
-                () => Palettes.BuildDoodads(_doodadEditor),
-                () => Palettes.BuildDoodadRibbon(_doodadEditor)),
-            "pathing" => ("寻路笔刷", new Vector2I(242, 330),
-                () => Palettes.BuildPathing(_pathingEditor), () => null),
-            "units" => ("单位笔刷", new Vector2I(340, 700), () => Palettes.BuildUnits(_unitEditor, _objectEditor), () => null),
-            "items" => ("物品笔刷", new Vector2I(320, 540), () => Palettes.BuildItems(_unitEditor), () => null),
-            "regions" => ("区域笔刷", new Vector2I(300, 460), Palettes.BuildRegions, () => null),
-            _ => (id, new Vector2I(280, 400), () => null, () => null),
-        };
-    }
+        ("terrain", "地形面板"),
+        ("pathing", "寻路面板"),
+        ("units", "单位面板"),
+        ("doodads", "地形装饰物面板"),
+        ("regions", "区域面板"),
+    };
+
+    private OptionButton _paletteCombo;
+    private VBoxContainer _paletteHost;
+    private bool _paletteSwitching;
+    private bool _paletteItemMode;
 
     private void OpenPalette(string id)
     {
-        if (_paletteId == id)
+        string target = id == "items" ? "units" : id;
+        bool known = false;
+        foreach ((string pageId, _) in BrushPages)
         {
+            if (pageId == target)
+            {
+                known = true;
+                break;
+            }
+        }
+        if (!known)
+        {
+            target = "terrain";
+        }
+        bool itemMode = id == "items";
+
+        if (_paletteWindow != null && IsInstanceValid(_paletteWindow))
+        {
+            if (_paletteId == target && !itemMode)
+            {
+                ClosePalette();
+                return;
+            }
             ClosePalette();
-            return;
         }
-
-        ClosePalette();
-
-        var def = PaletteDef(id);
-        if (id == "units" && _unitEditor != null)
-        {
-            _unitEditor.SetAddMode(true);
-            _unitEditor.CancelUnitBrush();
-        }
-        var body = def.Body();
-        if (body == null)
-        {
-            return;
-        }
-
-        _paletteId = id;
-        if (id == "units" && _unitEditor != null)
-        {
-            _unitEditor.SetAddMode(true);
-        }
-        if (id == "pathing")
-        {
-            _pathingGroundVisibleBefore = _view.PathingVisible(PathingLayer.Ground);
-            _view.SetPathingVisible(PathingLayer.Ground, true);
-            _ribbon.SetPathingToggle(PathingLayer.Ground, true);
-        }
-        ApplyBrushState();
 
         var win = new Window
         {
-            Title = def.Title,
-            Size = def.Size,
+            Title = "工具面板",
+            Size = new Vector2I(360, 740),
             Transient = true,
             Exclusive = false,
             Theme = UiTheme.Build(),
@@ -595,35 +583,138 @@ public partial class Main : Control
         sb.ContentMarginTop = 6;
         sb.ContentMarginBottom = 6;
         panel.AddThemeStyleboxOverride("panel", sb);
-        panel.AddChild(body);
+
+        var col = W.Col(4);
+        _paletteCombo = W.Combo();
+        foreach ((string pageId, string label) in BrushPages)
+        {
+            _paletteCombo.AddItem(label);
+            _paletteCombo.SetItemMetadata(_paletteCombo.ItemCount - 1, pageId);
+        }
+        _paletteCombo.ItemSelected += index =>
+        {
+            if (_paletteSwitching || index < 0)
+            {
+                return;
+            }
+            string pageId = _paletteCombo.GetItemMetadata((int)index).AsString();
+            SwitchBrushPage(pageId, false);
+        };
+        col.AddChild(_paletteCombo);
+
+        _paletteHost = W.Col(4);
+        _paletteHost.SizeFlagsVertical = Control.SizeFlags.ExpandFill;
+        col.AddChild(_paletteHost);
+
+        panel.AddChild(col);
         win.AddChild(panel);
         win.CloseRequested += ClosePalette;
-
         AddChild(win);
 
         var main = GetWindow();
         win.Position = new Vector2I(
             main.Position.X + main.Size.X - win.Size.X - 10,
             main.Position.Y + 116 + 29);
-
         _paletteWindow = win;
 
-        var strip = def.Strip();
-        if (strip != null && !_ribbon.HasPaletteTab(def.Title))
+        SwitchBrushPage(target, itemMode);
+    }
+
+    private void SwitchBrushPage(string id, bool itemMode)
+    {
+        _paletteId = id;
+        _paletteItemMode = itemMode;
+        _paletteSwitching = true;
+        for (int index = 0; index < _paletteCombo.ItemCount; index++)
         {
-            _ribbon.AddPaletteTab(def.Title, strip);
+            if (_paletteCombo.GetItemMetadata(index).AsString() == id)
+            {
+                _paletteCombo.Selected = index;
+                break;
+            }
+        }
+        _paletteSwitching = false;
+
+        foreach (Node child in _paletteHost.GetChildren())
+        {
+            _paletteHost.RemoveChild(child);
+            child.QueueFree();
+        }
+
+        if (id == "pathing")
+        {
+            _pathingGroundVisibleBefore = _view.PathingVisible(PathingLayer.Ground);
+            _view.SetPathingVisible(PathingLayer.Ground, true);
+            _ribbon.SetPathingToggle(PathingLayer.Ground, true);
+        }
+        ApplyBrushState();
+
+        Control page = null;
+        switch (id)
+        {
+            case "terrain":
+            {
+                Control strip = Palettes.BuildTerrainRibbon(_terrainEditor);
+                if (strip != null)
+                {
+                    _paletteHost.AddChild(WrapBrushStrip(strip));
+                }
+                page = Palettes.BuildTerrain(_terrainEditor);
+                break;
+            }
+            case "doodads":
+            {
+                Control strip = Palettes.BuildDoodadRibbon(_doodadEditor);
+                if (strip != null)
+                {
+                    _paletteHost.AddChild(WrapBrushStrip(strip));
+                }
+                page = Palettes.BuildDoodads(_doodadEditor);
+                break;
+            }
+            case "units":
+                page = Palettes.BuildUnits(_unitEditor, _objectEditor, itemMode);
+                break;
+            case "pathing":
+                page = Palettes.BuildPathing(_pathingEditor);
+                break;
+            case "regions":
+                page = Palettes.BuildRegions(_regionEditor);
+                break;
+        }
+        if (page != null)
+        {
+            page.SizeFlagsVertical = Control.SizeFlags.ExpandFill;
+            _paletteHost.AddChild(page);
         }
     }
 
-    private void ClosePalette()
+    private void ShowBrushPanel()
     {
-        if (_paletteId == null)
+        if (_paletteWindow != null && IsInstanceValid(_paletteWindow))
         {
+            _paletteWindow.GrabFocus();
             return;
         }
+        OpenPalette("terrain");
+    }
 
+    private static Control WrapBrushStrip(Control strip)
+    {
+        var scroll = new ScrollContainer
+        {
+            HorizontalScrollMode = ScrollContainer.ScrollMode.Auto,
+            VerticalScrollMode = ScrollContainer.ScrollMode.Disabled,
+            CustomMinimumSize = new Vector2(0, 74),
+        };
+        scroll.AddChild(strip);
+        return scroll;
+    }
+
+
+    private void ClosePalette()
+    {
         string closing = _paletteId;
-        _ribbon.RemovePaletteTab(PaletteDef(closing).Title);
         _paletteId = null;
         _terrainEditor?.CancelStroke();
         if (closing == "pathing" && !_pathingGroundVisibleBefore)
@@ -633,19 +724,22 @@ public partial class Main : Control
         }
         _pathingGroundVisibleBefore = false;
         ApplyBrushState();
+        _paletteHost = null;
+        _paletteCombo = null;
 
-        if (_paletteWindow != null)
+        if (_paletteWindow != null && IsInstanceValid(_paletteWindow))
         {
             var win = _paletteWindow;
             _paletteWindow = null;
             RemoveChild(win);
             win.QueueFree();
         }
+        _paletteWindow = null;
     }
 
     private void ApplyBrushState()
     {
-        bool placingUnits = _paletteId == "units" || _paletteId == "items";
+        bool placingUnits = _paletteId == "units";
         if (_unitEditor != null)
         {
             _unitEditor.Placing = placingUnits;
@@ -661,6 +755,15 @@ public partial class Main : Control
         if (_pathingEditor != null)
         {
             _pathingEditor.Placing = _paletteId == "pathing";
+        }
+        if (_regionEditor != null)
+        {
+            _regionEditor.Placing = _paletteId == "regions";
+            if (_paletteId != "regions")
+            {
+                _regionEditor.CancelPlace();
+                _view.SetRegionPreview(null);
+            }
         }
         if (_paletteId != "pathing")
         {
@@ -686,11 +789,29 @@ public partial class Main : Control
         Window host;
         switch (id)
         {
+            case "newmap":
+            {
+                Windows.NewMapView view = Windows.NewMap();
+                host = Windows.Host("新建地图", new Vector2I(460, 320), view.Root,
+                    Windows.Footer(() =>
+                    {
+                        CloseWindow();
+                        StartNewMapFileDialog(view);
+                    }, CloseWindow), CloseWindow);
+                break;
+            }
             case "mapinfo":
             {
                 Windows.MapInfoView view = Windows.MapInfo(_currentMap);
                 host = Windows.Host("地图信息", new Vector2I(720, 560), view.Root,
-                    Windows.Footer(() => { CommitMapName(view); CloseWindow(); }, CloseWindow), CloseWindow);
+                    Windows.Footer(() =>
+                    {
+                        view.Apply?.Invoke();
+                        ApplyMapName(_currentMap.MapName);
+                        ShowToast("地图信息已应用");
+                        GD.Print($"[MAP] 地图信息已应用 名称={_currentMap.MapName}");
+                        CloseWindow();
+                    }, CloseWindow), CloseWindow);
                 break;
             }
             case "trigger":
@@ -760,8 +881,8 @@ public partial class Main : Control
             }
             case "players":
             {
-                var body = Windows.Players();
-                host = Windows.Host("玩家与队伍（规划中）", new Vector2I(760, 540), body, null, CloseWindow, modal: false);
+                var body = Windows.Players(_currentMap);
+                host = Windows.Host("玩家与队伍", new Vector2I(980, 600), body, null, CloseWindow, modal: false);
                 break;
             }
             case "model":
@@ -833,6 +954,9 @@ public partial class Main : Control
             case "ui.terrain":
                 OpenPalette("terrain");
                 return;
+            case "ui.brush":
+                ShowBrushPanel();
+                return;
             case "ui.doodads":
                 OpenPalette("doodads");
                 return;
@@ -884,6 +1008,9 @@ public partial class Main : Control
             case "edit.redo":
                 RedoTerrainEdit();
                 return;
+            case "file.new":
+                OpenWindow("newmap");
+                return;
             case "file.open":
                 ShowOpenMapDialog();
                 return;
@@ -925,6 +1052,7 @@ public partial class Main : Control
             _currentMap = document;
             _view.LoadMap(document);
             DetachUnitEditor();
+            DetachRegionEditor();
             _terrainEditor = new TerrainEditController(document, _view);
             _terrainEditor.SettingsChanged += OnTerrainSettingsChanged;
             _terrainEditor.HistoryChanged += OnTerrainHistoryChanged;
@@ -933,6 +1061,7 @@ public partial class Main : Control
             _unitEditor.Changed += OnUnitBrushChanged;
             _doodadEditor = new DoodadEditController(document, _view);
             _pathingEditor = new PathingEditController(document, _view);
+            _regionEditor = new RegionEditController(document, _view);
             _objectEditor = new ObjectEditor.ObjectEditorController(document);
             if (_selectUnitId != null && document.Units != null)
             {
@@ -971,10 +1100,9 @@ public partial class Main : Control
                     GetTree().Quit();
                 }
             }
-            if (_paletteId == "terrain" || _paletteId == "units" || _paletteId == "items"
-                || _paletteId == "doodads" || _paletteId == "pathing")
+            if (_paletteId != null)
             {
-                string reopen = _paletteId;
+                string reopen = _paletteItemMode ? "items" : _paletteId;
                 ClosePalette();
                 OpenPalette(reopen);
             }
@@ -1095,6 +1223,61 @@ public partial class Main : Control
         PopupFileDialog(dialog);
     }
 
+    private void StartNewMapFileDialog(Windows.NewMapView view)
+    {
+        if (view?.Value == null || HasFileDialog)
+        {
+            return;
+        }
+        (string name, int width, int height, char tileset) = view.Value();
+        string gmapDir = Assets.ExternalAssets.GmapDir;
+        string documents = OS.GetSystemDir(OS.SystemDir.Documents);
+        FileDialog dialog = NewFileDialog("新建地图", FileDialog.FileModeEnum.SaveFile);
+        dialog.CurrentDir = Directory.Exists(gmapDir) ? gmapDir : documents;
+        dialog.CurrentFile = SanitizeFileName(name) + ".gmap";
+        dialog.FileSelected += path =>
+        {
+            CloseFileDialog();
+            string output = path.EndsWith(".gmap", StringComparison.OrdinalIgnoreCase) ? path : path + ".gmap";
+            CreateNewMap(output, name, width, height, tileset);
+        };
+        dialog.Canceled += CloseFileDialog;
+        PopupFileDialog(dialog);
+    }
+
+    private void CreateNewMap(string path, string name, int widthTiles, int heightTiles, char tileset)
+    {
+        try
+        {
+            System.Collections.Generic.List<string> grounds = Assets.NewMapDefaults.Grounds(tileset);
+            System.Collections.Generic.List<string> cliffs = Assets.NewMapDefaults.Cliffs(tileset, grounds);
+            MapDocument document = MapDocument.CreateNew(name, widthTiles, heightTiles, tileset, grounds, cliffs);
+            document.Replace("war3mapMap.png", MinimapPanel.BuildMapPreviewPng(document.Terrain));
+            document.Save(path);
+            document.Release();
+            GD.Print($"[MAP] 新建 {path} {widthTiles}x{heightTiles} 地形集={tileset} "
+                + $"地表={grounds.Count} 悬崖={cliffs.Count}");
+            OpenMapFile(path);
+            ShowToast($"已新建 {Path.GetFileName(path)}");
+        }
+        catch (Exception e)
+        {
+            GD.PushError($"[MAP] 新建失败 {path}: {e.GetType().Name} {e.Message}");
+            ShowToast($"新建失败：{e.Message}");
+        }
+    }
+
+    private static string SanitizeFileName(string name)
+    {
+        string value = string.IsNullOrWhiteSpace(name) ? "未命名地图" : name.Trim();
+        char[] invalid = Path.GetInvalidFileNameChars();
+        foreach (char c in invalid)
+        {
+            value = value.Replace(c, '_');
+        }
+        return value;
+    }
+
     private FileDialog _fileDialog;
 
     private bool HasFileDialog => _fileDialog != null && IsInstanceValid(_fileDialog);
@@ -1182,6 +1365,7 @@ public partial class Main : Control
     {
         try
         {
+            RefreshMapPreview();
             _currentMap.Save(path);
             ShowToast($"已保存到 {Path.GetFileName(path)}");
             GD.Print($"[MAP] 保存 {path}");
@@ -1193,6 +1377,15 @@ public partial class Main : Control
             ShowToast($"保存失败：{e.Message}");
             return false;
         }
+    }
+
+    private void RefreshMapPreview()
+    {
+        if (_currentMap?.Terrain == null)
+        {
+            return;
+        }
+        _currentMap.Replace("war3mapMap.png", MinimapPanel.BuildMapPreviewPng(_currentMap.Terrain));
     }
 
     private void TestCurrentMap()
@@ -1258,33 +1451,6 @@ public partial class Main : Control
     private static string ShellQuote(string text)
     {
         return "'" + text.Replace("'", "'\\''") + "'";
-    }
-
-    private void CommitMapName(Windows.MapInfoView view)
-    {
-        if (_currentMap == null || view?.Name == null)
-        {
-            return;
-        }
-
-        string name = view.Name.Text.Trim();
-        if (string.IsNullOrEmpty(name) || name == _currentMap.MapName)
-        {
-            return;
-        }
-
-        try
-        {
-            _currentMap.SetMapName(name);
-            ApplyMapName(name);
-            ShowToast($"地图已改名为 {name}（保存后生效）");
-            GD.Print($"[MAP] 改名 -> {name}");
-        }
-        catch (Exception e)
-        {
-            GD.PushError($"[MAP] 改名失败: {e.Message}");
-            ShowToast($"改名失败：{e.Message}");
-        }
     }
 
     private void ApplyMapName(string name)
@@ -1353,6 +1519,18 @@ public partial class Main : Control
         ShowToast(next ? "线框开" : "线框关");
     }
 
+    private void SetGridVisible(bool on)
+    {
+        _view.SetGridVisible(on);
+        _ribbon.SetGridToggle(on);
+        ShowToast(on ? "栅格开" : "栅格关");
+    }
+
+    private void ToggleGrid()
+    {
+        SetGridVisible(!_view.GridVisible);
+    }
+
     private void OnCursorMoved(Vector2 cell, float height)
     {
         if (_lblCoord != null)
@@ -1363,6 +1541,14 @@ public partial class Main : Control
 
     private void OnWorldPressed(Vector3 world)
     {
+        if (_paletteId == "regions" && _regionEditor != null)
+        {
+            if (_regionEditor.Placing)
+            {
+                _regionEditor.Press(world);
+            }
+            return;
+        }
         if (_pathingEditor != null && _pathingEditor.Placing)
         {
             _pathingEditor.Press(world);
@@ -1400,6 +1586,10 @@ public partial class Main : Control
 
     private void OnMarqueeReleased(Rect2 rect)
     {
+        if (_paletteId == "regions")
+        {
+            return;
+        }
         if (rect.Size.X < 4f || rect.Size.Y < 4f)
         {
             return;
@@ -1628,6 +1818,11 @@ public partial class Main : Control
 
     private void OnWorldDragged(Vector3 world)
     {
+        if (_paletteId == "regions" && _regionEditor != null)
+        {
+            _regionEditor.Drag(world);
+            return;
+        }
         if (_pathingEditor != null && _pathingEditor.Placing)
         {
             _pathingEditor.Drag(world);
@@ -1641,6 +1836,11 @@ public partial class Main : Control
 
     private void OnWorldReleased()
     {
+        if (_paletteId == "regions" && _regionEditor != null)
+        {
+            _regionEditor.Release();
+            return;
+        }
         if (_pathingEditor != null && _pathingEditor.Placing)
         {
             _pathingEditor.Release();
@@ -1700,7 +1900,7 @@ public partial class Main : Control
             return;
         }
         TerrainBrushSettings settings = _terrainEditor.Settings;
-        _view.SetBrushSize(settings.Size);
+        _view.SetTerrainBrush(settings.Shape, settings.Size);
         if (_lblBrush != null)
         {
             _lblBrush.Text = $"笔刷：{TerrainShapeName(settings.Shape)} · {settings.Size}";
@@ -1835,6 +2035,8 @@ public partial class Main : Control
         if (_currentMap != null && _view != null)
         {
             _view.SetObjectPathing(_currentMap.ObjectPathing());
+            _regionEditor?.Refresh();
+            _view.RefreshGridOverlay();
         }
         if (_terrainEditor == null)
         {
@@ -1879,6 +2081,17 @@ public partial class Main : Control
         DetachDoodadEditor();
         DetachPathingEditor();
         DetachObjectEditor();
+        DetachRegionEditor();
+    }
+
+    private void DetachRegionEditor()
+    {
+        if (_regionEditor == null)
+        {
+            return;
+        }
+        _regionEditor.Detach();
+        _regionEditor = null;
     }
 
     private void DetachObjectEditor()
@@ -1943,7 +2156,6 @@ public partial class Main : Control
         return shape switch
         {
             TerrainBrushShape.Square => "方形",
-            TerrainBrushShape.Diamond => "菱形",
             _ => "圆形",
         };
     }
@@ -2054,23 +2266,105 @@ public partial class Main : Control
             return;
         }
 
-        if (EditorHotkeys.IsUndo(k))
+        if (EditorHotkeys.Matches(EditorAction.Undo, k))
         {
             GetViewport().SetInputAsHandled();
             Stub.Fire("edit.undo");
             return;
         }
-        if (EditorHotkeys.IsRedo(k))
+        if (EditorHotkeys.Matches(EditorAction.Redo, k))
         {
             GetViewport().SetInputAsHandled();
             Stub.Fire("edit.redo");
             return;
         }
-
-        bool ctrl = k.CtrlPressed;
-        bool shift = k.ShiftPressed;
-
-        if (ctrl && k.Keycode == Key.A && _doodadEditor != null && _doodadEditor.Placing)
+        if (EditorHotkeys.Matches(EditorAction.NewMap, k))
+        {
+            GetViewport().SetInputAsHandled();
+            Stub.Fire("file.new");
+            return;
+        }
+        if (EditorHotkeys.Matches(EditorAction.OpenMap, k))
+        {
+            GetViewport().SetInputAsHandled();
+            Stub.Fire("file.open");
+            return;
+        }
+        if (EditorHotkeys.Matches(EditorAction.SaveMapAs, k))
+        {
+            GetViewport().SetInputAsHandled();
+            Stub.Fire("file.save_as");
+            return;
+        }
+        if (EditorHotkeys.Matches(EditorAction.SaveMap, k))
+        {
+            GetViewport().SetInputAsHandled();
+            Stub.Fire("file.save");
+            return;
+        }
+        if (EditorHotkeys.Matches(EditorAction.TestMap, k))
+        {
+            GetViewport().SetInputAsHandled();
+            Stub.Fire("file.test");
+            return;
+        }
+        if (EditorHotkeys.Matches(EditorAction.SwitchCamera, k))
+        {
+            GetViewport().SetInputAsHandled();
+            Stub.Fire("view.switch_camera");
+            return;
+        }
+        if (EditorHotkeys.Matches(EditorAction.ToggleGrid, k))
+        {
+            GetViewport().SetInputAsHandled();
+            ToggleGrid();
+            return;
+        }
+        if (EditorHotkeys.Matches(EditorAction.ReloadTheme, k))
+        {
+            GetViewport().SetInputAsHandled();
+            Stub.Fire("editor.reload_theme");
+            return;
+        }
+        if (EditorHotkeys.Matches(EditorAction.ToggleUnits, k))
+        {
+            GetViewport().SetInputAsHandled();
+            ToggleUnitsVisible();
+            return;
+        }
+        if (EditorHotkeys.Matches(EditorAction.ToggleDoodads, k))
+        {
+            GetViewport().SetInputAsHandled();
+            ToggleDoodadsVisible();
+            return;
+        }
+        if (EditorHotkeys.Matches(EditorAction.TogglePathing, k))
+        {
+            GetViewport().SetInputAsHandled();
+            TogglePathingLayer(PathingLayer.Ground);
+            return;
+        }
+        if (EditorHotkeys.Matches(EditorAction.ToggleWireframe, k))
+        {
+            GetViewport().SetInputAsHandled();
+            ToggleWireframe();
+            return;
+        }
+        if (EditorHotkeys.Matches(EditorAction.Delete, k))
+        {
+            GetViewport().SetInputAsHandled();
+            if (_paletteId == "regions")
+            {
+                _regionEditor?.DeleteSelected();
+            }
+            else
+            {
+                DeleteSelectedUnit();
+            }
+            return;
+        }
+        if (EditorHotkeys.Matches(EditorAction.SelectAll, k)
+            && _doodadEditor != null && _doodadEditor.Placing)
         {
             _doodadEditor.SelectAll();
             GetViewport().SetInputAsHandled();
@@ -2078,86 +2372,46 @@ public partial class Main : Control
         }
         if (_doodadEditor != null && _doodadEditor.Placing && _doodadEditor.Selection.Count > 0)
         {
-            if (k.Keycode == Key.Pageup)
+            if (EditorHotkeys.Matches(EditorAction.DoodadHeightUp, k))
             {
-                if (ctrl)
-                {
-                    _doodadEditor.NudgeSelectionHeight(0.1f);
-                }
-                else
-                {
-                    _doodadEditor.NudgeSelectionScaleZ(0.1f);
-                }
+                _doodadEditor.NudgeSelectionHeight(0.1f);
                 GetViewport().SetInputAsHandled();
                 return;
             }
-            if (k.Keycode == Key.Pagedown)
+            if (EditorHotkeys.Matches(EditorAction.DoodadHeightDown, k))
             {
-                if (ctrl)
-                {
-                    _doodadEditor.NudgeSelectionHeight(-0.1f);
-                }
-                else
-                {
-                    _doodadEditor.NudgeSelectionScaleZ(-0.1f);
-                }
+                _doodadEditor.NudgeSelectionHeight(-0.1f);
+                GetViewport().SetInputAsHandled();
+                return;
+            }
+            if (EditorHotkeys.Matches(EditorAction.DoodadScaleUp, k))
+            {
+                _doodadEditor.NudgeSelectionScaleZ(0.1f);
+                GetViewport().SetInputAsHandled();
+                return;
+            }
+            if (EditorHotkeys.Matches(EditorAction.DoodadScaleDown, k))
+            {
+                _doodadEditor.NudgeSelectionScaleZ(-0.1f);
                 GetViewport().SetInputAsHandled();
                 return;
             }
         }
 
-        switch (k.Keycode)
+        if (k.Keycode == Key.Escape)
         {
-            case Key.O when ctrl:
-                Stub.Fire("file.open");
-                break;
-            case Key.S when ctrl && shift:
-                Stub.Fire("file.save_as");
-                break;
-            case Key.S when ctrl:
-                Stub.Fire("file.save");
-                break;
-            case Key.T when ctrl:
-                Stub.Fire("file.test");
-                break;
-            case Key.F1:
-                Stub.Fire("view.switch_camera");
-                break;
-            case Key.F3:
-                Stub.Fire("view.debug");
-                break;
-            case Key.F5:
-                Stub.Fire("editor.reload_theme");
-                break;
-            case Key.U when !ctrl:
-                ToggleUnitsVisible();
-                break;
-            case Key.D when !ctrl:
-                ToggleDoodadsVisible();
-                break;
-            case Key.Delete:
-                DeleteSelectedUnit();
-                break;
-            case Key.P when !ctrl:
-                TogglePathingLayer(PathingLayer.Ground);
-                break;
-            case Key.T when !ctrl:
-                ToggleWireframe();
-                break;
-            case Key.Escape:
-                if (_currentWindow != null)
-                {
-                    CloseWindow();
-                }
-                else if (_doodadEditor != null && _doodadEditor.Placing && _doodadEditor.Selection.Count > 0)
-                {
-                    _doodadEditor.ClearSelection();
-                }
-                else
-                {
-                    ClosePalette();
-                }
-                break;
+            if (_currentWindow != null)
+            {
+                CloseWindow();
+            }
+            else if (_doodadEditor != null && _doodadEditor.Placing && _doodadEditor.Selection.Count > 0)
+            {
+                _doodadEditor.ClearSelection();
+            }
+            else
+            {
+                ClosePalette();
+            }
         }
     }
 

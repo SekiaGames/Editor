@@ -70,8 +70,11 @@ public partial class ViewportPanel : SubViewportContainer
     private SubViewport _vp;
     private Camera3D _cam;
     private Node3D _ring;
-    private TorusMesh _ringMesh;
+    private MeshInstance3D _ringMesh;
     private StandardMaterial3D _ringMat;
+    private TerrainBrushShape _brushShape = TerrainBrushShape.Circle;
+    private int _brushCells = 5;
+    private (int X, int Y, int Size, TerrainBrushShape Shape)? _brushPreviewKey;
 
     private Node3D _mapRoot;
     private Node3D _unitsRoot;
@@ -102,6 +105,11 @@ public partial class ViewportPanel : SubViewportContainer
     private readonly List<UnitSelectionCircle> _unitSelectionCircles = new();
     private Node3D _doodadPreviewNode;
     private MeshInstance3D _doodadPreviewMesh;
+    private Node3D _doodadBrushModelNode;
+    private string _doodadBrushModelId = "";
+    private uint _doodadBrushModelVariation;
+    private float _doodadBrushModelAngle;
+    private float _doodadBrushModelScale = 1f;
     private DoodadDefinition _doodadPreviewDefinition;
     private DoodadPathingMask _doodadPreviewMask;
     private float _doodadPreviewAngle;
@@ -117,6 +125,15 @@ public partial class ViewportPanel : SubViewportContainer
     private string _unitBrushPreviewId;
     private bool _unitBrushPreviewItem;
     private bool _brushCursorEnabled = true;
+    private W3rRegions _regionData;
+    private W3rRegion _regionSelection;
+    private Node3D _regionRoot;
+    private MeshInstance3D _regionMesh;
+    private Node3D _regionPreviewRoot;
+    private MeshInstance3D _regionPreviewMesh;
+    private bool _gridVisible;
+    private Node3D _gridRoot;
+    private MeshInstance3D _gridMesh;
 
     public const float HiveWeFov = 50.705f;
 
@@ -125,7 +142,6 @@ public partial class ViewportPanel : SubViewportContainer
     private float _pitch = -46f;
     private float _dist = 2900f;
     private Vector3 _target = new Vector3(-Cells * CellSize * 0.5f, 30f, Cells * CellSize * 0.5f);
-    private float _brushSize = 5f;
 
     public ViewportPanel()
     {
@@ -316,6 +332,7 @@ public partial class ViewportPanel : SubViewportContainer
         }
         GD.Print($"[MAP] 地形已生成: {terrain.Width}x{terrain.Height} 角点, {_mapSize.X * _mapSize.Y:0} tile, "
             + $"水面 y={_world.WaterY:0.0}, 疫病角点={blight}, 斜坡角点={ramp}, 水域角点={wet}");
+        RefreshGridOverlay();
     }
 
     public void UnloadMap()
@@ -360,6 +377,7 @@ public partial class ViewportPanel : SubViewportContainer
         _doodadPreviewNode = null;
         _doodadPreviewMesh = null;
         HideDoodadBrushPreview();
+        ClearDoodadBrushModel();
         if (_pathingPreviewNode != null && IsInstanceValid(_pathingPreviewNode))
         {
             _pathingPreviewNode.GetParent()?.RemoveChild(_pathingPreviewNode);
@@ -373,7 +391,27 @@ public partial class ViewportPanel : SubViewportContainer
         _unitNodes.Clear();
         HideUnitSelection();
         _pathingChunks.Clear();
+        _regionData = null;
+        _regionSelection = null;
+        DetachOverlayNode(ref _regionRoot, ref _regionMesh);
+        DetachOverlayNode(ref _regionPreviewRoot, ref _regionPreviewMesh);
+        DetachOverlayNode(ref _gridRoot, ref _gridMesh);
         _mapSize = new Vector2(Cells, Cells);
+    }
+
+    private void DetachOverlayNode(ref Node3D root, ref MeshInstance3D mesh)
+    {
+        mesh = null;
+        if (root == null)
+        {
+            return;
+        }
+        if (IsInstanceValid(root))
+        {
+            root.GetParent()?.RemoveChild(root);
+            root.QueueFree();
+        }
+        root = null;
     }
 
     private void ApplySceneLighting()
@@ -1557,9 +1595,76 @@ public partial class ViewportPanel : SubViewportContainer
         {
             _doodadPreviewNode.Visible = false;
         }
+        if (_doodadBrushModelNode != null && IsInstanceValid(_doodadBrushModelNode))
+        {
+            _doodadBrushModelNode.Visible = false;
+        }
         _doodadPreviewDefinition = null;
         _doodadPreviewMask = null;
         _doodadPreviewKey = null;
+    }
+
+    public void SetDoodadBrushModel(string id, uint variation, float angle, float scale)
+    {
+        _doodadBrushModelId = id ?? "";
+        _doodadBrushModelVariation = variation;
+        _doodadBrushModelAngle = angle;
+        _doodadBrushModelScale = Mathf.Max(0.01f, scale);
+        if (string.IsNullOrEmpty(_doodadBrushModelId) || _terrain == null)
+        {
+            ClearDoodadBrushModel();
+            return;
+        }
+        if (_doodadBrushModelNode == null || !IsInstanceValid(_doodadBrushModelNode))
+        {
+            BuildDoodadBrushModelNode();
+        }
+        ApplyDoodadBrushModelTransform();
+    }
+
+    private void BuildDoodadBrushModelNode()
+    {
+        FreeDoodadBrushModelNode();
+        DoodadModel model = DoodadMeshLibrary.Get(_doodadBrushModelId, _doodadBrushModelVariation);
+        if (model?.Scene == null || _vp == null)
+        {
+            return;
+        }
+        var instance = model.Scene.Instantiate<Node3D>();
+        instance.Name = "DoodadBrushModel";
+        ModelLibrary.ApplyMissingMaterials(instance, model.ScenePath);
+        DoodadMeshLibrary.ApplyReplaceableTexture(instance, model);
+        instance.Visible = false;
+        _vp.AddChild(instance);
+        _doodadBrushModelNode = instance;
+        ApplyDoodadBrushModelTransform();
+    }
+
+    private void ApplyDoodadBrushModelTransform()
+    {
+        DoodadModel model = DoodadMeshLibrary.Get(_doodadBrushModelId, _doodadBrushModelVariation);
+        if (model == null || _doodadBrushModelNode == null || !IsInstanceValid(_doodadBrushModelNode))
+        {
+            return;
+        }
+        _doodadBrushModelNode.Rotation = new Vector3(0f, Mathf.Pi + _doodadBrushModelAngle, 0f);
+        _doodadBrushModelNode.Scale = Vector3.One * (model.BaseScale - 1f + _doodadBrushModelScale);
+    }
+
+    private void ClearDoodadBrushModel()
+    {
+        FreeDoodadBrushModelNode();
+        _doodadBrushModelId = "";
+    }
+
+    private void FreeDoodadBrushModelNode()
+    {
+        if (_doodadBrushModelNode != null && IsInstanceValid(_doodadBrushModelNode))
+        {
+            _doodadBrushModelNode.GetParent()?.RemoveChild(_doodadBrushModelNode);
+            _doodadBrushModelNode.QueueFree();
+        }
+        _doodadBrushModelNode = null;
     }
 
     public void SetPathingBrushPreview(bool on, int size, PathingBrushShape shape, byte mask)
@@ -1703,6 +1808,16 @@ public partial class ViewportPanel : SubViewportContainer
         snapped = DoodadFootprintRules.AcceptablePosition(snapped, _doodadPreviewMask, angle);
         int rotation = DoodadFootprintRules.QuantizeDegrees(DoodadFootprintRules.Degrees(angle));
 
+        if (_doodadBrushModelNode != null && IsInstanceValid(_doodadBrushModelNode))
+        {
+            float worldX = _terrain.OffsetX - snapped.X * CellSize;
+            float worldZ = snapped.Y * CellSize - _terrain.OffsetY;
+            _doodadBrushModelNode.Position = new Vector3(worldX,
+                MapWorldBuilder.HeightAt(_terrain, worldX, worldZ), worldZ);
+            _doodadBrushModelNode.Rotation = new Vector3(0f, Mathf.Pi + angle, 0f);
+            _doodadBrushModelNode.Visible = true;
+        }
+
         (int, int, int) key = (
             (int)Mathf.Round(snapped.X * 4f),
             (int)Mathf.Round(snapped.Y * 4f),
@@ -1757,6 +1872,244 @@ public partial class ViewportPanel : SubViewportContainer
         }
         _doodadPreviewMesh.Mesh = mesh;
         _doodadPreviewNode.Visible = cells > 0;
+    }
+
+    public void SetRegions(W3rRegions regions, W3rRegion selected)
+    {
+        _regionData = regions;
+        _regionSelection = selected;
+        RebuildRegionOverlay();
+    }
+
+    public void SetRegionPreview(W3rRegion region)
+    {
+        if (_terrain == null || _vp == null)
+        {
+            return;
+        }
+        if (_regionPreviewMesh == null || !IsInstanceValid(_regionPreviewMesh))
+        {
+            _regionPreviewRoot = new Node3D { Name = "RegionPreview" };
+            _regionPreviewMesh = new MeshInstance3D { MaterialOverride = RegionMaterial() };
+            _regionPreviewRoot.AddChild(_regionPreviewMesh);
+            _vp.AddChild(_regionPreviewRoot);
+        }
+        _regionPreviewMesh.Mesh = region == null ? null : BuildRegionMesh(null, region, false);
+        _regionPreviewMesh.Visible = region != null;
+    }
+
+    private void RebuildRegionOverlay()
+    {
+        if (_terrain == null || _vp == null)
+        {
+            return;
+        }
+        if (_regionMesh == null || !IsInstanceValid(_regionMesh))
+        {
+            _regionRoot = new Node3D { Name = "Regions" };
+            _regionMesh = new MeshInstance3D { MaterialOverride = RegionMaterial() };
+            _regionRoot.AddChild(_regionMesh);
+            _vp.AddChild(_regionRoot);
+        }
+        _regionMesh.Mesh = BuildRegionMesh(_regionData, null, true);
+    }
+
+    private static StandardMaterial3D RegionMaterial()
+    {
+        return new StandardMaterial3D
+        {
+            ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
+            VertexColorUseAsAlbedo = true,
+            Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
+            CullMode = BaseMaterial3D.CullModeEnum.Disabled,
+        };
+    }
+
+    private Mesh BuildRegionMesh(W3rRegions regions, W3rRegion single, bool useSelection)
+    {
+        var st = new SurfaceTool();
+        st.Begin(Mesh.PrimitiveType.Triangles);
+        int quads = 0;
+        if (single != null)
+        {
+            quads += AppendRegionQuads(st, single, false, true);
+        }
+        else if (regions != null)
+        {
+            foreach (W3rRegion region in regions.Regions)
+            {
+                bool selected = useSelection && region == _regionSelection;
+                quads += AppendRegionQuads(st, region, selected, false);
+            }
+        }
+        return quads == 0 ? null : st.Commit();
+    }
+
+    private int AppendRegionQuads(SurfaceTool st, W3rRegion region, bool selected, bool preview)
+    {
+        if (region == null)
+        {
+            return 0;
+        }
+        float left = Mathf.Min(region.Left, region.Right);
+        float right = Mathf.Max(region.Left, region.Right);
+        float bottom = Mathf.Min(region.Bottom, region.Top);
+        float top = Mathf.Max(region.Bottom, region.Top);
+        if (right - left < 0.01f || top - bottom < 0.01f)
+        {
+            return 0;
+        }
+
+        Color baseColor = RegionColor(region);
+        float fillAlpha = preview ? 0.35f : selected ? 0.4f : 0.22f;
+        float borderAlpha = preview ? 0.8f : selected ? 0.95f : 0.6f;
+        var fill = new Color(baseColor.R, baseColor.G, baseColor.B, fillAlpha);
+        var border = new Color(baseColor.R * 0.85f, baseColor.G * 0.85f, baseColor.B * 0.85f, borderAlpha);
+
+        int quads = 0;
+        quads += AddRegionFill(st, left, bottom, right, top, fill);
+        float width = Mathf.Min(12.8f, (right - left) * 0.5f);
+        float height = Mathf.Min(12.8f, (top - bottom) * 0.5f);
+        quads += AddRegionFill(st, left, bottom, right, bottom + height, border);
+        quads += AddRegionFill(st, left, top - height, right, top, border);
+        quads += AddRegionFill(st, left, bottom + height, left + width, top - height, border);
+        quads += AddRegionFill(st, right - width, bottom + height, right, top - height, border);
+        return quads;
+    }
+
+    private int AddRegionFill(SurfaceTool st, float left, float bottom, float right, float top, Color color)
+    {
+        int cols = Mathf.Clamp(Mathf.CeilToInt((right - left) / 32f), 1, 512);
+        int rows = Mathf.Clamp(Mathf.CeilToInt((top - bottom) / 32f), 1, 512);
+        int quads = 0;
+        for (int row = 0; row < rows; row++)
+        {
+            float y0 = Mathf.Lerp(bottom, top, row / (float)rows);
+            float y1 = Mathf.Lerp(bottom, top, (row + 1) / (float)rows);
+            for (int col = 0; col < cols; col++)
+            {
+                float x0 = Mathf.Lerp(left, right, col / (float)cols);
+                float x1 = Mathf.Lerp(left, right, (col + 1) / (float)cols);
+                AddRegionQuad(st, x0, y0, x1, y1, color);
+                quads++;
+            }
+        }
+        return quads;
+    }
+
+    private void AddRegionQuad(SurfaceTool st, float x0, float y0, float x1, float y1, Color color)
+    {
+        float wx0 = -(x0 - _terrain.OffsetX);
+        float wx1 = -(x1 - _terrain.OffsetX);
+        float wz0 = y0 - _terrain.OffsetY;
+        float wz1 = y1 - _terrain.OffsetY;
+        const float lift = 2f;
+        Vector3 p00 = new(wx0, MapWorldBuilder.SurfaceHeightAt(_terrain, wx0, wz0) + lift, wz0);
+        Vector3 p10 = new(wx1, MapWorldBuilder.SurfaceHeightAt(_terrain, wx1, wz0) + lift, wz0);
+        Vector3 p01 = new(wx0, MapWorldBuilder.SurfaceHeightAt(_terrain, wx0, wz1) + lift, wz1);
+        Vector3 p11 = new(wx1, MapWorldBuilder.SurfaceHeightAt(_terrain, wx1, wz1) + lift, wz1);
+        st.SetColor(color);
+        st.AddVertex(p00);
+        st.AddVertex(p11);
+        st.AddVertex(p10);
+        st.SetColor(color);
+        st.AddVertex(p00);
+        st.AddVertex(p01);
+        st.AddVertex(p11);
+    }
+
+    private static Color RegionColor(W3rRegion region)
+    {
+        byte[] bgra = region?.ColorBgra;
+        if (bgra == null || bgra.Length < 4)
+        {
+            return new Color(1f, 0.2f, 0.2f, 1f);
+        }
+        return new Color(bgra[2] / 255f, bgra[1] / 255f, bgra[0] / 255f, 1f);
+    }
+
+    public void SetGridVisible(bool visible)
+    {
+        _gridVisible = visible;
+        RefreshGridOverlay();
+    }
+
+    public bool GridVisible => _gridVisible;
+
+    public void RefreshGridOverlay()
+    {
+        if (_gridMesh != null && IsInstanceValid(_gridMesh))
+        {
+            _gridMesh.Mesh = null;
+            _gridMesh.Visible = false;
+        }
+        if (!_gridVisible || _terrain == null || _vp == null)
+        {
+            return;
+        }
+        if (_gridMesh == null || !IsInstanceValid(_gridMesh))
+        {
+            _gridRoot = new Node3D { Name = "TerrainGrid" };
+            _gridMesh = new MeshInstance3D
+            {
+                MaterialOverride = new StandardMaterial3D
+                {
+                    ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
+                    VertexColorUseAsAlbedo = true,
+                    Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
+                    CullMode = BaseMaterial3D.CullModeEnum.Disabled,
+                },
+            };
+            _gridRoot.AddChild(_gridMesh);
+            _vp.AddChild(_gridRoot);
+        }
+        _gridMesh.Mesh = BuildGridMesh();
+        _gridMesh.Visible = true;
+    }
+
+    private Mesh BuildGridMesh()
+    {
+        var st = new SurfaceTool();
+        st.Begin(Mesh.PrimitiveType.Lines);
+        int tilesX = Math.Max(1, _terrain.Width - 1);
+        int tilesY = Math.Max(1, _terrain.Height - 1);
+        float spanX = tilesX * CellSize;
+        float spanZ = tilesY * CellSize;
+        var minor = new Color(1f, 1f, 1f, 0.14f);
+        var major = new Color(1f, 1f, 1f, 0.34f);
+        for (int row = 0; row <= tilesY; row++)
+        {
+            float z = row * CellSize;
+            AddGridLine(st, 0f, z, -spanX, z, row % 4 == 0 ? major : minor);
+        }
+        for (int column = 0; column <= tilesX; column++)
+        {
+            float x = -column * CellSize;
+            AddGridLine(st, x, 0f, x, spanZ, column % 4 == 0 ? major : minor);
+        }
+        GD.Print($"[GRID] 地形栅格 {tilesX}x{tilesY}");
+        return st.Commit();
+    }
+
+    private void AddGridLine(SurfaceTool st, float worldX0, float worldZ0, float worldX1, float worldZ1, Color color)
+    {
+        const float lift = 3f;
+        float length = Mathf.Max(Mathf.Abs(worldX1 - worldX0), Mathf.Abs(worldZ1 - worldZ0));
+        int segments = Mathf.Max(1, Mathf.CeilToInt(length / 64f));
+        Vector3 previous = new(worldX0,
+            MapWorldBuilder.SurfaceHeightAt(_terrain, worldX0, worldZ0) + lift, worldZ0);
+        for (int index = 1; index <= segments; index++)
+        {
+            float t = index / (float)segments;
+            float x = Mathf.Lerp(worldX0, worldX1, t);
+            float z = Mathf.Lerp(worldZ0, worldZ1, t);
+            Vector3 current = new(x, MapWorldBuilder.SurfaceHeightAt(_terrain, x, z) + lift, z);
+            st.SetColor(color);
+            st.AddVertex(previous);
+            st.SetColor(color);
+            st.AddVertex(current);
+            previous = current;
+        }
     }
 
     private static int CountBlockedCells(DoodadFootprintView view)
@@ -2146,46 +2499,30 @@ public partial class ViewportPanel : SubViewportContainer
 
     private void BuildRing()
     {
-        _ringMesh = new TorusMesh
-        {
-            InnerRadius = 1f,
-            OuterRadius = 1.12f,
-            Rings = 48,
-            RingSegments = 6,
-        };
         _ringMat = new StandardMaterial3D
         {
             ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
-            AlbedoColor = new Color(1f, 0.83f, 0.25f, 0.95f),
+            AlbedoColor = new Color(0.25f, 1f, 0.4f, 0.45f),
+            Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
             NoDepthTest = true,
             CullMode = BaseMaterial3D.CullModeEnum.Disabled,
         };
-        var mi = new MeshInstance3D
+        _ringMesh = new MeshInstance3D
         {
-            Mesh = _ringMesh,
             MaterialOverride = _ringMat,
-            Name = "BrushRing",
-            RotationDegrees = new Vector3(-90, 0, 0),
+            Name = "BrushCells",
         };
         _ring = new Node3D { Name = "BrushCursor" };
-        _ring.AddChild(mi);
-        _ring.Position = new Vector3(-Cells * CellSize * 0.5f, WaterLevel + 1f, Cells * CellSize * 0.5f);
+        _ring.AddChild(_ringMesh);
         _ring.Visible = false;
         _vp.AddChild(_ring);
-        SetBrushSize(5f);
-
     }
 
-    public void SetBrushSize(float cells)
+    public void SetTerrainBrush(TerrainBrushShape shape, int size)
     {
-        _brushSize = Mathf.Max(1f, cells);
-        if (_ringMesh == null)
-        {
-            return;
-        }
-        float radius = _brushSize * 0.5f * CellSize;
-        _ringMesh.InnerRadius = radius * 0.94f;
-        _ringMesh.OuterRadius = radius;
+        _brushShape = shape;
+        _brushCells = Mathf.Max(1, size);
+        _brushPreviewKey = null;
     }
 
     public void SetRingVisible(bool visible)
@@ -2194,6 +2531,35 @@ public partial class ViewportPanel : SubViewportContainer
         {
             _ring.Visible = visible;
         }
+    }
+
+    private void UpdateTerrainBrushPreview(Vector2I tile)
+    {
+        if (_terrain == null || _ringMesh == null)
+        {
+            return;
+        }
+        (int, int, int, TerrainBrushShape) key = (tile.X, tile.Y, _brushCells, _brushShape);
+        if (_brushPreviewKey.HasValue && _brushPreviewKey.Value == key && _ringMesh.Mesh != null)
+        {
+            return;
+        }
+        _brushPreviewKey = key;
+        int extent = Mathf.Max(1, _brushCells);
+        var st = new SurfaceTool();
+        st.Begin(Mesh.PrimitiveType.Triangles);
+        for (int dy = -extent; dy <= extent; dy++)
+        {
+            for (int dx = -extent; dx <= extent; dx++)
+            {
+                if (!TerrainBrushSettings.Contains(_brushShape, _brushCells, dx, dy))
+                {
+                    continue;
+                }
+                AddPreviewQuad(st, tile.X + dx, tile.Y + dy, CellSize);
+            }
+        }
+        _ringMesh.Mesh = st.Commit();
     }
 
     private void UpdateCamera()
@@ -2357,7 +2723,8 @@ public partial class ViewportPanel : SubViewportContainer
         _hoverTile = tile;
         _hasHoverTile = true;
         _ring.Visible = _brushVisible && _brushCursorEnabled;
-        _ring.Position = new Vector3(hit.X, hit.Y + 0.4f, hit.Z);
+        _ring.Position = Vector3.Zero;
+        UpdateTerrainBrushPreview(tile);
         if (_doodadPreviewDefinition != null)
         {
             UpdateDoodadBrushPreview(hit);

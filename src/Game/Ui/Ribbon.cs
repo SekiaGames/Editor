@@ -18,8 +18,8 @@ public partial class Ribbon : TabContainer
     public event Action<bool> ShadowToggled;
 
     public event Action<PathingLayer, bool> PathingToggled;
-    public event Action<bool> BrushToggled;
     public event Action<bool> WireframeToggled;
+    public event Action<bool> GridToggled;
 
     private Button _unitsToggle;
     private Button _doodadsToggle;
@@ -29,8 +29,8 @@ public partial class Ribbon : TabContainer
     private Button _pathingGroundToggle;
     private Button _pathingBuildingToggle;
     private Button _pathingFlyingToggle;
-    private Button _brushToggle;
     private Button _wireframeToggle;
+    private Button _gridToggle;
 
     private const int PageHeight = 89;
 
@@ -61,41 +61,6 @@ public partial class Ribbon : TabContainer
     {
         AddChild(FixedPage(content));
         SetTabTitle(GetTabCount() - 1, title);
-    }
-
-    public int AddPaletteTab(string title, Control strip)
-    {
-        AddChild(FixedPage(strip));
-        int idx = GetTabCount() - 1;
-        SetTabTitle(idx, title);
-        CurrentTab = idx;
-        return idx;
-    }
-
-    public void RemovePaletteTab(string title)
-    {
-        for (int i = 0; i < GetTabCount(); i++)
-        {
-            if (GetTabTitle(i) == title)
-            {
-                var node = GetChild(i);
-                RemoveChild(node);
-                node.QueueFree();
-                return;
-            }
-        }
-    }
-
-    public bool HasPaletteTab(string title)
-    {
-        for (int i = 0; i < GetTabCount(); i++)
-        {
-            if (GetTabTitle(i) == title)
-            {
-                return true;
-            }
-        }
-        return false;
     }
 
     private static HBoxContainer Page()
@@ -160,14 +125,14 @@ public partial class Ribbon : TabContainer
         target?.SetPressedNoSignal(on);
     }
 
-    public void SetBrushToggle(bool on)
-    {
-        _brushToggle?.SetPressedNoSignal(on);
-    }
-
     public void SetWireframeToggle(bool on)
     {
         _wireframeToggle?.SetPressedNoSignal(on);
+    }
+
+    public void SetGridToggle(bool on)
+    {
+        _gridToggle?.SetPressedNoSignal(on);
     }
 
     private Control BuildFilePage()
@@ -195,11 +160,14 @@ public partial class Ribbon : TabContainer
         var settings = W.Big("设置", "options32x32", "编辑器设置", false);
         settings.Pressed += () => Stub.Fire("ui.settings");
 
+        var brush = W.Big("笔刷", "brush32x32", "工具面板：地形/寻路/单位/装饰物/区域", false);
+        brush.Pressed += () => Stub.Fire("ui.brush");
+
         row.AddChild(W.Section("地图", newMap, open, save, saveAs));
         row.AddChild(W.VSep());
         row.AddChild(W.Section("游戏", testMap, info));
         row.AddChild(W.VSep());
-        row.AddChild(W.Section("编辑器", settings));
+        row.AddChild(W.Section("编辑器", brush, settings));
         row.AddChild(W.Spacer());
         return Wrap(row);
     }
@@ -232,16 +200,14 @@ public partial class Ribbon : TabContainer
         var pathingFlying = Toggle("飞行", "pathing32x32", "寻路：空中通行", false);
         pathingFlying.Toggled += on => PathingToggled?.Invoke(PathingLayer.Flying, on);
         _pathingFlyingToggle = pathingFlying;
-        var brush = Toggle("笔刷", "brush32x32", "显示笔刷高亮", true);
-        brush.Toggled += on => BrushToggled?.Invoke(on);
-        _brushToggle = brush;
         var lighting = Toggle("光照", "lighting32x32", "地形光照 (L)", true);
         lighting.Toggled += on => LightingToggled?.Invoke(on);
         var wire = Toggle("线框", "wireframe32x32", "线框模式 (T)", false);
         wire.Toggled += on => WireframeToggled?.Invoke(on);
         _wireframeToggle = wire;
-        var debug = Toggle("调试", "debug32x32", "物理调试绘制 (F3)", false);
-        debug.Toggled += on => Stub.Fire($"view.debug={on}");
+        var grid = Toggle("栅格", "debug32x32", "显示地形栅格（F3）", false);
+        grid.Toggled += on => GridToggled?.Invoke(on);
+        _gridToggle = grid;
         var minimap = Toggle("小地图", "minimap32x32", "显示小地图", true);
         minimap.Toggled += on =>
         {
@@ -249,7 +215,7 @@ public partial class Ribbon : TabContainer
             MinimapToggled?.Invoke(on);
         };
 
-        row.AddChild(W.Section("可见", units, doodads, brush, particles, water, shadow, lighting, wire, debug, minimap));
+        row.AddChild(W.Section("可见", units, doodads, particles, water, shadow, lighting, wire, grid, minimap));
         row.AddChild(W.VSep());
         row.AddChild(W.Section("寻路", pathingGround, pathingBuilding, pathingFlying));
         row.AddChild(W.Spacer());
@@ -286,24 +252,6 @@ public partial class Ribbon : TabContainer
         var trigger = W.Big("触发器编辑器", "triggereditor32x32", "触发器与 JASS 脚本", false);
         trigger.Pressed += () => Stub.Fire("ui.trigger");
 
-        var terrain = W.Big("地形", "heightmap32x32", "地形调色板", false);
-        terrain.Pressed += () => Stub.Fire("ui.terrain");
-
-        var doodad = W.Big("装饰物", "doodads32x32", "装饰物调色板", false);
-        doodad.Pressed += () => Stub.Fire("ui.doodads");
-
-        var pathing = W.Big("寻路", "pathing32x32", "寻路调色板", false);
-        pathing.Pressed += () => Stub.Fire("ui.pathing");
-
-        var units = W.Big("单位", "units32x32", "单位调色板（规划中）", false);
-        units.Pressed += () => Stub.Fire("ui.units");
-
-        var items = W.Big("物品", "doodads32x32", "道具调色板，物品可放在地上", false);
-        items.Pressed += () => Stub.Fire("ui.items");
-
-        var regions = W.Big("区域", "description32x32", "区域编辑（规划中）", false);
-        regions.Pressed += () => Stub.Fire("ui.regions");
-
         var objects = W.Big("对象编辑器", "tileset32x32", "单位 / 技能 / 效果字段编辑", false);
         objects.Pressed += () => Stub.Fire("ui.objecteditor");
 
@@ -314,8 +262,6 @@ public partial class Ribbon : TabContainer
         hierarchy.Pressed += () => Stub.Fire("ui.hierarchy");
 
         row.AddChild(W.Section("编辑器 / 查看器", import, trigger));
-        row.AddChild(W.VSep());
-        row.AddChild(W.Section("调色板", terrain, doodad, pathing, units, items, regions));
         row.AddChild(W.VSep());
         row.AddChild(W.Section("规划中", objects, players, hierarchy));
         row.AddChild(W.Spacer());
