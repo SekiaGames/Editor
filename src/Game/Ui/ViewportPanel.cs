@@ -110,6 +110,8 @@ public partial class ViewportPanel : SubViewportContainer
     private uint _doodadBrushModelVariation;
     private float _doodadBrushModelAngle;
     private float _doodadBrushModelScale = 1f;
+    private string _doodadBrushModelBuiltId = "";
+    private uint _doodadBrushModelBuiltVariation;
     private DoodadDefinition _doodadPreviewDefinition;
     private DoodadPathingMask _doodadPreviewMask;
     private float _doodadPreviewAngle;
@@ -876,6 +878,24 @@ public partial class ViewportPanel : SubViewportContainer
         }
     }
 
+    public void UpdateUnit(UnitPlacement entry)
+    {
+        if (entry == null || _terrain == null)
+        {
+            return;
+        }
+        if (!_unitNodes.TryGetValue(entry, out Node3D node) || !IsInstanceValid(node))
+        {
+            AddUnit(entry);
+            return;
+        }
+        node.Position = new Vector3(
+            -(entry.X - _terrain.OffsetX),
+            entry.Z,
+            entry.Y - _terrain.OffsetY);
+        node.Rotation = new Vector3(0f, Mathf.Pi + entry.Angle, 0f);
+    }
+
     public void SetUnitBrushPreview(string id, bool isItem, float angle, Vector3? position = null)
     {
         if (string.IsNullOrEmpty(id))
@@ -1615,7 +1635,9 @@ public partial class ViewportPanel : SubViewportContainer
             ClearDoodadBrushModel();
             return;
         }
-        if (_doodadBrushModelNode == null || !IsInstanceValid(_doodadBrushModelNode))
+        if (_doodadBrushModelNode == null || !IsInstanceValid(_doodadBrushModelNode)
+            || !string.Equals(_doodadBrushModelBuiltId, _doodadBrushModelId, StringComparison.OrdinalIgnoreCase)
+            || _doodadBrushModelBuiltVariation != _doodadBrushModelVariation)
         {
             BuildDoodadBrushModelNode();
         }
@@ -1637,6 +1659,8 @@ public partial class ViewportPanel : SubViewportContainer
         instance.Visible = false;
         _vp.AddChild(instance);
         _doodadBrushModelNode = instance;
+        _doodadBrushModelBuiltId = _doodadBrushModelId;
+        _doodadBrushModelBuiltVariation = _doodadBrushModelVariation;
         ApplyDoodadBrushModelTransform();
     }
 
@@ -1655,6 +1679,7 @@ public partial class ViewportPanel : SubViewportContainer
     {
         FreeDoodadBrushModelNode();
         _doodadBrushModelId = "";
+        _doodadBrushModelBuiltId = "";
     }
 
     private void FreeDoodadBrushModelNode()
@@ -1801,8 +1826,8 @@ public partial class ViewportPanel : SubViewportContainer
         }
 
         Vector2 map = new Vector2(
-            (_terrain.OffsetX - hit.X) / CellSize,
-            (_terrain.OffsetY + hit.Z) / CellSize);
+            -hit.X / CellSize,
+            hit.Z / CellSize);
         Vector2 snapped = DoodadFootprintRules.AcceptablePosition(map, _doodadPreviewMask, _doodadPreviewAngle);
         float angle = DoodadFootprintRules.AcceptableAngle(_doodadPreviewDefinition, _doodadPreviewMask, _doodadPreviewAngle);
         snapped = DoodadFootprintRules.AcceptablePosition(snapped, _doodadPreviewMask, angle);
@@ -1810,8 +1835,8 @@ public partial class ViewportPanel : SubViewportContainer
 
         if (_doodadBrushModelNode != null && IsInstanceValid(_doodadBrushModelNode))
         {
-            float worldX = _terrain.OffsetX - snapped.X * CellSize;
-            float worldZ = snapped.Y * CellSize - _terrain.OffsetY;
+            float worldX = -snapped.X * CellSize;
+            float worldZ = snapped.Y * CellSize;
             _doodadBrushModelNode.Position = new Vector3(worldX,
                 MapWorldBuilder.HeightAt(_terrain, worldX, worldZ), worldZ);
             _doodadBrushModelNode.Rotation = new Vector3(0f, Mathf.Pi + angle, 0f);

@@ -1575,155 +1575,336 @@ public static class Windows
         return col;
     }
 
-    public static Control LayerTree(UnitEditController units, ViewportPanel view)
+    public static Control LayerTree(UnitEditController units, DoodadEditController doodads, ViewportPanel view)
     {
         var col = W.Col(6);
         col.CustomMinimumSize = new Vector2(760, 560);
-        MapDocument document = units?.Document;
+        MapDocument document = units?.Document ?? doodads?.Document;
         if (document?.Terrain == null)
         {
             col.AddChild(W.Dim("先打开一张地图才能看层级树"));
             return col;
         }
 
-        var tree = W.MakeTree(3, "层级", "数量", "说明");
-        tree.HideRoot = false;
-        tree.CustomMinimumSize = new Vector2(0, 500);
-        TreeItem root = tree.CreateItem();
-        root.SetText(0, string.IsNullOrEmpty(document.MapName) ? Path.GetFileName(document.SourcePath) : document.MapName);
-        root.SetText(2, document.SourcePath);
-
         W3eTerrain terrain = document.Terrain;
-        float tileCount = Math.Max(0, terrain.Width - 1) * Math.Max(0, terrain.Height - 1);
-        TreeItem terrainNode = tree.CreateItem(root);
-        terrainNode.SetText(0, "地形");
-        terrainNode.SetText(1, $"{tileCount:0}");
-        terrainNode.SetText(2, $"{terrain.Width}x{terrain.Height} 角点，地表 {terrain.GroundTextures.Count} 种，悬崖 {terrain.CliffTextures.Count} 组");
+        var tree = W.MakeTree(1, "目标");
+        tree.HideRoot = true;
+        tree.CustomMinimumSize = new Vector2(0, 520);
+        col.AddChild(tree);
+        col.AddChild(W.Dim("单击选中场景中的目标，双击把相机移到目标位置"));
 
-        TreeItem unitsNode = tree.CreateItem(root);
-        unitsNode.SetText(0, "单位");
-        int unitCount = 0;
-        var unitsByPlayer = new SortedDictionary<uint, List<UnitPlacement>>();
-        var items = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-        int itemCount = 0;
-        if (document.Units != null)
+        var targets = new List<object>();
+        var itemNames = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (ItemPaletteRow row in ItemPaletteData.Rows())
         {
-            foreach (UnitPlacement entry in document.Units.Entries)
+            itemNames[row.Id] = row.Name;
+        }
+        bool refreshScheduled = false;
+
+        void ScheduleRefresh()
+        {
+            if (refreshScheduled)
             {
-                if (entry.IsItem)
+                return;
+            }
+            SceneTree treeRoot = tree.GetTree();
+            if (treeRoot == null)
+            {
+                return;
+            }
+            refreshScheduled = true;
+            treeRoot.CreateTimer(0.15).Timeout += () =>
+            {
+                refreshScheduled = false;
+                if (GodotObject.IsInstanceValid(tree))
                 {
-                    itemCount++;
-                    items[entry.Id] = items.TryGetValue(entry.Id, out int seen) ? seen + 1 : 1;
-                    continue;
+                    BuildTree();
                 }
-                if (entry.Id == "sloc")
+            };
+        }
+
+        string ItemName(string id)
+        {
+            return itemNames.TryGetValue(id, out string name) && !string.IsNullOrWhiteSpace(name) ? name : id;
+        }
+
+        string DoodadName(string id)
+        {
+            return DoodadPaletteData.DisplayName(id, DoodadMeshLibrary.Describe(id));
+        }
+
+        float GridX(float value) => (value - terrain.OffsetX) / MapWorldBuilder.CellSize;
+        float GridY(float value) => (value - terrain.OffsetY) / MapWorldBuilder.CellSize;
+
+        static float Degrees(float radians)
+        {
+            float degrees = radians * 180f / MathF.PI % 360f;
+            return degrees < 0f ? degrees + 360f : degrees;
+        }
+
+        TreeItem AddLeaf(TreeItem parent, object target, float gridX, float gridY, float radians)
+        {
+            TreeItem item = tree.CreateItem(parent);
+            item.SetText(0, $"({gridX:0.0}, {gridY:0.0}) - {Degrees(radians):0}°");
+            targets.Add(target);
+            item.SetMetadata(0, targets.Count - 1);
+            return item;
+        }
+
+        TreeItem FindByMeta(TreeItem node, int index)
+        {
+            if (node == null)
+            {
+                return null;
+            }
+            Variant meta = node.GetMetadata(0);
+            if (meta.VariantType == Variant.Type.Int && meta.AsInt32() == index)
+            {
+                return node;
+            }
+            foreach (TreeItem child in node.GetChildren())
+            {
+                TreeItem found = FindByMeta(child, index);
+                if (found != null)
                 {
-                    continue;
+                    return found;
                 }
-                unitCount++;
-                if (!unitsByPlayer.TryGetValue(entry.Player, out List<UnitPlacement> bucket))
-                {
-                    bucket = new List<UnitPlacement>();
-                    unitsByPlayer[entry.Player] = bucket;
-                }
-                bucket.Add(entry);
+            }
+            return null;
+        }
+
+        void HighlightSelection()
+        {
+            object current = null;
+            if (units != null && units.Selection.Count > 0)
+            {
+                current = units.Selection[0];
+            }
+            else if (doodads != null && doodads.Selection.Count > 0)
+            {
+                current = doodads.Selection[0];
+            }
+            if (current == null)
+            {
+                return;
+            }
+            int index = targets.IndexOf(current);
+            if (index < 0)
+            {
+                return;
+            }
+            TreeItem found = FindByMeta(tree.GetRoot(), index);
+            if (found != null)
+            {
+                found.Select(0);
+                tree.ScrollToItem(found);
             }
         }
-        unitsNode.SetText(1, $"{unitCount}");
-        unitsNode.SetText(2, $"按玩家分 {unitsByPlayer.Count} 组，双击条目可定位");
-        foreach (KeyValuePair<uint, List<UnitPlacement>> pair in unitsByPlayer)
+
+        void BuildTree()
         {
-            TreeItem playerNode = tree.CreateItem(unitsNode);
-            playerNode.SetText(0, PlayerLabel(pair.Key));
-            playerNode.SetText(1, $"{pair.Value.Count}");
-            pair.Value.Sort((left, right) => string.CompareOrdinal(left.Id, right.Id));
-            foreach (UnitPlacement entry in pair.Value)
+            tree.Clear();
+            targets.Clear();
+            TreeItem root = tree.CreateItem();
+
+            var unitsByPlayer = new SortedDictionary<uint, Dictionary<string, List<UnitPlacement>>>();
+            var itemsByType = new Dictionary<string, List<UnitPlacement>>(StringComparer.OrdinalIgnoreCase);
+            int unitCount = 0;
+            int itemCount = 0;
+            if (document.Units != null)
             {
-                float gridX = (entry.X - terrain.OffsetX) / MapWorldBuilder.CellSize;
-                float gridY = (entry.Y - terrain.OffsetY) / MapWorldBuilder.CellSize;
-                float degrees = entry.Angle * 180f / MathF.PI % 360f;
-                if (degrees < 0f)
+                foreach (UnitPlacement entry in document.Units.Entries)
                 {
-                    degrees += 360f;
+                    if (entry.IsItem)
+                    {
+                        itemCount++;
+                        string itemType = ItemName(entry.Id);
+                        if (!itemsByType.TryGetValue(itemType, out List<UnitPlacement> itemList))
+                        {
+                            itemList = new List<UnitPlacement>();
+                            itemsByType[itemType] = itemList;
+                        }
+                        itemList.Add(entry);
+                        continue;
+                    }
+                    if (entry.Id == "sloc")
+                    {
+                        continue;
+                    }
+                    unitCount++;
+                    if (!unitsByPlayer.TryGetValue(entry.Player, out Dictionary<string, List<UnitPlacement>> byType))
+                    {
+                        byType = new Dictionary<string, List<UnitPlacement>>(StringComparer.OrdinalIgnoreCase);
+                        unitsByPlayer[entry.Player] = byType;
+                    }
+                    string typeName = units.DisplayName(entry.Id);
+                    if (!byType.TryGetValue(typeName, out List<UnitPlacement> list))
+                    {
+                        list = new List<UnitPlacement>();
+                        byType[typeName] = list;
+                    }
+                    list.Add(entry);
                 }
-                TreeItem item = tree.CreateItem(playerNode);
-                item.SetText(0, $"{units.DisplayName(entry.Id)}（{entry.Id}）");
-                item.SetText(2, $"格({gridX:0.0}, {gridY:0.0}) 朝向 {degrees:0}°");
-                item.SetMetadata(0, new Vector2(gridX, gridY));
             }
-        }
 
-        TreeItem itemsNode = tree.CreateItem(root);
-        itemsNode.SetText(0, "物品");
-        itemsNode.SetText(1, $"{itemCount}");
-        itemsNode.SetText(2, $"{items.Count} 种");
-
-        TreeItem doodadsNode = tree.CreateItem(root);
-        doodadsNode.SetText(0, "装饰物");
-        int doodadCount = document.Doodads?.Entries.Count ?? 0;
-        var doodads = new List<(string Id, int Count)>();
-        if (document.Doodads != null)
-        {
-            var tally = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-            foreach (DoodadPlacement entry in document.Doodads.Entries)
+            if (unitCount > 0)
             {
-                tally[entry.Id] = tally.TryGetValue(entry.Id, out int seen) ? seen + 1 : 1;
+                TreeItem unitsNode = tree.CreateItem(root);
+                unitsNode.SetText(0, $"单位({unitCount})");
+                unitsNode.SetSelectable(0, false);
+                foreach (KeyValuePair<uint, Dictionary<string, List<UnitPlacement>>> player in unitsByPlayer)
+                {
+                    int playerCount = 0;
+                    foreach (List<UnitPlacement> list in player.Value.Values)
+                    {
+                        playerCount += list.Count;
+                    }
+                    TreeItem playerNode = tree.CreateItem(unitsNode);
+                    playerNode.SetText(0, $"{PlayerLabel(player.Key)}({playerCount})");
+                    playerNode.SetSelectable(0, false);
+                    foreach (KeyValuePair<string, List<UnitPlacement>> type in player.Value)
+                    {
+                        List<UnitPlacement> list = type.Value;
+                        TreeItem typeNode = tree.CreateItem(playerNode);
+                        typeNode.SetText(0, $"{type.Key}({list.Count})");
+                        typeNode.SetSelectable(0, false);
+                        list.Sort((left, right) => GridX(left.X).CompareTo(GridX(right.X)));
+                        foreach (UnitPlacement entry in list)
+                        {
+                            AddLeaf(typeNode, entry, GridX(entry.X), GridY(entry.Y), entry.Angle);
+                        }
+                    }
+                }
             }
-            foreach (KeyValuePair<string, int> pair in tally)
+
+            if (itemCount > 0)
             {
-                doodads.Add((pair.Key, pair.Value));
+                TreeItem itemsNode = tree.CreateItem(root);
+                itemsNode.SetText(0, $"物品({itemCount})");
+                itemsNode.SetSelectable(0, false);
+                foreach (KeyValuePair<string, List<UnitPlacement>> type in itemsByType)
+                {
+                    List<UnitPlacement> list = type.Value;
+                    TreeItem typeNode = tree.CreateItem(itemsNode);
+                    typeNode.SetText(0, $"{type.Key}({list.Count})");
+                    typeNode.SetSelectable(0, false);
+                    foreach (UnitPlacement entry in list)
+                    {
+                        AddLeaf(typeNode, entry, GridX(entry.X), GridY(entry.Y), entry.Angle);
+                    }
+                }
             }
-            doodads.Sort((left, right) => right.Count.CompareTo(left.Count));
-        }
-        doodadsNode.SetText(1, $"{doodadCount}");
-        doodadsNode.SetText(2, $"{doodads.Count} 种");
-        foreach ((string id, int count) in doodads)
-        {
-            TreeItem item = tree.CreateItem(doodadsNode);
-            item.SetText(0, id);
-            item.SetText(1, $"{count}");
+
+            if (document.Doodads != null && document.Doodads.Entries.Count > 0)
+            {
+                var byType = new Dictionary<string, List<DoodadPlacement>>(StringComparer.OrdinalIgnoreCase);
+                int doodadCount = 0;
+                foreach (DoodadPlacement entry in document.Doodads.Entries)
+                {
+                    if (entry.Hidden || entry.Dead)
+                    {
+                        continue;
+                    }
+                    doodadCount++;
+                    string typeName = DoodadName(entry.Id);
+                    if (!byType.TryGetValue(typeName, out List<DoodadPlacement> list))
+                    {
+                        list = new List<DoodadPlacement>();
+                        byType[typeName] = list;
+                    }
+                    list.Add(entry);
+                }
+                if (doodadCount > 0)
+                {
+                    TreeItem doodadsNode = tree.CreateItem(root);
+                    doodadsNode.SetText(0, $"装饰物({doodadCount})");
+                    doodadsNode.SetSelectable(0, false);
+                    foreach (KeyValuePair<string, List<DoodadPlacement>> type in byType)
+                    {
+                        List<DoodadPlacement> list = type.Value;
+                        TreeItem typeNode = tree.CreateItem(doodadsNode);
+                        typeNode.SetText(0, $"{type.Key}({list.Count})");
+                        typeNode.SetSelectable(0, false);
+                        foreach (DoodadPlacement entry in list)
+                        {
+                            AddLeaf(typeNode, entry, GridX(entry.X), GridY(entry.Y), entry.Angle);
+                        }
+                    }
+                }
+            }
+
+            HighlightSelection();
         }
 
-        TreeItem pathingNode = tree.CreateItem(root);
-        pathingNode.SetText(0, "寻路");
-        if (document.Pathing == null)
+        object TargetOf(TreeItem item)
         {
-            pathingNode.SetText(2, "这张图没有 war3map.wpm");
-        }
-        else
-        {
-            pathingNode.SetText(1, $"{document.Pathing.Width}x{document.Pathing.Height}");
-            pathingNode.SetText(2, "寻路格，四分之一格精度");
+            if (item == null)
+            {
+                return null;
+            }
+            Variant meta = item.GetMetadata(0);
+            if (meta.VariantType != Variant.Type.Int)
+            {
+                return null;
+            }
+            int index = meta.AsInt32();
+            return index >= 0 && index < targets.Count ? targets[index] : null;
         }
 
-        TreeItem objectsNode = tree.CreateItem(root);
-        objectsNode.SetText(0, "对象数据");
-        objectsNode.SetText(1, $"{document.ObjectData.Count}");
-        objectsNode.SetText(2, "war3map.w3u / w3t / w3d / w3b / w3a / w3q");
-
-        TreeItem importsNode = tree.CreateItem(root);
-        importsNode.SetText(0, "导入");
-        int importCount = document.Imports?.Entries.Count ?? 0;
-        importsNode.SetText(1, $"{importCount}");
-        importsNode.SetText(2, "war3map.imp");
+        tree.ItemSelected += () =>
+        {
+            object target = TargetOf(tree.GetSelected());
+            if (target is UnitPlacement unit)
+            {
+                units?.SelectEntries(new[] { unit });
+            }
+            else if (target is DoodadPlacement doodad)
+            {
+                doodads?.SelectOnly(new[] { doodad });
+            }
+        };
 
         tree.ItemActivated += () =>
         {
-            TreeItem selected = tree.GetSelected();
-            if (selected == null || view == null)
+            TreeItem item = tree.GetSelected();
+            object target = TargetOf(item);
+            if (view == null || target == null)
             {
                 return;
             }
-            Variant meta = selected.GetMetadata(0);
-            if (meta.VariantType != Variant.Type.Vector2)
+            if (target is UnitPlacement unit)
             {
-                return;
+                view.FocusOn(new Vector2(GridX(unit.X), GridY(unit.Y)));
             }
-            view.FocusOn(meta.AsVector2());
+            else if (target is DoodadPlacement doodad)
+            {
+                view.FocusOn(new Vector2(GridX(doodad.X), GridY(doodad.Y)));
+            }
         };
 
-        col.AddChild(tree);
-        col.AddChild(W.Dim("双击单位条目把相机移到该单位"));
+        if (units != null)
+        {
+            units.Changed += ScheduleRefresh;
+        }
+        if (doodads != null)
+        {
+            doodads.Changed += ScheduleRefresh;
+            doodads.SelectionChanged += ScheduleRefresh;
+        }
+        tree.TreeExiting += () =>
+        {
+            if (units != null)
+            {
+                units.Changed -= ScheduleRefresh;
+            }
+            if (doodads != null)
+            {
+                doodads.Changed -= ScheduleRefresh;
+                doodads.SelectionChanged -= ScheduleRefresh;
+            }
+        };
+
+        BuildTree();
         return col;
     }
 

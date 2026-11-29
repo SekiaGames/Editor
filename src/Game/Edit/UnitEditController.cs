@@ -17,6 +17,10 @@ public sealed class UnitEditController
     private readonly List<UnitPlacement> _selection = new();
     private UnitPlacement _selected;
     private Vector3? _pendingPlace;
+    private UnitPlacement _dragEntry;
+    private UnitTransformEditAction.Pose _dragBefore;
+    private bool _dragRotating;
+    private bool _dragMoved;
 
     public UnitEditController(MapDocument document, ViewportPanel view)
     {
@@ -204,6 +208,110 @@ public sealed class UnitEditController
     public void CancelPendingPlace()
     {
         _pendingPlace = null;
+    }
+
+    public bool IsDraggingUnit => _dragEntry != null;
+
+    public bool TryBeginUnitDrag(Vector3 world, bool rotate)
+    {
+        if (Units == null || Terrain == null)
+        {
+            return false;
+        }
+        if (!_view.PickUnit(world, out UnitPlacement entry) && !_view.PickUnitUnderMouse(out entry))
+        {
+            return false;
+        }
+        if (entry == null || entry.IsItem || entry.Id == "sloc")
+        {
+            return false;
+        }
+        SelectEntries(new[] { entry });
+        _dragEntry = entry;
+        _dragBefore = new UnitTransformEditAction.Pose(entry.X, entry.Y, entry.Z, entry.Angle);
+        _dragRotating = rotate;
+        _dragMoved = false;
+        return true;
+    }
+
+    public void DragUnit(Vector3 world)
+    {
+        if (_dragEntry == null || Terrain == null)
+        {
+            return;
+        }
+        if (_dragRotating)
+        {
+            float nodeX = -( _dragEntry.X - Terrain.OffsetX);
+            float nodeZ = _dragEntry.Y - Terrain.OffsetY;
+            float dx = world.X - nodeX;
+            float dz = world.Z - nodeZ;
+            if (dx * dx + dz * dz < 1f)
+            {
+                return;
+            }
+            float yaw = Mathf.Atan2(-dx, -dz);
+            _dragEntry.Angle = NormalizeAngle(yaw - Mathf.Pi);
+        }
+        else
+        {
+            float mapX = Terrain.OffsetX - world.X;
+            float mapY = Terrain.OffsetY + world.Z;
+            float limitX = Math.Max(0, Terrain.Width - 1) * MapWorldBuilder.CellSize;
+            float limitY = Math.Max(0, Terrain.Height - 1) * MapWorldBuilder.CellSize;
+            float localX = mapX - Terrain.OffsetX;
+            float localY = mapY - Terrain.OffsetY;
+            if (localX < 0f || localY < 0f || localX > limitX || localY > limitY)
+            {
+                return;
+            }
+            _dragEntry.X = mapX;
+            _dragEntry.Y = mapY;
+            _dragEntry.Z = world.Y;
+        }
+        _dragMoved = true;
+        _view?.UpdateUnit(_dragEntry);
+        _view?.ShowUnitSelections(_selection);
+        Changed?.Invoke();
+    }
+
+    public void EndUnitDrag()
+    {
+        if (_dragEntry == null)
+        {
+            return;
+        }
+        UnitPlacement entry = _dragEntry;
+        _dragEntry = null;
+        if (!_dragMoved)
+        {
+            return;
+        }
+        var after = new UnitTransformEditAction.Pose(entry.X, entry.Y, entry.Z, entry.Angle);
+        if (after.Equals(_dragBefore))
+        {
+            return;
+        }
+        History.Push(new UnitTransformEditAction(entry, _dragBefore, after, () =>
+        {
+            _view?.UpdateUnit(entry);
+            _view?.ShowUnitSelections(_selection);
+            Changed?.Invoke();
+        }));
+        Changed?.Invoke();
+    }
+
+    private static float NormalizeAngle(float angle)
+    {
+        while (angle <= -Mathf.Pi)
+        {
+            angle += Mathf.Pi * 2f;
+        }
+        while (angle > Mathf.Pi)
+        {
+            angle -= Mathf.Pi * 2f;
+        }
+        return angle;
     }
 
     public bool SelectAtPoint(Vector3 world)

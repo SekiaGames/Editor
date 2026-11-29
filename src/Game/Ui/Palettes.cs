@@ -731,18 +731,22 @@ public static class Palettes
             {
                 return;
             }
-            editor.SelectDoodad(visible[(int)index].Id);
+            DoodadPaletteRow row = visible[(int)index];
+            if (string.Equals(editor.SelectedId, row.Id, StringComparison.OrdinalIgnoreCase))
+            {
+                editor.Deselect();
+                list.DeselectAll();
+            }
+            else
+            {
+                editor.SelectDoodad(row.Id);
+            }
             RefreshVariations();
         };
         search.TextChanged += _ => RefreshList();
         typeCombo.ItemSelected += _ => RefreshList();
         styleCombo.ItemSelected += _ => RefreshList();
         RefreshList();
-        if (editor != null && visible.Count > 0)
-        {
-            list.Select(0);
-            editor.SelectDoodad(visible[0].Id);
-        }
         RefreshVariations();
 
         LineEdit scaleX = W.Edit("X");

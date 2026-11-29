@@ -56,6 +56,8 @@ public sealed class DoodadEditController
 
     public W3oDoodads Doodads => _document.Doodads;
 
+    public MapDocument Document => _document;
+
     public W3eTerrain Terrain => _document.Terrain;
 
     public MapEditHistory History => _document.History;
@@ -120,7 +122,7 @@ public sealed class DoodadEditController
 
     private Vector2 MapPoint(Vector3 world)
     {
-        return new Vector2(Terrain.OffsetX - world.X, Terrain.OffsetY + world.Z);
+        return new Vector2(-world.X, world.Z);
     }
 
     private Vector2 MapTiles(Vector3 world)
@@ -130,7 +132,7 @@ public sealed class DoodadEditController
 
     private Vector3 WorldPoint(Vector2 map)
     {
-        return new Vector3(Terrain.OffsetX - map.X, 0f, map.Y - Terrain.OffsetY);
+        return new Vector3(-map.X, 0f, map.Y);
     }
 
     private float GroundHeight(Vector2 map)
@@ -155,6 +157,16 @@ public sealed class DoodadEditController
         {
             _view.HideDoodadBrushPreview();
         }
+    }
+
+    public void Deselect()
+    {
+        SelectedId = "";
+        Definition = null;
+        Mask = null;
+        CancelPendingPlace();
+        _view?.HideDoodadBrushPreview();
+        Changed?.Invoke();
     }
 
     public void SelectDoodad(string id)
@@ -285,7 +297,7 @@ public sealed class DoodadEditController
             return false;
         }
 
-        if (SelectionPress(world, shift, ctrl, screenPick))
+        if (Definition == null && SelectionPress(world, shift, ctrl, screenPick))
         {
             return true;
         }
@@ -433,8 +445,8 @@ public sealed class DoodadEditController
         {
             Id = SelectedId,
             Variation = (uint)Variation,
-            X = map.X,
-            Y = map.Y,
+            X = map.X + Terrain.OffsetX,
+            Y = map.Y + Terrain.OffsetY,
             Z = GroundHeight(map),
             Angle = angle,
             ScaleX = scale,
@@ -553,7 +565,7 @@ public sealed class DoodadEditController
             entry.Y += delta.Y * cell;
             if (!LockHeight)
             {
-                entry.Z = GroundHeight(new Vector2(entry.X, entry.Y));
+                entry.Z = GroundHeight(new Vector2(entry.X - Terrain.OffsetX, entry.Y - Terrain.OffsetY));
             }
             _view.UpdateDoodad(entry);
         }
@@ -572,7 +584,7 @@ public sealed class DoodadEditController
         float cell = MapWorldBuilder.CellSize;
         foreach (DoodadPlacement entry in _selection)
         {
-            Vector2 entryTiles = new(entry.X / cell, entry.Y / cell);
+            Vector2 entryTiles = new((entry.X - Terrain.OffsetX) / cell, (entry.Y - Terrain.OffsetY) / cell);
             float target = MathF.Atan2(map.Y - entryTiles.Y, map.X - entryTiles.X);
             if (target < 0f)
             {
@@ -582,8 +594,8 @@ public sealed class DoodadEditController
             DoodadPathingMask mask = MaskOf(entry);
             entry.Angle = DoodadFootprintRules.AcceptableAngle(definition, mask, target);
             Vector2 position = DoodadFootprintRules.AcceptablePosition(entryTiles, mask, entry.Angle);
-            entry.X = position.X * cell;
-            entry.Y = position.Y * cell;
+            entry.X = position.X * cell + Terrain.OffsetX;
+            entry.Y = position.Y * cell + Terrain.OffsetY;
             if (!LockHeight)
             {
                 entry.Z = GroundHeightTiles(position);
@@ -787,7 +799,7 @@ public sealed class DoodadEditController
 
     public void SetSelectionRelativeHeight(float height)
     {
-        RunState("装饰物高度", entry => entry.Z = GroundHeight(new Vector2(entry.X, entry.Y)) + height);
+        RunState("装饰物高度", entry => entry.Z = GroundHeight(new Vector2(entry.X - Terrain.OffsetX, entry.Y - Terrain.OffsetY)) + height);
     }
 
     public void SetGroupHeight(DoodadGroupHeight mode)
@@ -879,7 +891,7 @@ public sealed class DoodadEditController
             return 0f;
         }
         DoodadPlacement entry = _selection[0];
-        return entry.Z - GroundHeight(new Vector2(entry.X, entry.Y));
+        return entry.Z - GroundHeight(new Vector2(entry.X - Terrain.OffsetX, entry.Y - Terrain.OffsetY));
     }
 
     public string SelectionName()

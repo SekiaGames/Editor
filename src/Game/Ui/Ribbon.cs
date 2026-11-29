@@ -54,7 +54,6 @@ public partial class Ribbon : TabContainer
         AddPage("File", BuildFilePage());
         AddPage("View", BuildViewPage());
         AddPage("Tools", BuildToolsPage());
-        AddPage("Window", BuildWindowPage());
     }
 
     private void AddPage(string title, Control content)
@@ -139,7 +138,7 @@ public partial class Ribbon : TabContainer
     {
         var row = Page();
 
-        var newMap = W.Big("新建", "new32x32", "新建空白地图（打桩）", false);
+        var newMap = W.Big("新建", "new32x32", "新建地图（Ctrl+N）", false);
         newMap.Pressed += () => Stub.Fire("file.new");
 
         var open = W.Big("打开", "open32x32", "打开 .gmap，把内容读进内存", false);
@@ -163,11 +162,26 @@ public partial class Ribbon : TabContainer
         var brush = W.Big("笔刷", "brush32x32", "工具面板：地形/寻路/单位/装饰物/区域", false);
         brush.Pressed += () => Stub.Fire("ui.brush");
 
+        var objects = W.Big("对象编辑器", "tileset32x32", "单位 / 技能 / 效果字段编辑", false);
+        objects.Pressed += () => Stub.Fire("ui.objecteditor");
+
+        var trigger = W.Big("触发器编辑器", "triggereditor32x32", "触发器与 JASS 脚本", false);
+        trigger.Pressed += () => Stub.Fire("ui.trigger");
+
+        var import = W.Big("导入管理器", "importmanager32x32", "地图内嵌资源", false);
+        import.Pressed += () => Stub.Fire("ui.import");
+
+        var hierarchy = W.Big("层级树", "description32x32", "地图层级：地形 / 单位 / 装饰物 / 寻路", false);
+        hierarchy.Pressed += () => Stub.Fire("ui.hierarchy");
+
+        var players = W.Big("玩家与队伍", "units32x32", "玩家槽位与队伍编辑", false);
+        players.Pressed += () => Stub.Fire("ui.players");
+
         row.AddChild(W.Section("地图", newMap, open, save, saveAs));
         row.AddChild(W.VSep());
         row.AddChild(W.Section("游戏", testMap, info));
         row.AddChild(W.VSep());
-        row.AddChild(W.Section("编辑器", brush, settings));
+        row.AddChild(W.Section("编辑器", brush, objects, trigger, import, hierarchy, players, settings));
         row.AddChild(W.Spacer());
         return Wrap(row);
     }
@@ -238,32 +252,6 @@ public partial class Ribbon : TabContainer
         row.AddChild(W.Section("导入", heightmap));
         row.AddChild(W.VSep());
         row.AddChild(W.Section("地形集", tileset, tilePathing));
-        row.AddChild(W.Spacer());
-        return Wrap(row);
-    }
-
-    private Control BuildWindowPage()
-    {
-        var row = Page();
-
-        var import = W.Big("导入管理器", "importmanager32x32", "地图内嵌资源", false);
-        import.Pressed += () => Stub.Fire("ui.import");
-
-        var trigger = W.Big("触发器编辑器", "triggereditor32x32", "触发器与 JASS 脚本", false);
-        trigger.Pressed += () => Stub.Fire("ui.trigger");
-
-        var objects = W.Big("对象编辑器", "tileset32x32", "单位 / 技能 / 效果字段编辑", false);
-        objects.Pressed += () => Stub.Fire("ui.objecteditor");
-
-        var players = W.Big("玩家与队伍", "units32x32", "玩家槽位与队伍（规划中）", false);
-        players.Pressed += () => Stub.Fire("ui.players");
-
-        var hierarchy = W.Big("层级树", "description32x32", "地图层级：地形 / 单位 / 装饰物 / 寻路", false);
-        hierarchy.Pressed += () => Stub.Fire("ui.hierarchy");
-
-        row.AddChild(W.Section("编辑器 / 查看器", import, trigger));
-        row.AddChild(W.VSep());
-        row.AddChild(W.Section("规划中", objects, players, hierarchy));
         row.AddChild(W.Spacer());
         return Wrap(row);
     }

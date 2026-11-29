@@ -23,16 +23,18 @@ public static class DoodadBrushCheck
 
         editor.Placing = true;
         editor.SelectDoodad("ATtr");
+        editor.SetRandomRotation(false);
+        editor.SetRandomScale(false);
+        editor.SetRandomVariation(false);
 
         int centerX = terrain.Width / 2;
         int centerY = terrain.Height / 2;
-        float mapX = centerX * MapWorldBuilder.CellSize + MapWorldBuilder.CellSize * 0.5f;
-        float mapY = centerY * MapWorldBuilder.CellSize + MapWorldBuilder.CellSize * 0.5f;
+        float localX = centerX * MapWorldBuilder.CellSize + MapWorldBuilder.CellSize * 0.5f;
+        float localY = centerY * MapWorldBuilder.CellSize + MapWorldBuilder.CellSize * 0.5f;
         Vector3 world = new(
-            terrain.OffsetX - mapX,
-            MapWorldBuilder.HeightAt(terrain,
-                terrain.OffsetX - mapX, mapY - terrain.OffsetY),
-            mapY - terrain.OffsetY);
+            -localX,
+            MapWorldBuilder.HeightAt(terrain, -localX, localY),
+            localY);
 
         editor.Press(world, false, false);
         editor.Release();
@@ -55,6 +57,7 @@ public static class DoodadBrushCheck
 
         if (added.Count > 0)
         {
+            editor.Deselect();
             DoodadPlacement target = added[0];
             Vector3 nodeWorld = new(
                 terrain.OffsetX - target.X,
@@ -107,6 +110,7 @@ public static class DoodadBrushCheck
         editor.Release();
         DoodadPlacement rotatable = doodads.Entries[^1];
         float angleBefore = rotatable.Angle;
+        editor.Deselect();
         editor.SelectOnly(new[] { rotatable });
         Vector3 rotateWorld = new(
             terrain.OffsetX - rotatable.X,

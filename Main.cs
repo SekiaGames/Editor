@@ -716,6 +716,7 @@ public partial class Main : Control
     {
         string closing = _paletteId;
         _paletteId = null;
+        _unitEditor?.EndUnitDrag();
         _terrainEditor?.CancelStroke();
         if (closing == "pathing" && !_pathingGroundVisibleBefore)
         {
@@ -893,8 +894,8 @@ public partial class Main : Control
             }
             case "hierarchy":
             {
-                var body = Windows.LayerTree(_unitEditor, _view);
-                host = Windows.Host("层级树", new Vector2I(860, 640), body, null, CloseWindow, modal: false);
+                var body = Windows.LayerTree(_unitEditor, _doodadEditor, _view);
+                host = Windows.Host("层级树", new Vector2I(760, 640), body, null, CloseWindow, modal: false);
                 break;
             }
             default:
@@ -1566,6 +1567,11 @@ public partial class Main : Control
         {
             return;
         }
+        if (_paletteId == "units" && string.IsNullOrEmpty(_unitEditor.SelectedId)
+            && _unitEditor.TryBeginUnitDrag(world, Input.IsKeyPressed(Key.Ctrl)))
+        {
+            return;
+        }
         if (!_unitEditor.Placing)
         {
             if (TerrainBrushActive)
@@ -1818,6 +1824,11 @@ public partial class Main : Control
 
     private void OnWorldDragged(Vector3 world)
     {
+        if (_unitEditor != null && _unitEditor.IsDraggingUnit)
+        {
+            _unitEditor.DragUnit(world);
+            return;
+        }
         if (_paletteId == "regions" && _regionEditor != null)
         {
             _regionEditor.Drag(world);
@@ -1836,6 +1847,11 @@ public partial class Main : Control
 
     private void OnWorldReleased()
     {
+        if (_unitEditor != null && _unitEditor.IsDraggingUnit)
+        {
+            _unitEditor.EndUnitDrag();
+            return;
+        }
         if (_paletteId == "regions" && _regionEditor != null)
         {
             _regionEditor.Release();
