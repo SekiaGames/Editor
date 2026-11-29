@@ -21,8 +21,44 @@ public sealed partial class MapWorldBuilder
 
     public ScoutedBlight Blight { get; private set; }
 
+    private FogSettings _fog = FogSettings.None;
+
     private void BuildTerrain(W3eTerrain terrain, FogSettings fog)
     {
+        _terrain = terrain;
+        _fog = fog;
+        BuildGroundLayers();
+        Blight = new ScoutedBlight(terrain);
+
+        _chunkColumns = Math.Max(1, (terrain.Width - 1 + ChunkTiles - 1) / ChunkTiles);
+        _chunkRows = Math.Max(1, (terrain.Height - 1 + ChunkTiles - 1) / ChunkTiles);
+        _terrainChunks = new MeshInstance3D[_chunkColumns * _chunkRows];
+        int num = 0;
+        for (int row = 0; row < _chunkRows; row++)
+        {
+            for (int column = 0; column < _chunkColumns; column++)
+            {
+                num += BuildTerrainChunk(column, row);
+            }
+        }
+        GD.Print($"[MAP] 地形 {_chunkColumns}x{_chunkRows} 块，地面格抠掉 {num}（悬崖+斜坡过渡），"
+            + $"腐地角点 {Blight.BlightedCells}");
+    }
+
+    public void RefreshGroundTextures()
+    {
+        if (_terrain == null)
+        {
+            return;
+        }
+        BuildGroundLayers();
+        Blight = new ScoutedBlight(_terrain);
+        RebuildAll();
+    }
+
+    private void BuildGroundLayers()
+    {
+        W3eTerrain terrain = _terrain;
         War3TerrainConfig.SetCurrent(War3TerrainConfig.Load(terrain));
         TerrainTextureLoader.SetBlightTileset(terrain.Tileset);
         List<string> list = new List<string>();
@@ -66,7 +102,7 @@ public sealed partial class MapWorldBuilder
         {
             Shader = GD.Load<Shader>("res://assets/shaders/terrain_map.gdshader")
         };
-        fog.Apply(shaderMaterial);
+        _fog.Apply(shaderMaterial);
         if (terrainTextureSet?.Texture != null)
         {
             shaderMaterial.SetShaderParameter("ground_texture", terrainTextureSet.Texture);
@@ -74,22 +110,6 @@ public sealed partial class MapWorldBuilder
         TerrainMaterial = shaderMaterial;
         _groundLayers = terrainTextureSet;
         _groundOrder = list2;
-        _terrain = terrain;
-        Blight = new ScoutedBlight(terrain);
-
-        _chunkColumns = Math.Max(1, (terrain.Width - 1 + ChunkTiles - 1) / ChunkTiles);
-        _chunkRows = Math.Max(1, (terrain.Height - 1 + ChunkTiles - 1) / ChunkTiles);
-        _terrainChunks = new MeshInstance3D[_chunkColumns * _chunkRows];
-        int num = 0;
-        for (int row = 0; row < _chunkRows; row++)
-        {
-            for (int column = 0; column < _chunkColumns; column++)
-            {
-                num += BuildTerrainChunk(column, row);
-            }
-        }
-        GD.Print($"[MAP] 地形 {_chunkColumns}x{_chunkRows} 块，地面格抠掉 {num}（悬崖+斜坡过渡），"
-            + $"腐地角点 {Blight.BlightedCells}");
     }
 
     private int BuildTerrainChunk(int chunkColumn, int chunkRow)

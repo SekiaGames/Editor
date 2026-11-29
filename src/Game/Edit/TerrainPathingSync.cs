@@ -20,11 +20,13 @@ public sealed class TerrainPathingSync
         | W3mPathing.Unfloatable | W3mPathing.Unamphibious;
 
     private readonly W3eTerrain _terrain;
+    private readonly TilePathingTable _tilePathing;
     private readonly byte[] _tileMasks;
 
-    public TerrainPathingSync(W3eTerrain terrain)
+    public TerrainPathingSync(W3eTerrain terrain, TilePathingTable tilePathing = null)
     {
         _terrain = terrain;
+        _tilePathing = tilePathing;
         _tileMasks = new byte[terrain.GroundTextures.Count];
         SlkTable table = War3Tables.Terrain();
         for (int index = 0; index < _tileMasks.Length; index++)
@@ -55,9 +57,9 @@ public sealed class TerrainPathingSync
         => settings.CliffPathing || settings.TilePathing || settings.WaterPathing;
 
     public static IMapEditAction Commit(MapDocument document, TerrainBrushSettings settings, Rect2I tiles,
-        Action refresh)
+        Action refresh, TilePathingTable tilePathing = null)
     {
-        TerrainPathingStroke stroke = TerrainPathingStroke.Begin(document, settings, refresh);
+        TerrainPathingStroke stroke = TerrainPathingStroke.Begin(document, settings, refresh, tilePathing);
         if (stroke == null)
         {
             return null;
@@ -189,6 +191,10 @@ public sealed class TerrainPathingSync
 
     private byte TileMask(int groundTexture)
     {
+        if (_tilePathing != null && groundTexture >= 0 && groundTexture < _terrain.GroundTextures.Count)
+        {
+            return _tilePathing.Mask(_terrain.GroundTextures[groundTexture]);
+        }
         return groundTexture >= 0 && groundTexture < _tileMasks.Length ? _tileMasks[groundTexture] : (byte)0;
     }
 
@@ -230,21 +236,23 @@ public sealed class TerrainPathingStroke
     private bool _created;
     private bool _filled;
 
-    private TerrainPathingStroke(MapDocument document, TerrainBrushSettings settings, Action refresh)
+    private TerrainPathingStroke(MapDocument document, TerrainBrushSettings settings, Action refresh,
+        TilePathingTable tilePathing)
     {
         _document = document;
         _settings = settings;
-        _sync = new TerrainPathingSync(document.Terrain);
+        _sync = new TerrainPathingSync(document.Terrain, tilePathing);
         _refresh = refresh;
     }
 
-    public static TerrainPathingStroke Begin(MapDocument document, TerrainBrushSettings settings, Action refresh)
+    public static TerrainPathingStroke Begin(MapDocument document, TerrainBrushSettings settings, Action refresh,
+        TilePathingTable tilePathing = null)
     {
         if (document?.Terrain == null || !TerrainPathingSync.NeedsSync(settings))
         {
             return null;
         }
-        return new TerrainPathingStroke(document, settings, refresh);
+        return new TerrainPathingStroke(document, settings, refresh, tilePathing);
     }
 
     public void Write(Rect2I tiles)

@@ -18,6 +18,8 @@ public sealed class TerrainEditController
     public event Action HistoryChanged;
 
     public TerrainBrushSettings Settings { get; } = new();
+
+    public TilePathingTable TilePathing { get; } = new();
     public W3eTerrain Terrain => _document.Terrain;
     public MapEditHistory History => _document.History;
 
@@ -58,7 +60,7 @@ public sealed class TerrainEditController
         {
             EndStroke();
         }
-        _pathingStroke = TerrainPathingStroke.Begin(_document, Settings, RefreshPathingOverlay);
+        _pathingStroke = TerrainPathingStroke.Begin(_document, Settings, RefreshPathingOverlay, TilePathing);
         _stroke = new TerrainBrush(Terrain, Settings, tile, RebuildTiles, SyncPathing);
         _stroke.Begin();
     }

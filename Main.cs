@@ -77,6 +77,7 @@ public partial class Main : Control
     private bool _flattenCliffCheck;
     private bool _brushProbe;
     private bool _marqueeCheck;
+    private bool _tilesetLiveCheck;
 
     public override void _Ready()
     {
@@ -717,23 +718,38 @@ public partial class Main : Control
             }
             case "tilesetter":
             {
-                var body = Windows.TileSetter();
-                host = Windows.Host("修改地形集", new Vector2I(595, 290), body,
-                    Windows.Footer(() => { Stub.Fire("tilesetter.ok"); CloseWindow(); }, CloseWindow), CloseWindow);
+                if (_currentMap?.Terrain == null)
+                {
+                    ShowToast("还没有打开地图");
+                    return;
+                }
+                Windows.TilesetEditorView editor = Windows.TilesetEditor(_currentMap.Terrain, ApplyGroundTextures);
+                host = Windows.Host("修改地形集", new Vector2I(760, 560), editor.Root,
+                    Windows.Footer(() => { if (editor.Commit()) CloseWindow(); }, CloseWindow), CloseWindow);
                 break;
             }
             case "tilepather":
             {
-                var body = Windows.TilePather();
-                host = Windows.Host("瓦片寻路", new Vector2I(590, 200), body,
-                    Windows.Footer(() => { Stub.Fire("tilepather.ok"); CloseWindow(); }, CloseWindow), CloseWindow);
+                if (_currentMap?.Terrain == null)
+                {
+                    ShowToast("还没有打开地图");
+                    return;
+                }
+                var body = Windows.TilePatherEditor(_currentMap.Terrain, _terrainEditor.TilePathing);
+                host = Windows.Host("瓦片寻路", new Vector2I(660, 420), body,
+                    Windows.Footer(CloseWindow, CloseWindow), CloseWindow);
                 break;
             }
-            case "tilepicker":
+            case "heightmap":
             {
-                var body = Windows.TilePicker();
-                host = Windows.Host("替换瓦片", new Vector2I(595, 225), body,
-                    Windows.Footer(() => { Stub.Fire("tilepicker.ok"); CloseWindow(); }, CloseWindow), CloseWindow);
+                if (_currentMap?.Terrain == null)
+                {
+                    ShowToast("还没有打开地图");
+                    return;
+                }
+                var body = Windows.HeightmapImport(_currentMap.Terrain, BeginHeightmapPick);
+                host = Windows.Host("导入高度图", new Vector2I(520, 240), body,
+                    Windows.Footer(CloseWindow, CloseWindow), CloseWindow);
                 break;
             }
             case "objecteditor":
@@ -844,14 +860,14 @@ public partial class Main : Control
             case "ui.settings":
                 OpenWindow("settings");
                 return;
+            case "tools.import_heightmap":
+                OpenWindow("heightmap");
+                return;
             case "ui.tilesetter":
                 OpenWindow("tilesetter");
                 return;
             case "ui.tilepather":
                 OpenWindow("tilepather");
-                return;
-            case "ui.tilepicker":
-                OpenWindow("tilepicker");
                 return;
             case "ui.objecteditor":
                 OpenWindow("objecteditor");
@@ -1080,7 +1096,8 @@ public partial class Main : Control
 
     private bool HasFileDialog => _fileDialog != null && IsInstanceValid(_fileDialog);
 
-    private FileDialog NewFileDialog(string title, FileDialog.FileModeEnum mode)
+    private FileDialog NewFileDialog(string title, FileDialog.FileModeEnum mode,
+        string filter = "*.gmap", string filterLabel = "War3 地图 (*.gmap)")
     {
         var dialog = new FileDialog
         {
@@ -1092,7 +1109,7 @@ public partial class Main : Control
             Theme = UiTheme.Build(),
         };
         AddChild(dialog);
-        dialog.AddFilter("*.gmap", "War3 地图 (*.gmap)");
+        dialog.AddFilter(filter, filterLabel);
         dialog.Title = title;
         dialog.TreeExited += () =>
         {
@@ -1620,6 +1637,129 @@ public partial class Main : Control
         }
     }
 
+    private void RunTilesetLiveCheck()
+    {
+        if (_currentMap?.Terrain == null)
+        {
+            GD.Print("[TOOLSLIVE] 没有地图");
+            return;
+        }
+        W3eTerrain terrain = _currentMap.Terrain;
+        string[] textures = terrain.GroundTextures.ToArray();
+        string replacement = null;
+        foreach (string tile in GroundTextureCatalog.Tiles('A'))
+        {
+            if (Array.IndexOf(textures, tile) < 0)
+            {
+                replacement = tile;
+                break;
+            }
+        }
+        if (replacement == null)
+        {
+            GD.Print("[TOOLSLIVE] 没有可替换的瓦片");
+            return;
+        }
+        var list = new System.Collections.Generic.List<string>(textures);
+        list[0] = replacement;
+        var mapping = new int[textures.Length];
+        for (int index = 0; index < mapping.Length; index++)
+        {
+            mapping[index] = index;
+        }
+        ApplyGroundTextures(list.ToArray(), mapping);
+        GD.Print($"[TOOLSLIVE] 应用后 列表[0]={terrain.GroundTextures[0]} 角点纹理={terrain.Corners[0].GroundTexture}");
+        _currentMap.History.Undo();
+        GD.Print($"[TOOLSLIVE] 撤销后 列表[0]={terrain.GroundTextures[0]} 角点纹理={terrain.Corners[0].GroundTexture}");
+        GD.Print($"[TOOLSLIVE] 结论={(terrain.GroundTextures.Count == textures.Length ? "通过" : "失败")}");
+    }
+
+    private void ApplyGroundTextures(string[] textures, int[] oldToNew)
+    {
+        if (_currentMap?.Terrain == null)
+        {
+            return;
+        }
+        GroundTextureSetEditAction action = GroundTextureSet.Apply(_currentMap.Terrain, textures, oldToNew,
+            RefreshTerrainTiles);
+        if (action == null)
+        {
+            return;
+        }
+        _currentMap.History.Push(action);
+        _view.RefreshGroundTextures();
+        _minimap.RefreshTerrain();
+        _currentMap.InvalidateObjectPathing();
+        _view.SetObjectPathing(_currentMap.ObjectPathing());
+        ShowToast($"地表纹理已更新：{_currentMap.Terrain.GroundTextures.Count} 种");
+    }
+
+    private void BeginHeightmapPick()
+    {
+        if (_currentMap?.Terrain == null)
+        {
+            return;
+        }
+        if (HasFileDialog)
+        {
+            _fileDialog.GrabFocus();
+            return;
+        }
+        FileDialog dialog = NewFileDialog("导入高度图", FileDialog.FileModeEnum.OpenFile,
+            "*.png, *.jpg, *.jpeg, *.bmp, *.tga, *.webp", "图片 (*.png, *.jpg, *.bmp, *.tga)");
+        dialog.FileSelected += path =>
+        {
+            CloseFileDialog();
+            ApplyHeightmap(path);
+        };
+        dialog.Canceled += CloseFileDialog;
+        PopupFileDialog(dialog);
+    }
+
+    private void ApplyHeightmap(string path)
+    {
+        if (_currentMap?.Terrain == null)
+        {
+            return;
+        }
+        var image = new Image();
+        Error error = image.Load(path);
+        if (error != Error.Ok)
+        {
+            ShowToast($"读取图片失败：{error}");
+            return;
+        }
+        if (!TerrainHeightImport.MatchesSize(_currentMap.Terrain, image))
+        {
+            ShowToast($"图片 {image.GetWidth()}×{image.GetHeight()} 与地图 "
+                + $"{_currentMap.Terrain.Width}×{_currentMap.Terrain.Height} 不符");
+            return;
+        }
+        TerrainEditAction action = TerrainHeightImport.Apply(_currentMap.Terrain, image, RefreshTerrainTiles);
+        if (action == null)
+        {
+            return;
+        }
+        _currentMap.History.Push(action);
+        RefreshTerrainTiles(new Rect2I(0, 0,
+            Math.Max(_currentMap.Terrain.Width - 1, 1), Math.Max(_currentMap.Terrain.Height - 1, 1)));
+        _view.RefreshGroundTextures();
+        CloseWindow();
+        ShowToast($"已导入高度图：{Path.GetFileName(path)}");
+    }
+
+    private void RefreshTerrainTiles(Rect2I area)
+    {
+        if (_currentMap?.Terrain == null)
+        {
+            return;
+        }
+        var full = new Rect2I(0, 0, Math.Max(_currentMap.Terrain.Width - 1, 1),
+            Math.Max(_currentMap.Terrain.Height - 1, 1));
+        _view.RebuildRegion(area.Size.X <= 0 || area.Size.Y <= 0 ? full : area);
+        _minimap.RefreshTerrain();
+    }
+
     private void OnTerrainHistoryChanged()
     {
         if (_currentMap != null && _view != null)
@@ -2083,6 +2223,10 @@ public partial class Main : Control
             {
                 _marqueeCheck = true;
             }
+            else if (a == "--tileset-live-check")
+            {
+                _tilesetLiveCheck = true;
+            }
             else if (a == "--brush-probe")
             {
                 _brushProbe = true;
@@ -2285,6 +2429,13 @@ public partial class Main : Control
                 GetTree().Quit();
                 return;
             }
+            else if (a.StartsWith("--terrain-tools-check="))
+            {
+                string[] parts = a.Substring("--terrain-tools-check=".Length).Split('|');
+                TerrainToolsCheck.Run(parts[0], parts.Length > 1 ? parts[1] : null);
+                GetTree().Quit();
+                return;
+            }
             else if (a.StartsWith("--terrain-pathingsync-check="))
             {
                 TerrainPathingStrokeCheck.Run(a.Substring("--terrain-pathingsync-check=".Length));
@@ -2389,6 +2540,12 @@ public partial class Main : Control
             GetTree().CreateTimer(0.35).Timeout += RunMarqueeCheck;
         }
 
+        if (_tilesetLiveCheck)
+        {
+            _tilesetLiveCheck = false;
+            GetTree().CreateTimer(0.5).Timeout += RunTilesetLiveCheck;
+        }
+
         if (_flattenCliffCheck)
         {
             _flattenCliffCheck = false;
@@ -2454,7 +2611,7 @@ public partial class Main : Control
             "file.new", "file.open", "file.save", "file.save_as", "file.test", "ui.mapinfo", "ui.settings",
             "ui.terrain", "ui.terrain", "ui.doodads", "ui.doodads", "ui.pathing", "ui.pathing",
             "ui.units", "ui.units", "ui.items", "ui.items", "ui.regions", "ui.regions",
-            "ui.trigger", "ui.import", "ui.tilesetter", "ui.tilepather", "ui.tilepicker",
+            "ui.trigger", "ui.import", "ui.tilesetter", "ui.tilepather",
             "ui.objecteditor", "ui.players", "ui.hierarchy",
             "edit.undo", "edit.redo", "view.reset_camera", "view.switch_camera",
             "terrain.cliff.压平", "terrain.deform.抬升", "doodad.select", "region.add",

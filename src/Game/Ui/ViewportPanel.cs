@@ -616,6 +616,16 @@ public partial class ViewportPanel : SubViewportContainer
         RefreshPathingTexture();
     }
 
+    public void RefreshGroundTextures()
+    {
+        _world?.RefreshGroundTextures();
+        if (_pathingRoot != null && IsInstanceValid(_pathingRoot) && _terrain != null)
+        {
+            RebuildPathingChunks(new Rect2I(0, 0, Math.Max(_terrain.Width - 1, 1),
+                Math.Max(_terrain.Height - 1, 1)));
+        }
+    }
+
     public void RefreshDoodadHeights()
     {
         int moved = 0;

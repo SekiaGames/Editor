@@ -491,148 +491,395 @@ public static class Windows
         return scroll;
     }
 
-    private static Button TileCell(Color color, string label, string tip, int size = 64)
+    private static Button TileIconButton(string tileId, int size, bool selected, System.Action pressed)
     {
-        var b = W.TileSwatch(color, label, tip, size, shortLabel: true);
-        b.CustomMinimumSize = new Vector2(size, size);
-        return b;
-    }
-
-    private static Button TileOp(string text, string icon = null)
-    {
-        var b = W.B(text, icon);
-        b.CustomMinimumSize = new Vector2(0, 24);
-        return b;
-    }
-
-    public static Control TileSetter()
-    {
-        var col = W.Col(4);
-        col.CustomMinimumSize = new Vector2(555, 150);
-
-        col.AddChild(W.L("Selected Tiles", 12, UiTheme.HeaderText));
-        var row = W.Row(6);
-        var grid = W.Grid(8, 3);
-        foreach (var (name, color) in Defs.GroundTextures)
+        Texture2D icon = GroundTextureCatalog.Icon(tileId);
+        Button b = icon != null
+            ? W.TextureSwatch(icon, GroundTextureCatalog.NameOf(tileId), size)
+            : W.B(tileId, null, GroundTextureCatalog.NameOf(tileId), true);
+        if (icon == null)
         {
-            var b = TileCell(color, name, $"已选瓦片：{name}（打桩）", 56);
-            b.Pressed += () => Stub.Fire($"tileset.select={name}");
-            grid.AddChild(b);
+            b.CustomMinimumSize = new Vector2(size, size);
         }
-        row.AddChild(grid);
-        var ops = W.Col(3);
-        ops.AddChild(TileOp("左移"));
-        ops.AddChild(TileOp("右移"));
-        ops.AddChild(TileOp("移除"));
-        row.AddChild(ops);
-        row.AddChild(W.Spacer());
-        col.AddChild(row);
+        b.ButtonPressed = selected;
+        b.Pressed += () => pressed?.Invoke();
+        return b;
+    }
 
-        col.AddChild(W.L("Additional Tiles", 12, UiTheme.HeaderText));
-        var addRow = W.Row(6);
-        var tilesetCombo = W.Combo("洛丹伦的夏天", "灰谷", "菲拉斯");
-        tilesetCombo.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter;
+    private static void ClearChildren(Node host)
+    {
+        foreach (Node child in host.GetChildren())
+        {
+            host.RemoveChild(child);
+            child.QueueFree();
+        }
+    }
+
+    private static string ShortTileLabel(string tileId)
+    {
+        string name = GroundTextureCatalog.NameOf(tileId);
+        int bracket = name.IndexOf('（');
+        return bracket > 0 ? name[..bracket] : name;
+    }
+
+    public sealed class TilesetEditorView
+    {
+        public Control Root;
+        public System.Func<bool> Commit;
+    }
+
+    public static TilesetEditorView TilesetEditor(W3eTerrain terrain, System.Action<string[], int[]> apply)
+    {
+        string[] original = terrain.GroundTextures.ToArray();
+        var tiles = new List<string>(original);
+        var removed = new List<string>();
+        var replacements = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        string selected = null;
+        foreach (string tile in tiles)
+        {
+            if (tile != GroundTextureCatalog.BlightId)
+            {
+                selected = tile;
+                break;
+            }
+        }
+        string available = null;
+        char letter = selected != null && selected.Length > 0 ? char.ToUpperInvariant(selected[0]) : 'L';
+
+        var root = W.Col(6);
+        root.CustomMinimumSize = new Vector2(700, 420);
+        root.AddChild(W.Dim("设置地表纹理列表，删除旧纹理时可选择替代纹理。"));
+
+        root.AddChild(W.L("当前地表纹理", 12, UiTheme.HeaderText));
+        var currentRow = W.Row(8);
+        var currentHost = W.Col(4);
+        var ops = W.Col(4);
+        currentRow.AddChild(currentHost);
+        currentRow.AddChild(ops);
+        root.AddChild(currentRow);
+
+        var removedHost = W.Col(4);
+        root.AddChild(removedHost);
+
+        var tilesetCombo = W.Combo();
+        IReadOnlyList<(char Letter, string Name)> tilesets = GroundTextureCatalog.Tilesets();
+        int tilesetIndex = 0;
+        for (int index = 0; index < tilesets.Count; index++)
+        {
+            tilesetCombo.AddItem($"{tilesets[index].Name}（{tilesets[index].Letter}）");
+            if (tilesets[index].Letter == letter)
+            {
+                tilesetIndex = index;
+            }
+        }
+        tilesetCombo.Selected = tilesetIndex;
+        var addRow = W.Row(8);
         addRow.AddChild(tilesetCombo);
-        var addGrid = W.Grid(4, 3);
-        foreach (var (name, color) in Defs.GroundTextures)
-        {
-            addGrid.AddChild(TileCell(color, name, $"附加瓦片：{name}（打桩）", 44));
-        }
-        addRow.AddChild(addGrid);
-        var add = TileOp("添加");
-        add.CustomMinimumSize = new Vector2(56, 26);
-        add.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter;
-        add.Pressed += () => Stub.Fire("tileset.add");
-        addRow.AddChild(add);
-        addRow.AddChild(W.Spacer());
-        col.AddChild(addRow);
+        root.AddChild(addRow);
+        var availableHost = W.Grid(10, 4);
+        root.AddChild(availableHost);
 
-        return col;
+        void Move(int delta)
+        {
+            if (selected == null)
+            {
+                return;
+            }
+            int index = tiles.IndexOf(selected);
+            int target = index + delta;
+            if (index < 0 || target < 0 || target >= tiles.Count)
+            {
+                return;
+            }
+            (tiles[index], tiles[target]) = (tiles[target], tiles[index]);
+            Rebuild();
+        }
+
+        void Remove()
+        {
+            if (selected == null || selected == GroundTextureCatalog.BlightId)
+            {
+                return;
+            }
+            tiles.Remove(selected);
+            if (!removed.Contains(selected))
+            {
+                removed.Add(selected);
+            }
+            string fallback = null;
+            foreach (string tile in tiles)
+            {
+                if (tile != GroundTextureCatalog.BlightId)
+                {
+                    fallback = tile;
+                    break;
+                }
+            }
+            replacements[selected] = fallback ?? "";
+            selected = tiles.Count > 0 ? tiles[0] : null;
+            Rebuild();
+        }
+
+        void Add(string tile)
+        {
+            if (tile == null || tiles.Count >= 16 || tiles.Contains(tile))
+            {
+                return;
+            }
+            int blight = tiles.IndexOf(GroundTextureCatalog.BlightId);
+            if (blight >= 0)
+            {
+                tiles.Insert(blight, tile);
+            }
+            else
+            {
+                tiles.Add(tile);
+            }
+            selected = tile;
+            Rebuild();
+        }
+
+        void RebuildRemoved()
+        {
+            ClearChildren(removedHost);
+            if (removed.Count == 0)
+            {
+                return;
+            }
+            removedHost.AddChild(W.L("被移除的纹理", 12, UiTheme.HeaderText));
+            foreach (string tile in removed)
+            {
+                var row = W.Row(6);
+                row.AddChild(W.L($"{ShortTileLabel(tile)} →", 11, UiTheme.TextDim));
+                var combo = W.Combo();
+                int pick = 0;
+                for (int index = 0; index < tiles.Count; index++)
+                {
+                    combo.AddItem(ShortTileLabel(tiles[index]));
+                    if (string.Equals(tiles[index], replacements.GetValueOrDefault(tile), StringComparison.OrdinalIgnoreCase))
+                    {
+                        pick = index;
+                    }
+                }
+                combo.Selected = pick;
+                replacements[tile] = tiles.Count > 0 ? tiles[pick] : "";
+                combo.ItemSelected += index =>
+                {
+                    if (index >= 0 && index < tiles.Count)
+                    {
+                        replacements[tile] = tiles[(int)index];
+                    }
+                };
+                row.AddChild(combo);
+                row.AddChild(W.Spacer());
+                removedHost.AddChild(row);
+            }
+        }
+
+        void RebuildAvailable()
+        {
+            ClearChildren(availableHost);
+            char current = tilesetIndex < tilesets.Count ? tilesets[tilesetIndex].Letter : letter;
+            int added = 0;
+            foreach (string tile in GroundTextureCatalog.Tiles(current))
+            {
+                if (tiles.Contains(tile))
+                {
+                    continue;
+                }
+                Button b = TileIconButton(tile, 44, tile == available, () =>
+                {
+                    available = tile;
+                    Add(tile);
+                });
+                availableHost.AddChild(b);
+                added++;
+            }
+            if (added == 0)
+            {
+                availableHost.AddChild(W.Dim("该地形集没有更多可用纹理"));
+            }
+        }
+
+        void Rebuild()
+        {
+            ClearChildren(currentHost);
+            var grid = W.Grid(8, 4);
+            foreach (string tile in tiles)
+            {
+                string captured = tile;
+                grid.AddChild(TileIconButton(tile, 52, tile == selected, () =>
+                {
+                    selected = captured;
+                    Rebuild();
+                }));
+            }
+            currentHost.AddChild(grid);
+
+            ClearChildren(ops);
+            Button left = W.B("左移");
+            left.Pressed += () => Move(-1);
+            Button right = W.B("右移");
+            right.Pressed += () => Move(1);
+            Button remove = W.B("移除");
+            remove.Disabled = selected == null || selected == GroundTextureCatalog.BlightId;
+            remove.Pressed += Remove;
+            ops.AddChild(left);
+            ops.AddChild(right);
+            ops.AddChild(remove);
+            ops.AddChild(W.Dim(selected == null ? "未选中纹理" : $"已选：{GroundTextureCatalog.NameOf(selected)}"));
+
+            RebuildRemoved();
+            RebuildAvailable();
+        }
+
+        tilesetCombo.ItemSelected += index =>
+        {
+            tilesetIndex = (int)index;
+            available = null;
+            RebuildAvailable();
+        };
+
+        Rebuild();
+
+        return new TilesetEditorView
+        {
+            Root = root,
+            Commit = () =>
+            {
+                var oldToNew = new int[original.Length];
+                for (int index = 0; index < original.Length; index++)
+                {
+                    int mapped = tiles.IndexOf(original[index]);
+                    if (mapped < 0)
+                    {
+                        string replacement = replacements.GetValueOrDefault(original[index]);
+                        mapped = string.IsNullOrEmpty(replacement) ? -1 : tiles.IndexOf(replacement);
+                    }
+                    oldToNew[index] = Math.Max(mapped, 0);
+                }
+                apply(tiles.ToArray(), oldToNew);
+                return true;
+            },
+        };
     }
 
-    public static Control TilePather()
+    public static Control TilePatherEditor(W3eTerrain terrain, TilePathingTable table)
     {
-        var col = W.Col(4);
-        col.CustomMinimumSize = new Vector2(550, 120);
+        var root = W.Col(6);
+        root.CustomMinimumSize = new Vector2(620, 320);
+        root.AddChild(W.Dim("设置每种地表纹理自带的寻路规则，对接下来该纹理的笔刷操作生效。"));
 
-        var row = W.Row(10);
+        string selected = terrain.GroundTextures.Count > 0 ? terrain.GroundTextures[0] : null;
+        var row = W.Row(12);
         var left = W.Col(4);
-        left.AddChild(W.L("Pathing Tile", 12, UiTheme.HeaderText));
-        left.AddChild(TileCell(Color.FromHtml("475c2c"), "草地", "当前瓦片（打桩）"));
+        left.AddChild(W.L("地表纹理", 12, UiTheme.HeaderText));
+        var grid = W.Grid(8, 4);
+        left.AddChild(grid);
         row.AddChild(left);
 
-        var right = W.Col(4);
-        var flags = W.Row(4);
-        flags.AddChild(PathingIcon("walkable", "不可行走", false));
-        flags.AddChild(PathingIcon("flyable", "不可飞行", true));
-        flags.AddChild(PathingIcon("buildable", "不可建造", false));
-        flags.AddChild(W.Spacer());
-        right.AddChild(flags);
-
-        var ops = W.Row(10);
-        ops.AddChild(W.L("操作类型", 11, UiTheme.TextDim));
-        var replace = new CheckBox { Text = "替换", ButtonPressed = true };
-        var add = new CheckBox { Text = "添加" };
-        var remove = new CheckBox { Text = "移除" };
-        replace.Pressed += () => { replace.ButtonPressed = true; add.ButtonPressed = false; remove.ButtonPressed = false; };
-        add.Pressed += () => { add.ButtonPressed = true; replace.ButtonPressed = false; remove.ButtonPressed = false; };
-        remove.Pressed += () => { remove.ButtonPressed = true; add.ButtonPressed = false; replace.ButtonPressed = false; };
-        ops.AddChild(replace);
-        ops.AddChild(add);
-        ops.AddChild(remove);
-        right.AddChild(ops);
-        right.AddChild(new CheckBox { Text = "应用到已放置的瓦片" });
+        var right = W.Col(6);
+        right.AddChild(W.L("寻路规则", 12, UiTheme.HeaderText));
+        var unwalkable = W.Check("不可行走");
+        var unflyable = W.Check("不可飞行");
+        var unbuildable = W.Check("不可建造");
+        var status = W.Dim("未选择纹理");
+        right.AddChild(unwalkable);
+        right.AddChild(unflyable);
+        right.AddChild(unbuildable);
+        right.AddChild(status);
         row.AddChild(right);
         row.AddChild(W.Spacer());
-        col.AddChild(row);
+        root.AddChild(row);
 
-        return col;
-    }
-
-    private static Button PathingIcon(string icon, string tip, bool on)
-    {
-        var b = new Button
+        void Push()
         {
-            Icon = W.PathingIcon(icon),
-            TooltipText = tip,
-            ToggleMode = true,
-            ButtonPressed = on,
-            ExpandIcon = false,
-            FocusMode = Control.FocusModeEnum.None,
-            CustomMinimumSize = new Vector2(48, 48),
-        };
-        b.AddThemeConstantOverride("icon_max_width", 40);
-        b.Pressed += () => Stub.Fire($"tilepathing.flag={tip}");
-        return b;
-    }
-
-    public static Control TilePicker()
-    {
-        var col = W.Col(4);
-        col.CustomMinimumSize = new Vector2(555, 100);
-
-        var top = W.Row(8);
-        top.AddChild(W.L("Replace Tile:", 12, UiTheme.HeaderText));
-        top.AddChild(TileCell(Color.FromHtml("475c2c"), "草地", "源瓦片"));
-        top.AddChild(W.L("→", 14, UiTheme.TextDim));
-        top.AddChild(TileCell(Color.FromHtml("736244"), "泥土", "目标瓦片"));
-        top.AddChild(W.Spacer());
-        col.AddChild(top);
-
-        var bottom = W.Row(8);
-        bottom.AddChild(W.L("By Tile:", 12, UiTheme.HeaderText));
-        var grid = W.Grid(8, 4);
-        foreach (var (name, color) in Defs.GroundTextures)
-        {
-            var b = TileCell(color, name, $"按瓦片：{name}（打桩）", 48);
-            b.Pressed += () => Stub.Fire($"tilepicker.replace={name}");
-            grid.AddChild(b);
+            if (selected == null)
+            {
+                return;
+            }
+            byte mask = 0;
+            if (unwalkable.ButtonPressed)
+            {
+                mask |= W3mPathing.Unwalkable;
+            }
+            if (unflyable.ButtonPressed)
+            {
+                mask |= W3mPathing.Unflyable;
+            }
+            if (unbuildable.ButtonPressed)
+            {
+                mask |= W3mPathing.Unbuildable;
+            }
+            table.Set(selected, mask);
+            status.Text = $"{GroundTextureCatalog.NameOf(selected)}：{MaskText(mask)}"
+                + (table.IsCustom(selected) ? "（已自定义）" : "");
         }
-        bottom.AddChild(grid);
-        bottom.AddChild(W.Spacer());
-        col.AddChild(bottom);
 
-        return col;
+        void Select(string tile)
+        {
+            selected = tile;
+            byte mask = table.Mask(tile);
+            unwalkable.SetPressedNoSignal((mask & W3mPathing.Unwalkable) != 0);
+            unflyable.SetPressedNoSignal((mask & W3mPathing.Unflyable) != 0);
+            unbuildable.SetPressedNoSignal((mask & W3mPathing.Unbuildable) != 0);
+            status.Text = $"{GroundTextureCatalog.NameOf(tile)}：{MaskText(mask)}"
+                + (table.IsCustom(tile) ? "（已自定义）" : "");
+            RebuildGrid();
+        }
+
+        void RebuildGrid()
+        {
+            ClearChildren(grid);
+            foreach (string tile in terrain.GroundTextures)
+            {
+                string captured = tile;
+                grid.AddChild(TileIconButton(tile, 48, tile == selected, () => Select(captured)));
+            }
+        }
+
+        unwalkable.Toggled += _ => Push();
+        unflyable.Toggled += _ => Push();
+        unbuildable.Toggled += _ => Push();
+
+        RebuildGrid();
+        if (selected != null)
+        {
+            Select(selected);
+        }
+        return root;
+    }
+
+    private static string MaskText(byte mask)
+    {
+        var parts = new List<string>();
+        if ((mask & W3mPathing.Unwalkable) != 0)
+        {
+            parts.Add("不可走");
+        }
+        if ((mask & W3mPathing.Unflyable) != 0)
+        {
+            parts.Add("不可飞");
+        }
+        if ((mask & W3mPathing.Unbuildable) != 0)
+        {
+            parts.Add("不可建");
+        }
+        return parts.Count == 0 ? "全部可通行" : string.Join(" + ", parts);
+    }
+
+    public static Control HeightmapImport(W3eTerrain terrain, System.Action pick)
+    {
+        var root = W.Col(8);
+        root.CustomMinimumSize = new Vector2(460, 140);
+        root.AddChild(W.L("导入高度图", 13, UiTheme.HeaderText));
+        root.AddChild(W.Dim("选择一张图片，分辨率为地图尺寸（当前地图的实际尺寸），将R通道映射为地形高度。"));
+        root.AddChild(W.Dim($"当前地图尺寸：{terrain.Width} x {terrain.Height}（角点），高度范围 -16 ~ +16"));
+        var button = W.B("选择图片");
+        button.CustomMinimumSize = new Vector2(120, 28);
+        button.Pressed += pick;
+        root.AddChild(button);
+        return root;
     }
 
     public static Control ObjectEditor(ObjectEditorController editor)
