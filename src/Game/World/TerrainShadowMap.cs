@@ -30,6 +30,8 @@ public sealed class TerrainShadowMap
     private readonly Image _image;
     private readonly ImageTexture _texture;
     private readonly List<ShadowStamp> _stamps = new();
+    private readonly Dictionary<DoodadPlacement, ShadowStamp> _stampByEntry = new();
+    private readonly Dictionary<string, Image> _textureCache = new(StringComparer.OrdinalIgnoreCase);
     private float _strength = 1f;
 
     public TerrainShadowMap(W3eTerrain terrain, ShaderMaterial material,
@@ -46,7 +48,7 @@ public sealed class TerrainShadowMap
         int bakedBytes = ReadBakedShadow(bakedShadow);
         int missingTextures = AddStamps(shadows);
 
-        Compose();
+        ComposeRegion(Full);
         _image = Image.CreateFromData(_columns, _rows, false, Image.Format.L8, _result);
         _texture = ImageTexture.CreateFromImage(_image);
 
@@ -60,6 +62,131 @@ public sealed class TerrainShadowMap
         }
         GD.Print($"[SHADOW] 阴影图 {_columns}x{_rows}，war3map.shd {bakedBytes} 字节，"
             + $"投影 {_stamps.Count} 个，缺贴图 {missingTextures}，最强 {strongest}");
+    }
+
+    public void Apply(DoodadShadow shadow)
+    {
+        if (shadow?.Entry == null)
+        {
+            return;
+        }
+
+        Image image = ShadowTexture(shadow.TextureName);
+        if (image == null)
+        {
+            Remove(shadow.Entry);
+            return;
+        }
+
+        var bounds = new Rect2I(0, 0, _columns, _rows);
+        ShadowStamp previous = null;
+        if (_stampByEntry.TryGetValue(shadow.Entry, out previous))
+        {
+            _stamps.Remove(previous);
+        }
+
+        var stamp = new ShadowStamp
+        {
+            Pixels = image.GetData(),
+            Width = image.GetWidth(),
+            Height = image.GetHeight(),
+            Column = Mathf.FloorToInt(-shadow.Position.X / TexelWorldSize)
+                - Mathf.RoundToInt(image.GetWidth() * 0.3f),
+            TopRow = Mathf.FloorToInt(shadow.Position.Z / TexelWorldSize)
+                + Mathf.RoundToInt(image.GetHeight() * 0.7f),
+        };
+        stamp.Bounds = StampBounds(stamp);
+
+        if (previous != null && previous.Column == stamp.Column && previous.TopRow == stamp.TopRow
+            && previous.Width == stamp.Width && previous.Height == stamp.Height)
+        {
+            _stamps.Add(previous);
+            return;
+        }
+
+        if (previous != null)
+        {
+            ClearBase(previous.Bounds);
+            bounds = Union(bounds, previous.Bounds);
+        }
+        ClearBase(stamp.Bounds);
+        _stamps.Add(stamp);
+        _stampByEntry[shadow.Entry] = stamp;
+        bounds = Union(bounds, stamp.Bounds);
+        Refresh(bounds);
+    }
+
+    public void Remove(DoodadPlacement entry)
+    {
+        if (entry == null || !_stampByEntry.TryGetValue(entry, out ShadowStamp stamp))
+        {
+            return;
+        }
+
+        _stampByEntry.Remove(entry);
+        _stamps.Remove(stamp);
+        ClearBase(stamp.Bounds);
+        Refresh(stamp.Bounds);
+    }
+
+    public void ClearBakedRegion(Rect2I tiles)
+    {
+        if (tiles.Size.X <= 0 || tiles.Size.Y <= 0)
+        {
+            return;
+        }
+        var area = new Rect2I(
+            tiles.Position.X * 4 - 4,
+            tiles.Position.Y * 4 - 4,
+            tiles.Size.X * 4 + 8,
+            tiles.Size.Y * 4 + 8);
+        ClearBase(area);
+        Refresh(area);    }
+
+    private void Refresh(Rect2I area)
+    {
+        if (_image == null)
+        {
+            return;
+        }
+        ComposeRegion(area);
+        _image.SetData(_columns, _rows, false, Image.Format.L8, _result);
+        _texture.Update(_image);
+    }
+
+    private static Rect2I Union(Rect2I left, Rect2I right)
+    {
+        int x = Math.Min(left.Position.X, right.Position.X);
+        int y = Math.Min(left.Position.Y, right.Position.Y);
+        int right2 = Math.Max(left.Position.X + left.Size.X, right.Position.X + right.Size.X);
+        int bottom = Math.Max(left.Position.Y + left.Size.Y, right.Position.Y + right.Size.Y);
+        return new Rect2I(x, y, right2 - x, bottom - y);
+    }
+
+    private Rect2I Full => new(0, 0, _columns, _rows);
+
+    private Image ShadowTexture(string name)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            return null;
+        }
+        string key = name.Trim();
+        if (!_textureCache.TryGetValue(key, out Image image))
+        {
+            image = War3Assets.LoadImageOrNull(ShadowTexturePath(key));
+            _textureCache[key] = image;
+        }
+        return image;
+    }
+
+    private void ClearBase(Rect2I area)
+    {
+        Rect2I clipped = area.Intersection(Full);
+        for (int row = clipped.Position.Y; row < clipped.Position.Y + clipped.Size.Y; row++)
+        {
+            Array.Clear(_base, row * _columns + clipped.Position.X, clipped.Size.X);
+        }
     }
 
     private void BindShadow(ShaderMaterial material)
@@ -100,9 +227,7 @@ public sealed class TerrainShadowMap
             return;
         }
         _strength = strength;
-        Compose();
-        _image.SetData(_columns, _rows, false, Image.Format.L8, _result);
-        _texture.Update(_image);
+        Refresh(Full);
     }
 
     private int ReadBakedShadow(byte[] data)
@@ -126,7 +251,6 @@ public sealed class TerrainShadowMap
             return 0;
         }
 
-        var textures = new Dictionary<string, Image>(StringComparer.OrdinalIgnoreCase);
         int missing = 0;
         foreach (DoodadShadow shadow in shadows)
         {
@@ -134,12 +258,7 @@ public sealed class TerrainShadowMap
             {
                 continue;
             }
-            string name = shadow.TextureName.Trim();
-            if (!textures.TryGetValue(name, out Image image))
-            {
-                image = War3Assets.LoadImageOrNull(ShadowTexturePath(name));
-                textures[name] = image;
-            }
+            Image image = ShadowTexture(shadow.TextureName);
             if (image == null)
             {
                 missing++;
@@ -158,6 +277,10 @@ public sealed class TerrainShadowMap
             };
             stamp.Bounds = StampBounds(stamp);
             _stamps.Add(stamp);
+            if (shadow.Entry != null)
+            {
+                _stampByEntry[shadow.Entry] = stamp;
+            }
         }
         return missing;
     }
@@ -181,25 +304,37 @@ public sealed class TerrainShadowMap
         return new Rect2I(left, top, Math.Max(0, right - left), Math.Max(0, bottom - top));
     }
 
-    private void Compose()
+    private void ComposeRegion(Rect2I area)
     {
-        Array.Clear(_treeAlpha, 0, _treeAlpha.Length);
+        Rect2I clipped = area.Intersection(Full);
+        if (clipped.Size.X <= 0 || clipped.Size.Y <= 0)
+        {
+            return;
+        }
+
+        int rowEnd = clipped.Position.Y + clipped.Size.Y;
+        for (int row = clipped.Position.Y; row < rowEnd; row++)
+        {
+            Array.Clear(_treeAlpha, row * _columns + clipped.Position.X, clipped.Size.X);
+        }
+
         foreach (ShadowStamp stamp in _stamps)
         {
-            int columnStart = Math.Max(0, stamp.Column);
-            int columnEnd = Math.Min(_columns, stamp.Column + stamp.Width);
-            int rowStart = Math.Max(0, stamp.TopRow - stamp.Height + 1);
-            int rowEnd = Math.Min(_rows, stamp.TopRow + 1);
-            for (int row = rowStart; row < rowEnd; row++)
+            Rect2I overlap = stamp.Bounds.Intersection(clipped);
+            if (overlap.Size.X <= 0 || overlap.Size.Y <= 0)
+            {
+                continue;
+            }
+            for (int row = overlap.Position.Y; row < overlap.Position.Y + overlap.Size.Y; row++)
             {
                 int pixelRow = stamp.TopRow - row;
                 if (pixelRow < 0 || pixelRow >= stamp.Height)
                 {
                     continue;
                 }
-                int target = row * _columns + columnStart;
-                int source = (pixelRow * stamp.Width + columnStart - stamp.Column) * 4 + 3;
-                for (int column = columnStart; column < columnEnd; column++, source += 4, target++)
+                int target = row * _columns + overlap.Position.X;
+                int source = (pixelRow * stamp.Width + overlap.Position.X - stamp.Column) * 4 + 3;
+                for (int column = overlap.Position.X; column < overlap.Position.X + overlap.Size.X; column++, source += 4, target++)
                 {
                     byte alpha = stamp.Pixels[source];
                     if (alpha > _treeAlpha[target])
@@ -209,14 +344,19 @@ public sealed class TerrainShadowMap
                 }
             }
         }
-        for (int i = 0; i < _result.Length; i++)
+
+        for (int row = clipped.Position.Y; row < rowEnd; row++)
         {
-            int trees = _strength <= 0f ? 0 : (int)MathF.Round(_treeAlpha[i] * _strength);
-            if (trees > 255)
+            int index = row * _columns + clipped.Position.X;
+            for (int column = 0; column < clipped.Size.X; column++, index++)
             {
-                trees = 255;
+                int trees = _strength <= 0f ? 0 : (int)MathF.Round(_treeAlpha[index] * _strength);
+                if (trees > 255)
+                {
+                    trees = 255;
+                }
+                _result[index] = (byte)(_base[index] > trees ? _base[index] : trees);
             }
-            _result[i] = (byte)(_base[i] > trees ? _base[i] : trees);
         }
     }
 }

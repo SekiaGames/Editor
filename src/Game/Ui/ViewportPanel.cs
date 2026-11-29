@@ -400,28 +400,54 @@ public partial class ViewportPanel : SubViewportContainer
     private List<DoodadShadow> CollectDoodadShadows(W3oDoodads doodads)
     {
         var shadows = new List<DoodadShadow>();
-        if (doodads == null || _terrain == null)
+        if (doodads == null)
         {
             return shadows;
         }
         foreach (DoodadPlacement entry in doodads.Entries)
         {
-            if (entry.Hidden || entry.Dead)
+            if (TryDoodadShadow(entry, out DoodadShadow shadow))
             {
-                continue;
+                shadows.Add(shadow);
             }
-            DoodadDefinition definition = DoodadMeshLibrary.Describe(entry.Id);
-            if (string.IsNullOrEmpty(definition?.Shadow))
-            {
-                continue;
-            }
-            Vector3 position = new Vector3(
-                -(entry.X - _terrain.OffsetX),
-                entry.Z,
-                entry.Y - _terrain.OffsetY);
-            shadows.Add(new DoodadShadow(definition.Shadow, position));
         }
         return shadows;
+    }
+
+    private bool TryDoodadShadow(DoodadPlacement entry, out DoodadShadow shadow)
+    {
+        shadow = null;
+        if (entry == null || _terrain == null || entry.Hidden || entry.Dead)
+        {
+            return false;
+        }
+        DoodadDefinition definition = DoodadMeshLibrary.Describe(entry.Id);
+        if (string.IsNullOrEmpty(definition?.Shadow))
+        {
+            return false;
+        }
+        shadow = new DoodadShadow(
+            definition.Shadow,
+            new Vector3(-(entry.X - _terrain.OffsetX), entry.Z, entry.Y - _terrain.OffsetY),
+            entry);
+        return true;
+    }
+
+    private void SyncDoodadShadow(DoodadPlacement entry)
+    {
+        TerrainShadowMap shadows = _world?.Shadows;
+        if (shadows == null || entry == null)
+        {
+            return;
+        }
+        if (TryDoodadShadow(entry, out DoodadShadow shadow))
+        {
+            shadows.Apply(shadow);
+        }
+        else
+        {
+            shadows.Remove(entry);
+        }
     }
 
     public void RebuildRegion(Rect2I tiles)
@@ -431,6 +457,7 @@ public partial class ViewportPanel : SubViewportContainer
             return;
         }
         _world.RebuildTerrainRegion(tiles);
+        _world.Shadows?.ClearBakedRegion(tiles);
         if (_pathing != null && _pathingLayers != PathingLayer.None)
         {
             RebuildPathingChunks(tiles);
@@ -1072,6 +1099,7 @@ public partial class ViewportPanel : SubViewportContainer
         {
             ApplyUnitTextureFilter(node);
         }
+        SyncDoodadShadow(entry);
     }
 
     public void RemoveDoodad(DoodadPlacement entry)
@@ -1080,6 +1108,7 @@ public partial class ViewportPanel : SubViewportContainer
         {
             return;
         }
+        _world?.Shadows?.Remove(entry);
         if (_doodadSelectionNodes.Remove(entry, out Node3D ring) && IsInstanceValid(ring))
         {
             ring.Visible = false;
@@ -1132,6 +1161,7 @@ public partial class ViewportPanel : SubViewportContainer
         node.Rotation = new Vector3(0f, Mathf.Pi + entry.Angle, 0f);
         DoodadModel model = DoodadMeshLibrary.Get(entry.Id, entry.Variation);
         node.Scale = model == null ? Vector3.One : DoodadScale(model.BaseScale, entry);
+        SyncDoodadShadow(entry);
     }
 
     public bool PickDoodadUnderMouse(out DoodadPlacement entry)

@@ -72,6 +72,9 @@ public partial class Main : Control
     private bool _itemBrushCheck;
     private bool _unitPlaceCheck;
     private string _clickCheck;
+    private string _deleteDoodadCheck;
+    private bool _pressOpenCheck;
+    private bool _flattenCliffCheck;
 
     public override void _Ready()
     {
@@ -118,6 +121,107 @@ public partial class Main : Control
     }
 
     public void RunHotkeyInputProbe() => HotkeyProbe.RunInputPath(this);
+
+    private void RunFlattenCliffCheck()
+    {
+        if (_currentMap?.Terrain == null || _terrainEditor == null)
+        {
+            GD.Print("[FLATTEN] 没有地形");
+            return;
+        }
+
+        W3eTerrain terrain = _currentMap.Terrain;
+        int width = terrain.Width;
+        Vector2I found = new(-1, -1);
+        for (int radius = 0; radius < 40 && found.X < 0; radius++)
+        {
+            for (int y = terrain.Height / 2 - radius; y <= terrain.Height / 2 + radius && found.X < 0; y++)
+            {
+                for (int x = width / 2 - radius; x <= width / 2 + radius && found.X < 0; x++)
+                {
+                    if (x < 2 || y < 2 || x >= width - 3 || y >= terrain.Height - 3)
+                    {
+                        continue;
+                    }
+                    int min = int.MaxValue;
+                    int max = int.MinValue;
+                    for (int dy = 0; dy <= 1; dy++)
+                    {
+                        for (int dx = 0; dx <= 1; dx++)
+                        {
+                            int layer = terrain.Corners[(y + dy) * width + x + dx].LayerHeight;
+                            min = Math.Min(min, layer);
+                            max = Math.Max(max, layer);
+                        }
+                    }
+                    if (max - min >= 2)
+                    {
+                        found = new Vector2I(x, y);
+                    }
+                }
+            }
+        }
+
+        if (found.X < 0)
+        {
+            GD.Print("[FLATTEN] 没找到悬崖格");
+            return;
+        }
+
+        _view.FocusOn(new Vector2(found.X, found.Y));
+        _view.SetDistance(1100f);
+        TerrainBrushSettings settings = _terrainEditor.Settings;
+        settings.ApplyTexture = false;
+        settings.ApplyHeight = false;
+        settings.ApplyCliff = true;
+        settings.ApplyBlight = false;
+        settings.CliffMode = TerrainCliffMode.Level;
+        settings.Shape = TerrainBrushShape.Circle;
+        settings.Size = 7;
+        _terrainEditor.BeginStroke(found);
+        _terrainEditor.EndStroke();
+        GD.Print($"[FLATTEN] 压平悬崖格 ({found.X},{found.Y}) 完成");
+    }
+
+    private void RunPressOpen()
+    {
+        foreach (Node node in _ribbon.FindChildren("*", "Button", true, false))
+        {
+            if (node is not Button button || button.Text != "打开地图")
+            {
+                continue;
+            }
+            Vector2 center = button.GetGlobalRect().Position + button.Size * 0.5f;
+            Input.WarpMouse(center);
+            GetViewport().PushInput(new InputEventMouseMotion { Position = center, GlobalPosition = center });
+            GetTree().CreateTimer(0.9).Timeout += () => ClickOpenButton(center);
+            GD.Print($"[PRESS-OPEN] 悬停 {button.Text} 于 {center}");
+            return;
+        }
+        GD.Print("[PRESS-OPEN] 没找到按钮");
+    }
+
+    private void ClickOpenButton(Vector2 center)
+    {
+        {
+            GetViewport().PushInput(new InputEventMouseButton
+            {
+                ButtonIndex = MouseButton.Left,
+                ButtonMask = MouseButtonMask.Left,
+                Pressed = true,
+                Position = center,
+                GlobalPosition = center,
+            });
+            GetViewport().PushInput(new InputEventMouseButton
+            {
+                ButtonIndex = MouseButton.Left,
+                Pressed = false,
+                Position = center,
+                GlobalPosition = center,
+            });
+            GD.Print($"[PRESS-OPEN] 点击于 {center}");
+        }
+    }
 
     private void BuildTooltipProbe()
     {
@@ -759,6 +863,13 @@ public partial class Main : Control
                 GetTree().CreateTimer(0.25).Timeout += () => RunClickCheck(target);
             }
 
+            if (_deleteDoodadCheck != null)
+            {
+                string target = _deleteDoodadCheck;
+                _deleteDoodadCheck = null;
+                GetTree().CreateTimer(0.25).Timeout += () => RunDeleteDoodadCheck(target);
+            }
+
             if (document.Terrain != null)
             {
                 _minimap.LoadMap(document);
@@ -842,30 +953,68 @@ public partial class Main : Control
 
     private void ShowOpenMapDialog()
     {
-        var dialog = new FileDialog
+        if (HasFileDialog)
         {
-            FileMode = FileDialog.FileModeEnum.OpenFile,
-            Access = FileDialog.AccessEnum.Filesystem,
-            Title = "打开地图",
-            Size = new Vector2I(900, 600),
-            UseNativeDialog = false,
-            Exclusive = false,
-            Theme = UiTheme.Build(),
-        };
-        dialog.AddFilter("*.gmap", "War3 地图 (*.gmap)");
+            _fileDialog.GrabFocus();
+            return;
+        }
 
         string gmapDir = Assets.ExternalAssets.GmapDir;
         string documents = OS.GetSystemDir(OS.SystemDir.Documents);
+        FileDialog dialog = NewFileDialog("打开地图", FileDialog.FileModeEnum.OpenFile);
         dialog.CurrentDir = Directory.Exists(gmapDir) ? gmapDir : documents;
-
         dialog.FileSelected += path =>
         {
+            CloseFileDialog();
             OpenMapFile(path);
-            dialog.QueueFree();
         };
-        dialog.Canceled += () => dialog.QueueFree();
+        dialog.Canceled += CloseFileDialog;
+        PopupFileDialog(dialog);
+    }
+
+    private FileDialog _fileDialog;
+
+    private bool HasFileDialog => _fileDialog != null && IsInstanceValid(_fileDialog);
+
+    private FileDialog NewFileDialog(string title, FileDialog.FileModeEnum mode)
+    {
+        var dialog = new FileDialog
+        {
+            Size = new Vector2I(900, 600),
+            UseNativeDialog = false,
+            Exclusive = false,
+            FileMode = mode,
+            Access = FileDialog.AccessEnum.Filesystem,
+            Theme = UiTheme.Build(),
+        };
         AddChild(dialog);
-        dialog.PopupCentered();
+        dialog.AddFilter("*.gmap", "War3 地图 (*.gmap)");
+        dialog.Title = title;
+        dialog.TreeExited += () =>
+        {
+            if (_fileDialog == dialog)
+            {
+                _fileDialog = null;
+            }
+        };
+        return dialog;
+    }
+
+    private void PopupFileDialog(FileDialog dialog)
+    {
+        _fileDialog = dialog;
+        dialog.CallDeferred(Window.MethodName.PopupCentered);
+    }
+
+    private void CloseFileDialog()
+    {
+        FileDialog dialog = _fileDialog;
+        _fileDialog = null;
+        if (dialog != null && IsInstanceValid(dialog))
+        {
+            dialog.Hide();
+            dialog.QueueFree();
+        }
     }
 
     private void SaveCurrentMap(bool saveAs)
@@ -878,33 +1027,27 @@ public partial class Main : Control
 
         if (saveAs)
         {
+            if (HasFileDialog)
+            {
+                _fileDialog.GrabFocus();
+                return;
+            }
             string defaultDir = Path.GetDirectoryName(_currentMap.SourcePath);
             if (string.IsNullOrEmpty(defaultDir) || !Directory.Exists(defaultDir))
             {
                 defaultDir = Assets.ExternalAssets.GmapDir;
             }
-            var dialog = new FileDialog
-            {
-                FileMode = FileDialog.FileModeEnum.SaveFile,
-                Access = FileDialog.AccessEnum.Filesystem,
-                Title = "地图另存为",
-                Size = new Vector2I(900, 600),
-                UseNativeDialog = false,
-                Exclusive = false,
-                Theme = UiTheme.Build(),
-                CurrentDir = Directory.Exists(defaultDir) ? defaultDir : OS.GetSystemDir(OS.SystemDir.Documents),
-                CurrentFile = Path.GetFileName(_currentMap.SourcePath),
-            };
-            dialog.AddFilter("*.gmap", "War3 地图 (*.gmap)");
+            FileDialog dialog = NewFileDialog("地图另存为", FileDialog.FileModeEnum.SaveFile);
+            dialog.CurrentDir = Directory.Exists(defaultDir) ? defaultDir : OS.GetSystemDir(OS.SystemDir.Documents);
+            dialog.CurrentFile = Path.GetFileName(_currentMap.SourcePath);
             dialog.FileSelected += path =>
             {
+                CloseFileDialog();
                 string output = path.EndsWith(".gmap", StringComparison.OrdinalIgnoreCase) ? path : path + ".gmap";
                 WriteMap(output);
-                dialog.QueueFree();
             };
-            dialog.Canceled += () => dialog.QueueFree();
-            AddChild(dialog);
-            dialog.PopupCentered();
+            dialog.Canceled += CloseFileDialog;
+            PopupFileDialog(dialog);
             return;
         }
 
@@ -1077,6 +1220,46 @@ public partial class Main : Control
                 return;
             }
         }
+    }
+
+    private void RunDeleteDoodadCheck(string doodadId)
+    {
+        if (_currentMap?.Doodads == null || _currentMap.Terrain == null)
+        {
+            GD.Print("[DELDOODAD] 没有装饰物数据");
+            return;
+        }
+
+        W3eTerrain terrain = _currentMap.Terrain;
+        Vector2 center = _view.TargetTile;
+        int removed = 0;
+        var victims = new System.Collections.Generic.List<WorldEdit.Core.Formats.W3x.DoodadPlacement>();
+        foreach (WorldEdit.Core.Formats.W3x.DoodadPlacement entry in _currentMap.Doodads.Entries)
+        {
+            if (entry.Hidden || entry.Dead)
+            {
+                continue;
+            }
+            if (!string.IsNullOrEmpty(doodadId) && doodadId != "*" && entry.Id != doodadId)
+            {
+                continue;
+            }
+            float gx = (entry.X - terrain.OffsetX) / MapWorldBuilder.CellSize;
+            float gy = (entry.Y - terrain.OffsetY) / MapWorldBuilder.CellSize;
+            if (Math.Abs(gx - center.X) > 4f || Math.Abs(gy - center.Y) > 4f)
+            {
+                continue;
+            }
+            victims.Add(entry);
+        }
+
+        foreach (WorldEdit.Core.Formats.W3x.DoodadPlacement entry in victims)
+        {
+            _currentMap.Doodads.Entries.Remove(entry);
+            _view.RemoveDoodad(entry);
+            removed++;
+        }
+        GD.Print($"[DELDOODAD] 删除 {removed} 个（目标 {doodadId}，中心格 {center}）");
     }
 
     private void RunClickCheck(string pickId)
@@ -1744,6 +1927,18 @@ public partial class Main : Control
             {
                 _clickCheck = a.Substring("--click-check=".Length);
             }
+            else if (a == "--flatten-cliff")
+            {
+                _flattenCliffCheck = true;
+            }
+            else if (a == "--press-open")
+            {
+                _pressOpenCheck = true;
+            }
+            else if (a.StartsWith("--delete-doodad="))
+            {
+                _deleteDoodadCheck = a.Substring("--delete-doodad=".Length);
+            }
             else if (a == "--hotkey-input-test")
             {
                 HotkeyProbe.StartInputPath(this);
@@ -2014,6 +2209,18 @@ public partial class Main : Control
                 ClosePalette();
                 OpenPalette(palette);
             }
+        }
+
+        if (_flattenCliffCheck)
+        {
+            _flattenCliffCheck = false;
+            GetTree().CreateTimer(0.35).Timeout += RunFlattenCliffCheck;
+        }
+
+        if (_pressOpenCheck)
+        {
+            _pressOpenCheck = false;
+            GetTree().CreateTimer(0.4).Timeout += RunPressOpen;
         }
 
         if (window != null)

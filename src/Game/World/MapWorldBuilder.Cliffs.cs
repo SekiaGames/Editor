@@ -195,7 +195,12 @@ public sealed partial class MapWorldBuilder
         }
         if (missing.Count > 0)
         {
-            GD.PushWarning("[CLIFF] 缺少模型: " + string.Join(",", missing.Keys));
+            var parts = new List<string>();
+            foreach (KeyValuePair<string, int> pair in missing)
+            {
+                parts.Add($"{pair.Key}x{pair.Value}");
+            }
+            GD.PushWarning("[CLIFF] 缺少模型（该格按普通悬崖渲染）: " + string.Join(",", parts));
         }
         if (_cliffChunks.TryGetValue((chunkColumn, chunkRow), out MeshInstance3D chunk))
         {
@@ -232,11 +237,35 @@ public sealed partial class MapWorldBuilder
         int lastColumn = Math.Min(columns - 1, (region.Position.X + region.Size.X) / ChunkTiles + 1);
         int firstRow = Math.Max(0, region.Position.Y / ChunkTiles - 1);
         int lastRow = Math.Min(rows - 1, (region.Position.Y + region.Size.Y) / ChunkTiles + 1);
+        ResetCliffState(firstColumn, lastColumn, firstRow, lastRow);
         for (int row = firstRow; row <= lastRow; row++)
         {
             for (int column = firstColumn; column <= lastColumn; column++)
             {
                 BuildCliffChunk(column, row);
+            }
+        }
+    }
+
+    private void ResetCliffState(int firstColumn, int lastColumn, int firstRow, int lastRow)
+    {
+        if (_covered == null || _cliffTransitions == null || _rampCells == null || _cliffMask == null)
+        {
+            return;
+        }
+        W3eTerrain terrain = Terrain;
+        int x0 = Math.Clamp(firstColumn * ChunkTiles, 0, terrain.Width - 1);
+        int x1 = Math.Clamp((lastColumn + 1) * ChunkTiles, 0, terrain.Width - 1);
+        int y0 = Math.Clamp(firstRow * ChunkTiles, 0, terrain.Height - 1);
+        int y1 = Math.Clamp((lastRow + 1) * ChunkTiles, 0, terrain.Height - 1);
+        for (int y = y0; y <= y1; y++)
+        {
+            for (int x = x0; x <= x1; x++)
+            {
+                _covered[x, y] = false;
+                _cliffTransitions[x, y] = false;
+                _cliffMask[x, y] = IsCliffTile(terrain, x, y);
+                _rampCells[y, x] = false;
             }
         }
     }

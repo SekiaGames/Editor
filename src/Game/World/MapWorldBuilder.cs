@@ -5,7 +5,7 @@ using WorldEdit.Core.Formats.W3x;
 
 namespace WorldEdit.World;
 
-public sealed record DoodadShadow(string TextureName, Vector3 Position);
+public sealed record DoodadShadow(string TextureName, Vector3 Position, DoodadPlacement Entry = null);
 
 public sealed partial class MapWorldBuilder
 {
