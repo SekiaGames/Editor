@@ -5,6 +5,20 @@ namespace WorldEdit.Core.Tools;
 
 internal static class CliPath
 {
+    public static string Workspace { get; set; }
+
+    private static string Base
+    {
+        get
+        {
+            if (!string.IsNullOrEmpty(Workspace))
+            {
+                return Workspace;
+            }
+            return ProjectSettings.GlobalizePath("res://");
+        }
+    }
+
     public static string Resolve(string path)
     {
         if (System.IO.Path.IsPathRooted(path))
@@ -18,17 +32,18 @@ internal static class CliPath
             return direct;
         }
 
-        string project = ProjectSettings.GlobalizePath("res://");
-        string inProject = System.IO.Path.GetFullPath(System.IO.Path.Combine(project, path));
+        string workspace = Base;
+        string inWorkspace = System.IO.Path.GetFullPath(System.IO.Path.Combine(workspace, path));
+        if (System.IO.File.Exists(inWorkspace) || System.IO.Directory.Exists(inWorkspace))
+        {
+            return inWorkspace;
+        }
+
+        string inProject = System.IO.Path.GetFullPath(
+            System.IO.Path.Combine(ProjectSettings.GlobalizePath("res://"), path));
         if (System.IO.File.Exists(inProject) || System.IO.Directory.Exists(inProject))
         {
             return inProject;
-        }
-
-        string inRepository = System.IO.Path.GetFullPath(System.IO.Path.Combine(project, "..", path));
-        if (System.IO.File.Exists(inRepository) || System.IO.Directory.Exists(inRepository))
-        {
-            return inRepository;
         }
         return direct;
     }
@@ -39,8 +54,7 @@ internal static class CliPath
         {
             return path;
         }
-        string project = ProjectSettings.GlobalizePath("res://");
-        return System.IO.Path.GetFullPath(System.IO.Path.Combine(project, "..", path));
+        return System.IO.Path.GetFullPath(System.IO.Path.Combine(Base, path));
     }
 
     public static void EnsureDirectory(string filePath)

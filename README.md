@@ -37,6 +37,24 @@ godot --headless --path . -- --art-lab-terrain=D:/WorldEditor/Editor/Demo/artlab
 
 ## 打包
 
+macOS（产物在上一级目录，NativeAOT）：
+
+```sh
+godot --headless --path . --export-release "macOS" ../Editor.app
+```
+
+导出流程自己跑 `dotnet publish -c ExportRelease -r osx-arm64`，不用手动发布；要单独验证 AOT 编译：
+
+```sh
+dotnet publish WorldEdit.csproj -c ExportRelease -r osx-arm64
+```
+
+构建限制（两个工程一致）：禁止从 `.sln` 编译、禁用 `ExportDebug` 配置，只用 `Debug` / `ExportRelease`，且一律按 csproj 编译。
+
+生成的 `Editor.app` 按可执行文件位置反推工作区（`.app` 的上一级），运行时从那里读 `extract.pck` 与 `test/map_gmap`，相对路径有效。命令行传入的相对路径同样以工作区为基准。
+
+Windows：
+
 ```bat
 extract.bat     资源 + extract.pck
 export.bat      Editor.exe

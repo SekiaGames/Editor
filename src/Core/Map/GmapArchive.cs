@@ -277,21 +277,29 @@ public static class GmapArchive
 
     private static byte[] SerializeManifest(GmapManifest manifest)
     {
-        var payload = new Dictionary<string, object>
+        using var stream = new MemoryStream();
+        using (var writer = new Utf8JsonWriter(stream, new JsonWriterOptions { Indented = true }))
         {
-            ["built_at"] = manifest.BuiltAt,
-            ["files"] = manifest.Files,
-            ["format"] = manifest.Format,
-            ["generator"] = manifest.Generator,
-            ["height"] = manifest.Height,
-            ["name"] = manifest.Name,
-            ["offset_x"] = manifest.OffsetX,
-            ["offset_y"] = manifest.OffsetY,
-            ["source"] = manifest.Source,
-            ["tileset"] = manifest.Tileset,
-            ["width"] = manifest.Width,
-        };
-        return JsonSerializer.SerializeToUtf8Bytes(payload, new JsonSerializerOptions { WriteIndented = true });
+            writer.WriteStartObject();
+            writer.WriteString("built_at", manifest.BuiltAt);
+            writer.WriteStartArray("files");
+            foreach (string file in manifest.Files)
+            {
+                writer.WriteStringValue(file);
+            }
+            writer.WriteEndArray();
+            writer.WriteNumber("format", manifest.Format);
+            writer.WriteString("generator", manifest.Generator);
+            writer.WriteNumber("height", manifest.Height);
+            writer.WriteString("name", manifest.Name);
+            writer.WriteNumber("offset_x", manifest.OffsetX);
+            writer.WriteNumber("offset_y", manifest.OffsetY);
+            writer.WriteString("source", manifest.Source);
+            writer.WriteString("tileset", manifest.Tileset);
+            writer.WriteNumber("width", manifest.Width);
+            writer.WriteEndObject();
+        }
+        return stream.ToArray();
     }
 
     private static long AlignUp(long value, int alignment)

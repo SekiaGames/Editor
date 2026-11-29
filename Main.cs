@@ -234,6 +234,8 @@ public partial class Main : Control
                 continue;
             }
             Vector2 center = button.GetGlobalRect().Position + button.Size * 0.5f;
+            DisplayServer.WindowMoveToForeground(GetWindow().GetWindowId());
+            GetWindow().GrabFocus();
             Input.WarpMouse(center);
             GetViewport().PushInput(new InputEventMouseMotion { Position = center, GlobalPosition = center });
             GetTree().CreateTimer(0.9).Timeout += () => ClickOpenButton(center);
@@ -1861,7 +1863,8 @@ public partial class Main : Control
         {
             if (a.StartsWith("--shot="))
             {
-                _shotPath = a.Substring("--shot=".Length);
+                _shotPath = CliPath.ResolveOutput(a.Substring("--shot=".Length));
+                CliPath.EnsureDirectory(_shotPath);
             }
             else if (a.StartsWith("--select-unit="))
             {
@@ -1880,8 +1883,10 @@ public partial class Main : Control
                 {
                     MapDocument doc = MapDocument.Load(CliPath.Resolve(parts[0]));
                     Texture2D tex = MinimapPanel.BuildFromTerrain(doc.Terrain);
-                    tex.GetImage().SavePng(parts[1]);
-                    GD.Print($"[MINIMAP] {parts[1]} {tex.GetWidth()}x{tex.GetHeight()}");
+                    string output = CliPath.ResolveOutput(parts[1]);
+                    CliPath.EnsureDirectory(output);
+                    tex.GetImage().SavePng(output);
+                    GD.Print($"[MINIMAP] {output} {tex.GetWidth()}x{tex.GetHeight()}");
                     GetTree().Quit();
                     return;
                 }

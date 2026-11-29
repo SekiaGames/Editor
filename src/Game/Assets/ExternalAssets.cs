@@ -28,12 +28,9 @@ public static class ExternalAssets
         }
         else
         {
-            string executableDir = Path.GetDirectoryName(OS.GetExecutablePath()) ?? "";
-            string nextToExe = Path.Combine(executableDir, PackName);
-            WorkspaceDir = File.Exists(nextToExe)
-                ? executableDir
-                : Path.GetFullPath(Path.Combine(executableDir, "..", "..", ".."));
+            WorkspaceDir = ResolvePackagedWorkspace();
         }
+        Core.Tools.CliPath.Workspace = WorkspaceDir;
 
         if (DirAccess.DirExistsAbsolute("res://extract"))
         {
@@ -44,9 +41,29 @@ public static class ExternalAssets
         ExtractPck = Path.Combine(WorkspaceDir, PackName).Replace('\\', '/');
         ExtractMounted = File.Exists(ExtractPck) && ProjectSettings.LoadResourcePack(ExtractPck);
         string packState = !File.Exists(ExtractPck) ? "未找到" : ExtractMounted ? "已挂载" : "挂载失败";
-        GD.Print($"[ASSET] 工程 {ProjectDir}");
+        string mode = string.IsNullOrEmpty(ProjectDir) ? "打包" : $"工程 {ProjectDir}";
+        GD.Print($"[ASSET] {mode}，工作区 {WorkspaceDir}");
         GD.Print($"[ASSET] {PackName} {packState}: {ExtractPck}");
         GD.Print($"[ASSET] 地图目录 {(DirAccess.DirExistsAbsolute(GmapDir) ? "已找到" : "未找到")}: {GmapDir}");
+    }
+
+    private static string ResolvePackagedWorkspace()
+    {
+        string executableDir = Path.GetDirectoryName(OS.GetExecutablePath()) ?? "";
+        string besideExe = Path.Combine(executableDir, PackName);
+        if (File.Exists(besideExe))
+        {
+            return executableDir;
+        }
+
+        string besideBundle = Path.GetFullPath(Path.Combine(executableDir, "..", "..", ".."));
+        if (File.Exists(Path.Combine(besideBundle, PackName)))
+        {
+            return besideBundle;
+        }
+
+        GD.PushWarning($"[ASSET] 可执行文件同目录和 .app 同级都没有 {PackName}，按 .app 同级继续");
+        return besideBundle;
     }
 
     public static string RequireResources()

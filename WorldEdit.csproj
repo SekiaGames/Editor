@@ -7,6 +7,16 @@
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(Configuration)' == 'ExportRelease'">
+    <PublishAot>true</PublishAot>
+    <NoWarn>$(NoWarn);IL2026;IL2067;IL2070;IL2072;IL2075;IL2077;IL2104;IL3050;IL3053</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(Configuration)' == 'ExportRelease'">
+    <TrimmerRootAssembly Include="GodotSharp" />
+    <TrimmerRootAssembly Include="WorldEdit" />
+  </ItemGroup>
+
   <ItemGroup>
     <Compile Include="../Launcher/Generated/SlkTables.g.cs" Link="Generated/SlkTables.g.cs" />
     <Compile Include="../Launcher/Generated/TextTables.g.cs" Link="Generated/TextTables.g.cs" />
@@ -18,4 +28,18 @@
     <Compile Include="../Launcher/GameCore/L4_Composition/Game/Rendering/SelectionCircleMesh.cs" Link="Shared/SelectionCircleMesh.cs" />
     <Compile Include="../Launcher/GameCore/L4_Composition/Game/Presentation/TeamColorStyle.cs" Link="Shared/TeamColorStyle.cs" />
   </ItemGroup>
+
+  <Target Name="DropAotSymbols" AfterTargets="_CopyAotSymbols" Condition="'$(Configuration)' == 'ExportRelease'">
+    <RemoveDir Directories="$(PublishDir)$(TargetName)$(NativeBinaryExt)$(NativeSymbolExt)" />
+  </Target>
+
+  <Target Name="RejectSolutionBuild" BeforeTargets="Build"
+          Condition="'$(BuildingSolutionFile)' == 'true'">
+    <Error Text="禁止从 .sln 编译" />
+  </Target>
+
+  <Target Name="RejectExportDebug" BeforeTargets="PrepareForBuild"
+          Condition="'$(Configuration)' == 'ExportDebug'">
+    <Error Text="禁用 ExportDebug 配置：用 Debug/ExportRelease" />
+  </Target>
 </Project>
