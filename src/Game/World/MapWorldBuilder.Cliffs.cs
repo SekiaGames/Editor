@@ -267,8 +267,7 @@ public sealed partial class MapWorldBuilder
                 _cliffMask[x, y] = IsCliffTile(terrain, x, y);
                 _rampCells[y, x] = false;
             }
-        }
-    }
+        }    }
 
     private static int ChunkColumns(W3eTerrain terrain)
         => Math.Max(1, (terrain.Width - 1 + ChunkTiles - 1) / ChunkTiles);
@@ -364,6 +363,10 @@ public sealed partial class MapWorldBuilder
 
     private static bool IsCliffTile(W3eTerrain terrain, int x, int y)
     {
+        if (x < 0 || y < 0 || x >= terrain.Width - 1 || y >= terrain.Height - 1)
+        {
+            return false;
+        }
         int width = terrain.Width;
         int layerHeight = terrain.Corners[y * width + x].LayerHeight;
         int layerHeight2 = terrain.Corners[y * width + x + 1].LayerHeight;

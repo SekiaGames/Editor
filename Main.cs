@@ -75,6 +75,7 @@ public partial class Main : Control
     private string _deleteDoodadCheck;
     private bool _pressOpenCheck;
     private bool _flattenCliffCheck;
+    private bool _brushProbe;
 
     public override void _Ready()
     {
@@ -121,6 +122,47 @@ public partial class Main : Control
     }
 
     public void RunHotkeyInputProbe() => HotkeyProbe.RunInputPath(this);
+
+    private void RunBrushProbe()
+    {
+        if (_currentMap?.Terrain == null || _terrainEditor == null)
+        {
+            GD.Print("[BRUSHPROBE] 没有地形");
+            return;
+        }
+
+        W3eTerrain terrain = _currentMap.Terrain;
+        int w = terrain.Width - 1;
+        int h = terrain.Height - 1;
+        int target = terrain.GroundTextures.Count > 1 ? 1 : 0;
+        TerrainBrushSettings settings = _terrainEditor.Settings;
+        settings.ApplyTexture = true;
+        settings.ApplyHeight = false;
+        settings.ApplyCliff = false;
+        settings.ApplyBlight = false;
+        settings.Shape = TerrainBrushShape.Circle;
+        settings.Size = 5;
+        settings.GroundTileId = terrain.GroundTextures[target];
+
+        (string Name, Vector2I Tile)[] spots =
+        {
+            ("下1/6", new Vector2I(w / 4, h / 6)),
+            ("中1/2", new Vector2I(w / 4, h / 2)),
+            ("上5/6", new Vector2I(w / 4, 5 * h / 6)),
+            ("右上", new Vector2I(3 * w / 4, 5 * h / 6)),
+            ("右下", new Vector2I(3 * w / 4, h / 6)),
+        };
+
+        foreach ((string name, Vector2I tile) in spots)
+        {
+            int index = tile.Y * terrain.Width + tile.X;
+            byte before = (byte)(terrain.Corners[index].TextureFlags & 0x0F);
+            _terrainEditor.BeginStroke(tile);
+            _terrainEditor.EndStroke();
+            byte after = (byte)(terrain.Corners[index].TextureFlags & 0x0F);
+            GD.Print($"[BRUSHPROBE] {name} 格({tile.X},{tile.Y}) 纹理 {before} -> {after} 改变={before != after}");
+        }
+    }
 
     private void RunFlattenCliffCheck()
     {
@@ -1927,6 +1969,10 @@ public partial class Main : Control
             {
                 _clickCheck = a.Substring("--click-check=".Length);
             }
+            else if (a == "--brush-probe")
+            {
+                _brushProbe = true;
+            }
             else if (a == "--flatten-cliff")
             {
                 _flattenCliffCheck = true;
@@ -2209,6 +2255,12 @@ public partial class Main : Control
                 ClosePalette();
                 OpenPalette(palette);
             }
+        }
+
+        if (_brushProbe)
+        {
+            _brushProbe = false;
+            GetTree().CreateTimer(0.35).Timeout += RunBrushProbe;
         }
 
         if (_flattenCliffCheck)
