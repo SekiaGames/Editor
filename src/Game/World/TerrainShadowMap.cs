@@ -29,6 +29,7 @@ public sealed class TerrainShadowMap
     private readonly byte[] _result;
     private readonly Image _image;
     private readonly ImageTexture _texture;
+    private readonly byte[] _bakedShadow;
     private readonly List<ShadowStamp> _stamps = new();
     private readonly Dictionary<DoodadPlacement, ShadowStamp> _stampByEntry = new();
     private readonly Dictionary<string, Image> _textureCache = new(StringComparer.OrdinalIgnoreCase);
@@ -39,6 +40,7 @@ public sealed class TerrainShadowMap
         float dayHour = MapStartHour)
     {
         _strength = SunShadowStrength(dayHour);
+        _bakedShadow = bakedShadow;
         _columns = Math.Max(1, (terrain.Width - 1) * 4);
         _rows = Math.Max(1, (terrain.Height - 1) * 4);
         _base = new byte[_columns * _rows];
@@ -141,7 +143,27 @@ public sealed class TerrainShadowMap
             tiles.Size.X * 4 + 8,
             tiles.Size.Y * 4 + 8);
         ClearBase(area);
-        Refresh(area);    }
+        ClearBakedData(area);
+        Refresh(area);
+    }
+
+    private void ClearBakedData(Rect2I area)
+    {
+        if (_bakedShadow == null)
+        {
+            return;
+        }
+        Rect2I clipped = area.Intersection(Full);
+        for (int row = clipped.Position.Y; row < clipped.Position.Y + clipped.Size.Y; row++)
+        {
+            int start = row * _columns + clipped.Position.X;
+            if (start >= _bakedShadow.Length)
+            {
+                break;
+            }
+            Array.Clear(_bakedShadow, start, Math.Min(clipped.Size.X, _bakedShadow.Length - start));
+        }
+    }
 
     private void Refresh(Rect2I area)
     {

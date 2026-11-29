@@ -3,6 +3,7 @@ using System;
 using System.IO;
 using WorldEdit.Core.Formats.W3x;
 using WorldEdit.Core.Map;
+using WorldEdit.World;
 
 namespace WorldEdit.Edit;
 
@@ -62,7 +63,86 @@ public static class TerrainEditProbe
             CliffIndex = 0,
         };
         RunCase(document, water, low, "深水悬崖", (before, after) => HasWaterChange(before, after));
+        RunShadowPersistence(document);
         RunSaveRoundtrip(document);
+    }
+
+    private static void RunShadowPersistence(MapDocument document)
+    {
+        W3eTerrain terrain = document.Terrain;
+        byte[] baked = document.BakedShadow;
+        if (terrain == null || baked == null)
+        {
+            GD.Print("[TERRAIN-TEST] SKIP 阴影落盘 地图没有 war3map.shd");
+            return;
+        }
+
+        int columns = Math.Max(1, (terrain.Width - 1) * 4);
+        int rows = Math.Max(1, (terrain.Height - 1) * 4);
+        Vector2I tile = FindShadowTile(baked, terrain, columns, rows);
+        if (tile.X < 0)
+        {
+            GD.Print("[TERRAIN-TEST] SKIP 阴影落盘 war3map.shd 没有非零像素");
+            return;
+        }
+
+        var area = new Rect2I(tile.X, tile.Y, 1, 1);
+        int before = CountShadow(baked, columns, rows, area);
+        var shadowMap = new TerrainShadowMap(terrain, null, Array.Empty<DoodadShadow>(), null, baked);
+        shadowMap.ClearBakedRegion(area);
+
+        string target = Path.Combine(Path.GetTempPath(), "terrain-shadow-probe.gmap");
+        document.Save(target);
+        MapDocument reloaded = MapDocument.Load(target);
+        int after = CountShadow(reloaded.BakedShadow, columns, rows, area);
+        bool pass = before > 0 && after == 0;
+        GD.Print($"[TERRAIN-TEST] {(pass ? "PASS" : "FAIL")} 阴影落盘 格({tile.X},{tile.Y}) "
+            + $"清理前 {before} 像素 重新打开后 {after} 像素");
+        reloaded.Release();
+        File.Delete(target);
+    }
+
+    private static Vector2I FindShadowTile(byte[] data, W3eTerrain terrain, int columns, int rows)
+    {
+        for (int y = 2; y < terrain.Height - 3; y += 2)
+        {
+            for (int x = 2; x < terrain.Width - 3; x += 2)
+            {
+                if (CountShadow(data, columns, rows, new Rect2I(x, y, 1, 1)) > 0)
+                {
+                    return new Vector2I(x, y);
+                }
+            }
+        }
+        return new Vector2I(-1, -1);
+    }
+
+    private static int CountShadow(byte[] data, int columns, int rows, Rect2I tiles)
+    {
+        if (data == null)
+        {
+            return -1;
+        }
+        var area = new Rect2I(
+            tiles.Position.X * 4 - 4,
+            tiles.Position.Y * 4 - 4,
+            tiles.Size.X * 4 + 8,
+            tiles.Size.Y * 4 + 8);
+        Rect2I clipped = area.Intersection(new Rect2I(0, 0, columns, rows));
+        int count = 0;
+        for (int row = clipped.Position.Y; row < clipped.Position.Y + clipped.Size.Y; row++)
+        {
+            int start = row * columns + clipped.Position.X;
+            for (int column = 0; column < clipped.Size.X; column++)
+            {
+                int index = start + column;
+                if (index < data.Length && data[index] != 0)
+                {
+                    count++;
+                }
+            }
+        }
+        return count;
     }
 
     private static void RunSaveRoundtrip(MapDocument document)

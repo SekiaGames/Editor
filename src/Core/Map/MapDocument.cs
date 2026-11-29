@@ -18,6 +18,7 @@ public sealed class MapDocument
     public GmapManifest Manifest { get; private set; }
     public List<Entry> Entries { get; } = new();
     public W3eTerrain Terrain { get; private set; }
+    public byte[] BakedShadow { get; private set; }
     public W3iInfo Info { get; private set; }
     public W3oUnits Units { get; private set; }
     public W3oDoodads Doodads { get; private set; }
@@ -66,6 +67,7 @@ public sealed class MapDocument
             Warnings.Add("地图缺少 war3map.w3i，按默认值处理");
         }
         Terrain = W3eTerrain.Parse(w3e);
+        BakedShadow = Find("war3map.shd");
         LoadObjectData();
         LoadImports();
 
@@ -190,6 +192,7 @@ public sealed class MapDocument
         Entries.Clear();
         Manifest = null;
         Terrain = null;
+        BakedShadow = null;
         Info = null;
         Units = null;
         Doodads = null;
@@ -324,6 +327,10 @@ public sealed class MapDocument
         if (Terrain != null)
         {
             Replace("war3map.w3e", Terrain.ToBytes());
+        }
+        if (BakedShadow != null)
+        {
+            Replace("war3map.shd", BakedShadow);
         }
         if (Units != null)
         {

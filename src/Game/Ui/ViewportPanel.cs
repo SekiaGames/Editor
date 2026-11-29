@@ -279,7 +279,7 @@ public partial class ViewportPanel : SubViewportContainer
         FogSettings.SetCurrent(fog);
         Color waterBase = War3WaterConfig.MapBaseColor(document.Info);
         List<DoodadShadow> shadows = CollectDoodadShadows(document.Doodads);
-        byte[] bakedShadow = document.Find("war3map.shd");
+        byte[] bakedShadow = document.BakedShadow;
 
         _world = new MapWorldBuilder();
         _mapRoot = _world.Build(terrain, waterBase, fog, shadows, bakedShadow);
