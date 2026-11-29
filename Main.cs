@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Diagnostics;
 using System.IO;
 using WorldEdit.Core.Edit;
 using WorldEdit.Core.Formats.W3x;
@@ -892,6 +893,9 @@ public partial class Main : Control
             case "file.save_as":
                 SaveCurrentMap(true);
                 return;
+            case "file.test":
+                TestCurrentMap();
+                return;
             case "view.reset_camera":
                 _view.ResetCamera();
                 ShowToast("相机已重置");
@@ -1174,19 +1178,86 @@ public partial class Main : Control
         WriteMap(_currentMap.SourcePath);
     }
 
-    private void WriteMap(string path)
+    private bool WriteMap(string path)
     {
         try
         {
             _currentMap.Save(path);
             ShowToast($"已保存到 {Path.GetFileName(path)}");
             GD.Print($"[MAP] 保存 {path}");
+            return true;
         }
         catch (Exception e)
         {
             GD.PushError($"[MAP] 保存失败 {path}: {e.Message}");
             ShowToast($"保存失败：{e.Message}");
+            return false;
         }
+    }
+
+    private void TestCurrentMap()
+    {
+        if (_currentMap == null)
+        {
+            ShowToast("先打开地图再测试");
+            return;
+        }
+        if (string.IsNullOrEmpty(_currentMap.SourcePath))
+        {
+            ShowToast("请先保存地图");
+            SaveCurrentMap(true);
+            return;
+        }
+        if (!WriteMap(_currentMap.SourcePath))
+        {
+            return;
+        }
+        string launcherDir = Path.Combine(Assets.ExternalAssets.WorkspaceDir, "Launcher");
+        if (!Directory.Exists(launcherDir))
+        {
+            ShowToast($"找不到 Launcher 工程：{launcherDir}");
+            return;
+        }
+        string godot = ResolveGodotBinary();
+        if (godot == null)
+        {
+            ShowToast("找不到 Godot_mono，请设置 GODOT_BIN");
+            return;
+        }
+        string mapPath = Path.GetFullPath(_currentMap.SourcePath).Replace('\\', '/');
+        string script = $"cd {ShellQuote(launcherDir)} && dotnet build Launcher.csproj -v q --nologo && exec {ShellQuote(godot)} --path . -- {ShellQuote("--play=" + mapPath)}";
+        Process.Start(new ProcessStartInfo("/bin/zsh")
+        {
+            UseShellExecute = false,
+            ArgumentList = { "-lc", script },
+        });
+        ShowToast($"已保存 {Path.GetFileName(mapPath)}，正在启动 Launcher");
+        GD.Print($"[TEST] 启动 Launcher: {script}");
+    }
+
+    private static string ResolveGodotBinary()
+    {
+        string env = OS.GetEnvironment("GODOT_BIN");
+        if (!string.IsNullOrEmpty(env) && File.Exists(env))
+        {
+            return env;
+        }
+        string executable = OS.GetExecutablePath();
+        if (Path.GetFileNameWithoutExtension(executable).StartsWith("Godot", StringComparison.OrdinalIgnoreCase))
+        {
+            return executable;
+        }
+        string userLocal = Path.Combine(OS.GetEnvironment("HOME"), "Applications/Godot_mono.app/Contents/MacOS/Godot");
+        if (File.Exists(userLocal))
+        {
+            return userLocal;
+        }
+        return File.Exists("/Applications/Godot_mono.app/Contents/MacOS/Godot") ? "/Applications/Godot_mono.app/Contents/MacOS/Godot" : null;
+    }
+
+    private static string ShellQuote(string text)
+    {
+        return "'" + text.Replace("'", "'\\''") + "'";
     }
 
     private void CommitMapName(Windows.MapInfoView view)
@@ -2604,7 +2675,7 @@ public partial class Main : Control
     {
         string[] ids =
         {
-            "file.new", "file.open", "file.save", "file.save_as", "file.test", "ui.mapinfo", "ui.settings",
+            "file.new", "file.open", "file.save", "file.save_as", "ui.mapinfo", "ui.settings",
             "ui.terrain", "ui.terrain", "ui.doodads", "ui.doodads", "ui.pathing", "ui.pathing",
             "ui.units", "ui.units", "ui.items", "ui.items", "ui.regions", "ui.regions",
             "ui.trigger", "ui.import", "ui.tilesetter", "ui.tilepather",
