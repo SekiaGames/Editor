@@ -33,24 +33,24 @@ public sealed class UnitPlacement
 
     public string SkinId = "";
 
-    public byte Flags;
+    public byte Flags = 2;
 
     public uint Player;
 
     public byte Unknown1;
     public byte Unknown2;
 
-    public int Hitpoints;
-    public int Mana;
+    public int Hitpoints = -1;
+    public int Mana = -1;
 
     public int DroppedItemTable = -1;
     public readonly List<UnitItemDropSet> DroppedItemSets = new();
 
     public int Gold;
 
-    public float TargetAcquisition;
+    public float TargetAcquisition = -1f;
 
-    public int HeroLevel;
+    public int HeroLevel = 1;
     public int HeroStrength;
     public int HeroAgility;
     public int HeroIntelligence;
@@ -66,7 +66,7 @@ public sealed class UnitPlacement
     public readonly List<UnitItemDrop> RandomChoices = new();
 
     public int CustomTeamColor = -1;
-    public int Waygate;
+    public int Waygate = -1;
     public int CreationNumber = -1;
 
     public bool IsItem;
