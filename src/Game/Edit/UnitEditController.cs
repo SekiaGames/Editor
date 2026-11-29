@@ -44,7 +44,9 @@ public sealed class UnitEditController
 
     public uint Player { get; private set; }
 
-    public float Angle { get; private set; }
+    public const float DefaultAngle = Mathf.Pi * 1.5f;
+
+    public float Angle { get; private set; } = DefaultAngle;
 
     public UnitPlacement Selected => _selected;
 
@@ -152,6 +154,12 @@ public sealed class UnitEditController
             return false;
         }
 
+        if (!forcePlace && _view.PickUnitUnderMouse(out UnitPlacement hit))
+        {
+            SelectEntry(hit);
+            return true;
+        }
+
         if (!AddMode && !forcePlace)
         {
             return SelectAt(world);
@@ -167,10 +175,21 @@ public sealed class UnitEditController
             return false;
         }
 
+        SelectEntry(entry);
+        return true;
+    }
+
+    private void SelectEntry(UnitPlacement entry)
+    {
+        if (entry == null)
+        {
+            return;
+        }
+
         _selected = entry;
         _view.ShowUnitSelection(entry);
+        PlacementError = null;
         Changed?.Invoke();
-        return true;
     }
 
     public string CheckPlacement(Vector3 world)

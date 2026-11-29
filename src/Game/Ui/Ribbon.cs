@@ -362,11 +362,14 @@ public partial class Ribbon : TabContainer
         var model = W.Big("模型预览", "doodads32x32", "MDX 预览（规划中）", false);
         model.Pressed += () => Stub.Fire("ui.model");
 
+        var hierarchy = W.Big("层级树", "description32x32", "地图层级：地形 / 单位 / 装饰物 / 寻路", false);
+        hierarchy.Pressed += () => Stub.Fire("ui.hierarchy");
+
         row.AddChild(W.Section("编辑器 / 查看器", import, trigger));
         row.AddChild(W.VSep());
         row.AddChild(W.Section("调色板", terrain, doodad, pathing, units, items, regions));
         row.AddChild(W.VSep());
-        row.AddChild(W.Section("规划中", objects, players, model));
+        row.AddChild(W.Section("规划中", objects, players, model, hierarchy));
         row.AddChild(W.Spacer());
         return Wrap(row);
     }

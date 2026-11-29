@@ -1227,7 +1227,7 @@ public static class Palettes
         scroll.AddChild(sections);
         root.AddChild(scroll);
 
-        var status = W.Dim("点击图标开始放置；再次点击同一图标或关闭窗口取消");
+        var status = W.Dim("点击图标开始放置；点已有单位可选中，再次点击同一图标或关闭窗口取消");
         root.AddChild(status);
 
         var iconButtons = new Dictionary<string, Button>(StringComparer.OrdinalIgnoreCase);
@@ -1257,8 +1257,8 @@ public static class Palettes
         {
             brushTitle.Text = currentId == null ? "单位" : $"单位：{currentName}";
             status.Text = currentId == null
-                ? "点击图标开始放置；再次点击同一图标或关闭窗口取消"
-                : $"放置 {currentName}（{currentId}）· 左键放置";
+                ? "点击图标开始放置；点已有单位可选中，再次点击同一图标或关闭窗口取消"
+                : $"放置 {currentName}（{currentId}）· 左键空地放置，点已有单位选中";
         }
 
         void SetSelectedVisual(Button button, bool selected)

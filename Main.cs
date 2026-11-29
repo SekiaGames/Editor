@@ -29,6 +29,7 @@ public partial class Main : Control
     private double _toastLeft;
 
     private string _paletteId;
+    private bool _pathingGroundVisibleBefore;
     private double _fpsTimer;
     private int _fpsFrames;
     private int _frames;
@@ -246,6 +247,7 @@ public partial class Main : Control
 
         BuildStatusBar(root);
         BuildToast(viewWrap);
+        ApplyBrushState();
 
     }
 
@@ -348,25 +350,17 @@ public partial class Main : Control
         }
 
         _paletteId = id;
-        if (_unitEditor != null)
+        if (id == "units" && _unitEditor != null)
         {
-            _unitEditor.Placing = id == "units" || id == "items";
-        }
-        if (_doodadEditor != null)
-        {
-            _doodadEditor.Placing = id == "doodads";
-        }
-        if (_pathingEditor != null)
-        {
-            _pathingEditor.Placing = id == "pathing";
+            _unitEditor.SetAddMode(true);
         }
         if (id == "pathing")
         {
+            _pathingGroundVisibleBefore = _view.PathingVisible(PathingLayer.Ground);
             _view.SetPathingVisible(PathingLayer.Ground, true);
             _ribbon.SetPathingToggle(PathingLayer.Ground, true);
         }
-        _view.SetBrushCursorEnabled(id != "units" && id != "doodads" && id != "pathing");
-        OnUnitBrushChanged();
+        ApplyBrushState();
 
         var win = new Window
         {
@@ -411,26 +405,17 @@ public partial class Main : Control
             return;
         }
 
-        _ribbon.RemovePaletteTab(PaletteDef(_paletteId).Title);
+        string closing = _paletteId;
+        _ribbon.RemovePaletteTab(PaletteDef(closing).Title);
         _paletteId = null;
-        if (_unitEditor != null)
+        _terrainEditor?.CancelStroke();
+        if (closing == "pathing" && !_pathingGroundVisibleBefore)
         {
-            if (_paletteId == "units")
-            {
-                _unitEditor.CancelUnitBrush();
-            }
-            _unitEditor.Placing = false;
-            OnUnitBrushChanged();
+            _view.SetPathingVisible(PathingLayer.Ground, false);
+            _ribbon.SetPathingToggle(PathingLayer.Ground, false);
         }
-        if (_doodadEditor != null)
-        {
-            _doodadEditor.Placing = false;
-        }
-        if (_pathingEditor != null)
-        {
-            _pathingEditor.Placing = false;
-        }
-        _view.SetBrushCursorEnabled(true);
+        _pathingGroundVisibleBefore = false;
+        ApplyBrushState();
 
         if (_paletteWindow != null)
         {
@@ -440,6 +425,42 @@ public partial class Main : Control
             win.QueueFree();
         }
     }
+
+    private void ApplyBrushState()
+    {
+        bool placingUnits = _paletteId == "units" || _paletteId == "items";
+        if (_unitEditor != null)
+        {
+            _unitEditor.Placing = placingUnits;
+            if (!placingUnits)
+            {
+                _unitEditor.CancelUnitBrush();
+            }
+        }
+        if (_doodadEditor != null)
+        {
+            _doodadEditor.Placing = _paletteId == "doodads";
+        }
+        if (_pathingEditor != null)
+        {
+            _pathingEditor.Placing = _paletteId == "pathing";
+        }
+        if (_paletteId != "pathing")
+        {
+            _view.HidePathingBrushPreview();
+        }
+        if (_paletteId != "doodads")
+        {
+            _view.HideDoodadBrushPreview();
+        }
+        _view.SetBrushCursorEnabled(_paletteId == "terrain");
+        OnUnitBrushChanged();
+        GD.Print($"[BRUSH] 当前笔刷={_paletteId ?? "无"} 地形={SwitchLabel(_paletteId == "terrain")} "
+            + $"单位={SwitchLabel(placingUnits)} 装饰物={SwitchLabel(_paletteId == "doodads")} "
+            + $"寻路={SwitchLabel(_paletteId == "pathing")}");
+    }
+
+    private static string SwitchLabel(bool on) => on ? "开" : "关";
 
     private void OpenWindow(string id)
     {
@@ -516,6 +537,12 @@ public partial class Main : Control
             {
                 var body = Windows.ModelPreview();
                 host = Windows.Host("模型预览（规划中）", new Vector2I(860, 620), body, null, CloseWindow, modal: false);
+                break;
+            }
+            case "hierarchy":
+            {
+                var body = Windows.LayerTree(_unitEditor, _view);
+                host = Windows.Host("层级树", new Vector2I(860, 640), body, null, CloseWindow, modal: false);
                 break;
             }
             default:
@@ -619,6 +646,9 @@ public partial class Main : Control
                 return;
             case "ui.model":
                 OpenWindow("model");
+                return;
+            case "ui.hierarchy":
+                OpenWindow("hierarchy");
                 return;
             case "edit.undo":
                 UndoTerrainEdit();
@@ -1046,6 +1076,12 @@ public partial class Main : Control
         GD.Print($"[UNITPLACE] target tile=({tile.X:0},{tile.Y:0}) world=({world.X:0},{world.Y:0},{world.Z:0}) "
             + $"check={check ?? "none"} placed={(after == before + 1)} error={_unitEditor.PlacementError ?? "none"} "
             + $"units={before}->{after} nodes={_view.UnitNodeCount} screen={_view.WorldToScreen(world)}");
+        Vector2 screen = _view.WorldToScreen(world);
+        bool rayHit = _view.PickUnitAt(screen, out WorldEdit.Core.Formats.W3x.UnitPlacement picked);
+        bool proximity = _unitEditor.SelectAt(world);
+        GD.Print($"[UNITPLACE] 拾取 screen=({screen.X:0},{screen.Y:0}) 射线命中={rayHit}"
+            + $" 命中ID={picked?.Id ?? "none"} 邻近选中={proximity} 选中圈={_view.UnitSelectionVisible}"
+            + $" 角度={_unitEditor.Angle * 180f / MathF.PI:0}°");
         OnUnitBrushChanged();
     }
 
@@ -1058,7 +1094,7 @@ public partial class Main : Control
         _view.ViewPlayer = _unitEditor.Player;
         if (_unitEditor.Placing && !_unitEditor.SelectedIsItem && !string.IsNullOrEmpty(_unitEditor.SelectedId))
         {
-            _view.SetUnitBrushPreview(_unitEditor.SelectedId, false);
+            _view.SetUnitBrushPreview(_unitEditor.SelectedId, false, _unitEditor.Angle);
         }
         else
         {
@@ -1094,19 +1130,17 @@ public partial class Main : Control
 
     private void OnBrushPressed(Vector2I tile)
     {
-        if ((_unitEditor != null && _unitEditor.Placing) || (_doodadEditor != null && _doodadEditor.Placing)
-            || (_pathingEditor != null && _pathingEditor.Placing))
+        if (!TerrainBrushActive)
         {
             return;
         }
 
-        _terrainEditor?.BeginStroke(tile);
+        _terrainEditor.BeginStroke(tile);
     }
 
     private void OnBrushDragged(Vector2I tile)
     {
-        if ((_unitEditor != null && _unitEditor.Placing) || (_doodadEditor != null && _doodadEditor.Placing)
-            || (_pathingEditor != null && _pathingEditor.Placing))
+        if (!TerrainBrushActive)
         {
             return;
         }
@@ -1116,14 +1150,15 @@ public partial class Main : Control
 
     private void OnBrushReleased()
     {
-        if ((_unitEditor != null && _unitEditor.Placing) || (_doodadEditor != null && _doodadEditor.Placing)
-            || (_pathingEditor != null && _pathingEditor.Placing))
+        if (!TerrainBrushActive)
         {
             return;
         }
 
         _terrainEditor?.EndStroke();
     }
+
+    private bool TerrainBrushActive => _paletteId == "terrain" && _terrainEditor != null;
 
     private void OnTerrainSettingsChanged()
     {
@@ -1913,7 +1948,7 @@ public partial class Main : Control
             "ui.terrain", "ui.terrain", "ui.doodads", "ui.doodads", "ui.pathing", "ui.pathing",
             "ui.units", "ui.units", "ui.items", "ui.items", "ui.regions", "ui.regions",
             "ui.trigger", "ui.import", "ui.tilesetter", "ui.tilepather", "ui.tilepicker",
-            "ui.objecteditor", "ui.players", "ui.model",
+            "ui.objecteditor", "ui.players", "ui.model", "ui.hierarchy",
             "edit.undo", "edit.redo", "view.reset_camera", "view.switch_camera",
             "terrain.cliff.压平", "terrain.deform.抬升", "doodad.select", "region.add",
         };

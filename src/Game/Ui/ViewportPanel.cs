@@ -770,7 +770,7 @@ public partial class ViewportPanel : SubViewportContainer
         }
     }
 
-    public void SetUnitBrushPreview(string id, bool isItem)
+    public void SetUnitBrushPreview(string id, bool isItem, float angle)
     {
         if (string.IsNullOrEmpty(id))
         {
@@ -780,6 +780,7 @@ public partial class ViewportPanel : SubViewportContainer
         if (id == _unitBrushPreviewId && isItem == _unitBrushPreviewItem && _unitBrushPreview != null
             && IsInstanceValid(_unitBrushPreview))
         {
+            _unitBrushPreview.Rotation = new Vector3(0f, Mathf.Pi + angle, 0f);
             return;
         }
 
@@ -791,7 +792,7 @@ public partial class ViewportPanel : SubViewportContainer
         }
 
         var instance = model.Scene.Instantiate<Node3D>();
-        instance.Rotation = new Vector3(0f, Mathf.Pi, 0f);
+        instance.Rotation = new Vector3(0f, Mathf.Pi + angle, 0f);
         instance.Scale = Vector3.One * model.Scale;
         instance.Name = "UnitBrushPreview";
         ModelLibrary.ApplyMissingMaterials(instance, model.ScenePath);
@@ -864,6 +865,47 @@ public partial class ViewportPanel : SubViewportContainer
         return entry != null;
     }
 
+    public bool PickUnitUnderMouse(out UnitPlacement entry)
+    {
+        return PickUnitAt(GetLocalMousePosition(), out entry);
+    }
+
+    public bool PickUnitAt(Vector2 local, out UnitPlacement entry)
+    {
+        entry = null;
+        if (_cam == null || _terrain == null || _unitNodes.Count == 0)
+        {
+            return false;
+        }
+
+        Vector2 point = local * (_vp.Size / Size);
+        Vector3 origin = _cam.ProjectRayOrigin(point);
+        Vector3 direction = _cam.ProjectRayNormal(point);
+        float best = float.PositiveInfinity;
+        foreach (KeyValuePair<UnitPlacement, Node3D> pair in _unitNodes)
+        {
+            Node3D node = pair.Value;
+            if (!IsInstanceValid(node) || !node.Visible)
+            {
+                continue;
+            }
+            if (!NodeBounds(node, out Vector3 minimum, out Vector3 maximum))
+            {
+                continue;
+            }
+            if (!RayAabb(origin, direction, minimum, maximum, out float distance))
+            {
+                continue;
+            }
+            if (distance < best)
+            {
+                best = distance;
+                entry = pair.Key;
+            }
+        }
+        return entry != null;
+    }
+
     public void ShowUnitSelection(UnitPlacement entry)
     {
         if (entry == null
@@ -891,6 +933,9 @@ public partial class ViewportPanel : SubViewportContainer
             _unitSelectionCircle.Hide();
         }
     }
+
+    public bool UnitSelectionVisible => _unitSelectionCircle != null
+        && IsInstanceValid(_unitSelectionCircle) && _unitSelectionCircle.Visible;
 
     public void SetBrushCursorEnabled(bool enabled)
     {
@@ -1113,7 +1158,7 @@ public partial class ViewportPanel : SubViewportContainer
             {
                 continue;
             }
-            if (!DoodadBounds(node, out Vector3 minimum, out Vector3 maximum))
+            if (!NodeBounds(node, out Vector3 minimum, out Vector3 maximum))
             {
                 continue;
             }
@@ -1130,7 +1175,7 @@ public partial class ViewportPanel : SubViewportContainer
         return entry != null;
     }
 
-    private static bool DoodadBounds(Node3D node, out Vector3 minimum, out Vector3 maximum)
+    private static bool NodeBounds(Node3D node, out Vector3 minimum, out Vector3 maximum)
     {
         minimum = new Vector3(float.MaxValue, float.MaxValue, float.MaxValue);
         maximum = new Vector3(float.MinValue, float.MinValue, float.MinValue);

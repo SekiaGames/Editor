@@ -1,6 +1,12 @@
 using Godot;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using WorldEdit.Core.Formats.W3x;
 using WorldEdit.Core.Map;
+using WorldEdit.Edit;
 using WorldEdit.ObjectEditor;
+using WorldEdit.World;
 
 namespace WorldEdit;
 
@@ -673,5 +679,168 @@ public static class Windows
         seq.AddChild(W.Slider(0, 100, 1, 0));
         col.AddChild(seq);
         return col;
+    }
+
+    public static Control LayerTree(UnitEditController units, ViewportPanel view)
+    {
+        var col = W.Col(6);
+        col.CustomMinimumSize = new Vector2(760, 560);
+        MapDocument document = units?.Document;
+        if (document?.Terrain == null)
+        {
+            col.AddChild(W.Dim("先打开一张地图才能看层级树"));
+            return col;
+        }
+
+        var tree = W.MakeTree(3, "层级", "数量", "说明");
+        tree.HideRoot = false;
+        tree.CustomMinimumSize = new Vector2(0, 500);
+        TreeItem root = tree.CreateItem();
+        root.SetText(0, string.IsNullOrEmpty(document.MapName) ? Path.GetFileName(document.SourcePath) : document.MapName);
+        root.SetText(2, document.SourcePath);
+
+        W3eTerrain terrain = document.Terrain;
+        float tileCount = Math.Max(0, terrain.Width - 1) * Math.Max(0, terrain.Height - 1);
+        TreeItem terrainNode = tree.CreateItem(root);
+        terrainNode.SetText(0, "地形");
+        terrainNode.SetText(1, $"{tileCount:0}");
+        terrainNode.SetText(2, $"{terrain.Width}x{terrain.Height} 角点，地表 {terrain.GroundTextures.Count} 种，悬崖 {terrain.CliffTextures.Count} 组");
+
+        TreeItem unitsNode = tree.CreateItem(root);
+        unitsNode.SetText(0, "单位");
+        int unitCount = 0;
+        var unitsByPlayer = new SortedDictionary<uint, List<UnitPlacement>>();
+        var items = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        int itemCount = 0;
+        if (document.Units != null)
+        {
+            foreach (UnitPlacement entry in document.Units.Entries)
+            {
+                if (entry.IsItem)
+                {
+                    itemCount++;
+                    items[entry.Id] = items.TryGetValue(entry.Id, out int seen) ? seen + 1 : 1;
+                    continue;
+                }
+                if (entry.Id == "sloc")
+                {
+                    continue;
+                }
+                unitCount++;
+                if (!unitsByPlayer.TryGetValue(entry.Player, out List<UnitPlacement> bucket))
+                {
+                    bucket = new List<UnitPlacement>();
+                    unitsByPlayer[entry.Player] = bucket;
+                }
+                bucket.Add(entry);
+            }
+        }
+        unitsNode.SetText(1, $"{unitCount}");
+        unitsNode.SetText(2, $"按玩家分 {unitsByPlayer.Count} 组，双击条目可定位");
+        foreach (KeyValuePair<uint, List<UnitPlacement>> pair in unitsByPlayer)
+        {
+            TreeItem playerNode = tree.CreateItem(unitsNode);
+            playerNode.SetText(0, PlayerLabel(pair.Key));
+            playerNode.SetText(1, $"{pair.Value.Count}");
+            pair.Value.Sort((left, right) => string.CompareOrdinal(left.Id, right.Id));
+            foreach (UnitPlacement entry in pair.Value)
+            {
+                float gridX = (entry.X - terrain.OffsetX) / MapWorldBuilder.CellSize;
+                float gridY = (entry.Y - terrain.OffsetY) / MapWorldBuilder.CellSize;
+                float degrees = entry.Angle * 180f / MathF.PI % 360f;
+                if (degrees < 0f)
+                {
+                    degrees += 360f;
+                }
+                TreeItem item = tree.CreateItem(playerNode);
+                item.SetText(0, $"{units.DisplayName(entry.Id)}（{entry.Id}）");
+                item.SetText(2, $"格({gridX:0.0}, {gridY:0.0}) 朝向 {degrees:0}°");
+                item.SetMetadata(0, new Vector2(gridX, gridY));
+            }
+        }
+
+        TreeItem itemsNode = tree.CreateItem(root);
+        itemsNode.SetText(0, "物品");
+        itemsNode.SetText(1, $"{itemCount}");
+        itemsNode.SetText(2, $"{items.Count} 种");
+
+        TreeItem doodadsNode = tree.CreateItem(root);
+        doodadsNode.SetText(0, "装饰物");
+        int doodadCount = document.Doodads?.Entries.Count ?? 0;
+        var doodads = new List<(string Id, int Count)>();
+        if (document.Doodads != null)
+        {
+            var tally = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            foreach (DoodadPlacement entry in document.Doodads.Entries)
+            {
+                tally[entry.Id] = tally.TryGetValue(entry.Id, out int seen) ? seen + 1 : 1;
+            }
+            foreach (KeyValuePair<string, int> pair in tally)
+            {
+                doodads.Add((pair.Key, pair.Value));
+            }
+            doodads.Sort((left, right) => right.Count.CompareTo(left.Count));
+        }
+        doodadsNode.SetText(1, $"{doodadCount}");
+        doodadsNode.SetText(2, $"{doodads.Count} 种");
+        foreach ((string id, int count) in doodads)
+        {
+            TreeItem item = tree.CreateItem(doodadsNode);
+            item.SetText(0, id);
+            item.SetText(1, $"{count}");
+        }
+
+        TreeItem pathingNode = tree.CreateItem(root);
+        pathingNode.SetText(0, "寻路");
+        if (document.Pathing == null)
+        {
+            pathingNode.SetText(2, "这张图没有 war3map.wpm");
+        }
+        else
+        {
+            pathingNode.SetText(1, $"{document.Pathing.Width}x{document.Pathing.Height}");
+            pathingNode.SetText(2, "寻路格，四分之一格精度");
+        }
+
+        TreeItem objectsNode = tree.CreateItem(root);
+        objectsNode.SetText(0, "对象数据");
+        objectsNode.SetText(1, $"{document.ObjectData.Count}");
+        objectsNode.SetText(2, "war3map.w3u / w3t / w3d / w3b / w3a / w3q");
+
+        TreeItem importsNode = tree.CreateItem(root);
+        importsNode.SetText(0, "导入");
+        int importCount = document.Imports?.Entries.Count ?? 0;
+        importsNode.SetText(1, $"{importCount}");
+        importsNode.SetText(2, "war3map.imp");
+
+        tree.ItemActivated += () =>
+        {
+            TreeItem selected = tree.GetSelected();
+            if (selected == null || view == null)
+            {
+                return;
+            }
+            Variant meta = selected.GetMetadata(0);
+            if (meta.VariantType != Variant.Type.Vector2)
+            {
+                return;
+            }
+            view.FocusOn(meta.AsVector2());
+        };
+
+        col.AddChild(tree);
+        col.AddChild(W.Dim("双击单位条目把相机移到该单位"));
+        return col;
+    }
+
+    private static string PlayerLabel(uint player)
+    {
+        return player switch
+        {
+            <= 11 => $"玩家 {player + 1}",
+            24 => "中立敌对",
+            27 => "中立被动",
+            _ => $"玩家 {player}",
+        };
     }
 }
