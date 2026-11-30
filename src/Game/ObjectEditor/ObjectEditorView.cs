@@ -430,6 +430,7 @@ public static class ObjectEditorView
                         value = combo.GetItemMetadata(combo.Selected).AsString();
                         break;
                     case SpinBox spin:
+                        spin.Apply();
                         value = ((int)spin.Value).ToString(System.Globalization.CultureInfo.InvariantCulture);
                         break;
                     case TextEdit text:
