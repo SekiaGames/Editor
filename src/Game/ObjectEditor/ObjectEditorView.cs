@@ -9,7 +9,7 @@ namespace WorldEdit.ObjectEditor;
 
 public static class ObjectEditorView
 {
-    private static HashSet<string> _campaignUnitIds;
+    private static (HashSet<string> Campaign, HashSet<string> Hidden) _unitUiFilters;
 
     public static Control Build(ObjectEditorController editor)
     {
@@ -200,10 +200,13 @@ public static class ObjectEditorView
             var visible = new List<ObjectTreeEntry>();
             foreach (ObjectTreeEntry entry in editor.Tree(category))
             {
-                if (category == ObjectCategory.Unit && !entry.Custom
-                    && CampaignUnitIds().Contains(editor.Index.ResolveBaseId(entry.Id)))
+                if (category == ObjectCategory.Unit && !entry.Custom)
                 {
-                    continue;
+                    string baseId = editor.Index.ResolveBaseId(entry.Id);
+                    if (CampaignUnitIds().Contains(baseId) || HiddenUnitIds().Contains(baseId))
+                    {
+                        continue;
+                    }
                 }
                 if (query.Length > 0
                     && entry.Name.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0
@@ -256,7 +259,7 @@ public static class ObjectEditorView
                 firstId ??= entry.Id;
                 item.SetText(0, entry.Name);
                 if (category is ObjectCategory.Unit or ObjectCategory.Item
-                    or ObjectCategory.Ability or ObjectCategory.Buff)
+                    or ObjectCategory.Ability or ObjectCategory.Buff or ObjectCategory.Upgrade)
                 {
                     Texture2D icon = Palettes.UnitIcon(editor, entry.Id, category);
                     if (icon != null)
@@ -537,22 +540,43 @@ public static class ObjectEditorView
 
     private static HashSet<string> CampaignUnitIds()
     {
-        if (_campaignUnitIds != null)
+        EnsureUnitUiFilters();
+        return _unitUiFilters.Campaign;
+    }
+
+    private static HashSet<string> HiddenUnitIds()
+    {
+        EnsureUnitUiFilters();
+        return _unitUiFilters.Hidden;
+    }
+
+    private static void EnsureUnitUiFilters()
+    {
+        if (_unitUiFilters.Campaign != null)
         {
-            return _campaignUnitIds;
+            return;
         }
-        var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var campaign = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var hidden = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         SlkTable unitUi = War3Tables.UnitUI();
         foreach (int row in unitUi.DataRows)
         {
             string id = (unitUi.Get(row, "unitUIID") ?? "").Trim();
-            if (id.Length == 4 && unitUi.GetInt(row, "campaign", 0) != 0)
+            if (id.Length != 4)
             {
-                ids.Add(id);
+                continue;
+            }
+            string campaignValue = (unitUi.Get(row, "campaign") ?? "").Trim();
+            if (campaignValue.Length > 0 && campaignValue != "0")
+            {
+                campaign.Add(id);
+            }
+            if (unitUi.GetInt(row, "hiddenInEditor", 0) != 0)
+            {
+                hidden.Add(id);
             }
         }
-        _campaignUnitIds = ids;
-        return ids;
+        _unitUiFilters = (campaign, hidden);
     }
 
     private static string CategoryLabel(ObjectCategory category)

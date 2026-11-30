@@ -296,9 +296,10 @@ public sealed class ObjectEditorController
         string metaId = category switch
         {
             ObjectCategory.Unit => "uico",
-            ObjectCategory.Ability => "aico",
-            ObjectCategory.Buff => "fico",
+            ObjectCategory.Ability => "aart",
+            ObjectCategory.Buff => "fart",
             ObjectCategory.Item => "iico",
+            ObjectCategory.Upgrade => "gar1",
             _ => "",
         };
         if (metaId.Length > 0)
@@ -309,7 +310,10 @@ public sealed class ObjectEditorController
                 return custom;
             }
         }
-        return Resolver.ProfileValue(category, Index.ResolveBaseId(id), "Art");
+        string artField = category == ObjectCategory.Buff ? "Buffart" : "Art";
+        string art = Resolver.ProfileValue(category, Index.ResolveBaseId(id), artField);
+        int separator = art.IndexOf(',');
+        return separator < 0 ? art : art[..separator].Trim();
     }
 
     public bool IsHeroBase(ObjectCategory category, string id)
@@ -473,7 +477,16 @@ public sealed class ObjectEditorController
             }
             if (compare == 0)
             {
-                compare = string.CompareOrdinal(left.Order, right.Order);
+                bool leftEmpty = string.IsNullOrEmpty(left.Order);
+                bool rightEmpty = string.IsNullOrEmpty(right.Order);
+                if (leftEmpty != rightEmpty)
+                {
+                    compare = leftEmpty ? 1 : -1;
+                }
+                else
+                {
+                    compare = string.CompareOrdinal(left.Order, right.Order);
+                }
             }
             return compare != 0 ? compare : string.CompareOrdinal(left.Name, right.Name);
         });
