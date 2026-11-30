@@ -865,8 +865,89 @@ public partial class ViewportPanel : SubViewportContainer
         ModelLibrary.ApplyMissingMaterials(instance, model.ScenePath);
         ApplyUnitTeamColor(instance, entry);
         holder.AddChild(instance);
+        ApplyIdleSequence(instance, entry.Id);
         _unitNodes[entry] = instance;
         return instance;
+    }
+
+    private static void ApplyIdleSequence(Node3D instance, string unitId)
+    {
+        string[] tags = UnitAnimationProperties.Tags(unitId);
+        if (tags.Length == 0)
+        {
+            return;
+        }
+        AnimationPlayer player = null;
+        foreach (Node child in instance.FindChildren("*", "AnimationPlayer", true, false))
+        {
+            if (child is AnimationPlayer found)
+            {
+                player = found;
+                break;
+            }
+        }
+        if (player == null)
+        {
+            return;
+        }
+
+        string best = null;
+        int bestTokens = int.MaxValue;
+        foreach (string animation in player.GetAnimationList())
+        {
+            string[] tokens = animation.ToLowerInvariant().Split(new[] { ' ', '_', '-' }, StringSplitOptions.RemoveEmptyEntries);
+            bool hasStand = false;
+            foreach (string token in tokens)
+            {
+                if (token == "stand")
+                {
+                    hasStand = true;
+                    break;
+                }
+            }
+            if (!hasStand)
+            {
+                continue;
+            }
+            bool matches = true;
+            foreach (string tag in tags)
+            {
+                bool found = false;
+                foreach (string token in tokens)
+                {
+                    if (token.Equals(tag, StringComparison.OrdinalIgnoreCase))
+                    {
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found)
+                {
+                    matches = false;
+                    break;
+                }
+            }
+            if (!matches || tokens.Length >= bestTokens)
+            {
+                continue;
+            }
+            best = animation;
+            bestTokens = tokens.Length;
+        }
+        if (best == null)
+        {
+            return;
+        }
+
+        foreach (Node child in instance.FindChildren("*", "AnimationTree", true, false))
+        {
+            if (child is AnimationTree tree)
+            {
+                tree.Active = false;
+            }
+        }
+        player.Play(best);
+        player.Seek(0.0, true);
     }
 
     private static void ApplyUnitTeamColor(Node3D unit, UnitPlacement entry)
@@ -974,10 +1055,12 @@ public partial class ViewportPanel : SubViewportContainer
         {
             _vp.AddChild(instance);
         }
+        ApplyIdleSequence(instance, id);
         _unitBrushPreview = instance;
         _unitBrushPreviewId = id;
         _unitBrushPreviewItem = isItem;
     }
+
 
     public void HideUnitBrushPreview()
     {
