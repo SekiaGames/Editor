@@ -484,12 +484,17 @@ public sealed class ObjectEditorController
     {
         string baseId = Index.ResolveBaseId(id);
         string race = Resolver.DataValue(ObjectCategory.Unit, baseId, "UnitData", "race");
+        string group = race is "human" or "orc" or "undead" or "nightelf"
+            ? race
+            : Resolver.DataValue(ObjectCategory.Unit, baseId, "UnitUI", "hostilePal") == "1"
+                ? "neutral-hostile"
+                : "neutral-passive";
         bool building = Resolver.DataValue(ObjectCategory.Unit, baseId, "UnitBalance", "isbldg") == "1";
         bool special = Resolver.DataValue(ObjectCategory.Unit, baseId, "UnitUI", "special") == "1";
         bool hero = id.Length > 0 && char.IsUpper(id[0]);
         string sub = special ? "special" : building ? "building" : hero ? "hero" : "unit";
         string order = Resolver.DataValue(ObjectCategory.Unit, baseId, "UnitUI", "unitClass");
-        return new ObjectTreeEntry(id, race, sub, ObjectName(ObjectCategory.Unit, id), data?.Find(id)?.IsCustom == true, order);
+        return new ObjectTreeEntry(id, group, sub, ObjectName(ObjectCategory.Unit, id), data?.Find(id)?.IsCustom == true, order);
     }
 
     private ObjectTreeEntry AbilityEntry(string id, W3xObjectData data)
@@ -666,6 +671,14 @@ public sealed class ObjectEditorController
 
     private static string RaceLabel(ObjectCategory category, string race)
     {
+        if (race == "neutral-hostile")
+        {
+            return "中立敌对";
+        }
+        if (race == "neutral-passive")
+        {
+            return "中立无敌意";
+        }
         if (category == ObjectCategory.Item)
         {
             return ItemPaletteData.ClassName(race);
@@ -686,6 +699,14 @@ public sealed class ObjectEditorController
 
     private static int RaceOrder(string race)
     {
+        if (race == "neutral-hostile")
+        {
+            return 100;
+        }
+        if (race == "neutral-passive")
+        {
+            return 101;
+        }
         int index = 0;
         foreach ((string key, _) in ObjectFieldSchema.EnumValues("unitRace"))
         {

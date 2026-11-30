@@ -197,8 +197,7 @@ public static class ObjectEditorView
 
             string query = search.Text.Trim();
             string selectedId = editor.Selected(category);
-            TreeItem restore = null;
-            string firstId = null;
+            var visible = new List<ObjectTreeEntry>();
             foreach (ObjectTreeEntry entry in editor.Tree(category))
             {
                 if (category == ObjectCategory.Unit && !entry.Custom
@@ -212,12 +211,28 @@ public static class ObjectEditorView
                 {
                     continue;
                 }
+                visible.Add(entry);
+            }
 
+            var raceCounts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            var subCounts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            foreach (ObjectTreeEntry entry in visible)
+            {
+                raceCounts[entry.Race] = raceCounts.GetValueOrDefault(entry.Race) + 1;
+                string countKey = entry.Race + "/" + entry.Sub;
+                subCounts[countKey] = subCounts.GetValueOrDefault(countKey) + 1;
+            }
+
+            TreeItem restore = null;
+            string firstId = null;
+            foreach (ObjectTreeEntry entry in visible)
+            {
                 string raceKey = entry.Race + "/";
                 if (!groups.TryGetValue(raceKey, out TreeItem raceItem))
                 {
                     raceItem = tree.CreateItem(rootItem);
-                    raceItem.SetText(0, labels.TryGetValue(raceKey, out string raceLabel) ? raceLabel : entry.Race);
+                    string raceLabel = labels.TryGetValue(raceKey, out string label) ? label : entry.Race;
+                    raceItem.SetText(0, $"{raceLabel}({raceCounts[entry.Race]})");
                     raceItem.SetSelectable(0, false);
                     groups[raceKey] = raceItem;
                 }
@@ -228,7 +243,8 @@ public static class ObjectEditorView
                     if (!groups.TryGetValue(subKey, out TreeItem subItem))
                     {
                         subItem = tree.CreateItem(raceItem);
-                        subItem.SetText(0, labels.TryGetValue(subKey, out string subLabel) ? subLabel : entry.Sub);
+                        string subLabel = labels.TryGetValue(subKey, out string label) ? label : entry.Sub;
+                        subItem.SetText(0, $"{subLabel}({subCounts[subKey]})");
                         subItem.SetSelectable(0, false);
                         subItem.Collapsed = false;
                         groups[subKey] = subItem;

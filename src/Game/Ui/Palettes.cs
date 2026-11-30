@@ -1728,6 +1728,7 @@ public static class Palettes
             "undead" => "undead",
             "nightelf" => "nightelf",
             "creeps" or "demon" or "naga" => "neutral-hostile",
+            "neutral-hostile" => "neutral-hostile",
             _ => "neutral-passive",
         };
     }
