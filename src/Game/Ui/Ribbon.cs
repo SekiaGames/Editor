@@ -168,6 +168,9 @@ public partial class Ribbon : TabContainer
         var trigger = W.Big("触发器编辑器", "triggereditor32x32", "触发器与 JASS 脚本", false);
         trigger.Pressed += () => Stub.Fire("ui.trigger");
 
+        var sound = W.Big("声音编辑器", "description32x32", "内部声音与音乐，双击播放", false);
+        sound.Pressed += () => Stub.Fire("ui.soundeditor");
+
         var import = W.Big("导入管理器", "importmanager32x32", "地图内嵌资源", false);
         import.Pressed += () => Stub.Fire("ui.import");
 
@@ -181,7 +184,7 @@ public partial class Ribbon : TabContainer
         row.AddChild(W.VSep());
         row.AddChild(W.Section("游戏", testMap, info));
         row.AddChild(W.VSep());
-        row.AddChild(W.Section("编辑器", brush, objects, trigger, import, hierarchy, players, settings));
+        row.AddChild(W.Section("编辑器", brush, objects, trigger, sound, import, hierarchy, players, settings));
         row.AddChild(W.Spacer());
         return Wrap(row);
     }

@@ -56,7 +56,7 @@ public static class ObjectEditorView
         var search = W.Edit("搜索对象...");
         var tree = W.MakeTree(1);
         tree.AutoTooltip = false;
-        StyleObjectTree(tree);
+        W.StyleTree(tree);
         var buttons = W.Row(4);
         var create = W.B("新建", "new32x32", "以当前选中对象为基础创建自定义对象");
         var delete = W.B("删除", "exit32x32", "只能删除自定义对象");
@@ -516,26 +516,6 @@ public static class ObjectEditorView
         RebuildTree();
         RebuildFields();
         return root;
-    }
-
-    private static void StyleObjectTree(Tree tree)
-    {
-        StyleBoxFlat selected = UiTheme.Box(UiTheme.AccentLight, Color.FromHtml("a8d2fd"), 2);
-        tree.AddThemeStyleboxOverride("selected", selected);
-        tree.AddThemeStyleboxOverride("selected_focus", selected);
-        tree.AddThemeStyleboxOverride("hovered", new StyleBoxEmpty());
-        tree.AddThemeStyleboxOverride("hovered_dimmed", new StyleBoxEmpty());
-        tree.AddThemeStyleboxOverride("hovered_selected", selected);
-        tree.AddThemeStyleboxOverride("hovered_selected_focus", selected);
-        tree.AddThemeStyleboxOverride("cursor", new StyleBoxEmpty());
-        tree.AddThemeStyleboxOverride("cursor_unfocused", new StyleBoxEmpty());
-        tree.AddThemeColorOverride("font_hovered_color", UiTheme.Text);
-        tree.AddThemeColorOverride("font_hovered_dimmed_color", UiTheme.Text);
-        tree.AddThemeColorOverride("font_hovered_selected_color", UiTheme.Text);
-        tree.AddThemeColorOverride("font_selected_color", UiTheme.Text);
-        tree.AddThemeFontSizeOverride("font_size", 11);
-        tree.AddThemeConstantOverride("icon_max_width", 14);
-        tree.AddThemeConstantOverride("v_separation", 1);
     }
 
     private static HashSet<string> CampaignUnitIds()

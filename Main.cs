@@ -882,6 +882,12 @@ public partial class Main : Control
                 host = Windows.Host("对象编辑器", new Vector2I(1100, 700), body, null, CloseWindow, modal: false);
                 break;
             }
+            case "soundeditor":
+            {
+                var body = SoundEditorView.Build();
+                host = Windows.Host("声音编辑器", new Vector2I(900, 640), body, null, CloseWindow, modal: false);
+                break;
+            }
             case "players":
             {
                 var body = Windows.Players(_currentMap);
@@ -1053,6 +1059,9 @@ public partial class Main : Control
                 return;
             case "ui.objecteditor":
                 OpenWindow("objecteditor");
+                return;
+            case "ui.soundeditor":
+                OpenWindow("soundeditor");
                 return;
             case "ui.players":
                 OpenWindow("players");
@@ -3140,7 +3149,7 @@ public partial class Main : Control
             "ui.terrain", "ui.terrain", "ui.doodads", "ui.doodads", "ui.pathing", "ui.pathing",
             "ui.units", "ui.units", "ui.items", "ui.items", "ui.regions", "ui.regions",
             "ui.trigger", "ui.import", "ui.tilesetter", "ui.tilepather",
-            "ui.objecteditor", "ui.players", "ui.hierarchy",
+            "ui.objecteditor", "ui.soundeditor", "ui.players", "ui.hierarchy",
             "edit.undo", "edit.redo", "view.reset_camera", "view.switch_camera",
             "terrain.cliff.压平", "terrain.deform.抬升", "doodad.select", "region.add",
         };

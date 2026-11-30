@@ -355,4 +355,24 @@ public static class W
         }
         return tree;
     }
+
+    public static void StyleTree(Tree tree)
+    {
+        StyleBoxFlat selected = UiTheme.Box(UiTheme.AccentLight, Color.FromHtml("a8d2fd"), 2);
+        tree.AddThemeStyleboxOverride("selected", selected);
+        tree.AddThemeStyleboxOverride("selected_focus", selected);
+        tree.AddThemeStyleboxOverride("hovered", new StyleBoxEmpty());
+        tree.AddThemeStyleboxOverride("hovered_dimmed", new StyleBoxEmpty());
+        tree.AddThemeStyleboxOverride("hovered_selected", selected);
+        tree.AddThemeStyleboxOverride("hovered_selected_focus", selected);
+        tree.AddThemeStyleboxOverride("cursor", new StyleBoxEmpty());
+        tree.AddThemeStyleboxOverride("cursor_unfocused", new StyleBoxEmpty());
+        tree.AddThemeColorOverride("font_hovered_color", UiTheme.Text);
+        tree.AddThemeColorOverride("font_hovered_dimmed_color", UiTheme.Text);
+        tree.AddThemeColorOverride("font_hovered_selected_color", UiTheme.Text);
+        tree.AddThemeColorOverride("font_selected_color", UiTheme.Text);
+        tree.AddThemeFontSizeOverride("font_size", 11);
+        tree.AddThemeConstantOverride("icon_max_width", 14);
+        tree.AddThemeConstantOverride("v_separation", 1);
+    }
 }
