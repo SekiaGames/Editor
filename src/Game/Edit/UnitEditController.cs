@@ -163,7 +163,12 @@ public sealed class UnitEditController
             return false;
         }
 
-        if (!forcePlace && SelectAtPoint(world))
+        if (!forcePlace && CheckPlacement(world) == null)
+        {
+            return PlaceAt(world);
+        }
+
+        if (!forcePlace && SelectUnderCursor())
         {
             return true;
         }
@@ -182,7 +187,12 @@ public sealed class UnitEditController
         {
             return false;
         }
-        if (!forcePlace && SelectAtPoint(world))
+        if (!forcePlace && CheckPlacement(world) == null)
+        {
+            _pendingPlace = world;
+            return false;
+        }
+        if (!forcePlace && SelectUnderCursor())
         {
             return true;
         }
@@ -327,6 +337,21 @@ public sealed class UnitEditController
             return true;
         }
 
+        ClearSelection();
+        return false;
+    }
+
+    private bool SelectUnderCursor()
+    {
+        if (Units == null || Terrain == null)
+        {
+            return false;
+        }
+        if (_view.PickUnitUnderMouse(out UnitPlacement hit))
+        {
+            SelectEntry(hit);
+            return true;
+        }
         ClearSelection();
         return false;
     }
