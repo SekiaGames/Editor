@@ -23,13 +23,13 @@ public static class ObjectEditorView
             SizeFlagsVertical = Control.SizeFlags.ExpandFill,
             CustomMinimumSize = new Vector2(1000, 600),
         };
-        AddTab(tabs, "单位", BuildTab(editor, ObjectCategory.Unit), "units32x32");
-        AddTab(tabs, "物品", BuildTab(editor, ObjectCategory.Item), "doodads32x32");
-        AddTab(tabs, "可破坏物", BuildTab(editor, ObjectCategory.Destructable), "doodads32x32");
-        AddTab(tabs, "地形装饰物", BuildTab(editor, ObjectCategory.Doodad), "doodads32x32");
-        AddTab(tabs, "技能", BuildTab(editor, ObjectCategory.Ability), "tileset32x32");
-        AddTab(tabs, "魔法效果", BuildTab(editor, ObjectCategory.Buff), "tileset32x32");
-        AddTab(tabs, "科技", BuildTab(editor, ObjectCategory.Upgrade), "tileset32x32");
+        AddTab(tabs, "单位", BuildTab(editor, ObjectCategory.Unit));
+        AddTab(tabs, "物品", BuildTab(editor, ObjectCategory.Item));
+        AddTab(tabs, "可破坏物", BuildTab(editor, ObjectCategory.Destructable));
+        AddTab(tabs, "地形装饰物", BuildTab(editor, ObjectCategory.Doodad));
+        AddTab(tabs, "技能", BuildTab(editor, ObjectCategory.Ability));
+        AddTab(tabs, "魔法效果", BuildTab(editor, ObjectCategory.Buff));
+        AddTab(tabs, "科技", BuildTab(editor, ObjectCategory.Upgrade));
         if (int.TryParse(OS.GetEnvironment("WE_OBJECT_TAB"), out int tab))
         {
             tabs.CurrentTab = Math.Clamp(tab, 0, tabs.GetTabCount() - 1);
@@ -37,16 +37,11 @@ public static class ObjectEditorView
         return tabs;
     }
 
-    private static void AddTab(TabContainer tabs, string title, Control content, string icon)
+    private static void AddTab(TabContainer tabs, string title, Control content)
     {
         tabs.AddChild(content);
         int index = tabs.GetTabCount() - 1;
         tabs.SetTabTitle(index, title);
-        Texture2D texture = W.Icon(icon);
-        if (texture != null)
-        {
-            tabs.SetTabIcon(index, texture);
-        }
     }
 
     private static Control BuildTab(ObjectEditorController editor, ObjectCategory category)
@@ -56,8 +51,7 @@ public static class ObjectEditorView
 
         var left = new VBoxContainer { CustomMinimumSize = new Vector2(300, 0) };
         var search = W.Edit("搜索对象...");
-        var customOnly = W.Check("仅显示自定义");
-        var tree = W.MakeTree(1, "对象");
+        var tree = W.MakeTree(1);
         var buttons = W.Row(4);
         var create = W.B("新建", "new32x32", "以当前选中对象为基础创建自定义对象");
         var delete = W.B("删除", "exit32x32", "只能删除自定义对象");
@@ -65,7 +59,6 @@ public static class ObjectEditorView
         buttons.AddChild(delete);
         buttons.AddChild(W.Spacer());
         left.AddChild(search);
-        left.AddChild(customOnly);
         left.AddChild(tree);
         left.AddChild(buttons);
 
@@ -203,10 +196,6 @@ public static class ObjectEditorView
             string firstId = null;
             foreach (ObjectTreeEntry entry in editor.Tree(category))
             {
-                if (customOnly.ButtonPressed && !entry.Custom)
-                {
-                    continue;
-                }
                 if (query.Length > 0
                     && entry.Name.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0
                     && entry.Id.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0)
@@ -459,7 +448,6 @@ public static class ObjectEditorView
             }
         };
         search.TextChanged += _ => RebuildTree();
-        customOnly.Toggled += _ => RebuildTree();
         fieldSearch.TextChanged += _ => RebuildFields();
         fieldCategory.ItemSelected += _ =>
         {
@@ -471,7 +459,6 @@ public static class ObjectEditorView
 
         void OnSelectionChanged()
         {
-            RebuildTree();
             RebuildFields();
         }
 

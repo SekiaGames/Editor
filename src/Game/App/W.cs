@@ -345,7 +345,7 @@ public static class W
         {
             Columns = columns,
             HideRoot = true,
-            ColumnTitlesVisible = true,
+            ColumnTitlesVisible = titles.Length > 0,
             CustomMinimumSize = new Vector2(0, 120),
             SizeFlagsVertical = Control.SizeFlags.ExpandFill,
         };
