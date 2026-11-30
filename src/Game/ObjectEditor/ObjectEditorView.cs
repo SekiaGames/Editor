@@ -55,6 +55,7 @@ public static class ObjectEditorView
         var left = new VBoxContainer { CustomMinimumSize = new Vector2(300, 0) };
         var search = W.Edit("搜索对象...");
         var tree = W.MakeTree(1);
+        tree.AutoTooltip = false;
         StyleObjectTree(tree);
         var buttons = W.Row(4);
         var create = W.B("新建", "new32x32", "以当前选中对象为基础创建自定义对象");
@@ -237,7 +238,7 @@ public static class ObjectEditorView
 
                 TreeItem item = tree.CreateItem(parentItem);
                 firstId ??= entry.Id;
-                item.SetText(0, $"{entry.Name}  ({entry.Id})");
+                item.SetText(0, entry.Name);
                 if (category is ObjectCategory.Unit or ObjectCategory.Item
                     or ObjectCategory.Ability or ObjectCategory.Buff)
                 {
@@ -247,7 +248,6 @@ public static class ObjectEditorView
                         item.SetIcon(0, icon);
                     }
                 }
-                item.SetTooltipText(0, entry.Id);
                 item.SetMetadata(0, entry.Id);
                 if (entry.Id == selectedId)
                 {
@@ -506,7 +506,13 @@ public static class ObjectEditorView
         tree.AddThemeStyleboxOverride("selected_focus", selected);
         tree.AddThemeStyleboxOverride("hovered", new StyleBoxEmpty());
         tree.AddThemeStyleboxOverride("hovered_dimmed", new StyleBoxEmpty());
-        tree.AddThemeConstantOverride("icon_max_width", 18);
+        tree.AddThemeStyleboxOverride("cursor", new StyleBoxEmpty());
+        tree.AddThemeStyleboxOverride("cursor_unfocused", new StyleBoxEmpty());
+        tree.AddThemeColorOverride("font_hovered_color", UiTheme.Text);
+        tree.AddThemeColorOverride("font_hovered_dimmed_color", UiTheme.Text);
+        tree.AddThemeFontSizeOverride("font_size", 11);
+        tree.AddThemeConstantOverride("icon_max_width", 14);
+        tree.AddThemeConstantOverride("v_separation", 1);
     }
 
     private static HashSet<string> CampaignUnitIds()

@@ -11,7 +11,7 @@ using WorldEdit.Edit;
 
 namespace WorldEdit.ObjectEditor;
 
-public sealed record ObjectTreeEntry(string Id, string Race, string Sub, string Name, bool Custom);
+public sealed record ObjectTreeEntry(string Id, string Race, string Sub, string Name, bool Custom, string Order);
 
 public sealed record ObjectTreeGroup(string Race, string RaceLabel, string Sub, string SubLabel);
 
@@ -471,6 +471,10 @@ public sealed class ObjectEditorController
             {
                 compare = SubOrder(category, left.Sub).CompareTo(SubOrder(category, right.Sub));
             }
+            if (compare == 0)
+            {
+                compare = string.CompareOrdinal(left.Order, right.Order);
+            }
             return compare != 0 ? compare : string.CompareOrdinal(left.Name, right.Name);
         });
         return entries;
@@ -484,7 +488,8 @@ public sealed class ObjectEditorController
         bool special = Resolver.DataValue(ObjectCategory.Unit, baseId, "UnitUI", "special") == "1";
         bool hero = id.Length > 0 && char.IsUpper(id[0]);
         string sub = special ? "special" : building ? "building" : hero ? "hero" : "unit";
-        return new ObjectTreeEntry(id, race, sub, ObjectName(ObjectCategory.Unit, id), data?.Find(id)?.IsCustom == true);
+        string order = Resolver.DataValue(ObjectCategory.Unit, baseId, "UnitUI", "unitClass");
+        return new ObjectTreeEntry(id, race, sub, ObjectName(ObjectCategory.Unit, id), data?.Find(id)?.IsCustom == true, order);
     }
 
     private ObjectTreeEntry AbilityEntry(string id, W3xObjectData data)
@@ -494,7 +499,7 @@ public sealed class ObjectEditorController
         bool hero = Resolver.DataValue(ObjectCategory.Ability, baseId, "AbilityData", "hero") == "1";
         bool item = Resolver.DataValue(ObjectCategory.Ability, baseId, "AbilityData", "item") == "1";
         string sub = hero ? "hero" : item ? "item" : "unit";
-        return new ObjectTreeEntry(id, race, sub, ObjectName(ObjectCategory.Ability, id), data?.Find(id)?.IsCustom == true);
+        return new ObjectTreeEntry(id, race, sub, ObjectName(ObjectCategory.Ability, id), data?.Find(id)?.IsCustom == true, "");
     }
 
     private ObjectTreeEntry BuffEntry(string id, W3xObjectData data)
@@ -503,7 +508,7 @@ public sealed class ObjectEditorController
         string race = Resolver.DataValue(ObjectCategory.Buff, baseId, "AbilityBuffData", "race");
         bool effect = Resolver.DataValue(ObjectCategory.Buff, baseId, "AbilityBuffData", "iseffect") == "1";
         return new ObjectTreeEntry(id, race, effect ? "effect" : "buff", ObjectName(ObjectCategory.Buff, id),
-            data?.Find(id)?.IsCustom == true);
+            data?.Find(id)?.IsCustom == true, "");
     }
 
     private ObjectTreeEntry ItemEntry(string id, W3xObjectData data)
@@ -511,7 +516,7 @@ public sealed class ObjectEditorController
         string baseId = Index.ResolveBaseId(id);
         string itemClass = Resolver.DataValue(ObjectCategory.Item, baseId, "ItemData", "class");
         return new ObjectTreeEntry(id, itemClass, "", ObjectName(ObjectCategory.Item, id),
-            data?.Find(id)?.IsCustom == true);
+            data?.Find(id)?.IsCustom == true, "");
     }
 
     private ObjectTreeEntry DoodadEntry(string id, W3xObjectData data)
@@ -519,7 +524,7 @@ public sealed class ObjectEditorController
         string baseId = Index.ResolveBaseId(id);
         string category = Resolver.DataValue(ObjectCategory.Doodad, baseId, "DoodadData", "category");
         return new ObjectTreeEntry(id, category, "", ObjectName(ObjectCategory.Doodad, id),
-            data?.Find(id)?.IsCustom == true);
+            data?.Find(id)?.IsCustom == true, "");
     }
 
     private ObjectTreeEntry DestructableEntry(string id, W3xObjectData data)
@@ -527,7 +532,7 @@ public sealed class ObjectEditorController
         string baseId = Index.ResolveBaseId(id);
         string category = Resolver.DataValue(ObjectCategory.Destructable, baseId, "DestructableData", "category");
         return new ObjectTreeEntry(id, category, "", ObjectName(ObjectCategory.Destructable, id),
-            data?.Find(id)?.IsCustom == true);
+            data?.Find(id)?.IsCustom == true, "");
     }
 
     private ObjectTreeEntry UpgradeEntry(string id, W3xObjectData data)
@@ -535,7 +540,7 @@ public sealed class ObjectEditorController
         string baseId = Index.ResolveBaseId(id);
         string race = Resolver.DataValue(ObjectCategory.Upgrade, baseId, "UpgradeData", "race");
         return new ObjectTreeEntry(id, race, "", ObjectName(ObjectCategory.Upgrade, id),
-            data?.Find(id)?.IsCustom == true);
+            data?.Find(id)?.IsCustom == true, "");
     }
 
     private string BaseName(ObjectCategory category, string baseId)
