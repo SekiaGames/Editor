@@ -161,7 +161,7 @@ public sealed class W3xObjectData
         {
             BaseId = baseId,
             NewId = id,
-            FlagsBytes = Version >= 3 ? new byte[4] : Array.Empty<byte>(),
+            FlagsBytes = Array.Empty<byte>(),
         };
         if (string.Equals(id, baseId, StringComparison.Ordinal))
         {
@@ -255,16 +255,33 @@ public sealed class W3xObjectData
             throw new InvalidDataException($"{fileName} 物体数据版本 {result.Version} 不受支持");
         }
 
-        result.ReadSet(reader, result.OriginalObjects);
-        result.ReadSet(reader, result.CustomObjects);
-        if (reader.Remaining > 0)
+        try
         {
-            result.TrailingBytes = reader.Bytes(reader.Remaining);
+            result.ReadTail(reader, false);
+        }
+        catch (InvalidDataException) when (result.Version == 3)
+        {
+            result.OriginalObjects.Clear();
+            result.CustomObjects.Clear();
+            result.TrailingBytes = Array.Empty<byte>();
+            var legacy = new W3xBinaryReader(data);
+            legacy.I32();
+            result.ReadTail(legacy, true);
         }
         return result;
     }
 
-    private void ReadSet(W3xBinaryReader reader, List<W3xObjectDefinition> target)
+    private void ReadTail(W3xBinaryReader reader, bool legacyFlags)
+    {
+        ReadSet(reader, OriginalObjects, legacyFlags);
+        ReadSet(reader, CustomObjects, legacyFlags);
+        if (reader.Remaining > 0)
+        {
+            TrailingBytes = reader.Bytes(reader.Remaining);
+        }
+    }
+
+    private void ReadSet(W3xBinaryReader reader, List<W3xObjectDefinition> target, bool legacyFlags)
     {
         int count = reader.Count(100000);
         for (int i = 0; i < count; i++)
@@ -274,7 +291,7 @@ public sealed class W3xObjectData
                 BaseId = reader.FourCc(),
                 NewId = reader.FourCc(),
             };
-            if (Version == 3)
+            if (legacyFlags)
             {
                 int flagCount = reader.Count(64);
                 definition.FlagsBytes = reader.Bytes(flagCount * 4);
@@ -288,6 +305,10 @@ public sealed class W3xObjectData
                     FieldId = reader.FourCc(),
                     Type = reader.I32(),
                 };
+                if (!legacyFlags && Version == 3 && entry.FieldId.Length > 0 && entry.FieldId[0] == '\0')
+                {
+                    throw new InvalidDataException($"{FileName} 检测到旧版每对象 flags 字段");
+                }
                 if (entry.Type < 0 || entry.Type > 3)
                 {
                     throw new InvalidDataException($"{FileName} 字段 {entry.FieldId} 的值类型 {entry.Type} 不受支持");
@@ -322,13 +343,6 @@ public sealed class W3xObjectData
         {
             writer.FourCc(definition.BaseId);
             writer.FourCc(definition.NewId);
-            if (Version == 3)
-            {
-                int flagCount = definition.FlagsBytes.Length / 4;
-                writer.I32(flagCount);
-                writer.Bytes(definition.FlagsBytes);
-            }
-
             writer.I32(definition.Modifications.Count);
             foreach (W3xObjectModification modification in definition.Modifications)
             {
