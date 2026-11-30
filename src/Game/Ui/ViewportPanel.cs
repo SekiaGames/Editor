@@ -160,7 +160,7 @@ public partial class ViewportPanel : SubViewportContainer
     private MeshInstance3D _regionMesh;
     private Node3D _regionPreviewRoot;
     private MeshInstance3D _regionPreviewMesh;
-    private bool _gridVisible;
+    private bool _gridVisible = true;
     private Node3D _gridRoot;
     private MeshInstance3D _gridMesh;
 

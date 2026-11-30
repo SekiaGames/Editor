@@ -825,8 +825,8 @@ public partial class Main : Control
             }
             case "import":
             {
-                var body = Windows.ImportManager();
-                host = Windows.Host("导入管理器", new Vector2I(900, 600), body, null, CloseWindow, modal: false);
+                var body = Windows.ImportManager(_currentMap, _objectEditor, OpenObjectSelection);
+                host = Windows.Host("导入管理器", new Vector2I(940, 620), body, null, CloseWindow, modal: false);
                 break;
             }
             case "settings":
@@ -919,6 +919,17 @@ public partial class Main : Control
         {
             CallDeferred(nameof(DumpLayout));
         }
+    }
+
+    private void OpenObjectSelection(ObjectEditor.ObjectCategory category, string id)
+    {
+        if (_objectEditor == null)
+        {
+            ShowToast("先打开一张地图才能编辑对象");
+            return;
+        }
+        _objectEditor.Select(category, id);
+        OpenWindow("objecteditor");
     }
 
     private void CenterOnMainWindow(Window win)

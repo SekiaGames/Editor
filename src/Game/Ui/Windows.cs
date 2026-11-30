@@ -579,47 +579,9 @@ public static class Windows
         return split;
     }
 
-    public static Control ImportManager()
+    public static Control ImportManager(MapDocument document, ObjectEditorController objects, System.Action<ObjectCategory, string> openObject)
     {
-        var col = W.Col(8);
-        col.CustomMinimumSize = new Vector2(760, 430);
-
-        var row = W.Row(6);
-        var newFolder = W.B("新建文件夹", "new32x32");
-        var import = W.B("导入文件", "open32x32");
-        var exportAll = W.B("导出全部", "saveas32x32");
-        var openExplorer = W.B("在资源管理器中打开");
-        newFolder.Pressed += () => Stub.Fire("import.new_folder");
-        import.Pressed += () => Stub.Fire("import.import_files");
-        exportAll.Pressed += () => Stub.Fire("import.export_all");
-        openExplorer.Pressed += () => Stub.Fire("import.open_explorer");
-        row.AddChild(newFolder);
-        row.AddChild(import);
-        row.AddChild(exportAll);
-        row.AddChild(W.Spacer());
-        row.AddChild(openExplorer);
-        col.AddChild(row);
-
-        col.AddChild(W.Dim("0.6 的导入管理器已经退化成文件浏览器，导入/导出按钮的连接被注释掉了。"));
-
-        var tree = W.MakeTree(3, "名称", "大小", "来源");
-        var root = tree.CreateItem();
-        foreach (var (name, size) in new[]
-                 {
-                     ("war3map.j", "42.1 KB"), ("war3map.w3e", "32.7 KB"), ("war3map.doo", "18.4 KB"),
-                     ("war3mapUnits.doo", "2.1 KB"), ("war3map.w3i", "1.2 KB"), ("war3map.wpm", "48.0 KB"),
-                     ("war3map.wtg", "26.8 KB"), ("war3map.wct", "1.0 KB"), ("war3map.wts", "3.4 KB"),
-                     ("_Locales/enUS.w3mod/war3map.wts", "3.4 KB"), ("_Locales/zhCN.w3mod/war3map.wts", "3.4 KB"),
-                 })
-        {
-            var it = tree.CreateItem(root);
-            it.SetText(0, name);
-            it.SetText(1, size);
-            it.SetText(2, "地图");
-        }
-        tree.ItemSelected += () => Stub.Fire("import.select");
-        col.AddChild(tree);
-        return col;
+        return ImportManagerView.Build(document, objects, openObject);
     }
 
     public static int SettingsTab;

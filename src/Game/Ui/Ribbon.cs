@@ -222,7 +222,7 @@ public partial class Ribbon : TabContainer
         var wire = Toggle("线框", "wireframe32x32", "线框模式 (T)", false);
         wire.Toggled += on => WireframeToggled?.Invoke(on);
         _wireframeToggle = wire;
-        var grid = Toggle("栅格", "debug32x32", "显示地形栅格（F3）", false);
+        var grid = Toggle("栅格", "debug32x32", "显示地形栅格（F3）", true);
         grid.Toggled += on => GridToggled?.Invoke(on);
         _gridToggle = grid;
         var minimap = Toggle("小地图", "minimap32x32", "显示小地图", true);
