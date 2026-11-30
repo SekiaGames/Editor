@@ -1004,6 +1004,18 @@ public partial class ViewportPanel : SubViewportContainer
         node.Rotation = new Vector3(0f, Mathf.Pi + entry.Angle, 0f);
     }
 
+    public void RefreshUnitHeights()
+    {
+        if (_terrain == null)
+        {
+            return;
+        }
+        foreach (UnitPlacement entry in new List<UnitPlacement>(_unitNodes.Keys))
+        {
+            UpdateUnit(entry);
+        }
+    }
+
     public void SetUnitBrushPreview(string id, bool isItem, float angle, Vector3? position = null)
     {
         if (string.IsNullOrEmpty(id))

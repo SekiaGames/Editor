@@ -101,6 +101,15 @@ public sealed class TerrainEditController
                 actions.Add(doodads);
             }
         }
+        if (Settings.ApplyHeight || Settings.ApplyCliff)
+        {
+            UnitHeightEditAction units = TerrainUnitHeights.Commit(Terrain, _document.Units, tileArea, RefreshUnitHeights);
+            if (units != null)
+            {
+                actions.Add(units);
+                RefreshUnitHeights();
+            }
+        }
         _document.History.Push(actions.Count == 1 ? action : new CompositeEditAction(action.Name, actions));
     }
 
@@ -154,6 +163,14 @@ public sealed class TerrainEditController
         if (_view != null && GodotObject.IsInstanceValid(_view))
         {
             _view.RefreshDoodadHeights();
+        }
+    }
+
+    private void RefreshUnitHeights()
+    {
+        if (_view != null && GodotObject.IsInstanceValid(_view))
+        {
+            _view.RefreshUnitHeights();
         }
     }
 
