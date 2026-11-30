@@ -50,6 +50,7 @@ public static class ImportManagerView
         }
 
         List<ImportRow> rows = new();
+        int standardCount = 0;
         Dictionary<string, List<UserRef>> usage = new(StringComparer.OrdinalIgnoreCase);
         CollectRows(document);
         CollectUsage(document, objects, rows);
@@ -71,6 +72,7 @@ public static class ImportManagerView
         toolbar.AddChild(selectUnused);
         toolbar.AddChild(delete);
         root.AddChild(toolbar);
+        root.AddChild(W.Dim("列表只包含导入/附加文件；摆放的单位、装饰物保存在 war3mapUnits.doo / war3map.doo，不属于导入资源。"));
         root.AddChild(W.Dim("引用统计为近似结果：扫描物编文本字段、地图脚本与加载画面，不解析模型内部引用的贴图。删除前请确认。"));
 
         var status = W.Dim("");
@@ -95,7 +97,9 @@ public static class ImportManagerView
                 unused++;
                 savings += row.Size;
             }
-            status.Text = $"未使用 {unused} · 共 {rows.Count} · 删除未使用可节省 {FormatSize(savings)}";
+            status.Text = rows.Count == 0
+                ? $"未使用 0 · 导入文件 0 · 地图标准文件 {standardCount} · 没有可管理的导入资源"
+                : $"未使用 {unused} · 导入文件 {rows.Count} · 地图标准文件 {standardCount} · 可节省 {FormatSize(savings)}";
             delete.Disabled = checkedRows.Count == 0;
             delete.Text = checkedRows.Count == 0 ? "删除选中" : $"删除选中 ({checkedRows.Count})";
         }
@@ -241,6 +245,7 @@ public static class ImportManagerView
 
         void CollectRows(MapDocument doc)
         {
+            standardCount = 0;
             var declared = new Dictionary<string, W3xImport>(StringComparer.OrdinalIgnoreCase);
             if (doc.Imports != null)
             {
@@ -270,6 +275,10 @@ public static class ImportManagerView
                 if (string.IsNullOrEmpty(normalized) || entry.Data == null)
                 {
                     continue;
+                }
+                if (IsStandard(normalized))
+                {
+                    standardCount++;
                 }
                 if (IsStandard(normalized) || declared.ContainsKey(normalized))
                 {
