@@ -42,6 +42,7 @@ public sealed class DoodadEditController
 
     private bool _placing;
     private Vector3? _pendingPlace;
+    private readonly List<DoodadPlacement> _clipboard = new();
 
     public DoodadEditController(MapDocument document, ViewportPanel view)
     {
@@ -290,6 +291,58 @@ public sealed class DoodadEditController
         return enabled.Count == 0 ? 0 : enabled[_random.Next(enabled.Count)];
     }
 
+    public bool IsDraggingSelection => _dragging;
+
+    public void ApplyRectSelection(IReadOnlyList<DoodadPlacement> entries, bool additive)
+    {
+        if (!Usable)
+        {
+            return;
+        }
+        if (!additive)
+        {
+            _selection.Clear();
+        }
+        if (entries != null)
+        {
+            foreach (DoodadPlacement entry in entries)
+            {
+                if (entry != null && !_selection.Contains(entry))
+                {
+                    _selection.Add(entry);
+                }
+            }
+        }
+        UpdateSelectionRings();
+        SelectionChanged?.Invoke();
+        Changed?.Invoke();
+    }
+
+    public void ApplySelection(DoodadPlacement entry, bool toggle, bool beginDrag, Vector3 world)
+    {
+        if (entry == null || !Usable)
+        {
+            return;
+        }
+        if (toggle)
+        {
+            ToggleSelection(entry);
+            return;
+        }
+        if (!_selection.Contains(entry))
+        {
+            _selection.Clear();
+            _selection.Add(entry);
+        }
+        UpdateSelectionRings();
+        SelectionChanged?.Invoke();
+        Changed?.Invoke();
+        if (beginDrag)
+        {
+            BeginDrag(MapTiles(world));
+        }
+    }
+
     public bool Press(Vector3 world, bool shift, bool ctrl, Vector2? screenPick = null)
     {
         if (!_placing || !Usable)
@@ -337,7 +390,7 @@ public sealed class DoodadEditController
 
     public bool Drag(Vector3 world, bool shift, bool ctrl)
     {
-        if (!_placing || !Usable)
+        if (!Usable)
         {
             return false;
         }
@@ -485,26 +538,20 @@ public sealed class DoodadEditController
 
     private bool SelectionPress(Vector3 world, bool shift, bool ctrl, Vector2? screenPick)
     {
-        Vector2 map = MapTiles(world);
-        if (ctrl && _selection.Count > 0)
-        {
-            BeginDrag(map);
-            return true;
-        }
-
+        bool toggle = shift || ctrl;
         bool hit = screenPick.HasValue
             ? _view.PickDoodad(screenPick.Value, out DoodadPlacement entry)
             : _view.PickDoodadUnderMouse(out entry);
         if (!hit)
         {
-            if (!shift)
+            if (!toggle)
             {
                 ClearSelection();
             }
             return false;
         }
 
-        if (shift)
+        if (toggle)
         {
             ToggleSelection(entry);
             return true;
@@ -517,7 +564,7 @@ public sealed class DoodadEditController
         }
         UpdateSelectionRings();
         SelectionChanged?.Invoke();
-        BeginDrag(map);
+        BeginDrag(MapTiles(world));
         return true;
     }
 
@@ -658,6 +705,104 @@ public sealed class DoodadEditController
             max = Math.Max(max, entry.CreationNumber);
         }
         return max + 1;
+    }
+
+    public bool RotateSelectionByDegrees(float degrees)
+    {
+        if (_selection.Count == 0 || Terrain == null)
+        {
+            return false;
+        }
+
+        float cell = MapWorldBuilder.CellSize;
+        DoodadPlacement[] entries = _selection.ToArray();
+        var before = new DoodadState[entries.Length];
+        for (int index = 0; index < entries.Length; index++)
+        {
+            before[index] = DoodadState.Capture(entries[index]);
+        }
+
+        foreach (DoodadPlacement entry in entries)
+        {
+            Vector2 entryTiles = new((entry.X - Terrain.OffsetX) / cell, (entry.Y - Terrain.OffsetY) / cell);
+            DoodadDefinition definition = DoodadMeshLibrary.Describe(entry.Id);
+            DoodadPathingMask mask = MaskOf(entry);
+            float from = entry.Angle;
+            entry.Angle = DoodadFootprintRules.AcceptableAngle(definition, mask, from + Mathf.DegToRad(degrees));
+            if (Mathf.Abs(entry.Angle - from) < 0.0001f)
+            {
+                float quarter = MathF.Sign(degrees) * MathF.PI * 0.5f;
+                entry.Angle = DoodadFootprintRules.AcceptableAngle(definition, mask, from + quarter);
+            }
+            Vector2 position = DoodadFootprintRules.AcceptablePosition(entryTiles, mask, entry.Angle);
+            entry.X = position.X * cell + Terrain.OffsetX;
+            entry.Y = position.Y * cell + Terrain.OffsetY;
+            if (!LockHeight)
+            {
+                entry.Z = GroundHeightTiles(position);
+            }
+            _view.UpdateDoodad(entry);
+        }
+
+        var after = new DoodadState[entries.Length];
+        for (int index = 0; index < entries.Length; index++)
+        {
+            after[index] = DoodadState.Capture(entries[index]);
+        }
+
+        History.Push(new DoodadStateEditAction(entries, before, after, RefreshNodes) { Name = "旋转装饰物" });
+        Changed?.Invoke();
+        SelectionChanged?.Invoke();
+        return true;
+    }
+
+    public int CopySelection()
+    {
+        _clipboard.Clear();
+        foreach (DoodadPlacement entry in _selection)
+        {
+            _clipboard.Add(entry.Clone());
+        }
+        return _clipboard.Count;
+    }
+
+    public int ClipboardCount => _clipboard.Count;
+
+    public bool PasteClipboard()
+    {
+        if (_clipboard.Count == 0)
+        {
+            return false;
+        }
+        W3oDoodads doodads = _document.EnsureDoodads();
+        if (doodads == null)
+        {
+            return false;
+        }
+
+        float offset = MapWorldBuilder.CellSize;
+        var added = new List<(DoodadPlacement Entry, int Index)>(_clipboard.Count);
+        var pasted = new List<DoodadPlacement>(_clipboard.Count);
+        foreach (DoodadPlacement source in _clipboard)
+        {
+            DoodadPlacement entry = source.Clone();
+            entry.X += offset;
+            entry.Y += offset;
+            entry.CreationNumber = NextCreationNumber(doodads);
+            int index = doodads.Entries.Count;
+            doodads.Entries.Add(entry);
+            _view.AddDoodad(entry);
+            added.Add((entry, index));
+            pasted.Add(entry);
+        }
+
+        _selection.Clear();
+        _selection.AddRange(pasted);
+        UpdateSelectionRings();
+        History.Push(new DoodadPlacementEditAction(doodads, added, true, RefreshNodes));
+        SelectionChanged?.Invoke();
+        Changed?.Invoke();
+        return true;
     }
 
     private void ToggleSelection(DoodadPlacement entry)

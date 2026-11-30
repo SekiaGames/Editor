@@ -19,6 +19,30 @@ public enum PathingLayer
     Flying = 4,
 }
 
+public enum SelectTargetKind
+{
+    Unit,
+    Doodad,
+}
+
+public readonly struct SelectTarget
+{
+    public SelectTargetKind Kind { get; }
+    public UnitPlacement Unit { get; }
+    public DoodadPlacement Doodad { get; }
+
+    private SelectTarget(SelectTargetKind kind, UnitPlacement unit, DoodadPlacement doodad)
+    {
+        Kind = kind;
+        Unit = unit;
+        Doodad = doodad;
+    }
+
+    public static SelectTarget FromUnit(UnitPlacement entry) => new(SelectTargetKind.Unit, entry, null);
+
+    public static SelectTarget FromDoodad(DoodadPlacement entry) => new(SelectTargetKind.Doodad, null, entry);
+}
+
 public partial class ViewportPanel : SubViewportContainer
 {
     public const int Cells = 48;
@@ -65,6 +89,8 @@ public partial class ViewportPanel : SubViewportContainer
     private bool _marqueeActive;
 
     public bool MarqueeActive => _marqueeActive;
+
+    public Func<int, bool> WheelHandler;
     private bool _hasHoverTile;
 
     private SubViewport _vp;
@@ -103,6 +129,7 @@ public partial class ViewportPanel : SubViewportContainer
     private readonly Dictionary<DoodadPlacement, UnitSelectionCircle> _doodadSelectionNodes = new();
     private readonly Dictionary<UnitPlacement, Node3D> _unitNodes = new();
     private readonly List<UnitSelectionCircle> _unitSelectionCircles = new();
+
     private Node3D _doodadPreviewNode;
     private MeshInstance3D _doodadPreviewMesh;
     private Node3D _doodadBrushModelNode;
@@ -974,43 +1001,26 @@ public partial class ViewportPanel : SubViewportContainer
 
     public uint ViewPlayer { get; set; }
 
-    public bool PickUnit(Vector3 world, out UnitPlacement entry, float limitCells = 0.9f)
-    {
-        entry = null;
-        float best = float.MaxValue;
-        float limit = CellSize * limitCells;
-        foreach (KeyValuePair<UnitPlacement, Node3D> pair in _unitNodes)
-        {
-            Node3D node = pair.Value;
-            if (!IsInstanceValid(node))
-            {
-                continue;
-            }
-
-            float dx = node.Position.X - world.X;
-            float dz = node.Position.Z - world.Z;
-            float distance = dx * dx + dz * dz;
-            if (distance > limit * limit || distance >= best)
-            {
-                continue;
-            }
-
-            best = distance;
-            entry = pair.Key;
-        }
-
-        return entry != null;
-    }
-
-    public bool PickUnitUnderMouse(out UnitPlacement entry)
-    {
-        return PickUnitAt(GetLocalMousePosition(), out entry);
-    }
+    public bool PickUnitUnderMouse(out UnitPlacement entry) => PickUnitAt(GetLocalMousePosition(), out entry);
 
     public bool PickUnitAt(Vector2 local, out UnitPlacement entry)
     {
         entry = null;
-        if (_cam == null || _terrain == null || _unitNodes.Count == 0)
+        if (!PickTarget(local, out SelectTarget target) || target.Kind != SelectTargetKind.Unit)
+        {
+            return false;
+        }
+        entry = target.Unit;
+        return true;
+    }
+
+    public bool PickTarget(Vector2 local, out SelectTarget target) => PickTargetInternal(local, out target, out _);
+
+    private bool PickTargetInternal(Vector2 local, out SelectTarget target, out Vector3 hitPoint)
+    {
+        target = default;
+        hitPoint = Vector3.Zero;
+        if (_cam == null || _terrain == null || _vp == null)
         {
             return false;
         }
@@ -1018,29 +1028,153 @@ public partial class ViewportPanel : SubViewportContainer
         Vector2 point = local * (_vp.Size / Size);
         Vector3 origin = _cam.ProjectRayOrigin(point);
         Vector3 direction = _cam.ProjectRayNormal(point);
-        float best = float.PositiveInfinity;
-        foreach (KeyValuePair<UnitPlacement, Node3D> pair in _unitNodes)
+
+        var hits = new List<(SelectTarget Target, Vector3 Point, float Distance)>();
+        CollectTargetPoints(origin, direction, hits);
+        if (hits.Count == 0)
         {
-            Node3D node = pair.Value;
-            if (!IsInstanceValid(node) || !node.Visible)
+            return false;
+        }
+
+        if (TryPickTerrain(origin, direction, out Vector3 groundPoint))
+        {
+            hits.RemoveAll(hit => hit.Point.Y + 1f < groundPoint.Y);
+            if (hits.Count == 0)
             {
-                continue;
-            }
-            if (!NodeBounds(node, out Vector3 minimum, out Vector3 maximum))
-            {
-                continue;
-            }
-            if (!RayAabb(origin, direction, minimum, maximum, out float distance))
-            {
-                continue;
-            }
-            if (distance < best)
-            {
-                best = distance;
-                entry = pair.Key;
+                return false;
             }
         }
-        return entry != null;
+
+        hits.Sort((a, b) => a.Distance.CompareTo(b.Distance));
+        target = hits[0].Target;
+        hitPoint = hits[0].Point;
+        return true;
+    }
+
+
+    private void CollectTargetPoints(Vector3 origin, Vector3 direction, List<(SelectTarget Target, Vector3 Point, float Distance)> hits)
+    {
+        foreach (KeyValuePair<UnitPlacement, Node3D> pair in _unitNodes)
+        {
+            TryCollectNodePoints(pair.Value, SelectTarget.FromUnit(pair.Key), origin, direction, hits);
+        }
+        foreach (KeyValuePair<DoodadPlacement, Node3D> pair in _doodadNodes)
+        {
+            TryCollectNodePoints(pair.Value, SelectTarget.FromDoodad(pair.Key), origin, direction, hits);
+        }
+    }
+
+    private static void TryCollectNodePoints(Node3D node, SelectTarget target, Vector3 origin, Vector3 direction,
+        List<(SelectTarget Target, Vector3 Point, float Distance)> hits)
+    {
+        if (!IsInstanceValid(node) || !node.Visible || !node.IsVisibleInTree())
+        {
+            return;
+        }
+        foreach (Node child in node.FindChildren("*", "MeshInstance3D", true, false))
+        {
+            if (child is MeshInstance3D mesh && TryRayMeshHitPoint(mesh, origin, direction, out Vector3 point, out float distance))
+            {
+                hits.Add((target, point, distance));
+            }
+        }
+    }
+
+    private static bool TryRayMeshHitPoint(MeshInstance3D mesh, Vector3 origin, Vector3 direction, out Vector3 worldHit, out float distance)
+    {
+        worldHit = Vector3.Zero;
+        distance = 0f;
+        if (!RayMeshHit(mesh, origin, direction, out distance))
+        {
+            return false;
+        }
+        worldHit = origin + direction * distance;
+        return true;
+    }
+
+    public bool PickTargetUnderMouse(out SelectTarget target) => PickTarget(GetLocalMousePosition(), out target);
+
+    public bool PickTargetNear(Vector3 world, float cells, SelectTargetKind kind, out SelectTarget target)
+    {
+        target = default;
+        float limit = CellSize * cells;
+        float best = float.PositiveInfinity;
+        if (kind == SelectTargetKind.Unit)
+        {
+            foreach (KeyValuePair<UnitPlacement, Node3D> pair in _unitNodes)
+            {
+                if (!IsInstanceValid(pair.Value))
+                {
+                    continue;
+                }
+                float score = SquaredDistance(pair.Value.GlobalPosition, world);
+                if (score <= limit * limit && score < best)
+                {
+                    best = score;
+                    target = SelectTarget.FromUnit(pair.Key);
+                }
+            }
+            return best < float.PositiveInfinity;
+        }
+        foreach (KeyValuePair<DoodadPlacement, Node3D> pair in _doodadNodes)
+        {
+            if (!IsInstanceValid(pair.Value))
+            {
+                continue;
+            }
+            float score = SquaredDistance(pair.Value.GlobalPosition, world);
+            if (score <= limit * limit && score < best)
+            {
+                best = score;
+                target = SelectTarget.FromDoodad(pair.Key);
+            }
+        }
+        return best < float.PositiveInfinity;
+    }
+
+    private static float SquaredDistance(Vector3 a, Vector3 b)
+    {
+        float dx = a.X - b.X;
+        float dz = a.Z - b.Z;
+        return dx * dx + dz * dz;
+    }
+
+    private void CollectTargets(Vector3 origin, Vector3 direction, List<(SelectTarget Target, Node3D Node, float Distance)> candidates)
+    {
+        foreach (KeyValuePair<UnitPlacement, Node3D> pair in _unitNodes)
+        {
+            if (TryCollectNode(pair.Value, SelectTarget.FromUnit(pair.Key), origin, direction, candidates))
+            {
+                continue;
+            }
+        }
+        foreach (KeyValuePair<DoodadPlacement, Node3D> pair in _doodadNodes)
+        {
+            TryCollectNode(pair.Value, SelectTarget.FromDoodad(pair.Key), origin, direction, candidates);
+        }
+    }
+
+    private static bool TryCollectNode(Node3D node, SelectTarget target, Vector3 origin, Vector3 direction,
+        List<(SelectTarget Target, Node3D Node, float Distance)> candidates)
+    {
+        if (!IsInstanceValid(node) || !node.Visible || !node.IsVisibleInTree())
+        {
+            return false;
+        }
+        float best = float.PositiveInfinity;
+        foreach (Node child in node.FindChildren("*", "MeshInstance3D", true, false))
+        {
+            if (child is MeshInstance3D mesh && RayMeshHit(mesh, origin, direction, out float distance) && distance < best)
+            {
+                best = distance;
+            }
+        }
+        if (best == float.PositiveInfinity)
+        {
+            return false;
+        }
+        candidates.Add((target, node, best));
+        return true;
     }
 
     public void ShowUnitSelection(UnitPlacement entry)
@@ -1340,24 +1474,49 @@ public partial class ViewportPanel : SubViewportContainer
         _marquee?.Clear();
     }
 
-    public List<UnitPlacement> PickUnitsInRect(Rect2 localRect)
+    public void PickTargetsInRect(Rect2 localRect, List<SelectTarget> targets)
     {
-        var result = new List<UnitPlacement>();
-        if (_cam == null || _vp == null)
+        if (targets == null || _cam == null || _vp == null)
         {
-            return result;
+            return;
         }
         Rect2 viewportRect = ToViewportRect(localRect);
         foreach (KeyValuePair<UnitPlacement, Node3D> pair in _unitNodes)
         {
             Node3D node = pair.Value;
-            if (!IsInstanceValid(node) || !node.Visible)
+            if (!IsInstanceValid(node) || !node.Visible || !node.IsVisibleInTree())
             {
                 continue;
             }
             if (viewportRect.HasPoint(_cam.UnprojectPosition(node.GlobalPosition)))
             {
-                result.Add(pair.Key);
+                targets.Add(SelectTarget.FromUnit(pair.Key));
+            }
+        }
+        foreach (KeyValuePair<DoodadPlacement, Node3D> pair in _doodadNodes)
+        {
+            Node3D node = pair.Value;
+            if (!IsInstanceValid(node) || !node.Visible || !node.IsVisibleInTree())
+            {
+                continue;
+            }
+            if (viewportRect.HasPoint(_cam.UnprojectPosition(node.GlobalPosition)))
+            {
+                targets.Add(SelectTarget.FromDoodad(pair.Key));
+            }
+        }
+    }
+
+    public List<UnitPlacement> PickUnitsInRect(Rect2 localRect)
+    {
+        var all = new List<SelectTarget>();
+        PickTargetsInRect(localRect, all);
+        var result = new List<UnitPlacement>();
+        foreach (SelectTarget target in all)
+        {
+            if (target.Kind == SelectTargetKind.Unit)
+            {
+                result.Add(target.Unit);
             }
         }
         return result;
@@ -1365,22 +1524,14 @@ public partial class ViewportPanel : SubViewportContainer
 
     public List<DoodadPlacement> PickDoodadsInRect(Rect2 localRect)
     {
+        var all = new List<SelectTarget>();
+        PickTargetsInRect(localRect, all);
         var result = new List<DoodadPlacement>();
-        if (_cam == null || _vp == null)
+        foreach (SelectTarget target in all)
         {
-            return result;
-        }
-        Rect2 viewportRect = ToViewportRect(localRect);
-        foreach (KeyValuePair<DoodadPlacement, Node3D> pair in _doodadNodes)
-        {
-            Node3D node = pair.Value;
-            if (!IsInstanceValid(node) || !node.Visible)
+            if (target.Kind == SelectTargetKind.Doodad)
             {
-                continue;
-            }
-            if (viewportRect.HasPoint(_cam.UnprojectPosition(node.GlobalPosition)))
-            {
-                result.Add(pair.Key);
+                result.Add(target.Doodad);
             }
         }
         return result;
@@ -1430,37 +1581,12 @@ public partial class ViewportPanel : SubViewportContainer
     public bool PickDoodad(Vector2 local, out DoodadPlacement entry)
     {
         entry = null;
-        if (_cam == null || _terrain == null)
+        if (!PickTarget(local, out SelectTarget target) || target.Kind != SelectTargetKind.Doodad)
         {
             return false;
         }
-
-        Vector2 point = local * (_vp.Size / Size);
-        Vector3 origin = _cam.ProjectRayOrigin(point);
-        Vector3 direction = _cam.ProjectRayNormal(point);
-        float best = float.PositiveInfinity;
-        foreach (KeyValuePair<DoodadPlacement, Node3D> pair in _doodadNodes)
-        {
-            Node3D node = pair.Value;
-            if (!IsInstanceValid(node))
-            {
-                continue;
-            }
-            if (!NodeBounds(node, out Vector3 minimum, out Vector3 maximum))
-            {
-                continue;
-            }
-            if (!RayAabb(origin, direction, minimum, maximum, out float distance))
-            {
-                continue;
-            }
-            if (distance < best)
-            {
-                best = distance;
-                entry = pair.Key;
-            }
-        }
-        return entry != null;
+        entry = target.Doodad;
+        return true;
     }
 
     private static bool NodeBounds(Node3D node, out Vector3 minimum, out Vector3 maximum)
@@ -1470,7 +1596,7 @@ public partial class ViewportPanel : SubViewportContainer
         bool any = false;
         foreach (Node child in node.FindChildren("*", "MeshInstance3D", true, false))
         {
-            if (child is not MeshInstance3D mesh || mesh.Mesh == null)
+            if (child is not MeshInstance3D mesh || mesh.Mesh == null || !mesh.IsVisibleInTree())
             {
                 continue;
             }
@@ -1495,6 +1621,82 @@ public partial class ViewportPanel : SubViewportContainer
             any = true;
         }
         return any;
+    }
+
+    private static bool RayMeshHit(MeshInstance3D mesh, Vector3 origin, Vector3 direction, out float distance)
+    {
+        distance = 0f;
+        if (mesh.Mesh == null || !mesh.IsVisibleInTree())
+        {
+            return false;
+        }
+        Aabb box = mesh.GetAabb();
+        Transform3D transform = mesh.GlobalTransform;
+        Vector3 localOrigin = transform.AffineInverse() * origin;
+        Vector3 localDirection = transform.Basis.Inverse() * direction;
+        if (!RayAabb(localOrigin, localDirection, box.Position, box.End, out float _))
+        {
+            return false;
+        }
+
+        float best = float.PositiveInfinity;
+        for (int surface = 0; surface < mesh.Mesh.GetSurfaceCount(); surface++)
+        {
+            Godot.Collections.Array arrays = mesh.Mesh.SurfaceGetArrays(surface);
+            if (arrays == null || arrays.Count == 0)
+            {
+                continue;
+            }
+            Vector3[] vertices = arrays[(int)Mesh.ArrayType.Vertex].AsVector3Array();
+            bool indexed = arrays.Count > (int)Mesh.ArrayType.Index;
+            int[] indices = indexed ? arrays[(int)Mesh.ArrayType.Index].AsInt32Array() : System.Array.Empty<int>();
+            int count = indexed ? indices.Length : vertices.Length;
+            for (int index = 0; index + 2 < count; index += 3)
+            {
+                Vector3 a = vertices[indexed ? indices[index] : index];
+                Vector3 b = vertices[indexed ? indices[index + 1] : index + 1];
+                Vector3 c = vertices[indexed ? indices[index + 2] : index + 2];
+                if (RayTriangle(localOrigin, localDirection, a, b, c, out float hit) && hit < best)
+                {
+                    best = hit;
+                }
+            }
+        }
+        if (best == float.PositiveInfinity)
+        {
+            return false;
+        }
+        Vector3 worldHit = transform * (localOrigin + localDirection * best);
+        distance = origin.DistanceTo(worldHit);
+        return true;
+    }
+
+    private static bool RayTriangle(Vector3 origin, Vector3 direction, Vector3 a, Vector3 b, Vector3 c, out float distance)
+    {
+        distance = 0f;
+        Vector3 edge1 = b - a;
+        Vector3 edge2 = c - a;
+        Vector3 pvec = direction.Cross(edge2);
+        float determinant = edge1.Dot(pvec);
+        if (Mathf.Abs(determinant) < 0.0000001f)
+        {
+            return false;
+        }
+        float inverse = 1f / determinant;
+        Vector3 tvec = origin - a;
+        float u = tvec.Dot(pvec) * inverse;
+        if (u < 0f || u > 1f)
+        {
+            return false;
+        }
+        Vector3 qvec = tvec.Cross(edge1);
+        float v = direction.Dot(qvec) * inverse;
+        if (v < 0f || u + v > 1f)
+        {
+            return false;
+        }
+        distance = edge2.Dot(qvec) * inverse;
+        return distance > 0f;
     }
 
     private static bool RayAabb(Vector3 origin, Vector3 direction, Vector3 minimum, Vector3 maximum, out float distance)
@@ -3082,11 +3284,21 @@ public partial class ViewportPanel : SubViewportContainer
                 }
                 break;
             case InputEventMouseButton mb when mb.ButtonIndex == MouseButton.WheelUp && mb.Pressed:
+                if (WheelHandler != null && WheelHandler(1))
+                {
+                    AcceptEvent();
+                    break;
+                }
                 _dist = Mathf.Clamp(_dist * 0.887f, 0.001f * CellSize, 1000f * CellSize);
                 UpdateCamera();
                 AcceptEvent();
                 break;
             case InputEventMouseButton mb when mb.ButtonIndex == MouseButton.WheelDown && mb.Pressed:
+                if (WheelHandler != null && WheelHandler(-1))
+                {
+                    AcceptEvent();
+                    break;
+                }
                 _dist = Mathf.Clamp(_dist * 1.127f, 0.001f * CellSize, 1000f * CellSize);
                 UpdateCamera();
                 AcceptEvent();

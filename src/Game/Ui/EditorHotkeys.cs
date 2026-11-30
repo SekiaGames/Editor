@@ -14,6 +14,8 @@ public enum EditorAction
     Redo,
     Delete,
     SelectAll,
+    CopySelection,
+    PasteSelection,
     ToggleUnits,
     ToggleDoodads,
     TogglePathing,
@@ -50,6 +52,8 @@ public static class EditorHotkeys
         Add(EditorAction.Redo, "重做", Key.Y, ctrl: true);
         Add(EditorAction.Delete, "删除选中", Key.Delete);
         Add(EditorAction.SelectAll, "全选装饰物", Key.A, ctrl: true);
+        Add(EditorAction.CopySelection, "复制选中", Key.C, ctrl: true);
+        Add(EditorAction.PasteSelection, "粘贴", Key.V, ctrl: true);
         Add(EditorAction.ToggleUnits, "显示/隐藏单位", Key.U);
         Add(EditorAction.ToggleDoodads, "显示/隐藏装饰物", Key.D);
         Add(EditorAction.TogglePathing, "地面寻路", Key.P);

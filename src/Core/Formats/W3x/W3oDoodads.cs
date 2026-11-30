@@ -28,6 +28,27 @@ public sealed class DoodadPlacement
     public bool Dead => Life == 0;
 
     public float UniformScale => (ScaleX + ScaleY + ScaleZ) / 3f;
+
+    public DoodadPlacement Clone()
+    {
+        return new DoodadPlacement
+        {
+            Id = Id,
+            Variation = Variation,
+            X = X,
+            Y = Y,
+            Z = Z,
+            Angle = Angle,
+            ScaleX = ScaleX,
+            ScaleY = ScaleY,
+            ScaleZ = ScaleZ,
+            Flags = Flags,
+            Life = Life,
+            ItemTablePointer = ItemTablePointer,
+            ItemSetCount = ItemSetCount,
+            CreationNumber = CreationNumber,
+        };
+    }
 }
 
 public sealed class W3oDoodads

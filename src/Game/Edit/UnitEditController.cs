@@ -17,10 +17,12 @@ public sealed class UnitEditController
     private readonly List<UnitPlacement> _selection = new();
     private UnitPlacement _selected;
     private Vector3? _pendingPlace;
-    private UnitPlacement _dragEntry;
-    private UnitTransformEditAction.Pose _dragBefore;
+    private UnitPlacement[] _dragEntries;
+    private UnitTransformEditAction.Pose[] _dragPoses;
+    private Vector3 _dragStartWorld;
     private bool _dragRotating;
     private bool _dragMoved;
+    private readonly List<UnitPlacement> _clipboard = new();
 
     public UnitEditController(MapDocument document, ViewportPanel view)
     {
@@ -52,6 +54,8 @@ public sealed class UnitEditController
     public uint Player { get; private set; }
 
     public const float DefaultAngle = Mathf.Pi * 1.5f;
+
+    public const float NearSelectCells = 0.25f;
 
     public float Angle { get; private set; } = DefaultAngle;
 
@@ -220,7 +224,7 @@ public sealed class UnitEditController
         _pendingPlace = null;
     }
 
-    public bool IsDraggingUnit => _dragEntry != null;
+    public bool IsDraggingUnit => _dragEntries != null && _dragEntries.Length > 0;
 
     public bool TryBeginUnitDrag(Vector3 world, bool rotate)
     {
@@ -228,7 +232,7 @@ public sealed class UnitEditController
         {
             return false;
         }
-        if (!_view.PickUnit(world, out UnitPlacement entry) && !_view.PickUnitUnderMouse(out entry))
+        if (!PickUnitTarget(world, out UnitPlacement entry))
         {
             return false;
         }
@@ -236,9 +240,32 @@ public sealed class UnitEditController
         {
             return false;
         }
-        SelectEntries(new[] { entry });
-        _dragEntry = entry;
-        _dragBefore = new UnitTransformEditAction.Pose(entry.X, entry.Y, entry.Z, entry.Angle);
+        if (!_selection.Contains(entry))
+        {
+            SelectEntries(new[] { entry });
+        }
+
+        var draggable = new List<UnitPlacement>(_selection.Count);
+        foreach (UnitPlacement candidate in _selection)
+        {
+            if (!candidate.IsItem && candidate.Id != "sloc")
+            {
+                draggable.Add(candidate);
+            }
+        }
+        if (draggable.Count == 0)
+        {
+            return false;
+        }
+
+        _dragEntries = draggable.ToArray();
+        _dragPoses = new UnitTransformEditAction.Pose[_dragEntries.Length];
+        for (int index = 0; index < _dragEntries.Length; index++)
+        {
+            UnitPlacement dragEntry = _dragEntries[index];
+            _dragPoses[index] = new UnitTransformEditAction.Pose(dragEntry.X, dragEntry.Y, dragEntry.Z, dragEntry.Angle);
+        }
+        _dragStartWorld = world;
         _dragRotating = rotate;
         _dragMoved = false;
         return true;
@@ -246,70 +273,168 @@ public sealed class UnitEditController
 
     public void DragUnit(Vector3 world)
     {
-        if (_dragEntry == null || Terrain == null)
+        if (_dragEntries == null || _dragPoses == null || Terrain == null)
         {
             return;
         }
         if (_dragRotating)
         {
-            float nodeX = -( _dragEntry.X - Terrain.OffsetX);
-            float nodeZ = _dragEntry.Y - Terrain.OffsetY;
-            float dx = world.X - nodeX;
-            float dz = world.Z - nodeZ;
-            if (dx * dx + dz * dz < 1f)
+            float yaw = Mathf.Atan2(world.X - _dragStartWorld.X, world.Z - _dragStartWorld.Z);
+            float angle = NormalizeAngle(yaw);
+            for (int index = 0; index < _dragEntries.Length; index++)
             {
-                return;
+                _dragEntries[index].Angle = angle;
             }
-            float yaw = Mathf.Atan2(-dx, -dz);
-            _dragEntry.Angle = NormalizeAngle(yaw - Mathf.Pi);
         }
         else
         {
-            float mapX = Terrain.OffsetX - world.X;
-            float mapY = Terrain.OffsetY + world.Z;
+            float deltaX = -(world.X - _dragStartWorld.X);
+            float deltaY = world.Z - _dragStartWorld.Z;
             float limitX = Math.Max(0, Terrain.Width - 1) * MapWorldBuilder.CellSize;
             float limitY = Math.Max(0, Terrain.Height - 1) * MapWorldBuilder.CellSize;
-            float localX = mapX - Terrain.OffsetX;
-            float localY = mapY - Terrain.OffsetY;
-            if (localX < 0f || localY < 0f || localX > limitX || localY > limitY)
+            float height = world.Y - _dragStartWorld.Y;
+            for (int index = 0; index < _dragEntries.Length; index++)
             {
-                return;
+                UnitPlacement entry = _dragEntries[index];
+                UnitTransformEditAction.Pose pose = _dragPoses[index];
+                float mapX = pose.X + deltaX;
+                float mapY = pose.Y + deltaY;
+                float localX = mapX - Terrain.OffsetX;
+                float localY = mapY - Terrain.OffsetY;
+                if (localX < 0f || localY < 0f || localX > limitX || localY > limitY)
+                {
+                    continue;
+                }
+                entry.X = mapX;
+                entry.Y = mapY;
+                entry.Z = pose.Z + height;
             }
-            _dragEntry.X = mapX;
-            _dragEntry.Y = mapY;
-            _dragEntry.Z = world.Y;
         }
         _dragMoved = true;
-        _view?.UpdateUnit(_dragEntry);
+        foreach (UnitPlacement entry in _dragEntries)
+        {
+            _view?.UpdateUnit(entry);
+        }
         _view?.ShowUnitSelections(_selection);
         Changed?.Invoke();
     }
 
     public void EndUnitDrag()
     {
-        if (_dragEntry == null)
+        if (_dragEntries == null)
         {
             return;
         }
-        UnitPlacement entry = _dragEntry;
-        _dragEntry = null;
+        UnitPlacement[] entries = _dragEntries;
+        UnitTransformEditAction.Pose[] before = _dragPoses;
+        _dragEntries = null;
+        _dragPoses = null;
         if (!_dragMoved)
         {
             return;
         }
-        var after = new UnitTransformEditAction.Pose(entry.X, entry.Y, entry.Z, entry.Angle);
-        if (after.Equals(_dragBefore))
+
+        var actions = new List<IMapEditAction>();
+        for (int index = 0; index < entries.Length; index++)
+        {
+            UnitPlacement entry = entries[index];
+            var after = new UnitTransformEditAction.Pose(entry.X, entry.Y, entry.Z, entry.Angle);
+            if (after.Equals(before[index]))
+            {
+                continue;
+            }
+            actions.Add(new UnitTransformEditAction(entry, before[index], after, () =>
+            {
+                _view?.UpdateUnit(entry);
+                _view?.ShowUnitSelections(_selection);
+                Changed?.Invoke();
+            }));
+        }
+        if (actions.Count == 0)
         {
             return;
         }
-        History.Push(new UnitTransformEditAction(entry, _dragBefore, after, () =>
-        {
-            _view?.UpdateUnit(entry);
-            _view?.ShowUnitSelections(_selection);
-            Changed?.Invoke();
-        }));
+        string name = _dragRotating ? "旋转单位" : "移动单位";
+        History.Push(actions.Count == 1 ? actions[0] : new CompositeEditAction(name, actions));
         Changed?.Invoke();
     }
+
+    public bool RotateSelection(float degrees)
+    {
+        if (Units == null || _selection.Count == 0)
+        {
+            return false;
+        }
+
+        var actions = new List<IMapEditAction>();
+        foreach (UnitPlacement entry in _selection)
+        {
+            if (entry.IsItem || entry.Id == "sloc")
+            {
+                continue;
+            }
+            var before = new UnitTransformEditAction.Pose(entry.X, entry.Y, entry.Z, entry.Angle);
+            entry.Angle = NormalizeAngle(entry.Angle + degrees);
+            var after = new UnitTransformEditAction.Pose(entry.X, entry.Y, entry.Z, entry.Angle);
+            _view?.UpdateUnit(entry);
+            actions.Add(new UnitTransformEditAction(entry, before, after, () =>
+            {
+                _view?.UpdateUnit(entry);
+                _view?.ShowUnitSelections(_selection);
+                Changed?.Invoke();
+            }));
+        }
+        if (actions.Count == 0)
+        {
+            return false;
+        }
+
+        _view?.ShowUnitSelections(_selection);
+        History.Push(actions.Count == 1 ? actions[0] : new CompositeEditAction("旋转单位", actions));
+        Changed?.Invoke();
+        return true;
+    }
+
+    public int CopySelection()
+    {
+        _clipboard.Clear();
+        foreach (UnitPlacement entry in _selection)
+        {
+            _clipboard.Add(entry.Clone());
+        }
+        return _clipboard.Count;
+    }
+
+    public bool PasteClipboard()
+    {
+        if (Units == null || _clipboard.Count == 0)
+        {
+            return false;
+        }
+
+        float offset = MapWorldBuilder.CellSize;
+        var actions = new List<IMapEditAction>();
+        var pasted = new List<UnitPlacement>(_clipboard.Count);
+        foreach (UnitPlacement source in _clipboard)
+        {
+            UnitPlacement entry = source.Clone();
+            entry.X += offset;
+            entry.Y += offset;
+            entry.CreationNumber = NextCreationNumber();
+            int index = Units.Entries.Count;
+            Units.Entries.Add(entry);
+            _view.AddUnit(entry);
+            actions.Add(new UnitPlacementEditAction(Units, entry, index, true, () => SyncEntry(entry)));
+            pasted.Add(entry);
+        }
+
+        SelectEntries(pasted);
+        History.Push(new CompositeEditAction("粘贴单位", actions));
+        Changed?.Invoke();
+        return true;
+    }
+
+    public int ClipboardCount => _clipboard.Count;
 
     private static float NormalizeAngle(float angle)
     {
@@ -324,21 +449,82 @@ public sealed class UnitEditController
         return angle;
     }
 
-    public bool SelectAtPoint(Vector3 world)
+    public void ApplyRectSelection(IReadOnlyList<UnitPlacement> entries, bool additive)
     {
-        if (Units == null || Terrain == null)
+        if (!additive)
+        {
+            _selection.Clear();
+        }
+        if (entries != null)
+        {
+            foreach (UnitPlacement entry in entries)
+            {
+                if (entry != null && !_selection.Contains(entry))
+                {
+                    _selection.Add(entry);
+                }
+            }
+        }
+        _selected = _selection.Count > 0 ? _selection[0] : null;
+        _view?.ShowUnitSelections(_selection);
+        PlacementError = null;
+        Changed?.Invoke();
+    }
+
+    public void ApplySelection(UnitPlacement entry, bool toggle)
+    {
+        if (entry == null)
+        {
+            return;
+        }
+        if (toggle)
+        {
+            ToggleSelection(entry);
+            return;
+        }
+        SelectEntry(entry);
+    }
+
+    public bool TrySelectNear(Vector3 world, bool toggle)
+    {
+        if (!_view.PickTargetNear(world, NearSelectCells, SelectTargetKind.Unit, out SelectTarget hit))
         {
             return false;
         }
+        ApplySelection(hit.Unit, toggle);
+        return true;
+    }
 
-        if (_view.PickUnitUnderMouse(out UnitPlacement hit) || _view.PickUnit(world, out hit, 1.25f))
+    private bool PickUnitTarget(Vector3 world, out UnitPlacement entry)
+    {
+        entry = null;
+        if (_view.PickTargetUnderMouse(out SelectTarget hit) && hit.Kind == SelectTargetKind.Unit)
         {
-            SelectEntry(hit);
+            entry = hit.Unit;
             return true;
         }
-
-        ClearSelection();
+        if (_view.PickTargetNear(world, NearSelectCells, SelectTargetKind.Unit, out hit) && hit.Kind == SelectTargetKind.Unit)
+        {
+            entry = hit.Unit;
+            return true;
+        }
         return false;
+    }
+
+    private void ToggleSelection(UnitPlacement entry)
+    {
+        if (entry == null)
+        {
+            return;
+        }
+        if (!_selection.Remove(entry))
+        {
+            _selection.Add(entry);
+        }
+        _selected = _selection.Count > 0 ? _selection[0] : null;
+        _view?.ShowUnitSelections(_selection);
+        PlacementError = null;
+        Changed?.Invoke();
     }
 
     private bool SelectUnderCursor()
@@ -347,9 +533,9 @@ public sealed class UnitEditController
         {
             return false;
         }
-        if (_view.PickUnitUnderMouse(out UnitPlacement hit))
+        if (_view.PickTargetUnderMouse(out SelectTarget hit) && hit.Kind == SelectTargetKind.Unit)
         {
-            SelectEntry(hit);
+            SelectEntry(hit.Unit);
             return true;
         }
         ClearSelection();
@@ -358,7 +544,7 @@ public sealed class UnitEditController
 
     public bool SelectAt(Vector3 world)
     {
-        if (!_view.PickUnit(world, out UnitPlacement entry))
+        if (!PickUnitTarget(world, out UnitPlacement entry))
         {
             return false;
         }

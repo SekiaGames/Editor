@@ -410,6 +410,7 @@ public partial class Main : Control
         _view.WorldDragged += OnWorldDragged;
         _view.WorldReleased += OnWorldReleased;
         _view.MarqueeReleased += OnMarqueeReleased;
+        _view.WheelHandler = OnViewWheel;
         _ribbon.MinimapToggled += SetMinimapVisible;
         _ribbon.LightingToggled += _view.SetLighting;
         _ribbon.UnitsToggled += on =>
@@ -1662,27 +1663,92 @@ public partial class Main : Control
         {
             return;
         }
-        if (_paletteId == "units" && string.IsNullOrEmpty(_unitEditor.SelectedId)
-            && _unitEditor.TryBeginUnitDrag(world, Input.IsKeyPressed(Key.Ctrl)))
-        {
-            return;
-        }
+        bool toggle = Input.IsKeyPressed(Key.Ctrl);
         if (!_unitEditor.Placing)
         {
             if (TerrainBrushActive)
             {
                 return;
             }
-            if (!_unitEditor.SelectAtPoint(world))
+            if (_view.PickTargetUnderMouse(out SelectTarget hit))
             {
-                _view.BeginMarquee();
+                if (hit.Kind == SelectTargetKind.Unit)
+                {
+                    _unitEditor.ApplySelection(hit.Unit, toggle);
+                    if (!toggle)
+                    {
+                        _unitEditor.TryBeginUnitDrag(world, Input.IsKeyPressed(Key.Alt));
+                    }
+                }
+                else if (_doodadEditor != null)
+                {
+                    _doodadEditor.ApplySelection(hit.Doodad, toggle, !toggle, world);
+                }
+                return;
             }
+            if (_unitEditor.TrySelectNear(world, toggle))
+            {
+                return;
+            }
+            if (!toggle)
+            {
+                _unitEditor.ClearSelection();
+                _doodadEditor?.ClearSelection();
+            }
+            _view.BeginMarquee();
             return;
         }
-        if (!_unitEditor.PressUnit(world, Input.IsKeyPressed(Key.Ctrl)))
+        if (!_unitEditor.PressUnit(world, toggle))
         {
             _view.BeginMarquee();
         }
+    }
+
+    private void CopySelection()
+    {
+        int units = _unitEditor?.CopySelection() ?? 0;
+        if (units > 0)
+        {
+            ShowToast($"已复制 {units} 个单位");
+            return;
+        }
+        int doodads = _doodadEditor?.CopySelection() ?? 0;
+        if (doodads > 0)
+        {
+            ShowToast($"已复制 {doodads} 个装饰物");
+            return;
+        }
+        ShowToast("没有选中目标");
+    }
+
+    private void PasteSelection()
+    {
+        if (_unitEditor != null && _unitEditor.ClipboardCount > 0 && _unitEditor.PasteClipboard())
+        {
+            ShowToast($"已粘贴 {_unitEditor.Selection.Count} 个单位");
+            return;
+        }
+        if (_doodadEditor != null && _doodadEditor.ClipboardCount > 0 && _doodadEditor.PasteClipboard())
+        {
+            ShowToast($"已粘贴 {_doodadEditor.Selection.Count} 个装饰物");
+            return;
+        }
+        ShowToast("剪贴板是空的");
+    }
+
+    private bool OnViewWheel(int step)
+    {
+        if (_unitEditor != null && _unitEditor.Selection.Count > 0
+            && _unitEditor.RotateSelection(step * Mathf.DegToRad(15f)))
+        {
+            return true;
+        }
+        if (_doodadEditor != null && _doodadEditor.Selection.Count > 0
+            && _doodadEditor.RotateSelectionByDegrees(step * 15f))
+        {
+            return true;
+        }
+        return false;
     }
 
     private void OnMarqueeReleased(Rect2 rect)
@@ -1695,7 +1761,7 @@ public partial class Main : Control
         {
             return;
         }
-        bool additive = Input.IsKeyPressed(Key.Shift);
+        bool additive = Input.IsKeyPressed(Key.Shift) || Input.IsKeyPressed(Key.Ctrl);
         if (_doodadEditor != null && _doodadEditor.Placing)
         {
             _doodadEditor.CancelPendingPlace();
@@ -1706,8 +1772,24 @@ public partial class Main : Control
         if (_unitEditor != null)
         {
             _unitEditor.CancelPendingPlace();
-            _unitEditor.SelectInRect(rect, additive);
-            ShowToast($"框选 {_unitEditor.Selection.Count} 个目标");
+            var targets = new System.Collections.Generic.List<SelectTarget>();
+            _view.PickTargetsInRect(rect, targets);
+            var units = new System.Collections.Generic.List<UnitPlacement>();
+            var doodads = new System.Collections.Generic.List<WorldEdit.Core.Formats.W3x.DoodadPlacement>();
+            foreach (SelectTarget target in targets)
+            {
+                if (target.Kind == SelectTargetKind.Unit)
+                {
+                    units.Add(target.Unit);
+                }
+                else
+                {
+                    doodads.Add(target.Doodad);
+                }
+            }
+            _unitEditor.ApplyRectSelection(units, additive);
+            _doodadEditor?.ApplyRectSelection(doodads, additive);
+            ShowToast($"框选 {units.Count} 个单位、{doodads.Count} 个装饰物");
         }
     }
 
@@ -1934,9 +2016,9 @@ public partial class Main : Control
             _pathingEditor.Drag(world);
             return;
         }
-        if (_doodadEditor != null && _doodadEditor.Placing)
+        if (_doodadEditor != null && (_doodadEditor.Placing || _doodadEditor.IsDraggingSelection))
         {
-            _doodadEditor.Drag(world, Input.IsKeyPressed(Key.Shift), Input.IsKeyPressed(Key.Ctrl));
+            _doodadEditor.Drag(world, Input.IsKeyPressed(Key.Shift), Input.IsKeyPressed(Key.Alt));
         }
     }
 
@@ -1957,7 +2039,7 @@ public partial class Main : Control
             _pathingEditor.Release();
             return;
         }
-        if (_doodadEditor != null && _doodadEditor.Placing)
+        if (_doodadEditor != null && (_doodadEditor.Placing || _doodadEditor.IsDraggingSelection))
         {
             _doodadEditor.Release();
             return;
@@ -2476,14 +2558,26 @@ public partial class Main : Control
             }
             return;
         }
+        if (EditorHotkeys.Matches(EditorAction.CopySelection, k))
+        {
+            CopySelection();
+            GetViewport().SetInputAsHandled();
+            return;
+        }
+        if (EditorHotkeys.Matches(EditorAction.PasteSelection, k))
+        {
+            PasteSelection();
+            GetViewport().SetInputAsHandled();
+            return;
+        }
         if (EditorHotkeys.Matches(EditorAction.SelectAll, k)
-            && _doodadEditor != null && _doodadEditor.Placing)
+            && _doodadEditor != null)
         {
             _doodadEditor.SelectAll();
             GetViewport().SetInputAsHandled();
             return;
         }
-        if (_doodadEditor != null && _doodadEditor.Placing && _doodadEditor.Selection.Count > 0)
+        if (_doodadEditor != null && _doodadEditor.Selection.Count > 0)
         {
             if (EditorHotkeys.Matches(EditorAction.DoodadHeightUp, k))
             {

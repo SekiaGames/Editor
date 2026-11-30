@@ -74,6 +74,55 @@ public sealed class UnitPlacement
     public bool IsStartingLocation => !IsItem && string.Equals(Id, "sloc", StringComparison.OrdinalIgnoreCase);
 
     public bool IsScriptRandomUnit => Id is "uDNR" or "bDNR";
+
+    public UnitPlacement Clone()
+    {
+        var copy = new UnitPlacement
+        {
+            Id = Id,
+            Variation = Variation,
+            X = X,
+            Y = Y,
+            Z = Z,
+            Angle = Angle,
+            ScaleX = ScaleX,
+            ScaleY = ScaleY,
+            ScaleZ = ScaleZ,
+            SkinId = SkinId,
+            Flags = Flags,
+            Player = Player,
+            Unknown1 = Unknown1,
+            Unknown2 = Unknown2,
+            Hitpoints = Hitpoints,
+            Mana = Mana,
+            DroppedItemTable = DroppedItemTable,
+            Gold = Gold,
+            TargetAcquisition = TargetAcquisition,
+            HeroLevel = HeroLevel,
+            HeroStrength = HeroStrength,
+            HeroAgility = HeroAgility,
+            HeroIntelligence = HeroIntelligence,
+            RandomMode = RandomMode,
+            RandomLevel = RandomLevel,
+            RandomClass = RandomClass,
+            RandomTable = RandomTable,
+            RandomColumn = RandomColumn,
+            CustomTeamColor = CustomTeamColor,
+            Waygate = Waygate,
+            CreationNumber = CreationNumber,
+            IsItem = IsItem,
+        };
+        foreach (UnitItemDropSet set in DroppedItemSets)
+        {
+            var dropSet = new UnitItemDropSet();
+            dropSet.Items.AddRange(set.Items);
+            copy.DroppedItemSets.Add(dropSet);
+        }
+        copy.Inventory.AddRange(Inventory);
+        copy.Abilities.AddRange(Abilities);
+        copy.RandomChoices.AddRange(RandomChoices);
+        return copy;
+    }
 }
 
 public sealed class W3oUnits
