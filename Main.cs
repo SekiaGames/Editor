@@ -571,8 +571,8 @@ public partial class Main : Control
         {
             Title = "工具面板",
             Size = new Vector2I(360, 740),
-            Transient = true,
             Exclusive = false,
+            AlwaysOnTop = true,
             Theme = UiTheme.Build(),
         };
         var panel = new PanelContainer();
@@ -616,6 +616,7 @@ public partial class Main : Control
             main.Position.X + main.Size.X - win.Size.X - 10,
             main.Position.Y + 116 + 29);
         _paletteWindow = win;
+        BringToFront(win);
 
         SwitchBrushPage(target, itemMode);
     }
@@ -693,7 +694,7 @@ public partial class Main : Control
     {
         if (_paletteWindow != null && IsInstanceValid(_paletteWindow))
         {
-            _paletteWindow.GrabFocus();
+            BringToFront(_paletteWindow);
             return;
         }
         OpenPalette("terrain");
@@ -904,6 +905,7 @@ public partial class Main : Control
 
         AddChild(host);
         CenterOnMainWindow(host);
+        BringToFront(host);
         _currentWindow = host;
 
         if (OS.GetEnvironment("WE_LAYOUT") == "1")
@@ -917,6 +919,60 @@ public partial class Main : Control
         var main = GetWindow();
         var offset = (main.Size - win.Size) / 2;
         win.Position = main.Position + offset;
+    }
+
+    private void BringToFront(Window win)
+    {
+        if (!win.Exclusive)
+        {
+            win.AlwaysOnTop = _mainActive;
+        }
+        int id = win.GetWindowId();
+        int main = GetWindow().GetWindowId();
+        if (id != main)
+        {
+            DisplayServer.WindowMoveToForeground(id);
+        }
+        win.GrabFocus();
+    }
+
+    private bool _mainActive = true;
+    private bool _focusSeen;
+
+    private void TickToolWindowFocus()
+    {
+        bool active = DisplayServer.WindowIsFocused(GetWindow().GetWindowId());
+        if (!active)
+        {
+            foreach (Node node in FindChildren("*", "Window", true, false))
+            {
+                if (node is Window win && win.Visible && DisplayServer.WindowIsFocused(win.GetWindowId()))
+                {
+                    active = true;
+                    break;
+                }
+            }
+        }
+        if (active)
+        {
+            _focusSeen = true;
+        }
+        else if (!_focusSeen)
+        {
+            return;
+        }
+        if (active == _mainActive)
+        {
+            return;
+        }
+        _mainActive = active;
+        foreach (Node node in FindChildren("*", "Window", true, false))
+        {
+            if (node is Window win && !win.Exclusive)
+            {
+                win.AlwaysOnTop = active;
+            }
+        }
     }
 
     private void DumpLayout()
@@ -2189,6 +2245,8 @@ public partial class Main : Control
 
     public override void _Process(double delta)
     {
+        TickToolWindowFocus();
+
         if (_toastLeft > 0)
         {
             _toastLeft -= delta;

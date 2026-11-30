@@ -22,8 +22,9 @@ public static class Windows
             Title = title,
             Size = size,
             MinSize = new Vector2I(360, 240),
-            Transient = true,
+            Transient = modal,
             Exclusive = modal,
+            AlwaysOnTop = !modal,
             Unresizable = false,
             Theme = UiTheme.Build(),
         };
