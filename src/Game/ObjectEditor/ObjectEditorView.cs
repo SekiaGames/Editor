@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using WorldEdit.Assets.Generated;
 using WorldEdit.Core.Formats.Slk;
 using WorldEdit.Edit;
 
@@ -8,6 +9,8 @@ namespace WorldEdit.ObjectEditor;
 
 public static class ObjectEditorView
 {
+    private static HashSet<string> _campaignUnitIds;
+
     public static Control Build(ObjectEditorController editor)
     {
         if (editor == null)
@@ -52,6 +55,7 @@ public static class ObjectEditorView
         var left = new VBoxContainer { CustomMinimumSize = new Vector2(300, 0) };
         var search = W.Edit("搜索对象...");
         var tree = W.MakeTree(1);
+        StyleObjectTree(tree);
         var buttons = W.Row(4);
         var create = W.B("新建", "new32x32", "以当前选中对象为基础创建自定义对象");
         var delete = W.B("删除", "exit32x32", "只能删除自定义对象");
@@ -196,6 +200,11 @@ public static class ObjectEditorView
             string firstId = null;
             foreach (ObjectTreeEntry entry in editor.Tree(category))
             {
+                if (category == ObjectCategory.Unit && !entry.Custom
+                    && CampaignUnitIds().Contains(editor.Index.ResolveBaseId(entry.Id)))
+                {
+                    continue;
+                }
                 if (query.Length > 0
                     && entry.Name.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0
                     && entry.Id.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0)
@@ -229,6 +238,15 @@ public static class ObjectEditorView
                 TreeItem item = tree.CreateItem(parentItem);
                 firstId ??= entry.Id;
                 item.SetText(0, $"{entry.Name}  ({entry.Id})");
+                if (category is ObjectCategory.Unit or ObjectCategory.Item
+                    or ObjectCategory.Ability or ObjectCategory.Buff)
+                {
+                    Texture2D icon = Palettes.UnitIcon(editor, entry.Id, category);
+                    if (icon != null)
+                    {
+                        item.SetIcon(0, icon);
+                    }
+                }
                 item.SetTooltipText(0, entry.Id);
                 item.SetMetadata(0, entry.Id);
                 if (entry.Id == selectedId)
@@ -479,6 +497,36 @@ public static class ObjectEditorView
         RebuildTree();
         RebuildFields();
         return root;
+    }
+
+    private static void StyleObjectTree(Tree tree)
+    {
+        StyleBoxFlat selected = UiTheme.Box(UiTheme.AccentLight, Color.FromHtml("a8d2fd"), 2);
+        tree.AddThemeStyleboxOverride("selected", selected);
+        tree.AddThemeStyleboxOverride("selected_focus", selected);
+        tree.AddThemeStyleboxOverride("hovered", new StyleBoxEmpty());
+        tree.AddThemeStyleboxOverride("hovered_dimmed", new StyleBoxEmpty());
+        tree.AddThemeConstantOverride("icon_max_width", 18);
+    }
+
+    private static HashSet<string> CampaignUnitIds()
+    {
+        if (_campaignUnitIds != null)
+        {
+            return _campaignUnitIds;
+        }
+        var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        SlkTable unitUi = War3Tables.UnitUI();
+        foreach (int row in unitUi.DataRows)
+        {
+            string id = (unitUi.Get(row, "unitUIID") ?? "").Trim();
+            if (id.Length == 4 && unitUi.GetInt(row, "campaign", 0) != 0)
+            {
+                ids.Add(id);
+            }
+        }
+        _campaignUnitIds = ids;
+        return ids;
     }
 
     private static string CategoryLabel(ObjectCategory category)

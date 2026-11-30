@@ -1753,7 +1753,7 @@ public static class Palettes
         return box;
     }
 
-    private static Texture2D UnitIcon(ObjectEditorController objects, string id, ObjectCategory category = ObjectCategory.Unit)
+    public static Texture2D UnitIcon(ObjectEditorController objects, string id, ObjectCategory category = ObjectCategory.Unit)
     {
         string art = objects.IconPath(category, id);
         string path = ModelLibrary.FindImage(art);
