@@ -1475,14 +1475,58 @@ public partial class Main : Control
             return;
         }
         string mapPath = Path.GetFullPath(_currentMap.SourcePath).Replace('\\', '/');
-        string script = $"cd {ShellQuote(launcherDir)} && dotnet build Launcher.csproj -v q --nologo && exec {ShellQuote(godot)} --path . -- {ShellQuote("--play=" + mapPath)}";
-        Process.Start(new ProcessStartInfo("/bin/zsh")
+        if (!BuildLauncher(launcherDir))
         {
+            return;
+        }
+        var run = new ProcessStartInfo(godot)
+        {
+            WorkingDirectory = launcherDir,
             UseShellExecute = false,
-            ArgumentList = { "-lc", script },
-        });
+        };
+        run.ArgumentList.Add("--path");
+        run.ArgumentList.Add(".");
+        run.ArgumentList.Add("--");
+        run.ArgumentList.Add("--play=" + mapPath);
+        Process.Start(run);
         ShowToast($"已保存 {Path.GetFileName(mapPath)}，正在启动 Launcher");
-        GD.Print($"[TEST] 启动 Launcher: {script}");
+        GD.Print($"[TEST] 启动 Launcher: {godot} --path {launcherDir} -- --play={mapPath}");
+    }
+
+    private static bool BuildLauncher(string launcherDir)
+    {
+        var build = new ProcessStartInfo("dotnet")
+        {
+            WorkingDirectory = launcherDir,
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+        };
+        build.ArgumentList.Add("build");
+        build.ArgumentList.Add("Launcher.csproj");
+        build.ArgumentList.Add("-v");
+        build.ArgumentList.Add("q");
+        build.ArgumentList.Add("--nologo");
+
+        try
+        {
+            using Process process = Process.Start(build);
+            var output = process.StandardOutput.ReadToEndAsync();
+            var error = process.StandardError.ReadToEndAsync();
+            process.WaitForExit();
+            if (process.ExitCode == 0)
+            {
+                return true;
+            }
+            GD.PushError($"[TEST] Launcher 编译失败 exit={process.ExitCode}\n{output.Result}{error.Result}");
+            return false;
+        }
+        catch (Exception e)
+        {
+            GD.PushError($"[TEST] 无法编译 Launcher: {e.Message}");
+            return false;
+        }
     }
 
     private static string ResolveGodotBinary()
@@ -1503,11 +1547,6 @@ public partial class Main : Control
             return userLocal;
         }
         return File.Exists("/Applications/Godot_mono.app/Contents/MacOS/Godot") ? "/Applications/Godot_mono.app/Contents/MacOS/Godot" : null;
-    }
-
-    private static string ShellQuote(string text)
-    {
-        return "'" + text.Replace("'", "'\\''") + "'";
     }
 
     private void ApplyMapName(string name)
