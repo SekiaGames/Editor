@@ -1092,6 +1092,7 @@ public partial class ViewportPanel : SubViewportContainer
         return true;
     }
 
+
     public bool PickTargetUnderMouse(out SelectTarget target) => PickTarget(GetLocalMousePosition(), out target);
 
     public bool PickTargetNear(Vector3 world, float cells, SelectTargetKind kind, out SelectTarget target)
@@ -1642,6 +1643,10 @@ public partial class ViewportPanel : SubViewportContainer
         float best = float.PositiveInfinity;
         for (int surface = 0; surface < mesh.Mesh.GetSurfaceCount(); surface++)
         {
+            if (!IsPickableSurface(mesh, surface))
+            {
+                continue;
+            }
             Godot.Collections.Array arrays = mesh.Mesh.SurfaceGetArrays(surface);
             if (arrays == null || arrays.Count == 0)
             {
@@ -1669,6 +1674,16 @@ public partial class ViewportPanel : SubViewportContainer
         Vector3 worldHit = transform * (localOrigin + localDirection * best);
         distance = origin.DistanceTo(worldHit);
         return true;
+    }
+
+    private static bool IsPickableSurface(MeshInstance3D mesh, int surface)
+    {
+        Material material = mesh.GetActiveMaterial(surface);
+        if (material is not ShaderMaterial shader || shader.Shader == null)
+        {
+            return true;
+        }
+        return shader.Shader.ResourcePath.GetFile() == "war3_model_opaque.gdshader";
     }
 
     private static bool RayTriangle(Vector3 origin, Vector3 direction, Vector3 a, Vector3 b, Vector3 c, out float distance)
