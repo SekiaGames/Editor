@@ -1,8 +1,8 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using OpenWC3.Tables;
 using WorldEdit.Core.Formats.Slk;
-using GeneratedSlk = WorldEditor.Game.Generated.SlkTables;
 
 namespace WorldEdit.Assets.Generated;
 
@@ -22,45 +22,18 @@ public static class War3Tables
         return table;
     }
 
-    public static bool Has(string name) => GeneratedSlk.All.ContainsKey(name);
+    public static bool Has(string name) => TableRegistry.TryGet(name, out _);
 
-    public static IReadOnlyList<string> Names()
-    {
-        var names = new List<string>(GeneratedSlk.All.Keys);
-        names.Sort(StringComparer.Ordinal);
-        return names;
-    }
+    public static IReadOnlyList<string> Names() => TableRegistry.Instance.Names;
 
     private static SlkTable Load(string name)
     {
-        string key = name;
-        if (!GeneratedSlk.All.ContainsKey(key))
+        if (!TableRegistry.TryGet(name, out BinaryTable source))
         {
-            string match = null;
-            foreach (string candidate in GeneratedSlk.All.Keys)
-            {
-                if (!candidate.EndsWith(name, StringComparison.OrdinalIgnoreCase))
-                {
-                    continue;
-                }
-                match = candidate;
-                break;
-            }
-            if (match == null)
-            {
-                GD.PushError($"[TABLE] 生成的表里找不到 {name}");
-                return SlkTable.FromRows(Array.Empty<string>(), Array.Empty<string[]>());
-            }
-            key = match;
+            GD.PushError($"[TABLE] 二进制表里找不到 {name}");
+            return SlkTable.FromRows(Array.Empty<string>(), Array.Empty<string[]>());
         }
-
-        var source = GeneratedSlk.All[key];
-        var rows = new List<string[]>(source.Rows.Length);
-        foreach (string row in source.Rows)
-        {
-            rows.Add(row.Length == 0 ? Array.Empty<string>() : row.Split('\t'));
-        }
-        return SlkTable.FromRows(source.Columns, rows.ToArray());
+        return SlkTable.FromBinary(source);
     }
 
     public static SlkTable Terrain() => Get("TerrainArtTerrain");

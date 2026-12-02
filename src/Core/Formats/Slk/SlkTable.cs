@@ -81,6 +81,32 @@ public sealed class SlkTable
         return table;
     }
 
+    public static SlkTable FromBinary(OpenWC3.Tables.BinaryTable source)
+    {
+        var table = new SlkTable();
+        for (int column = 0; column < source.ColumnCount; column++)
+        {
+            table._columns[source.ColumnHeaders[column]] = column + 1;
+        }
+        for (int row = 0; row < source.RowCount; row++)
+        {
+            int[] cells = source.Rows[row].CellIndices;
+            for (int column = 0; column < cells.Length; column++)
+            {
+                if (cells[column] < 0)
+                {
+                    continue;
+                }
+                string value = source.PoolString(cells[column]);
+                if (!string.IsNullOrEmpty(value))
+                {
+                    table.Set(row + 2, column + 1, value);
+                }
+            }
+        }
+        return table;
+    }
+
     private static IEnumerable<string> SplitFields(string line)
     {
         int start = 2;

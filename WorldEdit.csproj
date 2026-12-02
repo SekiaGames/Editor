@@ -18,12 +18,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Include="../Launcher/Generated/SlkTables.g.cs" Link="Generated/SlkTables.g.cs" />
-    <Compile Include="../Launcher/Generated/TextTables.g.cs" Link="Generated/TextTables.g.cs" />
+    <Compile Include="../Launcher/Generated/PathingTextureMasks.g.cs" Link="Generated/PathingTextureMasks.g.cs" />
     <Compile Include="../Launcher/Generated/Lighting.g.cs" Link="Generated/Lighting.g.cs" />
     <Compile Include="../Launcher/Generated/Lighting/**/*.cs" Link="Generated/Lighting/%(RecursiveDir)%(Filename)%(Extension)" />
-    <Compile Include="../Launcher/Generated/Tables/**/*.cs" Link="Generated/Tables/%(RecursiveDir)%(Filename)%(Extension)" />
-    <Compile Include="../Launcher/Generated/Texts/**/*.cs" Link="Generated/Texts/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../Launcher/Sim/Tables/**/*.cs" Link="Tables/%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="../Launcher/Platform/Godot/Assets/GeneratedTexts.cs" Link="Shared/GeneratedTexts.cs" />
     <Compile Include="../Launcher/GameCore/L4_Composition/Game/Rendering/SelectionCircleMesh.cs" Link="Shared/SelectionCircleMesh.cs" />
     <Compile Include="../Launcher/GameCore/L4_Composition/Game/Presentation/TeamColorStyle.cs" Link="Shared/TeamColorStyle.cs" />

@@ -1,7 +1,7 @@
 using Godot;
 using System;
 using System.Collections.Generic;
-using GeneratedText = WorldEditor.Game.Generated.TextTables;
+using OpenWC3.Tables;
 
 namespace WorldEdit.Assets.Generated;
 
@@ -25,61 +25,35 @@ public static class War3Texts
     public static bool TryGet(string table, string key, out string value)
     {
         value = null;
-        IReadOnlyDictionary<string, string> map = Get(table);
-        if (map.TryGetValue(key, out value))
+        BinaryTable source = Resolve(table);
+        if (source == null)
         {
-            return true;
+            return false;
         }
-        foreach (KeyValuePair<string, string> pair in map)
-        {
-            int dot = pair.Key.LastIndexOf('.');
-            string tail = dot >= 0 ? pair.Key[(dot + 1)..] : pair.Key;
-            if (!tail.Equals(key, StringComparison.OrdinalIgnoreCase))
-            {
-                continue;
-            }
-            value = pair.Value;
-            return true;
-        }
-        return false;
+        return source.TryGetTail(key, out value);
     }
 
-    public static IReadOnlyList<string> Names()
-    {
-        var names = new List<string>(GeneratedText.All.Keys);
-        names.Sort(StringComparer.Ordinal);
-        return names;
-    }
+    public static IReadOnlyList<string> Names() => TableRegistry.Instance.Names;
 
     private static IReadOnlyDictionary<string, string> Load(string name)
     {
-        string key = name;
-        if (!GeneratedText.All.ContainsKey(key))
+        BinaryTable source = Resolve(name);
+        if (source == null)
         {
-            string match = null;
-            foreach (string candidate in GeneratedText.All.Keys)
-            {
-                if (!candidate.EndsWith(name, StringComparison.OrdinalIgnoreCase))
-                {
-                    continue;
-                }
-                match = candidate;
-                break;
-            }
-            if (match == null)
-            {
-                GD.PushError($"[TEXT] 生成的文本表里找不到 {name}");
-                return new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            }
-            key = match;
+            GD.PushError($"[TEXT] 二进制文本表里找不到 {name}");
+            return new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         }
 
-        var source = GeneratedText.All[key];
-        var map = new Dictionary<string, string>(source.Keys.Length, StringComparer.OrdinalIgnoreCase);
-        for (int i = 0; i < source.Keys.Length; i++)
+        var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (KeyValuePair<string, string> pair in source.EnumerateFlatPairs())
         {
-            map[source.Keys[i]] = source.Values[i];
+            map[pair.Key] = pair.Value;
         }
         return map;
+    }
+
+    private static BinaryTable Resolve(string name)
+    {
+        return TableRegistry.TryGet(name, out BinaryTable table) ? table : null;
     }
 }

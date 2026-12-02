@@ -2,9 +2,10 @@ using Godot;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using OpenWC3.Tables;
+using WorldEdit.Assets;
 using WorldEdit.Assets.Generated;
 using WorldEdit.Core.Formats.Slk;
-using WorldEditor.Game.Generated.Tables;
 
 namespace WorldEdit;
 
@@ -239,20 +240,24 @@ public static class SoundEditorView
 
     private static void LoadEntries(List<SoundEntry> sounds, List<SoundEntry> music)
     {
-        foreach (string row in UISoundInfoSoundFiles.Rows)
+        if (!TableRegistry.TryGet("UISoundInfoSoundFiles", out BinaryTable table))
         {
-            string[] fields = row.Split('\t');
-            if (fields.Length < 5)
+            GD.PushError("[SOUND] 二进制表里找不到 UISoundInfoSoundFiles");
+            return;
+        }
+        for (int row = 0; row < table.RowCount; row++)
+        {
+            string relative = (table.GetCell(row, "Path") ?? "").Replace('\\', '/');
+            if (relative.Length == 0)
             {
                 continue;
             }
-            string relative = fields[0].Replace('\\', '/');
             var entry = new SoundEntry(
                 "res://extract/" + relative,
                 relative,
-                fields[1],
-                int.TryParse(fields[4], out int milliseconds) ? milliseconds : 0);
-            if (fields[3] == "1")
+                table.GetCell(row, "File") ?? "",
+                table.GetInt(row, "Milliseconds"));
+            if (table.GetCell(row, "Music") == "1")
             {
                 music.Add(entry);
             }
