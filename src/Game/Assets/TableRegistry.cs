@@ -5,7 +5,7 @@ namespace WorldEdit.Assets;
 
 public static class TableRegistry
 {
-    public const string PackEntry = "res://extract/Tables/tables.bin";
+    public const string PackEntry = "res://assets/tables/tables.bin";
 
     private static BinaryTableRegistry _instance;
 

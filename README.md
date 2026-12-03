@@ -12,6 +12,8 @@
 2. 否则读 `.godot/extract.pck`（打包缓存）或 exe 同级同名文件
 
 保存 gmap 时嵌入 `.godot/extract.pck`（`extract.command` 用 `--export-pack "extract"` 生成）。
+二进制表在 `assets/tables/`（`tables.bin` + 单表 `.w3tbl`），不进口 extract.pck，保存 gmap 时写成 `war3map.tables.bin`。
+预设 `extract` 的平台填 `macOS`：`--export-pack` 会顺带跑一次 `dotnet publish`，平台决定 `-r` 目标；填 Windows 会去交叉编译 win-x64 的 AOT，本机没有运行时包，必然失败。
 `.godot/exported/` 是导出缓存：资源内容没变就复用，依赖缺失时生成的残缺 `.res` 不会被重写，重新导出前必须清掉（脚本已内置）。
 缓存缺失会直接报错，避免产出没有资源的 gmap。
 
