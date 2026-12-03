@@ -17,10 +17,6 @@
     <TrimmerRootAssembly Include="WorldEdit" />
   </ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="../Launcher/Packages/ET.Core.csproj" />
-  </ItemGroup>
-
   <Target Name="DropAotSymbols" AfterTargets="_CopyAotSymbols" Condition="'$(Configuration)' == 'ExportRelease'">
     <RemoveDir Directories="$(PublishDir)$(TargetName)$(NativeBinaryExt)$(NativeSymbolExt)" />
   </Target>

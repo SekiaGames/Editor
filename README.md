@@ -3,6 +3,7 @@
 地形笔刷、单位 / 可破坏物摆放、地图渲染。
 
 工程内不含美术资源，`extract/` 由 `extract.command` 生成，运行时直接读工程内的 `extract/`。
+表格相关的最小 ET 依赖直接编在工程里（`src/Shared/Tables/`，自持，不引用 Launcher），其余共享源码在 `src/Shared/` 与 `Generated/`。
 
 ## 资源
 

@@ -1,4 +1,3 @@
-using Log = ET.Log;
 using Godot;
 using ET.Tables;
 using System;
@@ -38,7 +37,7 @@ public static class GeneratedTexts
         {
             if (BinaryTableRegistry.Default.IsLoaded && Missing.Add(name))
             {
-                Log.Error($"[TEXT] 二进制文本表里找不到 {name}");
+                GD.PushError($"[TEXT] 二进制文本表里找不到 {name}");
             }
             return root;
         }
@@ -58,7 +57,7 @@ public static class GeneratedTexts
         {
             if (BinaryTableRegistry.Default.IsLoaded && Missing.Add(name))
             {
-                Log.Error($"[TEXT] 二进制文本表里找不到 {name}");
+                GD.PushError($"[TEXT] 二进制文本表里找不到 {name}");
             }
             return false;
         }
