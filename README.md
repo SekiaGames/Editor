@@ -2,37 +2,31 @@
 
 地形笔刷、单位 / 可破坏物摆放、地图渲染。
 
-工程内不含美术资源，运行时从 `extract.pck` 读取。
+工程内不含美术资源，`extract/` 由 `extract.command` 生成，运行时直接读工程内的 `extract/`。
 
 ## 资源
 
 启动时 `ExternalAssets.Mount()` 按顺序：
 
-1. `res://extract` 存在 → 直接用
-2. 否则读 exe 同级 `extract.pck` → `ProjectSettings.LoadResourcePack()`
+1. `res://extract` 存在 → 直接用（开发态，资源由 `extract.command` 生成）
+2. 否则读 `.godot/extract.pck`（打包缓存）或 exe 同级同名文件
+
+保存 gmap 时嵌入 `.godot/extract.pck`（`extract.command` 用 `--export-pack "extract"` 生成）。
+`.godot/exported/` 是导出缓存：资源内容没变就复用，依赖缺失时生成的残缺 `.res` 不会被重写，重新导出前必须清掉（脚本已内置）。
+缓存缺失会直接报错，避免产出没有资源的 gmap。
 
 | 场合 | 做法 |
 |---|---|
-| 直接跑 `godot --path Editor` | 模型为空，属正常 |
-| 看完整画面 | 把 `extract.pck` 放到 exe 旁边 |
-
-```
-D:\WorldEditor\
-├── Editor.exe
-├── Editor.pck
-└── extract.pck
-```
+| 直接跑 `godot --path Editor` | 先跑 `extract.command` 生成 `Editor/extract` |
+| 保存 gmap | 需要 `Editor/.godot/extract.pck` |
 
 ## 命令
 
 ```bat
 godot --path . --map="<地图>"
 godot --path . --map="<地图>" --shot=out.png --no-brush --frames=120
-godot --path . --scene=res://Demo/artlab/units/unit_human.tscn --shot=out.png --pitch=-8 --dist=320
 godot --headless --path . -- "--map-report=<地图>"
 godot --path . --map="<地图>" --unit-dump="<地图>" --doodad-dump="<地图>"
-godot --headless --path . -- --art-lab-units=D:/WorldEditor/Editor/Demo/artlab/units
-godot --headless --path . -- --art-lab-terrain=D:/WorldEditor/Editor/Demo/artlab/terrain
 ```
 
 ## 打包
@@ -56,7 +50,7 @@ dotnet publish WorldEdit.csproj -c ExportRelease -r osx-arm64
 Windows：
 
 ```bat
-extract.bat     资源 + extract.pck
+extract.bat     资源 + extract.pck 缓存
 export.bat      Editor.exe
 ```
 

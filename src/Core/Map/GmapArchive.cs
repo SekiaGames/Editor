@@ -199,8 +199,13 @@ public static class GmapArchive
             AddPayload(MapPrefix + entry.Name, entry.Data);
         }
 
-        if (!string.IsNullOrEmpty(embedPack) && File.Exists(embedPack))
+        if (!string.IsNullOrWhiteSpace(embedPack))
         {
+            if (!File.Exists(embedPack))
+            {
+                throw new FileNotFoundException(
+                    $"缺少 extract 打包缓存：{embedPack}（先跑 extract.command 生成 Editor/.godot/extract.pck）");
+            }
             return WriteEmbedded(outputPath, packed, embedPack);
         }
 
