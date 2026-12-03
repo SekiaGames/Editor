@@ -1,7 +1,7 @@
 using Godot;
 using System;
 using System.Collections.Generic;
-using OpenWC3.Tables;
+using ET.Tables;
 using WorldEdit.Core.Formats.Slk;
 
 namespace WorldEdit.Assets.Generated;

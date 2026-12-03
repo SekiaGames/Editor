@@ -81,7 +81,7 @@ public sealed class SlkTable
         return table;
     }
 
-    public static SlkTable FromBinary(OpenWC3.Tables.BinaryTable source)
+    public static SlkTable FromBinary(ET.Tables.BinaryTable source)
     {
         var table = new SlkTable();
         for (int column = 0; column < source.ColumnCount; column++)

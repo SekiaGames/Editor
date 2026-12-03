@@ -615,6 +615,6 @@ public sealed class MapDocument
         {
             Replace(pair.Key, pair.Value.ToBytes());
         }
-        Replace(OpenWC3.Tables.MapTables.EntryPath, GmapTables.Build());
+        Replace(ET.Tables.MapTables.EntryPath, GmapTables.Build());
     }
 }

@@ -1,5 +1,5 @@
 using Godot;
-using OpenWC3.Tables;
+using ET.Tables;
 
 namespace WorldEdit.Assets;
 
