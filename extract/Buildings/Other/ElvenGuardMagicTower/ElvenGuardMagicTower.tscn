@@ -1,0 +1,172 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ElvenGuardMagicTower/ElvenGuardMagicTower.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ElvenGuardMagicTower/ElvenGuardMagicTower.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ElvenGuardMagicTower/ElvenGuardMagicTower.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ElvenGuardMagicTower/ElvenGuardMagicTower.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ElvenGuardMagicTower/ElvenGuardMagicTower.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ElvenGuardMagicTower/ElvenGuardMagicTower.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ElvenGuardMagicTower/ElvenGuardMagicTower.mat5.tres" id="mat_5"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Other/ElvenGuardMagicTower/ElvenGuardMagicTower.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Other/ElvenGuardMagicTower/ElvenGuardMagicTower.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ElvenGuardMagicTower/ElvenGuardMagicTower.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ElvenGuardMagicTower/ElvenGuardMagicTower.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ElvenGuardMagicTower/ElvenGuardMagicTower.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ElvenGuardMagicTower/ElvenGuardMagicTower.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ElvenGuardMagicTower/ElvenGuardMagicTower.fx4.tscn" id="fx_4"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ElvenGuardMagicTower/ElvenGuardMagicTower.fx5.tscn" id="fx_5"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ElvenGuardMagicTower/ElvenGuardMagicTower.fx6.tscn" id="fx_6"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ElvenGuardMagicTower/ElvenGuardMagicTower.fx7.tscn" id="fx_7"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ElvenGuardMagicTower/ElvenGuardMagicTower.fx8.tscn" id="fx_8"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ElvenGuardMagicTower/ElvenGuardMagicTower.rib0.tres" id="rib_mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ElvenGuardMagicTower/ElvenGuardMagicTower.rib1.tres" id="rib_mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ElvenGuardMagicTower/ElvenGuardMagicTower.rib2.tres" id="rib_mat_2"]
+
+[node name="ElvenGuardMagicTower" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node35|SNDxDHLS|0")
+metadata/war3_billboard_bones = "Plane30,Plane31,Plane32"
+metadata/war3_model_bounds_min = Vector3(-73.2279, -61.2986, -72.2157)
+metadata/war3_model_bounds_max = Vector3(71.5398, 351.154, 72.5521)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="fx_node23" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node24" parent="." instance=ExtResource("fx_1")]
+
+[node name="fx_node25" parent="." instance=ExtResource("fx_2")]
+
+[node name="fx_node26" parent="." instance=ExtResource("fx_3")]
+
+[node name="fx_node27" parent="." instance=ExtResource("fx_4")]
+
+[node name="fx_node28" parent="." instance=ExtResource("fx_5")]
+
+[node name="fx_node29" parent="." instance=ExtResource("fx_6")]
+
+[node name="fx_node30" parent="." instance=ExtResource("fx_7")]
+
+[node name="fx_node31" parent="." instance=ExtResource("fx_8")]
+
+[node name="light_node7" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.76431, 88.3565, 0.62918)
+metadata/war3_light_type = 0
+metadata/war3_light_color = Vector3(1, 1, 1)
+metadata/war3_light_intensity = 18
+metadata/war3_light_ambient_color = Vector3(1, 1, 1)
+metadata/war3_light_ambient_intensity = 0
+metadata/war3_light_attenuation_start = 80
+metadata/war3_light_attenuation_end = 200
+
+[node name="attach_node11" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy06"
+
+[node name="rib_node32" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node11"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 18
+metadata/war3_ribbon_height_below = 18
+metadata/war3_ribbon_alpha = 0.8
+metadata/war3_ribbon_life_span = 0.4
+metadata/war3_ribbon_emission_rate = 35
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "ReplaceableTextures/TeamGlow/TeamGlow00"
+
+[node name="attach_node14" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy0101"
+
+[node name="rib_node33" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node14"]
+material_override = ExtResource("rib_mat_1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 18
+metadata/war3_ribbon_height_below = 18
+metadata/war3_ribbon_alpha = 0.8
+metadata/war3_ribbon_life_span = 0.6
+metadata/war3_ribbon_emission_rate = 35
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "ReplaceableTextures/TeamGlow/TeamGlow00"
+
+[node name="attach_node17" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy10"
+
+[node name="rib_node34" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node17"]
+material_override = ExtResource("rib_mat_2")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 18
+metadata/war3_ribbon_height_below = 18
+metadata/war3_ribbon_alpha = 0.8
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 35
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "ReplaceableTextures/TeamGlow/TeamGlow00"
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(0.2179157, 0, -0.9759676, 0.2195438, 0.9743704, 0.04902012, 0.9509539, -0.2249499, 0.2123306, 377.867, 101.625, 96.6678)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.3406, 183.833, 19.0715)
+
+[node name="attach_Overhead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.184376, 250.728, -0.916756)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.184387, 9.7579, -0.916756)
+
+[node name="attach_Sprite_First_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.6434, 0.0180664, -21.3586)
+
+[node name="attach_Sprite_Second_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.2522, 167.723, 9.78619)
+
+[node name="attach_sprite_RallyPoint_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.8349, 0, -42.566)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

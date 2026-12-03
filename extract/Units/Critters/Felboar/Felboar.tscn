@@ -1,0 +1,87 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Critters/Felboar/Felboar.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Critters/Felboar/Felboar.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Critters/Felboar/Felboar.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Critters/Felboar/Felboar.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Critters/Felboar/Felboar.tree.tres" id="anim_tree"]
+
+[node name="Felboar" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Walk|node24|FPTxFCR2|0.166", "Walk|node25|FPTxFCL2|0.166", "Walk|node26|FPTyFCL2|0.466", "Walk|node27|FPTyFCR2|0.466", "Death|node18|SNDxDPIG|0.067", "Death|node19|SPLxHBS0|0.1", "Death|node20|SPLxHBS1|0.267", "Death|node21|SPLxHBS2|0.234", "Death|node22|SPLxHBS3|0.434", "Death|node23|SPLxHBL2|0.5")
+metadata/war3_model_bounds_min = Vector3(-27.0778, -0.801121, -17.5215)
+metadata/war3_model_bounds_max = Vector3(37.5964, 45.4954, 14.5941)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="attach_Foot_Right_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Mesh04"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Right_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5509, -15.13142, 5.93399)
+
+[node name="attach_Foot_Left_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Mesh05"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Left_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.054699, -15.77775, -5.194931)
+
+[node name="attach_Weapon_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Box01"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Weapon_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.6235, -1.435499, 0.18899)
+
+[node name="attach_Head_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Box01"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Head_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.9544, -1.229, -0.53851)
+
+[node name="attach_Hand_Right_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Mesh03"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Right_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.18786, -15.0047, -0.5230598)
+
+[node name="attach_Hand_Left_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Mesh06"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Left_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74365, -14.68258, 1.80498)
+
+[node name="attach_Chest_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Mesh07"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Chest_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.664649, 0.01269913, -0.35008)
+
+[node name="attach_OverHead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.532291, 59.8879, 0.261727)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.102883, -0.147703, 1.10858)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand -1"
+current_animation = "Stand -1"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Doodads/Cityscape/Structures/City_LowWall_TallEndCapWithLantern/City_LowWall_TallEndCapWithLantern.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Cityscape/Structures/City_LowWall_TallEndCapWithLantern/City_LowWall_TallEndCapWithLantern.mat0.tres" id="mat_0"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Cityscape/Structures/City_LowWall_TallEndCapWithLantern/City_LowWall_TallEndCapWithLantern.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Cityscape/Structures/City_LowWall_TallEndCapWithLantern/City_LowWall_TallEndCapWithLantern.fx1.tscn" id="fx_1"]
+
+[node name="City_LowWall_TallEndCapWithLantern" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="fx_node2" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node3" parent="." instance=ExtResource("fx_1")]
+
+[node name="light_node1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 208.082, 1.80715)
+metadata/war3_light_type = 0
+metadata/war3_light_color = Vector3(1, 0.992157, 0.737255)
+metadata/war3_light_intensity = 13
+metadata/war3_light_ambient_color = Vector3(1, 1, 1)
+metadata/war3_light_ambient_intensity = 0
+metadata/war3_light_attenuation_start = 80
+metadata/war3_light_attenuation_end = 200
+
+[editable path="Model"]

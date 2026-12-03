@@ -1,0 +1,86 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Naga/ShrineOfAshjara/ShrineOfAshjara.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/ShrineOfAshjara/ShrineOfAshjara.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/ShrineOfAshjara/ShrineOfAshjara.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/ShrineOfAshjara/ShrineOfAshjara.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/ShrineOfAshjara/ShrineOfAshjara.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/ShrineOfAshjara/ShrineOfAshjara.mat4.tres" id="mat_4"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Naga/ShrineOfAshjara/ShrineOfAshjara.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Naga/ShrineOfAshjara/ShrineOfAshjara.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Naga/ShrineOfAshjara/ShrineOfAshjara.fx0.tscn" id="fx_0"]
+
+[node name="ShrineOfAshjara" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node16|SNDxDHLB|0.033", "Death|node17|SPNxDNBD|0.033", "Death|node18|UBRxDHMB|0.033")
+metadata/war3_billboard_bones = "orb0glow03,orb0glow02,orb0glow01,orb0glow"
+metadata/war3_model_bounds_min = Vector3(-175.401, -66.1576, -262.967)
+metadata/war3_model_bounds_max = Vector3(155.249, 353.981, 188.579)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="fx_node15" parent="." instance=ExtResource("fx_0")]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.02127519, 0, -0.9997737, -0.2802975, 0.9598946, 0.005964733, 0.9596773, 0.280361, -0.02042194, 601.884, 352.282, -33.5139)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.8348, 169.484, -20.1986)
+
+[node name="attach_Sprite_First_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.138, 128.353, -1.38468)
+
+[node name="attach_Sprite_RallyPoint_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 115.899, 58.3151, 158.695)
+
+[node name="attach_Sprite_Second_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.0298, 147.687, 95.4165)
+
+[node name="attach_Sprite_Third_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.9418, 244.993, -23.6586)
+
+[node name="attach_OverHead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.71403, 388.763, -1.44828)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.71401, 12.2142, -1.44829)
+
+[node name="attach_NagaBirth" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4504, 13.3613, -1.40384)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "stand"
+current_animation = "stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

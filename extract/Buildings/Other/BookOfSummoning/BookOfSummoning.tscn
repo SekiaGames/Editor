@@ -1,0 +1,63 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/BookOfSummoning/BookOfSummoning.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/BookOfSummoning/BookOfSummoning.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/BookOfSummoning/BookOfSummoning.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/BookOfSummoning/BookOfSummoning.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/BookOfSummoning/BookOfSummoning.mat3.tres" id="mat_3"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Other/BookOfSummoning/BookOfSummoning.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Other/BookOfSummoning/BookOfSummoning.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/BookOfSummoning/BookOfSummoning.fx0.tscn" id="fx_0"]
+
+[node name="BookOfSummoning" type="Node3D"]
+metadata/war3_billboard_bones = "Glow03,Glow04,Glow05"
+metadata/war3_model_bounds_min = Vector3(-67.678, 0, -60.9043)
+metadata/war3_model_bounds_max = Vector3(52.4803, 202.402, 57.3104)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="fx_node10" parent="." instance=ExtResource("fx_0")]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(0.03834479, 0, -0.9992647, -0.6814973, 0.7313533, -0.0261511, 0.7308154, 0.6819988, 0.02804359, 140.07, 253.684, 13.1181)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.0395, 111.735, 7.2812)
+
+[node name="attach_Sprite_RallyPoint_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.3703, 0, 34.8214)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

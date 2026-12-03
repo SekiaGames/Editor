@@ -1,0 +1,69 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/Tavern/Tavern.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/Tavern/Tavern.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/Tavern/Tavern.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/Tavern/Tavern.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/Tavern/Tavern.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/Tavern/Tavern.mat4.tres" id="mat_4"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Other/Tavern/Tavern.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Other/Tavern/Tavern.tree.tres" id="anim_tree"]
+
+[node name="Tavern" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node5|SPNxDNBL|0.033")
+metadata/war3_model_bounds_min = Vector3(-142.422, 0, -143.229)
+metadata/war3_model_bounds_max = Vector3(154.21, 196.977, 148.458)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(0.06503776, 0, -0.9978828, -0.2911049, 0.9565029, -0.01897299, 0.9544778, 0.2917226, 0.06220881, 660.093, 291.511, 34.3134)
+fov = 22.15825
+near = 8.0
+far = 1190.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.07839, 92.5376, -8.11697)
+[node name="camera0_roll" type="Node3D" parent="."]
+metadata/war3_camera_axis = "roll"
+
+[node name="attach_Overhead_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.72759, 313.181, -58.0034)
+
+[node name="attach_origin_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.27749, 0.0574036, 1.45009)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand 1"
+current_animation = "Stand 1"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

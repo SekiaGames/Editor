@@ -1,0 +1,166 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/SeaElemental/SeaElemental.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/SeaElemental/SeaElemental.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/SeaElemental/SeaElemental.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/SeaElemental/SeaElemental.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/SeaElemental/SeaElemental.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/SeaElemental/SeaElemental.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/SeaElemental/SeaElemental.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/SeaElemental/SeaElemental.mat6.tres" id="mat_6"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/SeaElemental/SeaElemental.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Creeps/SeaElemental/SeaElemental.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/SeaElemental/SeaElemental.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/SeaElemental/SeaElemental.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/SeaElemental/SeaElemental.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/SeaElemental/SeaElemental.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/SeaElemental/SeaElemental.fx4.tscn" id="fx_4"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/SeaElemental/SeaElemental.fx5.tscn" id="fx_5"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/SeaElemental/SeaElemental.fx6.tscn" id="fx_6"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/SeaElemental/SeaElemental.fx7.tscn" id="fx_7"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/SeaElemental/SeaElemental.rib0.tres" id="rib_mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/SeaElemental/SeaElemental.rib1.tres" id="rib_mat_1"]
+
+[node name="SeaElemental" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node71|SNDXDWAT|0", "Birth Swim|node72|SNDXASWE|0")
+metadata/war3_model_bounds_min = Vector3(-56.0075, 20.9053, -84.0655)
+metadata/war3_model_bounds_max = Vector3(67.5516, 200.615, 81.8095)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="geoset6" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_6")
+
+[node name="attach_node18" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Mesh33"
+
+[node name="fx_node61" parent="Model/Skeleton3D/attach_node18" instance=ExtResource("fx_0")]
+
+[node name="fx_node62" parent="Model/Skeleton3D/attach_node18" instance=ExtResource("fx_1")]
+
+[node name="fx_node63" parent="." instance=ExtResource("fx_2")]
+
+[node name="fx_node64" parent="." instance=ExtResource("fx_3")]
+
+[node name="fx_node65" parent="." instance=ExtResource("fx_4")]
+
+[node name="fx_node66" parent="." instance=ExtResource("fx_5")]
+
+[node name="fx_node67" parent="." instance=ExtResource("fx_6")]
+
+[node name="fx_node68" parent="." instance=ExtResource("fx_7")]
+
+[node name="attach_node36" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Object24"
+
+[node name="rib_node69" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node36"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+visible = false
+metadata/war3_ribbon_height_above = 30
+metadata/war3_ribbon_height_below = 30
+metadata/war3_ribbon_alpha = 0.5
+metadata/war3_ribbon_life_span = 0.2
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "units/Creeps/SeaElemental/Lords0000.blp"
+
+[node name="attach_node44" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Mesh31"
+
+[node name="rib_node70" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node44"]
+material_override = ExtResource("rib_mat_1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+visible = false
+metadata/war3_ribbon_height_above = 30
+metadata/war3_ribbon_height_below = 30
+metadata/war3_ribbon_alpha = 0.5
+metadata/war3_ribbon_life_span = 0.2
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "units/Creeps/SeaElemental/Lords0000.blp"
+
+[node name="attach_Head_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Mesh26"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Head_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1597004, 3.533005, 0.3883063)
+
+[node name="attach_Hand_Right_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Object24"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Right_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.32224, -17.7645, 11.6094)
+
+[node name="attach_Weapon_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Object24"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Weapon_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.32224, -20.8644, 11.6094)
+
+[node name="attach_Hand_Left_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Mesh31"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Left_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.32224, -18.1068, -3.242401)
+
+[node name="attach_Chest_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Mesh33"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Chest_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8829, 0.5319977, 0.588663)
+
+[node name="attach_Foot_Right_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.13774, 0.0876688, 20.1305)
+
+[node name="attach_Foot_Left_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.13774, 0.0876688, -21.9163)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.13774, 0.0876688, 0.427275)
+
+[node name="attach_Overhead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.102437, 167.021, 0.427275)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "stand"
+current_animation = "stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

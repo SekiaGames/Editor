@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Doodads/Cityscape/Structures/CityBuildingSmall0_1_Ruined/CityBuildingSmall0_1_Ruined.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Cityscape/Structures/CityBuildingSmall0_1_Ruined/CityBuildingSmall0_1_Ruined.mat0.tres" id="mat_0"]
+
+[node name="CityBuildingSmall0_1_Ruined" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="attach_Sprite_First_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 142.787, 0, -44.342)
+
+[node name="attach_Sprite_Second_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70.9653, 207.543, -98.9603)
+
+[node name="attach_Sprite_Third_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94.7389, 207.543, 66.7439)
+
+[node name="attach_Sprite_Fourth_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -109.953, 126.947, 90.5272)
+
+
+[editable path="Model"]

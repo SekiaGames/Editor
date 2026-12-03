@@ -1,0 +1,16 @@
+[gd_resource type="AnimationLibrary" load_steps=6 format=3]
+
+[ext_resource type="Animation" path="res://extract/Buildings/NightElf/AltarOfElders/AltarOfElders.00_Birth.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Buildings/NightElf/AltarOfElders/AltarOfElders.01_Stand.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Buildings/NightElf/AltarOfElders/AltarOfElders.02_Stand_Work.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Buildings/NightElf/AltarOfElders/AltarOfElders.03_Portrait.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Buildings/NightElf/AltarOfElders/AltarOfElders.04_Death.tres" id="anim_4"]
+
+[resource]
+_data = {
+&"Birth": ExtResource("anim_0"),
+&"Stand": ExtResource("anim_1"),
+&"Stand Work": ExtResource("anim_2"),
+&"Portrait": ExtResource("anim_3"),
+&"Death": ExtResource("anim_4"),
+}

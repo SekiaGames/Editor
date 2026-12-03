@@ -1,0 +1,32 @@
+[gd_resource type="AnimationLibrary" load_steps=14 format=3]
+
+[ext_resource type="Animation" path="res://extract/Buildings/Undead/Ziggurat/Ziggurat.00_Birth.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Buildings/Undead/Ziggurat/Ziggurat.01_Stand.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Buildings/Undead/Ziggurat/Ziggurat.02_Portrait.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Buildings/Undead/Ziggurat/Ziggurat.03_Birth_Upgrade_First.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Buildings/Undead/Ziggurat/Ziggurat.04_Stand_Upgrade_First.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Buildings/Undead/Ziggurat/Ziggurat.05_Portrait_Upgrade_First.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://extract/Buildings/Undead/Ziggurat/Ziggurat.06_Attack_Upgrade_First.tres" id="anim_6"]
+[ext_resource type="Animation" path="res://extract/Buildings/Undead/Ziggurat/Ziggurat.07_Birth_Upgrade_Second.tres" id="anim_7"]
+[ext_resource type="Animation" path="res://extract/Buildings/Undead/Ziggurat/Ziggurat.08_Stand_Upgrade_Second.tres" id="anim_8"]
+[ext_resource type="Animation" path="res://extract/Buildings/Undead/Ziggurat/Ziggurat.09_Portrait_Upgrade_Second.tres" id="anim_9"]
+[ext_resource type="Animation" path="res://extract/Buildings/Undead/Ziggurat/Ziggurat.10_Attack_Upgrade_Second.tres" id="anim_10"]
+[ext_resource type="Animation" path="res://extract/Buildings/Undead/Ziggurat/Ziggurat.11_Death.tres" id="anim_11"]
+[ext_resource type="Animation" path="res://extract/Buildings/Undead/Ziggurat/Ziggurat.12_Decay.tres" id="anim_12"]
+
+[resource]
+_data = {
+&"Birth": ExtResource("anim_0"),
+&"Stand": ExtResource("anim_1"),
+&"Portrait": ExtResource("anim_2"),
+&"Birth Upgrade First": ExtResource("anim_3"),
+&"Stand Upgrade First": ExtResource("anim_4"),
+&"Portrait Upgrade First": ExtResource("anim_5"),
+&"Attack Upgrade First": ExtResource("anim_6"),
+&"Birth Upgrade Second": ExtResource("anim_7"),
+&"Stand Upgrade Second": ExtResource("anim_8"),
+&"Portrait Upgrade Second": ExtResource("anim_9"),
+&"Attack Upgrade Second": ExtResource("anim_10"),
+&"Death": ExtResource("anim_11"),
+&"Decay": ExtResource("anim_12"),
+}

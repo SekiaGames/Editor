@@ -1,0 +1,26 @@
+[gd_resource type="AnimationLibrary" load_steps=11 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Orc/Tauren/Tauren.00_Stand_1.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Orc/Tauren/Tauren.01_Stand_3.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Orc/Tauren/Tauren.02_Walk.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/Orc/Tauren/Tauren.03_Stand_Ready.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/Orc/Tauren/Tauren.04_Attack_1.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/Orc/Tauren/Tauren.05_Stand_Victory.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://extract/Units/Orc/Tauren/Tauren.06_Death.tres" id="anim_6"]
+[ext_resource type="Animation" path="res://extract/Units/Orc/Tauren/Tauren.07_Attack_Slam.tres" id="anim_7"]
+[ext_resource type="Animation" path="res://extract/Units/Orc/Tauren/Tauren.08_Decay_Flesh.tres" id="anim_8"]
+[ext_resource type="Animation" path="res://extract/Units/Orc/Tauren/Tauren.09_Decay_Bone.tres" id="anim_9"]
+
+[resource]
+_data = {
+&"Stand -1": ExtResource("anim_0"),
+&"Stand - 3": ExtResource("anim_1"),
+&"Walk": ExtResource("anim_2"),
+&"Stand Ready": ExtResource("anim_3"),
+&"Attack - 1": ExtResource("anim_4"),
+&"Stand Victory": ExtResource("anim_5"),
+&"Death": ExtResource("anim_6"),
+&"Attack Slam": ExtResource("anim_7"),
+&"Decay Flesh": ExtResource("anim_8"),
+&"Decay Bone": ExtResource("anim_9"),
+}

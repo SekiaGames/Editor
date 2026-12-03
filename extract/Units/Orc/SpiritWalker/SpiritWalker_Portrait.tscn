@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Orc/SpiritWalker/SpiritWalker_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/SpiritWalker/SpiritWalker_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/SpiritWalker/SpiritWalker_Portrait.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/SpiritWalker/SpiritWalker_Portrait.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/SpiritWalker/SpiritWalker_Portrait.mat3.tres" id="mat_3"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Orc/SpiritWalker/SpiritWalker_Portrait.anim.tres" id="anim_lib"]
+
+[node name="SpiritWalker_Portrait" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(0.1291374, 0, -0.9916267, -0.4293573, 0.9014022, -0.05591426, 0.8938546, 0.4329828, 0.1164047, 156.041, 164.757, -251.176)
+fov = 14.53983
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01_Portrait01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.3357, 113.069, -265.072)
+[node name="camera0_roll" type="Node3D" parent="."]
+metadata/war3_camera_axis = "roll"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+
+[editable path="Model"]

@@ -1,0 +1,88 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ElvenFishVillageBuilding3/ElvenFishVillageBuilding3.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ElvenFishVillageBuilding3/ElvenFishVillageBuilding3.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ElvenFishVillageBuilding3/ElvenFishVillageBuilding3.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Other/ElvenFishVillageBuilding3/ElvenFishVillageBuilding3.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Other/ElvenFishVillageBuilding3/ElvenFishVillageBuilding3.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ElvenFishVillageBuilding3/ElvenFishVillageBuilding3.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ElvenFishVillageBuilding3/ElvenFishVillageBuilding3.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ElvenFishVillageBuilding3/ElvenFishVillageBuilding3.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ElvenFishVillageBuilding3/ElvenFishVillageBuilding3.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ElvenFishVillageBuilding3/ElvenFishVillageBuilding3.fx4.tscn" id="fx_4"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ElvenFishVillageBuilding3/ElvenFishVillageBuilding3.fx5.tscn" id="fx_5"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ElvenFishVillageBuilding3/ElvenFishVillageBuilding3.fx6.tscn" id="fx_6"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ElvenFishVillageBuilding3/ElvenFishVillageBuilding3.fx7.tscn" id="fx_7"]
+
+[node name="ElvenFishVillageBuilding3" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node15|SNDxDHLS|0")
+metadata/war3_model_bounds_min = Vector3(-115.862, 0, -119.98)
+metadata/war3_model_bounds_max = Vector3(120.579, 394.86, 120.677)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="fx_node7" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node8" parent="." instance=ExtResource("fx_1")]
+
+[node name="fx_node9" parent="." instance=ExtResource("fx_2")]
+
+[node name="fx_node10" parent="." instance=ExtResource("fx_3")]
+
+[node name="fx_node11" parent="." instance=ExtResource("fx_4")]
+
+[node name="fx_node12" parent="." instance=ExtResource("fx_5")]
+
+[node name="fx_node13" parent="." instance=ExtResource("fx_6")]
+
+[node name="fx_node14" parent="." instance=ExtResource("fx_7")]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.08842488, 0, -0.9960828, -0.444, 0.8951593, 0.03941504, 0.8916529, 0.4457461, -0.07915436, 439.88, 445.669, -51.2581)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.3317, 208.106, -9.07231)
+
+[node name="attach_Overhead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.4741, 554.693, -12.991)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.474, 0.152695, -12.991)
+
+[node name="attach_Sprite_First_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1686, 340.659, 8.26675)
+
+[node name="attach_Sprite_Second_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.7604, 296.767, -56.6617)
+
+[node name="attach_Sprite_RallyPoint_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145.472, 0, 7.82557)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

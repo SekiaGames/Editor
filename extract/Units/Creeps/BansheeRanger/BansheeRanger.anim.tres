@@ -1,0 +1,28 @@
+[gd_resource type="AnimationLibrary" load_steps=12 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Creeps/BansheeRanger/BansheeRanger.00_Stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/BansheeRanger/BansheeRanger.01_Stand_2.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/BansheeRanger/BansheeRanger.02_Stand_3.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/BansheeRanger/BansheeRanger.03_Stand_5.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/BansheeRanger/BansheeRanger.04_Spell.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/BansheeRanger/BansheeRanger.05_Death.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/BansheeRanger/BansheeRanger.06_Attack_1.tres" id="anim_6"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/BansheeRanger/BansheeRanger.07_Attack_2.tres" id="anim_7"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/BansheeRanger/BansheeRanger.08_Walk.tres" id="anim_8"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/BansheeRanger/BansheeRanger.09_Stand_Ready.tres" id="anim_9"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/BansheeRanger/BansheeRanger.10_Dissipate.tres" id="anim_10"]
+
+[resource]
+_data = {
+&"Stand": ExtResource("anim_0"),
+&"Stand - 2": ExtResource("anim_1"),
+&"Stand - 3": ExtResource("anim_2"),
+&"Stand - 5": ExtResource("anim_3"),
+&"Spell": ExtResource("anim_4"),
+&"Death": ExtResource("anim_5"),
+&"Attack - 1": ExtResource("anim_6"),
+&"Attack - 2": ExtResource("anim_7"),
+&"Walk": ExtResource("anim_8"),
+&"Stand Ready": ExtResource("anim_9"),
+&"Dissipate": ExtResource("anim_10"),
+}

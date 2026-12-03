@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/AltarOfDepths/NagaBirth.fx5.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+[ext_resource type="Shader" path="res://assets/shaders/war3_particle_process.gdshader" id="process_shader"]
+
+[sub_resource type="ShaderMaterial" id="process"]
+resource_local_to_scene = true
+shader = ExtResource("process_shader")
+shader_parameter/emit_direction = Vector3(0, 1, 0)
+shader_parameter/emit_spread = 45.5
+shader_parameter/speed_min = 399.6
+shader_parameter/speed_max = 400.4
+shader_parameter/gravity_accel = 1195.0
+shader_parameter/emit_box = Vector2(12.5, 12.5)
+shader_parameter/emit_local = false
+
+[node name="fx_node24" type="GPUParticles3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.53647, 60.4493, -0.633541)
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 100
+lifetime = 1
+local_coords = false
+emitting = false
+visibility_aabb = AABB(-640, -640, -640, 1280, 1280, 1280)
+metadata/war3_filter_mode = 1
+metadata/war3_head_or_tail = 1
+metadata/war3_tail_length = 0.45
+metadata/war3_texture = "Textures/Dust3x.blp"

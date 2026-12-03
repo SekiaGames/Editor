@@ -1,0 +1,14 @@
+[gd_resource type="AnimationNodeStateMachine" load_steps=3 format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_0"]
+animation = &"Death Explode"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_0"]
+xfade_time = 0
+advance_mode = 2
+
+
+[resource]
+"states/Death Explode/node" = SubResource("tree_anim_0")
+"states/Death Explode/position" = Vector2(320, 60)
+transitions = ["Start", "Death Explode", SubResource("tree_trans_0")]

@@ -1,0 +1,14 @@
+[gd_resource type="AnimationLibrary" load_steps=5 format=3]
+
+[ext_resource type="Animation" path="res://extract/Doodads/Cityscape/Props/MagicRunes/MagicRunes0.00_Birth.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Doodads/Cityscape/Props/MagicRunes/MagicRunes0.01_Stand.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Doodads/Cityscape/Props/MagicRunes/MagicRunes0.02_Stand_Alternate.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Doodads/Cityscape/Props/MagicRunes/MagicRunes0.03_Death.tres" id="anim_3"]
+
+[resource]
+_data = {
+&"Birth": ExtResource("anim_0"),
+&"Stand": ExtResource("anim_1"),
+&"Stand Alternate": ExtResource("anim_2"),
+&"Death": ExtResource("anim_3"),
+}

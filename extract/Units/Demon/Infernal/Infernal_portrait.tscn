@@ -1,0 +1,78 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Demon/Infernal/Infernal_portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/Infernal_portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/Infernal_portrait.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/Infernal_portrait.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/Infernal_portrait.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/Infernal_portrait.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/Infernal_portrait.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/Infernal_portrait.mat6.tres" id="mat_6"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Demon/Infernal/Infernal_portrait.anim.tres" id="anim_lib"]
+[ext_resource type="PackedScene" path="res://extract/Units/Demon/Infernal/Infernal_portrait.fx0.tscn" id="fx_0"]
+
+[node name="Infernal_portrait" type="Node3D"]
+metadata/war3_billboard_bones = "Fire27,Fire26,Fire11,Plane31X,Plane27,Plane16,Plane14,Fire08,Plane26,Plane21,Plane03,Plane04,Fire05,Plane01,Plane08,Fire10,Plane28"
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="geoset6" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_6")
+
+[node name="attach_node7" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Head"
+
+[node name="fx_node24" parent="Model/Skeleton3D/attach_node7" instance=ExtResource("fx_0")]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(0.4783156, 0, -0.878188, 0.4728608, 0.8426571, 0.2575493, 0.7400113, -0.5384505, 0.4030561, 97.1517, 136.295, 46.0393)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.30765, 203.123, -3.98467)
+
+[node name="attach_Head_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Head"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Head_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.94928, 23.127, 0.145935)
+
+[node name="attach_Chest_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_chest"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Chest_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.45344, 33.369, 0.005970901)
+
+[node name="attach_OverHead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.708114, 245.254, 0.0495544)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+
+[editable path="Model"]

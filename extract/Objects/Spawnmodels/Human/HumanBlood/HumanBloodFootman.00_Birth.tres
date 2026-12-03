@@ -1,0 +1,69 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Birth"
+length = 3.034
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model:Bone_Root")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 1.80568, 57.18731, -0.432068, 0.134, 1, -4.38707, 58.98555, -0.432068, 0.234, 1, -9.03162, 60.33423, -0.432068, 0.534, 1, -19.10602, 24.7381, -0.432068, 0.6, 1, -21.34472, 18.9946, -0.432068, 0.767, 1, -21.29292, 20.1882, -0.432068, 0.967, 1, -21.34472, 18.993, -0.432068, 1.067, 1, -21.34472, 18.9237, -0.432068, 1.134, 1, -21.34472, 18.9237, -0.432068, 1.167, 1, -21.34472, 18.993, -0.432068, 3.034, 1, -21.34472, 18.993, -0.432068)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model:Bone_Root")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.134, 1, 0, 0, -0.3042709, -0.9525856, 0.234, 1, 0, 0, -0.5150382, -0.8571673, 0.534, 1, 0.3476091, -0.4179541, 0.6011482, 0.5857501, 0.6, 1, 0.41102, -0.494198, 0.588975, 0.489836, 0.767, 1, 0.41102, -0.494198, 0.588975, 0.489836, 0.967, 1, 0.41102, -0.494198, 0.588975, 0.489836, 1.067, 1, 0.41102, -0.494198, 0.588975, 0.489836, 1.134, 1, 0.41102, -0.494198, 0.588975, 0.489836, 1.167, 1, 0.41102, -0.494198, 0.588975, 0.489836, 3.034, 1, 0.41102, -0.494198, 0.588975, 0.489836)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model:Bone_Chest")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, -0.01887855, 0.07173371, -0.09676673, 0.9925392, 0.134, 1, 0.01050016, 0.07216892, -0.07593422, 0.9944423, 0.234, 1, 0.03252727, 0.07243358, -0.06024348, 0.9950206, 0.5, 1, 0.09110639, 0.07288007, -0.01821749, 0.9930037, 0.534, 1, 0.02446565, 0.08280036, -0.03626579, 0.9956055, 0.6, 1, -0.108848, 0.101384, -0.07174519, 0.9862688, 0.667, 1, -0.2641981, 0.120863, -0.112009, 0.9502871, 0.767, 1, -0.115283, 0.3568719, -0.07021257, 0.9243498, 0.867, 1, 0.04288829, 0.5642254, -0.0227786, 0.8241915, 0.967, 1, 0.04288829, 0.5642254, -0.0227786, 0.8241915, 1.067, 1, 0.04288829, 0.5642254, -0.0227786, 0.8241915, 1.134, 1, 0.04288823, 0.5642254, -0.0227786, 0.8241915, 1.167, 1, 0.04288823, 0.5642254, -0.0227786, 0.8241915, 3.034, 1, 0.04288823, 0.5642254, -0.0227786, 0.8241915)
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("fx_node2:emitting")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.267, 0.634, 0.734, 1.667, 1.834),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("fx_node2:process_material:initial_velocity_min")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.567, 0.834, 1.3, 1.7, 2.467, 3.034),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [199.7, 199.7, 194.64, 121.756, 217.429, 223.152, 101.069]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("fx_node2:process_material:initial_velocity_max")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.567, 0.834, 1.3, 1.7, 2.467, 3.034),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [200.3, 200.3, 195.24, 122.356, 218.029, 223.752, 101.669]
+}
+tracks/6/type = "rotation_3d"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("fx_node2:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, -0.09941864, -0.0846721, -0.8725723, -0.4707061, 0.734, 1, -0.127648, 0.5527239, -0.5389799, 0.622658, 0.834, 1, 0.08967222, 0.1917491, -0.6691741, 0.7123181, 2.067, 1, 0.06415838, 0.100941, -0.5447889, 0.8299998, 2.467, 1, 0.06415838, 0.100941, -0.5447889, 0.8299998, 3.034, 1, 0.06415838, 0.100941, -0.5447889, 0.8299998)

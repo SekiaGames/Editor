@@ -1,0 +1,86 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Orc/AncestralGuardian/AncestralGuardian.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/AncestralGuardian/AncestralGuardian.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/AncestralGuardian/AncestralGuardian.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/AncestralGuardian/AncestralGuardian.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/AncestralGuardian/AncestralGuardian.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/AncestralGuardian/AncestralGuardian.mat4.tres" id="mat_4"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Orc/AncestralGuardian/AncestralGuardian.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Orc/AncestralGuardian/AncestralGuardian.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/Orc/AncestralGuardian/AncestralGuardian.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/Orc/AncestralGuardian/AncestralGuardian.fx1.tscn" id="fx_1"]
+
+[node name="AncestralGuardian" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node36|SNDXAOAG|0", "Attack|node34|SNDxKANG|0", "Death|node35|SNDXDANG|0")
+metadata/war3_billboard_bones = "Plane14,Plane17,Plane18,Plane22"
+metadata/war3_model_bounds_min = Vector3(-149.565, -13.1036, -107.426)
+metadata/war3_model_bounds_max = Vector3(53.3264, 275.691, 111.761)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="attach_node0" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Cylinder01"
+
+[node name="fx_node32" parent="Model/Skeleton3D/attach_node0" instance=ExtResource("fx_0")]
+
+[node name="fx_node33" parent="." instance=ExtResource("fx_1")]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(0.5070555, 0, -0.8619134, -0.2574981, 0.9543309, -0.1514837, 0.8225505, 0.2987517, 0.4838987, 87.3224, 178.47, -288.992)
+fov = 38.35558
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.79556, 143.923, -344.949)
+
+[node name="attach_Head_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Mesh04"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Head_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3730011, 26.487, -2.44636)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.33719, -1.5148, 0.48276)
+
+[node name="attach_Overhead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.33721, 247.468, 0.48276)
+
+[node name="attach_Chest_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3372, 127.791, 0.48276)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

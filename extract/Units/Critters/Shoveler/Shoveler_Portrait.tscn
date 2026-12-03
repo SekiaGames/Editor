@@ -1,0 +1,59 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Critters/Shoveler/Shoveler_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Critters/Shoveler/Shoveler_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Critters/Shoveler/Shoveler_Portrait.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Critters/Shoveler/Shoveler_Portrait.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Critters/Shoveler/Shoveler_Portrait.mat3.tres" id="mat_3"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Critters/Shoveler/Shoveler_Portrait.anim.tres" id="anim_lib"]
+[ext_resource type="PackedScene" path="res://extract/Units/Critters/Shoveler/Shoveler_Portrait.fx0.tscn" id="fx_0"]
+
+[node name="Shoveler_Portrait" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="attach_node15" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Head"
+
+[node name="fx_node21" parent="Model/Skeleton3D/attach_node15" instance=ExtResource("fx_0")]
+
+[node name="light_node19" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66.3004, 0, 7.50916)
+metadata/war3_light_type = 0
+metadata/war3_light_color = Vector3(1, 1, 1)
+metadata/war3_light_intensity = 1
+metadata/war3_light_ambient_color = Vector3(1, 1, 1)
+metadata/war3_light_ambient_intensity = 0
+metadata/war3_light_attenuation_start = 80
+metadata/war3_light_attenuation_end = 200
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(0.1288085, 0, -0.9916695, 0.1819004, 0.9830331, 0.02362714, 0.9748439, -0.1834284, 0.126623, 117.636, 24.5929, 24.2758)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.32, 51.3036, 5.83706)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+
+[editable path="Model"]

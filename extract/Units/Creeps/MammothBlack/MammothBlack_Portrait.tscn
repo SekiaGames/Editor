@@ -1,0 +1,51 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/MammothBlack/MammothBlack_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/MammothBlack/MammothBlack_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/MammothBlack/MammothBlack_Portrait.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/MammothBlack/MammothBlack_Portrait.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/MammothBlack/MammothBlack_Portrait.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Creeps/MammothBlack/MammothBlack_Portrait.tree.tres" id="anim_tree"]
+
+[node name="MammothBlack_Portrait" type="Node3D"]
+metadata/war3_model_bounds_min = Vector3(-218.492, -127.33, -54.7501)
+metadata/war3_model_bounds_max = Vector3(233.863, 397.67, 228.581)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.8090189, 0, -0.5877826, 0.1751206, 0.9545864, -0.2410345, 0.5610893, -0.2979343, -0.7722785, 176.699, 23.8641, -144.262)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108.354, 60.1548, -50.1925)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

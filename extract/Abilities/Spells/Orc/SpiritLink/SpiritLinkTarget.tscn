@@ -1,0 +1,44 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/SpiritLink/SpiritLinkTarget.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Orc/SpiritLink/SpiritLinkTarget.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Orc/SpiritLink/SpiritLinkTarget.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Orc/SpiritLink/SpiritLinkTarget.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/SpiritLink/SpiritLinkTarget.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/SpiritLink/SpiritLinkTarget.fx1.tscn" id="fx_1"]
+
+[node name="SpiritLinkTarget" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node5|SNDXASPL|0")
+metadata/war3_billboard_bones = "Plane01,Plane03"
+metadata/war3_model_bounds_min = Vector3(-53.3123, -19.5429, -53.5975)
+metadata/war3_model_bounds_max = Vector3(54.6531, 19.433, 52.2187)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="attach_node2" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy01"
+
+[node name="fx_node3" parent="Model/Skeleton3D/attach_node2" instance=ExtResource("fx_0")]
+
+[node name="fx_node4" parent="Model/Skeleton3D/attach_node2" instance=ExtResource("fx_1")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

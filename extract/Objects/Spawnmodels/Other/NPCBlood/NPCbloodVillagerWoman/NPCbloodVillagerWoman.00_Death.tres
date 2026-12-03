@@ -1,0 +1,62 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Death"
+length = 1.867
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model:Bone_Root")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -5.11867, 57.9459, 0.0478897, 0.0835, 1, -9.750818, 57.91805, -1.779154, 0.167, 1, -12.34092, 57.95141, -2.87538, 0.2505, 1, -8.950261, 58.60155, -1.713564, 0.334, 1, -3.22681, 58.44652, 0.0478897, 0.417, 1, 2.505235, 56.63607, 1.284623, 0.5, 1, 8.213329, 52.0107, 1.92172, 0.667, 1, 19.11171, 32.60233, 1.118148, 0.7505, 1, 23.93798, 22.64791, 0.4906874, 0.834, 1, 27.31723, 15.7565, 0.0478897, 0.91725, 1, 28.67828, 13.1699, -0.1426948, 1.0005, 1, 28.55544, 13.39758, -0.215287, 1.167, 1, 27.39583, 15.5911, -0.2117763, 1.867, 1, 27.31723, 15.7565, 0.0478897)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model:Bone_Root")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.0835, 1, 0, 0, 0.02116054, 0.9997761, 0.12525, 1, 0, 0, 0.02380514, 0.9997166, 0.167, 1, 0, 0, 0, 1, 0.33375, 1, 0, 0, -0.1914515, 0.9815021, 0.5005, 1, 0, 0, -0.4031462, 0.9151356, 0.834, 1, 0, 0, -0.7489558, 0.6626199, 0.917, 1, 0, 0, -0.7891966, 0.6141406, 1, 1, 0, 0, -0.8012537, 0.5983248, 1.867, 1, 0, 0, -0.8012537, 0.5983248)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model:Bone_Chest")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.0835, 1, 0.03435147, 0.007930667, -0.1631876, 0.985965, 0.12525, 1, 0.04885942, 0.0112801, -0.2249036, 0.9730899, 0.167, 1, 0.05523971, 0.01275311, -0.224589, 0.972803, 0.187875, 1, 0.05390413, 0.01245027, -0.1887731, 0.9804612, 0.20875, 1, 0.04955549, 0.01145958, -0.1288605, 0.9903575, 0.2505, 1, 0.03417808, 0.007939379, 0.03695353, 0.9987008, 0.29225, 1, 0.01511687, 0.00354261, 0.2153869, 0.9764054, 0.334, 1, 0, 0, 0.3487508, 0.9372155, 0.3755, 1, -0.008406282, -0.001329318, 0.4264563, 0.9044681, 0.417, 1, -0.0140141, -0.001577467, 0.4786528, 0.8778911, 0.5, 1, -0.02534384, -0.006551683, 0.5452668, 0.8378537, 0.5835, 1, -0.04017362, -0.03349913, 0.5898495, 0.8058173, 0.667, 1, -0.06270608, -0.04715702, 0.5937673, 0.8008025, 0.7505, 1, -0.1081545, 0.005506844, 0.5477412, 0.8296095, 0.834, 1, -0.147233, 0.05286032, 0.4445481, 0.8819894, 0.8755, 1, -0.1513154, 0.04315859, 0.3560144, 0.9211378, 0.917, 1, -0.1463029, 0.01737978, 0.2402686, 0.9594605, 0.9585, 1, -0.1359728, -0.01205813, 0.1244744, 0.982788, 1, 1, -0.12651, -0.0321308, 0.0389137, 0.9906809, 1.04175, 1, -0.1197432, -0.03893949, -0.00397615, 0.992033, 1.0835, 1, -0.1135304, -0.03955169, -0.02012571, 0.9925429, 1.167, 1, -0.107195, -0.03638841, -0.02168491, 0.9933352, 1.867, 1, -0.123599, -0.04195669, -0.02163849, 0.9912087)
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("fx_node2:emitting")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.167, 0.267, 0.634, 0.734),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("fx_node2:process_material:initial_velocity_min")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.567, 0.834, 1.3, 1.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [199.7, 199.7, 194.64, 121.756, 217.429]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("fx_node2:process_material:initial_velocity_max")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.567, 0.834, 1.3, 1.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [200.3, 200.3, 195.24, 122.356, 218.029]
+}

@@ -1,0 +1,93 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Critters/SpiderCrab/SpiderCrab.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Critters/SpiderCrab/SpiderCrab.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Critters/SpiderCrab/SpiderCrab.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Critters/SpiderCrab/SpiderCrab.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Critters/SpiderCrab/SpiderCrab.tree.tres" id="anim_tree"]
+
+[node name="SpiderCrab" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Walk|node64|FPTyFKR0|0.167", "Walk|node65|FPTxFKR0|0.234", "Walk|node66|FPTxFKL0|0.1", "Walk|node67|FPTyFKL0|0.734", "Death|node62|SPLTDBL0|0.767", "Death|node63|SPLTDBS3|0.1", "Death|node68|SNDxDSPC|0.034", "Death|node69|SNDXDHMC|0.5")
+metadata/war3_model_bounds_min = Vector3(-41.4787, -3.0886, -40.0472)
+metadata/war3_model_bounds_max = Vector3(42.2118, 45.3053, 38.078)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="attach_Weapon_-_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_ClawLeft02"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Weapon_-_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.298601, 2.81645, 17.68841)
+
+[node name="attach_Hand_Left_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_ClawLeft02"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Left_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5395, 4.07555, 19.05621)
+
+[node name="attach_Hand_Right_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_ClawRight02"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Right_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9546, 3.213461, 22.3582)
+
+[node name="attach_Foot_Left_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_LegLeftFirst03"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Left_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.3715, -15.41439, -1.66667)
+
+[node name="attach_Foot_Left_Rear_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_LegLeftThird03"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Left_Rear_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.078201, -21.41749, -6.3071)
+
+[node name="attach_Foot_Right_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_LegRightFirst03"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Right_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.849298, -18.13984, 4.8666)
+
+[node name="attach_Foot_Right_Rear_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_LegRightThird03"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Right_Rear_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.8328, -22.75232, -1.10903)
+
+[node name="attach_Head_-_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.70935, -0.70178, 6.11417)
+
+[node name="attach_Chest_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.6186, 11.0069, 0.256353)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.896102, 0.0480423, -0.600088)
+
+[node name="attach_OverHead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.896099, 47.4673, -0.600088)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand Ready"
+current_animation = "Stand Ready"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

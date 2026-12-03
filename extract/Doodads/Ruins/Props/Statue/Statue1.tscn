@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Doodads/Ruins/Props/Statue/Statue1.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Ruins/Props/Statue/Statue1.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Doodads/Ruins/Props/Statue/Statue1.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Doodads/Ruins/Props/Statue/Statue1.tree.tres" id="anim_tree"]
+
+[node name="Statue1" type="Node3D"]
+metadata/war3_model_bounds_min = Vector3(-165.499, -0.48831, -68.1101)
+metadata/war3_model_bounds_max = Vector3(122.829, 181, 70.221)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.6939486, 0, -0.7200245, -0.2039064, 0.9590627, 0.1965218, 0.6905487, 0.2831937, -0.6655402, 317.251, 224.811, -259.631)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.2221, 108.741, 13.1479)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Death"
+current_animation = "Death"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

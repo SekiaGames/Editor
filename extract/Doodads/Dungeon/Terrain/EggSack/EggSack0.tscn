@@ -1,0 +1,47 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Doodads/Dungeon/Terrain/EggSack/EggSack0.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Dungeon/Terrain/EggSack/EggSack0.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Dungeon/Terrain/EggSack/EggSack0.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Doodads/Dungeon/Terrain/EggSack/EggSack0.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Doodads/Dungeon/Terrain/EggSack/EggSack0.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Dungeon/Terrain/EggSack/EggSack0.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Dungeon/Terrain/EggSack/EggSack0.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Dungeon/Terrain/EggSack/EggSack0.fx2.tscn" id="fx_2"]
+
+[node name="EggSack0" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node19|SPLxDBL3|0", "Death|node20|SPLxDBS2|0.367", "Death|node21|SPLxDBS1|0.4", "Death|node22|SPLxDBS0|0.334", "Death|node23|SPLxDBS3|0.534", "Death|node24|SPLxDBL2|0.134", "Death|node25|SPLyDBS0|0.467", "Death|node26|SPLyDBS1|0.534", "Death|node27|SPLyDBS2|0.3", "Death|node28|SPLyDBS3|0.534", "Death|node29|SPLyDBL3|0.567", "Death|node30|SPLyDBL0|0.6", "Death|node31|SNDxDEGS|0.034")
+metadata/war3_model_bounds_min = Vector3(-48.0733, -13.9052, -44.8689)
+metadata/war3_model_bounds_max = Vector3(46.7748, 66.7661, 51.6441)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="fx_node16" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node17" parent="." instance=ExtResource("fx_1")]
+
+[node name="fx_node18" parent="." instance=ExtResource("fx_2")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

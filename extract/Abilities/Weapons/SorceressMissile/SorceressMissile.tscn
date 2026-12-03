@@ -1,0 +1,49 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/SorceressMissile/SorceressMissile.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/SorceressMissile/SorceressMissile.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/SorceressMissile/SorceressMissile.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/SorceressMissile/SorceressMissile.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Weapons/SorceressMissile/SorceressMissile.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Weapons/SorceressMissile/SorceressMissile.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/SorceressMissile/SorceressMissile.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/SorceressMissile/SorceressMissile.fx1.tscn" id="fx_1"]
+
+[node name="SorceressMissile" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node26|SNDXMSML|0", "Death|node27|SNDXMSMH|0")
+metadata/war3_billboard_bones = "Plane01"
+metadata/war3_model_bounds_min = Vector3(-45.3314, -19.8066, -28.2774)
+metadata/war3_model_bounds_max = Vector3(13.1892, 41.2887, 31.1958)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="fx_node24" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node25" parent="." instance=ExtResource("fx_1")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

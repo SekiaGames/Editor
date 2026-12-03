@@ -1,0 +1,73 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/DarkPortal2/DarkPortal2.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/DarkPortal2/DarkPortal2.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/DarkPortal2/DarkPortal2.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/DarkPortal2/DarkPortal2.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/DarkPortal2/DarkPortal2.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/DarkPortal2/DarkPortal2.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/DarkPortal2/DarkPortal2.mat5.tres" id="mat_5"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Other/DarkPortal2/DarkPortal2.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Other/DarkPortal2/DarkPortal2.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/DarkPortal2/DarkPortal2.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/DarkPortal2/DarkPortal2.fx1.tscn" id="fx_1"]
+
+[node name="DarkPortal2" type="Node3D"]
+metadata/war3_model_bounds_min = Vector3(-282.828, -0.58509, -302.399)
+metadata/war3_model_bounds_max = Vector3(277, 467.749, 369.129)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="fx_node9" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node10" parent="." instance=ExtResource("fx_1")]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.1289222, 0, -0.9916547, 0.1297648, 0.9914012, -0.01687036, 0.9831277, -0.1308569, -0.1278137, 861.617, 121.652, -60.8146)
+fov = 28.02138
+near = 8.0
+far = 2000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128.566, 219.223, 34.4873)
+
+[node name="attach_Sprite_RallyPoint_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 223.919, 0, -133.12)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "stand"
+current_animation = "stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

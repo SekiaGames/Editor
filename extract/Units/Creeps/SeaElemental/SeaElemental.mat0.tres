@@ -1,0 +1,27 @@
+[gd_resource type="ShaderMaterial" load_steps=4 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/war3_model_opaque.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://extract/Units/Creeps/SeaElemental/Lords0000.png" id="base"]
+[ext_resource type="Texture2D" path="res://extract/Units/Creeps/SeaElemental/Lords0000.png" id="detail"]
+
+[resource]
+shader = ExtResource("shader")
+resource_local_to_scene = true
+shader_parameter/use_base_texture = true
+shader_parameter/base_texture = ExtResource("base")
+shader_parameter/use_team_color = false
+shader_parameter/use_detail = true
+shader_parameter/detail_texture = ExtResource("detail")
+shader_parameter/layer_alpha = 1.0
+shader_parameter/war3_unshaded = true
+shader_parameter/color_scale = 1.0
+shader_parameter/geoset_tint = Color(0, 0.776471, 0.364706, 1)
+shader_parameter/geoset_alpha = 1
+shader_parameter/use_uv_transform = true
+shader_parameter/uv_offset = Vector2(-0.0225107, 1.92719)
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_rotation = 0.0
+shader_parameter/use_detail_uv_transform = true
+shader_parameter/detail_uv_offset = Vector2(-0.0225107, 1.92719)
+shader_parameter/detail_uv_scale = Vector2(1, 1)
+shader_parameter/detail_uv_rotation = 0.0

@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/TombOfRelics/TombOfRelics.fx1.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+
+[sub_resource type="ParticleProcessMaterial" id="process"]
+resource_local_to_scene = true
+direction = Vector3(0, 1, 0)
+spread = 30.0
+initial_velocity_min = 79.98
+initial_velocity_max = 80.02
+gravity = Vector3(0, -0, 0)
+scale_min = 1.0
+scale_max = 1.0
+angle_min = 0.0
+angle_max = 360.0
+emission_shape = 3
+emission_box_extents = Vector3(26.9405, 0.01, 25.8178)
+
+[node name="fx_node11" type="GPUParticles3D"]
+transform = Transform3D(0.8424631, 0.2900828, -0.453991, -0.3255677, 0.9455187, -1.043081E-07, 0.429257, 0.1478049, 0.8910062, 118.489, 39.7948, 64.4737)
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 12
+lifetime = 1
+local_coords = false
+emitting = false
+visibility_aabb = AABB(-160, -160, -160, 320, 320, 320)
+metadata/war3_filter_mode = 1
+metadata/war3_head_or_tail = 0
+metadata/war3_tail_length = 1
+metadata/war3_texture = "Textures/CloudSingle.blp"

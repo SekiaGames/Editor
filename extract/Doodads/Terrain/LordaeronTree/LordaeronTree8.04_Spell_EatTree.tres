@@ -1,0 +1,43 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Spell EatTree"
+length = 2
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Skeleton3D:BoneDeath08")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -2.68727, 1.78938, -0.127051, 2, 1, -2.68727, -319.9276, -0.127051)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Skeleton3D:BoneDeath08")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.066, 1, 0.04889289, 0, -0.0497537, -0.9975641, 0.116, 1, -0.003591418, 0.0001698487, -4.25192E-05, -0.9999936, 0.166, 1, -0.04584179, 0, 0.0466489, -0.9978589, 0.1995, 1, -0.02244473, -0.001023013, 0.0408937, -0.9989109, 0.233, 1, 0.02260175, -0.002536139, 0.02099661, -0.9995209, 0.2665, 1, 0.06483728, -0.003560676, -0.001032114, -0.997889, 0.3, 1, -0.07993589, 0.00313791, 0.0130387, 0.9967098, 0.325, 1, -0.05632243, 4.974521E-05, 0.006955004, 0.9983884, 0.35, 1, -0.007495224, -0.005106525, -0.008658964, 0.9999214, 0.4, 1, 0.09141559, -0.0101799, -0.0261324, 0.9954178, 0.5165, 1, 0.2419582, 0.01094314, 0.03984073, 0.9694067, 0.57475, 1, 0.3000628, 0.0230661, 0.0770316, 0.9505243, 0.633, 1, 0.3304619, 0.02982919, 0.09657365, 0.9383916, 0.708, 1, 0.3243331, 0.02956245, 0.09201954, 0.9409923, 0.783, 1, 0.2878439, 0.02448326, 0.07128546, 0.9547067, 0.933, 1, 0.216375, 0.0131683, 0.0274674, 0.975835, 1.4665, 1, 0.1657884, -0.003035395, -0.03977806, 0.9853541, 2, 1, 0.132697, -0.0176205, -0.100251, 0.9859162)
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Skeleton3D/geoset0:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Model/Skeleton3D/geoset1:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.933),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}

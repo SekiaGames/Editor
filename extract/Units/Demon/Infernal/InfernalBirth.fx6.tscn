@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/InfernalBirth.fx6.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+
+[sub_resource type="ParticleProcessMaterial" id="process"]
+resource_local_to_scene = true
+direction = Vector3(0, 1, 0)
+spread = 40.5
+initial_velocity_min = 599.73
+initial_velocity_max = 600.27
+gravity = Vector3(0, -1206.2, 0)
+scale_min = 1.0
+scale_max = 1.0
+angle_min = 0.0
+angle_max = 360.0
+
+[node name="fx_node28" type="GPUParticles3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.37842, 47.8077, -1.85951)
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 49
+lifetime = 1.6
+local_coords = false
+emitting = false
+visibility_aabb = AABB(-1480, -1480, -1480, 2960, 2960, 2960)
+metadata/war3_filter_mode = 4
+metadata/war3_head_or_tail = 0
+metadata/war3_tail_length = 1
+metadata/war3_texture = "Textures/rock64.blp"

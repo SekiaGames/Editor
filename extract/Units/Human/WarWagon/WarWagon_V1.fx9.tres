@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/war3_particle.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://extract/Textures/Clouds8x8.png" id="tex"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/particle_texture = ExtResource("tex")
+shader_parameter/color_start = Color(0.929412, 0.929412, 0.929412, 1)
+shader_parameter/color_middle = Color(0.698039, 0.698039, 0.698039, 1)
+shader_parameter/color_end = Color(0.388235, 0.388235, 0.388235, 1)
+shader_parameter/alpha_start = 0.4078431
+shader_parameter/alpha_middle = 0.6470588
+shader_parameter/alpha_end = 0.0
+shader_parameter/scale_start = 14.4
+shader_parameter/scale_middle = 20.1
+shader_parameter/scale_end = 24.7
+shader_parameter/time_middle = 0.5
+shader_parameter/atlas_columns_rows = Vector2(8, 8)
+shader_parameter/interval_first = Vector2(0, 32)
+shader_parameter/tail_stretch = 1.0
+shader_parameter/interval_middle = Vector2(33, 64)

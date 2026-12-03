@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Orc/HeroShadowHunter/HeroShadowHunter_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/HeroShadowHunter/HeroShadowHunter_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/HeroShadowHunter/HeroShadowHunter_Portrait.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/HeroShadowHunter/HeroShadowHunter_Portrait.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Orc/HeroShadowHunter/HeroShadowHunter_Portrait.anim.tres" id="anim_lib"]
+[ext_resource type="PackedScene" path="res://extract/Units/Orc/HeroShadowHunter/HeroShadowHunter_Portrait.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/Orc/HeroShadowHunter/HeroShadowHunter_Portrait.fx1.tscn" id="fx_1"]
+
+[node name="HeroShadowHunter_Portrait" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="attach_node7" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_face"
+
+[node name="fx_node30" parent="Model/Skeleton3D/attach_node7" instance=ExtResource("fx_0")]
+
+[node name="fx_node31" parent="Model/Skeleton3D/attach_node7" instance=ExtResource("fx_1")]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.07057318, 0, -0.9975066, 0.1358137, 0.9906877, -0.00960876, 0.9882176, -0.1361531, -0.06991599, 100.135, 53.8909, -3.01435)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera02"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.8937, 61.2263, 0.75245)
+[node name="camera0_roll" type="Node3D" parent="."]
+metadata/war3_camera_axis = "roll"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+
+[editable path="Model"]

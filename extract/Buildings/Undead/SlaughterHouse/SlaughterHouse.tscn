@@ -1,0 +1,78 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/SlaughterHouse/SlaughterHouse.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/SlaughterHouse/SlaughterHouse.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/SlaughterHouse/SlaughterHouse.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/SlaughterHouse/SlaughterHouse.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/SlaughterHouse/SlaughterHouse.mat3.tres" id="mat_3"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Undead/SlaughterHouse/SlaughterHouse.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Undead/SlaughterHouse/SlaughterHouse.tree.tres" id="anim_tree"]
+
+[node name="SlaughterHouse" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node23|SNDxDULB|0", "Death|node24|UBRxDUMB|0", "Death|node25|SPNxDUME|0")
+metadata/war3_model_bounds_min = Vector3(-157.717, -1.30987, -147.133)
+metadata/war3_model_bounds_max = Vector3(124.402, 287.939, 143.93)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(0.2528382, 0, -0.9675086, 0.144952, 0.9887133, 0.03788018, 0.9565886, -0.1498199, 0.2499844, 543.142, 91.6471, 142.752)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.66557, 177.914, -1.19006)
+
+[node name="attach_BirthLink" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.914264, 0, 1.46089)
+
+[node name="attach_sprite_first_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8683, 63.782, 23.8219)
+
+[node name="attach_Overhead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 288.9, -0)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.184387, 0.152695, -0.916756)
+
+[node name="attach_Sprite_Second_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.329582, 251.9, 5.65361)
+
+[node name="attach_Sprite_Third_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.5484, 175.104, 20.9062)
+
+[node name="attach_Sprite_RallyPoint_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120.321, 0, -64.1514)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

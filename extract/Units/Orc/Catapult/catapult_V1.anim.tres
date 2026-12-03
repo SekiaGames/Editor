@@ -1,0 +1,18 @@
+[gd_resource type="AnimationLibrary" load_steps=7 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Orc/Catapult/catapult_V1.00_walk.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Orc/Catapult/catapult_V1.01_Stand.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Orc/Catapult/catapult_V1.02_Attack.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/Orc/Catapult/catapult_V1.03_Death.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/Orc/Catapult/catapult_V1.04_Decay.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/Orc/Catapult/catapult_V1.05_Portrait.tres" id="anim_5"]
+
+[resource]
+_data = {
+&"walk": ExtResource("anim_0"),
+&"Stand": ExtResource("anim_1"),
+&"Attack": ExtResource("anim_2"),
+&"Death": ExtResource("anim_3"),
+&"Decay": ExtResource("anim_4"),
+&"Portrait": ExtResource("anim_5"),
+}

@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/BansheeRanger/BansheeRanger_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/BansheeRanger/BansheeRanger_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/BansheeRanger/BansheeRanger_Portrait.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/BansheeRanger/BansheeRanger_Portrait.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/BansheeRanger/BansheeRanger_Portrait.mat3.tres" id="mat_3"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/BansheeRanger/BansheeRanger_Portrait.anim.tres" id="anim_lib"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/BansheeRanger/BansheeRanger_Portrait.fx0.tscn" id="fx_0"]
+
+[node name="BansheeRanger_Portrait" type="Node3D"]
+metadata/war3_billboard_bones = "Plane11,Plane12"
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="fx_node16" parent="." instance=ExtResource("fx_0")]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.3480774, 0, -0.9374658, 0.2050135, 0.9757946, -0.07612071, 0.914774, -0.218689, -0.3396521, 38.4018, 66.09, -13.7577)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.261598, 75.333, 0.597869)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+
+[editable path="Model"]

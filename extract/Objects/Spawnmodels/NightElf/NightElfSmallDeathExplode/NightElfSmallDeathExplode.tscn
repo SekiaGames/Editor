@@ -1,0 +1,38 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Objects/Spawnmodels/NightElf/NightElfSmallDeathExplode/NightElfSmallDeathExplode.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/Spawnmodels/NightElf/NightElfSmallDeathExplode/NightElfSmallDeathExplode.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Objects/Spawnmodels/NightElf/NightElfSmallDeathExplode/NightElfSmallDeathExplode.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Objects/Spawnmodels/NightElf/NightElfSmallDeathExplode/NightElfSmallDeathExplode.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Objects/Spawnmodels/NightElf/NightElfSmallDeathExplode/NightElfSmallDeathExplode.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Objects/Spawnmodels/NightElf/NightElfSmallDeathExplode/NightElfSmallDeathExplode.fx1.tscn" id="fx_1"]
+
+[node name="NightElfSmallDeathExplode" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node10|SPLxEBL3|0", "Birth|node11|SPLxEBS2|0.367", "Birth|node12|SPLxEBS1|0.4", "Birth|node13|SPLxEBS0|0.334", "Birth|node14|SPLyEBS0|0.467", "Birth|node15|SPLyEBS2|0.3", "Birth|node16|SPLyEBS3|0.534", "Birth|node17|SPLyEBL3|0.567", "Birth|node18|SPLyEBL0|0.6", "Birth|node19|SNDXDART|0.034")
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="fx_node8" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node9" parent="." instance=ExtResource("fx_1")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Birth"
+current_animation = "Birth"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

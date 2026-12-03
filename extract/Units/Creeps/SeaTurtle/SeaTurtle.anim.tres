@@ -1,0 +1,34 @@
+[gd_resource type="AnimationLibrary" load_steps=15 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Creeps/SeaTurtle/SeaTurtle.00_Stand_Swim.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/SeaTurtle/SeaTurtle.01_Walk_Swim.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/SeaTurtle/SeaTurtle.02_Attack_Swim.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/SeaTurtle/SeaTurtle.03_Death_Swim.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/SeaTurtle/SeaTurtle.04_Decay_Swim.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/SeaTurtle/SeaTurtle.05_Death.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/SeaTurtle/SeaTurtle.06_Decay_Flesh.tres" id="anim_6"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/SeaTurtle/SeaTurtle.07_Decay_Bone.tres" id="anim_7"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/SeaTurtle/SeaTurtle.08_Walk.tres" id="anim_8"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/SeaTurtle/SeaTurtle.09_Stand.tres" id="anim_9"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/SeaTurtle/SeaTurtle.10_Stand_2.tres" id="anim_10"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/SeaTurtle/SeaTurtle.11_Attack.tres" id="anim_11"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/SeaTurtle/SeaTurtle.12_Spell.tres" id="anim_12"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/SeaTurtle/SeaTurtle.13_Spell_Swim.tres" id="anim_13"]
+
+[resource]
+_data = {
+&"Stand Swim": ExtResource("anim_0"),
+&"Walk Swim": ExtResource("anim_1"),
+&"Attack Swim": ExtResource("anim_2"),
+&"Death Swim": ExtResource("anim_3"),
+&"Decay Swim": ExtResource("anim_4"),
+&"Death": ExtResource("anim_5"),
+&"Decay Flesh": ExtResource("anim_6"),
+&"Decay Bone": ExtResource("anim_7"),
+&"Walk": ExtResource("anim_8"),
+&"Stand": ExtResource("anim_9"),
+&"Stand -2": ExtResource("anim_10"),
+&"Attack": ExtResource("anim_11"),
+&"Spell": ExtResource("anim_12"),
+&"Spell Swim": ExtResource("anim_13"),
+}

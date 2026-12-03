@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/OgreOneHeaded/OgreOneHeaded.fx0.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+[ext_resource type="Shader" path="res://assets/shaders/war3_particle_process.gdshader" id="process_shader"]
+
+[sub_resource type="ShaderMaterial" id="process"]
+resource_local_to_scene = true
+shader = ExtResource("process_shader")
+shader_parameter/emit_direction = Vector3(0, 1, 0)
+shader_parameter/emit_spread = 180.0
+shader_parameter/speed_min = 149.98
+shader_parameter/speed_max = 150.02
+shader_parameter/gravity_accel = 0.0
+shader_parameter/emit_box = Vector2(0.005, 0.005)
+shader_parameter/emit_local = false
+
+[node name="fx_node50" type="GPUParticles3D"]
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 21
+lifetime = 0.35
+local_coords = false
+emitting = false
+visibility_aabb = AABB(-118.75, -118.75, -118.75, 237.5, 237.5, 237.5)
+metadata/war3_filter_mode = 1
+metadata/war3_head_or_tail = 2
+metadata/war3_tail_length = 0.7
+metadata/war3_texture = "Textures/star4.blp"

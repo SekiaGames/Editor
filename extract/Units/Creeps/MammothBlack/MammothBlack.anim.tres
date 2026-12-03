@@ -1,0 +1,28 @@
+[gd_resource type="AnimationLibrary" load_steps=12 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Creeps/MammothBlack/MammothBlack.00_Stand_3.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/MammothBlack/MammothBlack.01_Walk.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/MammothBlack/MammothBlack.02_Stand.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/MammothBlack/MammothBlack.03_Walk_Fast.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/MammothBlack/MammothBlack.04_Attack.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/MammothBlack/MammothBlack.05_Attack_3.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/MammothBlack/MammothBlack.06_Death.tres" id="anim_6"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/MammothBlack/MammothBlack.07_Decay_Flesh.tres" id="anim_7"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/MammothBlack/MammothBlack.08_Decay_Bone.tres" id="anim_8"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/MammothBlack/MammothBlack.09_Stand_2.tres" id="anim_9"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/MammothBlack/MammothBlack.10_Spell.tres" id="anim_10"]
+
+[resource]
+_data = {
+&"Stand - 3": ExtResource("anim_0"),
+&"Walk": ExtResource("anim_1"),
+&"Stand": ExtResource("anim_2"),
+&"Walk Fast": ExtResource("anim_3"),
+&"Attack": ExtResource("anim_4"),
+&"Attack - 3": ExtResource("anim_5"),
+&"Death": ExtResource("anim_6"),
+&"Decay Flesh": ExtResource("anim_7"),
+&"Decay Bone": ExtResource("anim_8"),
+&"Stand - 2": ExtResource("anim_9"),
+&"Spell": ExtResource("anim_10"),
+}

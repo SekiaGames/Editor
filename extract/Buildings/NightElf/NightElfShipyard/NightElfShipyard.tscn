@@ -1,0 +1,77 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/NightElf/NightElfShipyard/NightElfShipyard.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/NightElf/NightElfShipyard/NightElfShipyard.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/NightElf/NightElfShipyard/NightElfShipyard.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/NightElf/NightElfShipyard/NightElfShipyard.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/NightElf/NightElfShipyard/NightElfShipyard.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/NightElf/NightElfShipyard/NightElfShipyard.tree.tres" id="anim_tree"]
+
+[node name="NightElfShipyard" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node10|SNDxDELS|0", "Death|node11|SPNxDNAM|0.3", "Death|node12|UBRxDNMA|0")
+metadata/war3_model_bounds_min = Vector3(-199.22, -45.1342, -171.223)
+metadata/war3_model_bounds_max = Vector3(216.697, 300.2, 187.544)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.005345657, 0, -0.9999858, -0.3404544, 0.9402593, 0.001819979, 0.9402459, 0.3404593, -0.005026304, 642.686, 341.671, 6.45163)
+fov = 23.22157
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -124.986, 63.7, 10.5554)
+
+[node name="attach_origin_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.449501, 0, -1.52435)
+
+[node name="attach_overhead_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.449516, 287.425, -2.51508)
+
+[node name="attach_sprite_first_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.14066, 164.979, 2.11952)
+
+[node name="attach_sprite_second_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.2355, 161.788, 130.263)
+
+[node name="attach_sprite_third_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.4544, 52.6611, -57.505)
+
+[node name="attach_sprite_fourth_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.5025, 91.6012, -8.28761)
+
+[node name="attach_BirthLink" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.8288, 0, -26.3393)
+
+[node name="attach_Sprite_RallyPoint_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160.048, 0, 150.32)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

@@ -1,0 +1,34 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Stand Hit"
+length = 0.333
+loop_mode = 1
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Skeleton3D:Cylinder01")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -34.0385, 158.613, -81.5358, 0.083, 1, -34.0385, 158.613, -74.66728, 0.166, 1, -34.0385, 158.613, -69.7612, 0.20775, 1, -34.0385, 159.0553, -73.30039, 0.2495, 1, -34.0385, 159.7925, -80.18026, 0.29125, 1, -34.0385, 159.94, -84.79425, 0.312125, 1, -34.0385, 159.5161, -84.49949, 0.333, 1, -34.0385, 158.613, -81.5358)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Skeleton3D:Cylinder01")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.166, 1, -0.06104854, 0, 0, -0.9981349, 0.2495, 1, -0.006181241, 0, 0, -0.9999809, 0.29125, 1, 0.01786149, 0, 0, -0.9998405, 0.333, 1, 0, 0, 0, 1)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Skeleton3D:RollerLockRight")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.166, 1, -0.02617699, 0, 0, -0.9996573, 0.2495, 1, -0.0250865, 0, 0, -0.9996853, 0.333, 1, 0, 0, 0, 1)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Model/Skeleton3D:RollerLockRight01")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.166, 1, 0.03053853, 0, 0, 0.9995336, 0.2495, 1, 0.004534215, 0, 0, 0.9999897, 0.333, 1, 0, 0, 0, 1)

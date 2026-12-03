@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Doodads/LordaeronSummer/Props/Brazier/Brazier.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/LordaeronSummer/Props/Brazier/Brazier.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Doodads/LordaeronSummer/Props/Brazier/Brazier.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Doodads/LordaeronSummer/Props/Brazier/Brazier.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/LordaeronSummer/Props/Brazier/Brazier.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/LordaeronSummer/Props/Brazier/Brazier.fx1.tscn" id="fx_1"]
+
+[node name="Brazier" type="Node3D"]
+metadata/war3_model_bounds_min = Vector3(-21.6082, 0.64464, -23.3465)
+metadata/war3_model_bounds_max = Vector3(24.9873, 71.4147, 23.016)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="fx_node1" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node2" parent="." instance=ExtResource("fx_1")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "stand"
+current_animation = "stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

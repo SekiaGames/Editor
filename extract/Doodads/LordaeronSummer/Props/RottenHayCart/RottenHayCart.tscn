@@ -1,0 +1,44 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Doodads/LordaeronSummer/Props/RottenHayCart/RottenHayCart.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/LordaeronSummer/Props/RottenHayCart/RottenHayCart.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/LordaeronSummer/Props/RottenHayCart/RottenHayCart.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/LordaeronSummer/Props/RottenHayCart/RottenHayCart.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/LordaeronSummer/Props/RottenHayCart/RottenHayCart.mat3.tres" id="mat_3"]
+[ext_resource type="AnimationLibrary" path="res://extract/Doodads/LordaeronSummer/Props/RottenHayCart/RottenHayCart.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Doodads/LordaeronSummer/Props/RottenHayCart/RottenHayCart.tree.tres" id="anim_tree"]
+
+[node name="RottenHayCart" type="Node3D"]
+metadata/war3_billboard_bones = "Box06,Box26,Box20,Box25,Box19"
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

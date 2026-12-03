@@ -1,0 +1,201 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Birth"
+length = 2.334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("fx_node0:emitting")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.034, 0.267),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("fx_node0:process_material:emission_box_extents")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(20, 0.01, 20)]
+}
+tracks/2/type = "position_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("fx_node0:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, -0.15258, 43.32893, 0.349365, 0.267, 1, -0.15258, 73.8424, 0.349365)
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("fx_node1:emitting")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1, 1.467),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("fx_node1:process_material:initial_velocity_min")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1, 1.026062, 1.052125, 1.078187, 1.10425, 1.130312, 1.156375, 1.182438, 1.2085, 1.234563, 1.260625, 1.286687, 1.31275, 1.338812, 1.364875, 1.390937, 1.417, 1.443063, 1.469125, 1.495188, 1.52125, 1.547312, 1.573375, 1.599437, 1.6255, 1.651562, 1.677625, 1.703688, 1.72975, 1.755813, 1.781875, 1.807938, 1.834),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [39.3758, 35.97849, 32.80035, 29.84139, 27.10163, 24.58104, 22.27963, 20.1974, 18.33436, 16.69049, 15.26581, 14.06032, 13.074, 12.30686, 11.75891, 11.43013, 11.32054, 11.43013, 11.75891, 12.30686, 13.074, 14.06031, 15.26581, 16.69049, 18.33436, 20.1974, 22.27963, 24.58104, 27.10163, 29.8414, 32.80035, 35.97849, 39.3758, 36.07397, 33.00177, 30.16961, 27.58796, 25.26723, 23.21786, 21.4503, 19.97498, 18.80234, 17.94282, 17.40684, 17.20486, 17.3473, 17.8446, 18.7072, 19.94554, 21.57006, 23.59118, 26.01935, 28.86501, 32.13859, 35.85053, 40.01126, 44.63123, 49.72087, 55.29061, 61.35091, 67.91217, 74.98486, 82.5794, 90.70624, 99.3758]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("fx_node1:process_material:initial_velocity_max")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1, 1.026062, 1.052125, 1.078187, 1.10425, 1.130312, 1.156375, 1.182438, 1.2085, 1.234563, 1.260625, 1.286687, 1.31275, 1.338812, 1.364875, 1.390937, 1.417, 1.443063, 1.469125, 1.495188, 1.52125, 1.547312, 1.573375, 1.599437, 1.6255, 1.651562, 1.677625, 1.703688, 1.72975, 1.755813, 1.781875, 1.807938, 1.834),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [39.3758, 35.97849, 32.80035, 29.84139, 27.10163, 24.58104, 22.27963, 20.1974, 18.33436, 16.69049, 15.26581, 14.06032, 13.074, 12.30686, 11.75891, 11.43013, 11.32054, 11.43013, 11.75891, 12.30686, 13.074, 14.06031, 15.26581, 16.69049, 18.33436, 20.1974, 22.27963, 24.58104, 27.10163, 29.8414, 32.80035, 35.97849, 39.3758, 36.07397, 33.00177, 30.16961, 27.58796, 25.26723, 23.21786, 21.4503, 19.97498, 18.80234, 17.94282, 17.40684, 17.20486, 17.3473, 17.8446, 18.7072, 19.94554, 21.57006, 23.59118, 26.01935, 28.86501, 32.13859, 35.85053, 40.01126, 44.63123, 49.72087, 55.29061, 61.35091, 67.91217, 74.98486, 82.5794, 90.70624, 99.3758]
+}
+tracks/6/type = "position_3d"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("fx_node1:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, 0.457069, 138.105, -0.868011, 1.3, 1, 0.457069, 268.554, -0.868011, 1.834, 1, 0.457069, 268.554, -0.868011)
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("fx_node2:emitting")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.334, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("fx_node3:emitting")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.3, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("fx_node4:emitting")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("fx_node4:process_material:initial_velocity_min")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.00625, 0.0125, 0.01875, 0.025, 0.03125, 0.0375, 0.04375, 0.05, 0.05625, 0.0625, 0.06875, 0.075, 0.08125, 0.0875, 0.09375, 0.1, 0.10625, 0.1125, 0.11875, 0.125, 0.13125, 0.1375, 0.14375, 0.15, 0.15625, 0.1625, 0.16875, 0.175, 0.18125, 0.1875, 0.19375, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [412.2, 376.6994, 343.5001, 312.6093, 284.0338, 257.7806, 233.8566, 212.2689, 193.0244, 176.13, 161.5927, 149.4194, 139.6172, 132.1929, 127.1536, 124.5061, 124.2575, 126.4147, 130.9846, 137.9743, 147.3906, 159.2406, 173.5312, 190.2693, 209.4619, 231.116, 255.2385, 281.8363, 310.9166, 342.4861, 376.5518, 413.1208, 452.2]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("fx_node4:process_material:initial_velocity_max")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.00625, 0.0125, 0.01875, 0.025, 0.03125, 0.0375, 0.04375, 0.05, 0.05625, 0.0625, 0.06875, 0.075, 0.08125, 0.0875, 0.09375, 0.1, 0.10625, 0.1125, 0.11875, 0.125, 0.13125, 0.1375, 0.14375, 0.15, 0.15625, 0.1625, 0.16875, 0.175, 0.18125, 0.1875, 0.19375, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [412.2, 376.6994, 343.5001, 312.6093, 284.0338, 257.7806, 233.8566, 212.2689, 193.0244, 176.13, 161.5927, 149.4194, 139.6172, 132.1929, 127.1536, 124.5061, 124.2575, 126.4147, 130.9846, 137.9743, 147.3906, 159.2406, 173.5312, 190.2693, 209.4619, 231.116, 255.2385, 281.8363, 310.9166, 342.4861, 376.5518, 413.1208, 452.2]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("fx_node5:emitting")
+tracks/12/interp = 0
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 2.034),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("fx_node5:process_material:initial_velocity_min")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.0735625, 0.113125, 0.1526875, 0.19225, 0.2318125, 0.271375, 0.3109375, 0.3505, 0.3900625, 0.429625, 0.4691875, 0.50875, 0.5483125, 0.587875, 0.6274375, 0.667, 0.7065625, 0.746125, 0.7856875, 0.82525, 0.8648125, 0.904375, 0.9439375, 0.9835, 1.023062, 1.062625, 1.102188, 1.14175, 1.181312, 1.220875, 1.260437, 1.3, 1.322937, 1.345875, 1.368812, 1.39175, 1.414688, 1.437625, 1.460562, 1.4835, 1.506438, 1.529375, 1.552312, 1.57525, 1.598187, 1.621125, 1.644063, 1.667, 1.689937, 1.712875, 1.735813, 1.75875, 1.781687, 1.804625, 1.827562, 1.8505, 1.873438, 1.896375, 1.919312, 1.94225, 1.965188, 1.988125, 2.011062, 2.034),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [197.389, 180.1977, 164.0825, 149.0263, 135.0123, 122.0232, 110.0422, 99.05224, 89.03622, 79.97717, 71.85804, 64.66183, 58.37152, 52.97005, 48.44046, 44.76569, 41.92872, 39.91253, 38.70011, 38.27442, 38.61845, 39.71519, 41.54759, 44.09864, 47.35133, 51.28862, 55.89351, 61.14895, 67.03795, 73.54346, 80.64847, 88.33595, 96.5889, 88.21397, 80.37699, 73.07645, 66.31085, 60.0787, 54.37851, 49.20878, 44.56801, 40.4547, 36.86737, 33.80452, 31.26464, 29.24625, 27.74784, 26.76792, 26.305, 26.35758, 26.92416, 28.00325, 29.59335, 31.69297, 34.3006, 37.41476, 41.03395, 45.15666, 49.78141, 54.9067, 60.53104, 66.65292, 73.27086, 80.38335, 87.9889]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("fx_node5:process_material:initial_velocity_max")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.0735625, 0.113125, 0.1526875, 0.19225, 0.2318125, 0.271375, 0.3109375, 0.3505, 0.3900625, 0.429625, 0.4691875, 0.50875, 0.5483125, 0.587875, 0.6274375, 0.667, 0.7065625, 0.746125, 0.7856875, 0.82525, 0.8648125, 0.904375, 0.9439375, 0.9835, 1.023062, 1.062625, 1.102188, 1.14175, 1.181312, 1.220875, 1.260437, 1.3, 1.322937, 1.345875, 1.368812, 1.39175, 1.414688, 1.437625, 1.460562, 1.4835, 1.506438, 1.529375, 1.552312, 1.57525, 1.598187, 1.621125, 1.644063, 1.667, 1.689937, 1.712875, 1.735813, 1.75875, 1.781687, 1.804625, 1.827562, 1.8505, 1.873438, 1.896375, 1.919312, 1.94225, 1.965188, 1.988125, 2.011062, 2.034),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [197.389, 180.1977, 164.0825, 149.0263, 135.0123, 122.0232, 110.0422, 99.05224, 89.03622, 79.97717, 71.85804, 64.66183, 58.37152, 52.97005, 48.44046, 44.76569, 41.92872, 39.91253, 38.70011, 38.27442, 38.61845, 39.71519, 41.54759, 44.09864, 47.35133, 51.28862, 55.89351, 61.14895, 67.03795, 73.54346, 80.64847, 88.33595, 96.5889, 88.21397, 80.37699, 73.07645, 66.31085, 60.0787, 54.37851, 49.20878, 44.56801, 40.4547, 36.86737, 33.80452, 31.26464, 29.24625, 27.74784, 26.76792, 26.305, 26.35758, 26.92416, 28.00325, 29.59335, 31.69297, 34.3006, 37.41476, 41.03395, 45.15666, 49.78141, 54.9067, 60.53104, 66.65292, 73.27086, 80.38335, 87.9889]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("fx_node5:process_material:emission_box_extents")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 0.034, 0.434, 1.3, 2.034, 2.334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(96.779, 0.01, 103.4035), Vector3(96.8995, 0.01, 104.4115), Vector3(100.7125, 0.01, 91.21387), Vector3(63.571, 0.01, 62.641), Vector3(62.5, 0.01, 62.5), Vector3(51.968, 0.01, 50.189)]
+}
+tracks/16/type = "rotation_3d"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("fx_node5:rotation")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = PackedFloat32Array(0, 1, 0, -0.254602, 0, 0.967046)
+tracks/17/type = "position_3d"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("fx_node5:position")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = PackedFloat32Array(0, 1, -6.47368, 15.289, -1.30847, 2.034, 1, -6.47368, -17.6736, -1.30847)

@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Doodads/Terrain/Portraits/RuinsRoundDoor_Portrait/RuinsRoundDoor_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Terrain/Portraits/RuinsRoundDoor_Portrait/RuinsRoundDoor_Portrait.mat0.tres" id="mat_0"]
+
+[node name="RuinsRoundDoor_Portrait" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(0.02647559, 0, -0.9996495, -0.5371112, 0.8433915, -0.01422532, 0.8430959, 0.5372996, 0.02232929, 662.189, 600.216, -1.25067)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 118.689, 253.847, -15.6452)
+
+[editable path="Model"]

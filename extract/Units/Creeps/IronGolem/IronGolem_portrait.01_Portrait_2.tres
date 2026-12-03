@@ -1,0 +1,47 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Portrait - 2"
+length = 1.733
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Skeleton3D:Box01")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -1.75171, 74.5705, -0.0638366, 0.1, 1, -1.75171, 72.38335, -0.0638366, 0.2, 1, -1.75171, 74.5705, -0.0638366, 0.3, 1, -1.75171, 72.38335, -0.0638366, 0.433, 1, -1.75171, 74.5705, -0.0638366, 0.533, 1, -1.75171, 72.38335, -0.0638366, 0.633, 1, -1.75171, 74.5705, -0.0638366, 0.733, 1, -1.75171, 72.38335, -0.0638366, 0.9, 1, -1.75171, 74.5705, -0.0638366, 1, 1, -1.75171, 72.38335, -0.0638366, 1.067, 1, -1.75171, 74.5705, -0.0638366, 1.167, 1, -1.75171, 72.38335, -0.0638366, 1.3, 1, -1.75171, 74.5705, -0.0638366, 1.433, 1, -1.75171, 72.38335, -0.0638366, 1.567, 1, -1.75171, 74.5705, -0.0638366, 1.667, 1, -1.75171, 72.38335, -0.0638366, 1.733, 1, -1.75171, 74.5705, -0.0638366)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Skeleton3D:Bone_Head02")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.1665, 1, 0.002378464, 0.02080062, 0.03473708, 0.9991772, 0.333, 1, 0.0004993678, 0.02184671, 0.06967722, 0.9973302, 0.55, 1, -0.04283181, -0.1843166, 0.07581892, 0.9790017, 0.6585, 1, -0.06575245, -0.2927881, 0.07400385, 0.951039, 0.767, 1, -0.08473042, -0.3775952, 0.07000984, 0.9194244, 1.0335, 1, -0.1007144, -0.3652305, 0.0356223, 0.9247673, 1.3, 1, -0.103916, -0.305328, 0.001488134, 0.9465591, 1.733, 1, 0, 0, 0, 1)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Skeleton3D:Mesh16")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.8, 1, 0, 0, 0, 1, 1, 1, -0.0906086, 0.028577, -0.0956985, 0.9908659, 1.167, 1, -0.07023451, 0.0221512, -0.0741798, 0.9945219, 1.333, 1, 0, 0, 0, 1, 1.733, 1, 0, 0, 0, 1)
+tracks/3/type = "position_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("camera0:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 51.6767, 123.324, -24.4086, 0.648, 1, 51.6767, 123.324, -24.4086, 0.667, 1, 51.6767, 123.324, -24.4086, 0.672, 1, 51.6767, 123.324, -24.4086, 0.704, 1, 51.6767, 123.324, -24.4086, 0.744, 1, 51.6767, 123.324, -24.4086, 0.8, 1, 51.6767, 123.324, -24.4086, 1.3, 1, 51.6767, 123.324, -24.4086, 1.733, 1, 51.6767, 123.324, -24.4086)
+tracks/4/type = "position_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("camera0_target:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, -6.40596, 132.766, 2.86191, 0.648, 1, -6.40596, 132.766, 2.86191, 0.667, 1, -6.40596, 132.766, 2.86191)
+tracks/5/type = "rotation_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("camera0_roll:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)

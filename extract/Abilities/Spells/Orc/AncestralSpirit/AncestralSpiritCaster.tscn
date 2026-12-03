@@ -1,0 +1,51 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/AncestralSpirit/AncestralSpiritCaster.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Orc/AncestralSpirit/AncestralSpiritCaster.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Orc/AncestralSpirit/AncestralSpiritCaster.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Orc/AncestralSpirit/AncestralSpiritCaster.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/AncestralSpirit/AncestralSpiritCaster.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/AncestralSpirit/AncestralSpiritCaster.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/AncestralSpirit/AncestralSpiritCaster.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/AncestralSpirit/AncestralSpiritCaster.fx3.tscn" id="fx_3"]
+
+[node name="AncestralSpiritCaster" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node14|SNDXAAST|0")
+metadata/war3_billboard_bones = "Plane01,Plane03,Plane08,Plane09,Plane04,Plane05,Plane06,Plane07"
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="attach_node8" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy01"
+
+[node name="fx_node10" parent="Model/Skeleton3D/attach_node8" instance=ExtResource("fx_0")]
+
+[node name="fx_node11" parent="Model/Skeleton3D/attach_node8" instance=ExtResource("fx_1")]
+
+[node name="attach_node9" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy02"
+
+[node name="fx_node12" parent="Model/Skeleton3D/attach_node9" instance=ExtResource("fx_2")]
+
+[node name="fx_node13" parent="Model/Skeleton3D/attach_node9" instance=ExtResource("fx_3")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

@@ -1,0 +1,14 @@
+[gd_resource type="AnimationLibrary" load_steps=5 format=3]
+
+[ext_resource type="Animation" path="res://extract/Buildings/Other/HornOfCenarius/HornOfCenarius.00_Birth.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/HornOfCenarius/HornOfCenarius.01_Stand.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/HornOfCenarius/HornOfCenarius.02_Stand_Second.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/HornOfCenarius/HornOfCenarius.03_Portrait_1.tres" id="anim_3"]
+
+[resource]
+_data = {
+&"Birth": ExtResource("anim_0"),
+&"Stand": ExtResource("anim_1"),
+&"Stand Second": ExtResource("anim_2"),
+&"Portrait -1": ExtResource("anim_3"),
+}

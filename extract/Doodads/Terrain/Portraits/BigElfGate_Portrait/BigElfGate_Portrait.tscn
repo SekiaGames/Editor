@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Doodads/Terrain/Portraits/BigElfGate_Portrait/BigElfGate_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Terrain/Portraits/BigElfGate_Portrait/BigElfGate_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Doodads/Terrain/Portraits/BigElfGate_Portrait/BigElfGate_Portrait.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Doodads/Terrain/Portraits/BigElfGate_Portrait/BigElfGate_Portrait.tree.tres" id="anim_tree"]
+
+[node name="BigElfGate_Portrait" type="Node3D"]
+metadata/war3_model_bounds_min = Vector3(-57.4696, -23.63, -334.18)
+metadata/war3_model_bounds_max = Vector3(77.6615, 293.686, 336.496)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.7750539, 0, -0.6318952, 0.08794349, 0.9902679, -0.1078675, 0.6257455, -0.1391742, -0.767511, 354.189, 85.3603, -442.053)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88.8286, 144.38, -116.574)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand Hit"
+current_animation = "Stand Hit"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

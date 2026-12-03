@@ -1,0 +1,190 @@
+[gd_resource type="AnimationNodeStateMachine" load_steps=51 format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_0"]
+animation = &"stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_1"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_2"]
+animation = &"Attack"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_3"]
+animation = &"stand - 2"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_4"]
+animation = &"Morph"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_5"]
+animation = &"stand alternate"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_6"]
+animation = &"Stand Work Alternate"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_7"]
+animation = &"Death"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_8"]
+animation = &"morph alternate"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_9"]
+animation = &"Birth"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_10"]
+animation = &"Death Alternate"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_11"]
+animation = &"Decay Alternate"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_12"]
+animation = &"Stand - 3"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_13"]
+animation = &"Attack - 2"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_14"]
+animation = &"Decay"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_15"]
+animation = &"Spell EatTree"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_16"]
+animation = &"alternate attack"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_0"]
+xfade_time = 0
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_1"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_2"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_3"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_4"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_5"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_6"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_7"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_8"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_9"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_10"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_11"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_12"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_13"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_14"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_15"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_16"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_17"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_18"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_19"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_20"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_21"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_22"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_23"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_24"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_25"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_26"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_27"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_28"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_29"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_30"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_31"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_32"]
+xfade_time = 0.15
+
+
+[resource]
+"states/stand/node" = SubResource("tree_anim_0")
+"states/stand/position" = Vector2(320, 60)
+"states/walk/node" = SubResource("tree_anim_1")
+"states/walk/position" = Vector2(640, 60)
+"states/Attack/node" = SubResource("tree_anim_2")
+"states/Attack/position" = Vector2(960, 60)
+"states/stand - 2/node" = SubResource("tree_anim_3")
+"states/stand - 2/position" = Vector2(1280, 60)
+"states/Morph/node" = SubResource("tree_anim_4")
+"states/Morph/position" = Vector2(320, 240)
+"states/stand alternate/node" = SubResource("tree_anim_5")
+"states/stand alternate/position" = Vector2(640, 240)
+"states/Stand Work Alternate/node" = SubResource("tree_anim_6")
+"states/Stand Work Alternate/position" = Vector2(960, 240)
+"states/Death/node" = SubResource("tree_anim_7")
+"states/Death/position" = Vector2(1280, 240)
+"states/morph alternate/node" = SubResource("tree_anim_8")
+"states/morph alternate/position" = Vector2(320, 420)
+"states/Birth/node" = SubResource("tree_anim_9")
+"states/Birth/position" = Vector2(640, 420)
+"states/Death Alternate/node" = SubResource("tree_anim_10")
+"states/Death Alternate/position" = Vector2(960, 420)
+"states/Decay Alternate/node" = SubResource("tree_anim_11")
+"states/Decay Alternate/position" = Vector2(1280, 420)
+"states/Stand - 3/node" = SubResource("tree_anim_12")
+"states/Stand - 3/position" = Vector2(320, 600)
+"states/Attack - 2/node" = SubResource("tree_anim_13")
+"states/Attack - 2/position" = Vector2(640, 600)
+"states/Decay/node" = SubResource("tree_anim_14")
+"states/Decay/position" = Vector2(960, 600)
+"states/Spell EatTree/node" = SubResource("tree_anim_15")
+"states/Spell EatTree/position" = Vector2(1280, 600)
+"states/alternate attack/node" = SubResource("tree_anim_16")
+"states/alternate attack/position" = Vector2(320, 780)
+transitions = ["Start", "stand", SubResource("tree_trans_0"), "stand", "walk", SubResource("tree_trans_1"), "walk", "stand", SubResource("tree_trans_2"), "stand", "Attack", SubResource("tree_trans_3"), "Attack", "stand", SubResource("tree_trans_4"), "stand", "stand - 2", SubResource("tree_trans_5"), "stand - 2", "stand", SubResource("tree_trans_6"), "stand", "Morph", SubResource("tree_trans_7"), "Morph", "stand", SubResource("tree_trans_8"), "stand", "stand alternate", SubResource("tree_trans_9"), "stand alternate", "stand", SubResource("tree_trans_10"), "stand", "Stand Work Alternate", SubResource("tree_trans_11"), "Stand Work Alternate", "stand", SubResource("tree_trans_12"), "stand", "Death", SubResource("tree_trans_13"), "Death", "stand", SubResource("tree_trans_14"), "stand", "morph alternate", SubResource("tree_trans_15"), "morph alternate", "stand", SubResource("tree_trans_16"), "stand", "Birth", SubResource("tree_trans_17"), "Birth", "stand", SubResource("tree_trans_18"), "stand", "Death Alternate", SubResource("tree_trans_19"), "Death Alternate", "stand", SubResource("tree_trans_20"), "stand", "Decay Alternate", SubResource("tree_trans_21"), "Decay Alternate", "stand", SubResource("tree_trans_22"), "stand", "Stand - 3", SubResource("tree_trans_23"), "Stand - 3", "stand", SubResource("tree_trans_24"), "stand", "Attack - 2", SubResource("tree_trans_25"), "Attack - 2", "stand", SubResource("tree_trans_26"), "stand", "Decay", SubResource("tree_trans_27"), "Decay", "stand", SubResource("tree_trans_28"), "stand", "Spell EatTree", SubResource("tree_trans_29"), "Spell EatTree", "stand", SubResource("tree_trans_30"), "stand", "alternate attack", SubResource("tree_trans_31"), "alternate attack", "stand", SubResource("tree_trans_32")]

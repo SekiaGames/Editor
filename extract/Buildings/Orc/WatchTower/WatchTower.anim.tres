@@ -1,0 +1,16 @@
+[gd_resource type="AnimationLibrary" load_steps=6 format=3]
+
+[ext_resource type="Animation" path="res://extract/Buildings/Orc/WatchTower/WatchTower.00_Birth.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Buildings/Orc/WatchTower/WatchTower.01_stand.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Buildings/Orc/WatchTower/WatchTower.02_Death.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Buildings/Orc/WatchTower/WatchTower.03_Decay.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Buildings/Orc/WatchTower/WatchTower.04_Portrait_1.tres" id="anim_4"]
+
+[resource]
+_data = {
+&"Birth": ExtResource("anim_0"),
+&"stand": ExtResource("anim_1"),
+&"Death": ExtResource("anim_2"),
+&"Decay": ExtResource("anim_3"),
+&"Portrait -1": ExtResource("anim_4"),
+}

@@ -1,0 +1,67 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "death"
+length = 0.833
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Skeleton3D:Box14")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -5.74335, 0, 0.765778, 0.029125, 1, -5.74335, 0.668268, 0.765778, 0.05825, 1, -5.74335, -1.420657, 0.765778, 0.1165, 1, -5.74335, -11.88358, 0.765778, 0.233, 1, -5.74335, -44.0442, 0.765778, 0.2705, 1, -5.74335, -55.94885, 0.765778, 0.308, 1, -5.74335, -70.58781, 0.765778, 0.383, 1, -5.74335, -103.9072, 0.765778, 0.458, 1, -5.74335, -135.6793, 0.765778, 0.4955, 1, -5.74335, -148.3841, 0.765778, 0.533, 1, -5.74335, -157.581, 0.765778, 0.608, 1, -5.74335, -168.2246, 0.765778, 0.683, 1, -5.74335, -171.7725, 0.765778, 0.758, 1, -5.74335, -168.2246, 0.765778, 0.833, 1, -5.74335, -157.581, 0.765778)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Skeleton3D:Box14")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.05825, 1, 0, 0, -0.03803112, 0.9992766, 0.1165, 1, 0, 0, -0.1075499, 0.9941997, 0.233, 1, 0, 0, 0.2713679, -0.9624757, 0.383, 1, 0, 0, 0.4854581, -0.87426, 0.458, 1, 0, 0, 0.5787065, -0.8155359, 0.533, 1, 0, 0, 0.639439, -0.7688419, 0.608, 1, 0, 0, 0.6618066, -0.7496746, 0.683, 1, 0, 0, 0.6593493, -0.7518368, 0.833, 1, 0, 0, 0.639439, -0.7688419)
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Skeleton3D/geoset0:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Model/Skeleton3D/geoset1:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("fx_node1:emitting")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.067, 0.233),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("fx_node2:emitting")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.067, 0.833),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}

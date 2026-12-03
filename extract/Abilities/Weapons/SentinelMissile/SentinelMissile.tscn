@@ -1,0 +1,59 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/SentinelMissile/SentinelMissile.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/SentinelMissile/SentinelMissile.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/SentinelMissile/SentinelMissile.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Weapons/SentinelMissile/SentinelMissile.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Weapons/SentinelMissile/SentinelMissile.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/SentinelMissile/SentinelMissile.fx0.tscn" id="fx_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/SentinelMissile/SentinelMissile.rib0.tres" id="rib_mat_0"]
+
+[node name="SentinelMissile" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Stand|node5|SNDXMSEL|0.066", "Death|node6|SNDXMSEH |0")
+metadata/war3_model_bounds_min = Vector3(-69.0158, -3.22699, -62.2887)
+metadata/war3_model_bounds_max = Vector3(56.7762, 6.53139, 63.4846)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="fx_node3" parent="." instance=ExtResource("fx_0")]
+
+[node name="attach_node1" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy01"
+
+[node name="rib_node4" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node1"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.74453, 0, -0)
+metadata/war3_ribbon_height_above = 35
+metadata/war3_ribbon_height_below = 35
+metadata/war3_ribbon_alpha = 0.3
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "ReplaceableTextures/TeamColor/TeamColor00"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

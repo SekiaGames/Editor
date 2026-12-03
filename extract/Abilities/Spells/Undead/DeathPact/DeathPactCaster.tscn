@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Undead/DeathPact/DeathPactCaster.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Undead/DeathPact/DeathPactCaster.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Undead/DeathPact/DeathPactCaster.fx0.tscn" id="fx_0"]
+
+[node name="DeathPactCaster" type="Node3D"]
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="fx_node0" parent="." instance=ExtResource("fx_0")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Birth"
+current_animation = "Birth"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0

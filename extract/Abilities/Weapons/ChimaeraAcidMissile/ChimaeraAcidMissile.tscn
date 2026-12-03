@@ -1,0 +1,79 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/ChimaeraAcidMissile/ChimaeraAcidMissile.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/ChimaeraAcidMissile/ChimaeraAcidMissile.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Weapons/ChimaeraAcidMissile/ChimaeraAcidMissile.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Weapons/ChimaeraAcidMissile/ChimaeraAcidMissile.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/ChimaeraAcidMissile/ChimaeraAcidMissile.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/ChimaeraAcidMissile/ChimaeraAcidMissile.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/ChimaeraAcidMissile/ChimaeraAcidMissile.fx2.tscn" id="fx_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/ChimaeraAcidMissile/ChimaeraAcidMissile.rib0.tres" id="rib_mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/ChimaeraAcidMissile/ChimaeraAcidMissile.rib1.tres" id="rib_mat_1"]
+
+[node name="ChimaeraAcidMissile" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node15|SNDXMCAH |0", "Birth|node14|SNDXMCAL |0")
+metadata/war3_model_bounds_min = Vector3(-3.40282E+38, -3.40282E+38, -3.40282E+38)
+metadata/war3_model_bounds_max = Vector3(3.40282E+38, 3.40282E+38, 3.40282E+38)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="fx_node9" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node10" parent="." instance=ExtResource("fx_1")]
+
+[node name="fx_node11" parent="." instance=ExtResource("fx_2")]
+
+[node name="attach_node3" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy06"
+
+[node name="rib_node12" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node3"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 15
+metadata/war3_ribbon_height_below = 15
+metadata/war3_ribbon_alpha = 0.7
+metadata/war3_ribbon_life_span = 0.35
+metadata/war3_ribbon_emission_rate = 15
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/AcidSplash1.blp"
+
+[node name="attach_node6" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy09"
+
+[node name="rib_node13" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node6"]
+material_override = ExtResource("rib_mat_1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 15
+metadata/war3_ribbon_height_below = 15
+metadata/war3_ribbon_alpha = 0.7
+metadata/war3_ribbon_life_span = 0.35
+metadata/war3_ribbon_emission_rate = 15
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/AcidSplash1.blp"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

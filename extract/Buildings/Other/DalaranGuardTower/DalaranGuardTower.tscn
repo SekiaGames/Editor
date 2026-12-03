@@ -1,0 +1,168 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/DalaranGuardTower/DalaranGuardTower.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/DalaranGuardTower/DalaranGuardTower.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/DalaranGuardTower/DalaranGuardTower.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/DalaranGuardTower/DalaranGuardTower.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/DalaranGuardTower/DalaranGuardTower.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/DalaranGuardTower/DalaranGuardTower.mat4.tres" id="mat_4"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Other/DalaranGuardTower/DalaranGuardTower.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Other/DalaranGuardTower/DalaranGuardTower.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/DalaranGuardTower/DalaranGuardTower.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/DalaranGuardTower/DalaranGuardTower.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/DalaranGuardTower/DalaranGuardTower.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/DalaranGuardTower/DalaranGuardTower.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/DalaranGuardTower/DalaranGuardTower.fx4.tscn" id="fx_4"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/DalaranGuardTower/DalaranGuardTower.fx5.tscn" id="fx_5"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/DalaranGuardTower/DalaranGuardTower.fx6.tscn" id="fx_6"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/DalaranGuardTower/DalaranGuardTower.fx7.tscn" id="fx_7"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/DalaranGuardTower/DalaranGuardTower.fx8.tscn" id="fx_8"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/DalaranGuardTower/DalaranGuardTower.rib0.tres" id="rib_mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/DalaranGuardTower/DalaranGuardTower.rib1.tres" id="rib_mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/DalaranGuardTower/DalaranGuardTower.rib2.tres" id="rib_mat_2"]
+
+[node name="DalaranGuardTower" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node33|SNDxDHLS|0")
+metadata/war3_billboard_bones = "Plane30,Plane31,Plane32"
+metadata/war3_model_bounds_min = Vector3(-60.4267, -61.2986, -63.331)
+metadata/war3_model_bounds_max = Vector3(67.9888, 351.154, 65.1831)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="fx_node21" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node22" parent="." instance=ExtResource("fx_1")]
+
+[node name="fx_node23" parent="." instance=ExtResource("fx_2")]
+
+[node name="fx_node24" parent="." instance=ExtResource("fx_3")]
+
+[node name="fx_node25" parent="." instance=ExtResource("fx_4")]
+
+[node name="fx_node26" parent="." instance=ExtResource("fx_5")]
+
+[node name="fx_node27" parent="." instance=ExtResource("fx_6")]
+
+[node name="fx_node28" parent="." instance=ExtResource("fx_7")]
+
+[node name="fx_node29" parent="." instance=ExtResource("fx_8")]
+
+[node name="light_node6" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.76431, 88.3565, 0.62918)
+metadata/war3_light_type = 0
+metadata/war3_light_color = Vector3(1, 1, 1)
+metadata/war3_light_intensity = 18
+metadata/war3_light_ambient_color = Vector3(1, 1, 1)
+metadata/war3_light_ambient_intensity = 0
+metadata/war3_light_attenuation_start = 80
+metadata/war3_light_attenuation_end = 200
+
+[node name="attach_node9" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy06"
+
+[node name="rib_node30" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node9"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 20
+metadata/war3_ribbon_height_below = 20
+metadata/war3_ribbon_alpha = 0.6
+metadata/war3_ribbon_life_span = 0.4
+metadata/war3_ribbon_emission_rate = 35
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "ReplaceableTextures/TeamGlow/TeamGlow00"
+
+[node name="attach_node12" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy0101"
+
+[node name="rib_node31" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node12"]
+material_override = ExtResource("rib_mat_1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 20
+metadata/war3_ribbon_height_below = 20
+metadata/war3_ribbon_alpha = 0.6
+metadata/war3_ribbon_life_span = 0.6
+metadata/war3_ribbon_emission_rate = 35
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "ReplaceableTextures/TeamGlow/TeamGlow00"
+
+[node name="attach_node15" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy10"
+
+[node name="rib_node32" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node15"]
+material_override = ExtResource("rib_mat_2")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 20
+metadata/war3_ribbon_height_below = 20
+metadata/war3_ribbon_alpha = 0.6
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 35
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "ReplaceableTextures/TeamGlow/TeamGlow00"
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(0.4318759, 0, -0.9019331, 0.05506355, 0.9981347, 0.02636628, 0.9002507, -0.06105059, 0.4310703, 334.092, 185.681, 172.383)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.09441, 207.992, 14.8479)
+
+[node name="attach_Overhead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.184376, 250.728, -0.916756)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.184387, 9.7579, -0.916756)
+
+[node name="attach_Sprite_First_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.6434, 0.0180664, -21.3586)
+
+[node name="attach_Sprite_Second_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.2522, 167.723, 9.78619)
+
+[node name="attach_sprite_RallyPoint_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.8349, 0, -42.566)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

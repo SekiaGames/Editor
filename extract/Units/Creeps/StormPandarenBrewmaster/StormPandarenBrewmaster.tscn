@@ -1,0 +1,132 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/StormPandarenBrewmaster/StormPandarenBrewmaster.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/StormPandarenBrewmaster/StormPandarenBrewmaster.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/StormPandarenBrewmaster/StormPandarenBrewmaster.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/StormPandarenBrewmaster/StormPandarenBrewmaster.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/StormPandarenBrewmaster/StormPandarenBrewmaster.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/StormPandarenBrewmaster/StormPandarenBrewmaster.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/StormPandarenBrewmaster/StormPandarenBrewmaster.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/StormPandarenBrewmaster/StormPandarenBrewmaster.mat6.tres" id="mat_6"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/StormPandarenBrewmaster/StormPandarenBrewmaster.mat7.tres" id="mat_7"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/StormPandarenBrewmaster/StormPandarenBrewmaster.mat8.tres" id="mat_8"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/StormPandarenBrewmaster/StormPandarenBrewmaster.mat9.tres" id="mat_9"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/StormPandarenBrewmaster/StormPandarenBrewmaster.mat10.tres" id="mat_10"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/StormPandarenBrewmaster/StormPandarenBrewmaster.mat11.tres" id="mat_11"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/StormPandarenBrewmaster/StormPandarenBrewmaster.mat12.tres" id="mat_12"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/StormPandarenBrewmaster/StormPandarenBrewmaster.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Creeps/StormPandarenBrewmaster/StormPandarenBrewmaster.tree.tres" id="anim_tree"]
+
+[node name="StormPandarenBrewmaster" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("walk|node68|FPTxFPL2|0.566", "walk|node69|FPTxFPR2|0.233", "Bla 2|node67|SNDXDPMB|0")
+metadata/war3_billboard_bones = "hero06,Plane144,Plane145,Plane143,Plane147,Plane148,Plane146,Plane138,Plane140,Plane141,Plane142"
+metadata/war3_model_bounds_min = Vector3(-170.367, -73.7988, -166.693)
+metadata/war3_model_bounds_max = Vector3(161.931, 258.499, 165.605)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="geoset6" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_6")
+
+[node name="geoset7" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_7")
+
+[node name="geoset8" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_8")
+
+[node name="geoset9" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_9")
+
+[node name="geoset10" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_10")
+
+[node name="geoset11" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_11")
+
+[node name="geoset12" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_12")
+
+[node name="attach_Foot_Left_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Foot_L"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Left_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.599259, -6.36179, -1.1562)
+
+[node name="attach_Foot_Right_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Foot_R"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Right_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.17201, -6.25835, -0.1676006)
+
+[node name="attach_Hand_Right_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_R"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Right_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6520004, -7.084202, 0.5446014)
+
+[node name="attach_Head_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Head"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Head_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.39696, 19.88901, -0.2495266)
+
+[node name="attach_Chest_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Chest"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Chest_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.21132, 16.7836, -0.06848015)
+
+[node name="attach_Weapon_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_L"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Weapon_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8738, -15.3882, -0.922905)
+
+[node name="attach_Hand_Left_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_L"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Left_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8738, -7.1488, -0.922905)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.0963, 0.00240378)
+
+[node name="attach_OverHead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 205.838, 0.00240378)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand - 1"
+current_animation = "Stand - 1"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

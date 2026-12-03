@@ -1,0 +1,18 @@
+[gd_resource type="AnimationLibrary" load_steps=7 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Orc/WatcherWard/WatcherWard.00_Stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Orc/WatcherWard/WatcherWard.01_Stand_2.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Orc/WatcherWard/WatcherWard.02_Stand_3.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/Orc/WatcherWard/WatcherWard.03_Stand_4.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/Orc/WatcherWard/WatcherWard.04_Birth.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/Orc/WatcherWard/WatcherWard.05_Death.tres" id="anim_5"]
+
+[resource]
+_data = {
+&"Stand": ExtResource("anim_0"),
+&"Stand - 2": ExtResource("anim_1"),
+&"Stand - 3": ExtResource("anim_2"),
+&"Stand - 4": ExtResource("anim_3"),
+&"Birth": ExtResource("anim_4"),
+&"Death": ExtResource("anim_5"),
+}

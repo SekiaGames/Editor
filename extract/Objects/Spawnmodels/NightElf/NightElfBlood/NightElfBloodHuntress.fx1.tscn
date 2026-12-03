@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/Spawnmodels/NightElf/NightElfBlood/NightElfBloodHuntress.fx1.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+[ext_resource type="Shader" path="res://assets/shaders/war3_particle_process.gdshader" id="process_shader"]
+
+[sub_resource type="ShaderMaterial" id="process"]
+resource_local_to_scene = true
+shader = ExtResource("process_shader")
+shader_parameter/emit_direction = Vector3(0, 1, 0)
+shader_parameter/emit_spread = 30.0
+shader_parameter/speed_min = 99.994
+shader_parameter/speed_max = 100.234
+shader_parameter/gravity_accel = 1000.0
+shader_parameter/emit_box = Vector2(7.1037, 4.41465)
+shader_parameter/emit_local = false
+
+[node name="fx_node3" type="GPUParticles3D"]
+transform = Transform3D(0.1782526, 0.9825569, -0.05299172, -0.9829119, 0.1752855, -0.05620857, -0.04593942, 0.06210551, 0.9970118, 24.8434, 43.4021, 2.649)
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 160
+lifetime = 0.8
+local_coords = false
+emitting = false
+visibility_aabb = AABB(-160.1368, -160.1368, -160.1368, 320.2736, 320.2736, 320.2736)
+metadata/war3_filter_mode = 0
+metadata/war3_head_or_tail = 2
+metadata/war3_tail_length = 0.15
+metadata/war3_texture = "Textures/BloodWhiteSmall.blp"

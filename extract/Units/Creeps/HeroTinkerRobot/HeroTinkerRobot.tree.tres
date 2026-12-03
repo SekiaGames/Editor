@@ -1,0 +1,47 @@
+[gd_resource type="AnimationNodeStateMachine" load_steps=12 format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_0"]
+animation = &"Stand Walk Portrait"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_1"]
+animation = &"Attack"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_2"]
+animation = &"death"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_3"]
+animation = &"Birth"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_0"]
+xfade_time = 0
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_1"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_2"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_3"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_4"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_5"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_6"]
+xfade_time = 0.15
+
+
+[resource]
+"states/Stand Walk Portrait/node" = SubResource("tree_anim_0")
+"states/Stand Walk Portrait/position" = Vector2(320, 60)
+"states/Attack/node" = SubResource("tree_anim_1")
+"states/Attack/position" = Vector2(640, 60)
+"states/death/node" = SubResource("tree_anim_2")
+"states/death/position" = Vector2(960, 60)
+"states/Birth/node" = SubResource("tree_anim_3")
+"states/Birth/position" = Vector2(1280, 60)
+transitions = ["Start", "Stand Walk Portrait", SubResource("tree_trans_0"), "Stand Walk Portrait", "Attack", SubResource("tree_trans_1"), "Attack", "Stand Walk Portrait", SubResource("tree_trans_2"), "Stand Walk Portrait", "death", SubResource("tree_trans_3"), "death", "Stand Walk Portrait", SubResource("tree_trans_4"), "Stand Walk Portrait", "Birth", SubResource("tree_trans_5"), "Birth", "Stand Walk Portrait", SubResource("tree_trans_6")]

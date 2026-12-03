@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/BloodElfSpellThiefMISSILE/BloodElfSpellThiefMISSILE.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/BloodElfSpellThiefMISSILE/BloodElfSpellThiefMISSILE.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/BloodElfSpellThiefMISSILE/BloodElfSpellThiefMISSILE.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Weapons/BloodElfSpellThiefMISSILE/BloodElfSpellThiefMISSILE.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Weapons/BloodElfSpellThiefMISSILE/BloodElfSpellThiefMISSILE.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/BloodElfSpellThiefMISSILE/BloodElfSpellThiefMISSILE.fx0.tscn" id="fx_0"]
+
+[node name="BloodElfSpellThiefMISSILE" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node4|SNDxMSBL|0.067", "Death|node5|SNDxMSBH|0.034")
+metadata/war3_model_bounds_min = Vector3(-89.0043, -8.41431, -74.9398)
+metadata/war3_model_bounds_max = Vector3(62.4918, 12.4867, 74.4806)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="fx_node3" parent="." instance=ExtResource("fx_0")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

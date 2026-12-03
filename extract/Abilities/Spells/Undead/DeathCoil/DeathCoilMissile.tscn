@@ -1,0 +1,104 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Undead/DeathCoil/DeathCoilMissile.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Undead/DeathCoil/DeathCoilMissile.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Undead/DeathCoil/DeathCoilMissile.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Undead/DeathCoil/DeathCoilMissile.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Undead/DeathCoil/DeathCoilMissile.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Undead/DeathCoil/DeathCoilMissile.fx0.tscn" id="fx_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Undead/DeathCoil/DeathCoilMissile.rib0.tres" id="rib_mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Undead/DeathCoil/DeathCoilMissile.rib1.tres" id="rib_mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Undead/DeathCoil/DeathCoilMissile.rib2.tres" id="rib_mat_2"]
+
+[node name="DeathCoilMissile" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node21|SNDXMDCL|0")
+metadata/war3_billboard_bones = "Plane02,Plane01,Plane03,Plane04,Plane05,Plane06"
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="fx_node17" parent="." instance=ExtResource("fx_0")]
+
+[node name="light_node7" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.59244, 10.9641, -0.155096)
+metadata/war3_light_type = 0
+metadata/war3_light_color = Vector3(0.368627, 0.980392, 0.513726)
+metadata/war3_light_intensity = 5
+metadata/war3_light_ambient_color = Vector3(1, 1, 1)
+metadata/war3_light_ambient_intensity = 0
+metadata/war3_light_attenuation_start = 80
+metadata/war3_light_attenuation_end = 200
+
+[node name="attach_node10" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy06"
+
+[node name="rib_node18" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node10"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 20
+metadata/war3_ribbon_height_below = 20
+metadata/war3_ribbon_alpha = 1
+metadata/war3_ribbon_life_span = 0.3
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 5
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/HeroLich.blp"
+
+[node name="attach_node13" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy01"
+
+[node name="rib_node19" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node13"]
+material_override = ExtResource("rib_mat_1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 20
+metadata/war3_ribbon_height_below = 20
+metadata/war3_ribbon_alpha = 1
+metadata/war3_ribbon_life_span = 0.3
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 5
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/HeroLich.blp"
+
+[node name="attach_node16" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy10"
+
+[node name="rib_node20" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node16"]
+material_override = ExtResource("rib_mat_2")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 20
+metadata/war3_ribbon_height_below = 20
+metadata/war3_ribbon_alpha = 1
+metadata/war3_ribbon_life_span = 0.3
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 5
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/HeroLich.blp"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Birth"
+current_animation = "Birth"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

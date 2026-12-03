@@ -1,0 +1,111 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Death"
+length = 0.1
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model:Dummy04")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.237537, 25.48172, 0.647198, 0.05, 1, 0.237537, 26.11432, 0.647198, 0.1, 1, 0.237537, 26.64974, 0.647198)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model:Dummy04")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0.04626623, 0, 0, 0.9989291, 0.05, 1, 0.07102326, 0, 0, 0.9974747, 0.1, 1, 0.09566452, 0, 0, 0.9954137)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model:Dummy05")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, -0.1058002, -0.4704433, 0.2429411, 0.841706, 0.05, 1, -0.1490644, -0.6628187, 0.3422856, 0.64907, 0.1, 1, -0.1800164, -0.8004475, 0.4133581, 0.3949848)
+tracks/3/type = "position_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Model:Dummy06")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, -0.7378789, 1.034045, 43.35748, 0.05, 1, -0.5046421, 2.071145, 42.53808, 0.1, 1, 0.02508545, 4.426593, 41.3604)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Model:Dummy03")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0, 0, -0.3981146, 0.9173357, 0.05, 1, 0, 0, 0.4653928, -0.8851043, 0.1, 1, 0, 0, 0.5326413, -0.8463411)
+tracks/5/type = "rotation_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Model:Dummy02")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 0.3965191, -0.8313203, 0, -0.3894601, 0.05, 1, 0.4280016, -0.8973243, 0, -0.1078137, 0.1, 1, 0.4216209, -0.8839468, 0, 0.2021731)
+tracks/6/type = "position_3d"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Model:Dummy01")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, 5.304742, 22.165, -35.20196, 0.05, 1, 5.981565, 20.74602, -35.20196, 0.1, 1, 7.443109, 17.68183, -35.20196)
+tracks/7/type = "rotation_3d"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Model:Dummy08")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = PackedFloat32Array(0, 1, -0.0668332, 0.07352787, -0.04959519, 0.9938145, 0.05, 1, -0.01611066, 0.01772447, -0.01195533, 0.9996417, 0.1, 1, -0.02842975, 0.0312775, -0.02109696, 0.9988836)
+tracks/8/type = "rotation_3d"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Model:Dummy09")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.05, 1, 0.03732491, -0.03147392, -0.09696011, 0.99409, 0.1, 1, 0.07343704, -0.06192515, -0.1907696, 0.9769234)
+tracks/9/type = "position_3d"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Model:Dummy10")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = PackedFloat32Array(0, 1, -5.341036, -60.01128, 11.08019, 0.05, 1, -6.688271, -58.87524, 14.57995, 0.1, 1, -8.420429, -57.4146, 19.07964)
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Model/rib_node9:visible")
+tracks/10/interp = 0
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Model/rib_node10:visible")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Model/rib_node11:visible")
+tracks/12/interp = 0
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}

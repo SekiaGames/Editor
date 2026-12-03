@@ -1,0 +1,93 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Naga/TempleofTides/TempleofTides.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/TempleofTides/TempleofTides.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/TempleofTides/TempleofTides.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/TempleofTides/TempleofTides.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/TempleofTides/TempleofTides.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/TempleofTides/TempleofTides.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/TempleofTides/TempleofTides.mat5.tres" id="mat_5"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Naga/TempleofTides/TempleofTides.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Naga/TempleofTides/TempleofTides.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Naga/TempleofTides/TempleofTides.fx0.tscn" id="fx_0"]
+
+[node name="TempleofTides" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node22|SNDxDHLB|0", "Death|node23|UBRxDHMB|0.034", "Death|node24|SPNxDNBD|0.034")
+metadata/war3_billboard_bones = "BallPlane02,BallPlane03,BallPlane04,Plane01,Plane03,Plane04"
+metadata/war3_model_bounds_min = Vector3(-179.918, -90.573, -182.503)
+metadata/war3_model_bounds_max = Vector3(175.833, 373.824, 170.477)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="attach_node1" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "AltarBase"
+
+[node name="fx_node21" parent="Model/Skeleton3D/attach_node1" instance=ExtResource("fx_0")]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(0.2510683, 0, -0.9679694, 0.02999352, 0.9995198, 0.007779607, 0.9675046, -0.03098602, 0.2509477, 570.485, 198.484, 133.668)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -226.443, 224.007, -73.0362)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.221826, -1.11726, -0.136313)
+
+[node name="attach_NagaBirth" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.188407, 0.194841, -0.00421076)
+
+[node name="attach_OverHead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.221842, 365.609, -0.136313)
+
+[node name="attach_Sprite_First_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.1566, 100.521, -12.1639)
+
+[node name="attach_Sprite_RallyPoint_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.5959, 43.781, 101.603)
+
+[node name="attach_Sprite_Second_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.4069, 104.85, 51.6236)
+
+[node name="attach_Sprite_Third_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.8796, 177.084, -66.8423)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

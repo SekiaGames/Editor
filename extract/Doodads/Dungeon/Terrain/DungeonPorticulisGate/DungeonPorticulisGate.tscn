@@ -1,0 +1,59 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Doodads/Dungeon/Terrain/DungeonPorticulisGate/DungeonPorticulisGate.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Dungeon/Terrain/DungeonPorticulisGate/DungeonPorticulisGate.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Dungeon/Terrain/DungeonPorticulisGate/DungeonPorticulisGate.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Doodads/Dungeon/Terrain/DungeonPorticulisGate/DungeonPorticulisGate.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Doodads/Dungeon/Terrain/DungeonPorticulisGate/DungeonPorticulisGate.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Dungeon/Terrain/DungeonPorticulisGate/DungeonPorticulisGate.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Dungeon/Terrain/DungeonPorticulisGate/DungeonPorticulisGate.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Dungeon/Terrain/DungeonPorticulisGate/DungeonPorticulisGate.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Dungeon/Terrain/DungeonPorticulisGate/DungeonPorticulisGate.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Dungeon/Terrain/DungeonPorticulisGate/DungeonPorticulisGate.fx4.tscn" id="fx_4"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Dungeon/Terrain/DungeonPorticulisGate/DungeonPorticulisGate.fx5.tscn" id="fx_5"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Dungeon/Terrain/DungeonPorticulisGate/DungeonPorticulisGate.fx6.tscn" id="fx_6"]
+
+[node name="DungeonPorticulisGate" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("death|node11|SNDXDGAT|0.033")
+metadata/war3_model_bounds_min = Vector3(-52.0926, -0.75787, -329.679)
+metadata/war3_model_bounds_max = Vector3(52.144, 267.388, 329.317)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="fx_node4" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node5" parent="." instance=ExtResource("fx_1")]
+
+[node name="fx_node6" parent="." instance=ExtResource("fx_2")]
+
+[node name="fx_node7" parent="." instance=ExtResource("fx_3")]
+
+[node name="fx_node8" parent="." instance=ExtResource("fx_4")]
+
+[node name="fx_node9" parent="." instance=ExtResource("fx_5")]
+
+[node name="fx_node10" parent="." instance=ExtResource("fx_6")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "stand"
+current_animation = "stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

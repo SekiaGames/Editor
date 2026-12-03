@@ -1,0 +1,93 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/Crypt/Crypt.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Crypt/Crypt.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Crypt/Crypt.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Crypt/Crypt.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Crypt/Crypt.mat3.tres" id="mat_3"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Undead/Crypt/Crypt.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Undead/Crypt/Crypt.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/Crypt/Crypt.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/Crypt/Crypt.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/Crypt/Crypt.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/Crypt/Crypt.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/Crypt/Crypt.fx4.tscn" id="fx_4"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/Crypt/Crypt.fx5.tscn" id="fx_5"]
+
+[node name="Crypt" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node17|UBRxDUMB|0", "Death|node18|SNDxDULB|0", "Death|node19|SPNxDUME|0")
+metadata/war3_model_bounds_min = Vector3(-171.895, -124.151, -206.763)
+metadata/war3_model_bounds_max = Vector3(219.886, 323.07, 209.222)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="fx_node11" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node12" parent="." instance=ExtResource("fx_1")]
+
+[node name="fx_node13" parent="." instance=ExtResource("fx_2")]
+
+[node name="fx_node14" parent="." instance=ExtResource("fx_3")]
+
+[node name="fx_node15" parent="." instance=ExtResource("fx_4")]
+
+[node name="fx_node16" parent="." instance=ExtResource("fx_5")]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.1964027, 0, -0.9805233, 0.06913201, 0.9975114, -0.01384741, 0.9780832, -0.07050522, -0.1959139, 443.294, 109.072, -86.8975)
+fov = 48.49545
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.6097, 136.802, -9.84372)
+
+[node name="attach_BirthLink" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.914264, 0, 1.46089)
+
+[node name="attach_Sprite_First_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.5156, 32.3595, 30.7679)
+
+[node name="attach_Sprite_Second_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.1565, 85.896, -23.3062)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.184387, 0.152695, -0.916748)
+
+[node name="attach_Overhead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.184372, 313.621, -0.916748)
+
+[node name="attach_Sprite_RallyPoint" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 147.117, -1.51456, 30.7679)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

@@ -1,0 +1,32 @@
+[gd_resource type="AnimationLibrary" load_steps=14 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Creeps/OgreOneHeadedArmored/OgreOneHeadedArmored.00_Stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/OgreOneHeadedArmored/OgreOneHeadedArmored.01_Stand_2.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/OgreOneHeadedArmored/OgreOneHeadedArmored.02_Stand_3.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/OgreOneHeadedArmored/OgreOneHeadedArmored.03_Spell_OgreMagi_Only.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/OgreOneHeadedArmored/OgreOneHeadedArmored.04_Stand_Ready.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/OgreOneHeadedArmored/OgreOneHeadedArmored.05_Attack.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/OgreOneHeadedArmored/OgreOneHeadedArmored.06_Attack_2.tres" id="anim_6"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/OgreOneHeadedArmored/OgreOneHeadedArmored.07_Attack_Slam_OgreLord_Only.tres" id="anim_7"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/OgreOneHeadedArmored/OgreOneHeadedArmored.08_Sleep.tres" id="anim_8"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/OgreOneHeadedArmored/OgreOneHeadedArmored.09_Death.tres" id="anim_9"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/OgreOneHeadedArmored/OgreOneHeadedArmored.10_Decay_Flesh.tres" id="anim_10"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/OgreOneHeadedArmored/OgreOneHeadedArmored.11_Decay_Bone.tres" id="anim_11"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/OgreOneHeadedArmored/OgreOneHeadedArmored.12_Walk.tres" id="anim_12"]
+
+[resource]
+_data = {
+&"Stand": ExtResource("anim_0"),
+&"Stand 2": ExtResource("anim_1"),
+&"Stand 3": ExtResource("anim_2"),
+&"Spell - OgreMagi Only": ExtResource("anim_3"),
+&"Stand Ready": ExtResource("anim_4"),
+&"Attack": ExtResource("anim_5"),
+&"Attack 2": ExtResource("anim_6"),
+&"Attack Slam - OgreLord Only": ExtResource("anim_7"),
+&"Sleep": ExtResource("anim_8"),
+&"Death": ExtResource("anim_9"),
+&"Decay Flesh": ExtResource("anim_10"),
+&"Decay Bone": ExtResource("anim_11"),
+&"Walk": ExtResource("anim_12"),
+}

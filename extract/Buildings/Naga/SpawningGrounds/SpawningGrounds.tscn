@@ -1,0 +1,101 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Naga/SpawningGrounds/SpawningGrounds.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/SpawningGrounds/SpawningGrounds.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/SpawningGrounds/SpawningGrounds.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/SpawningGrounds/SpawningGrounds.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/SpawningGrounds/SpawningGrounds.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/SpawningGrounds/SpawningGrounds.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/SpawningGrounds/SpawningGrounds.mat5.tres" id="mat_5"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Naga/SpawningGrounds/SpawningGrounds.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Naga/SpawningGrounds/SpawningGrounds.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Naga/SpawningGrounds/SpawningGrounds.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Naga/SpawningGrounds/SpawningGrounds.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Naga/SpawningGrounds/SpawningGrounds.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Naga/SpawningGrounds/SpawningGrounds.fx3.tscn" id="fx_3"]
+
+[node name="SpawningGrounds" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node14|SNDxDHLB|0.033", "Death|node15|SPNxDNBD|0.033", "Death|node16|UBRxDHMB|0.033")
+metadata/war3_model_bounds_min = Vector3(-155.707, -91.4972, -191.492)
+metadata/war3_model_bounds_max = Vector3(159.474, 162.247, 165.105)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="attach_node2" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "BASE"
+
+[node name="fx_node10" parent="Model/Skeleton3D/attach_node2" instance=ExtResource("fx_0")]
+
+[node name="fx_node11" parent="Model/Skeleton3D/attach_node2" instance=ExtResource("fx_1")]
+
+[node name="fx_node12" parent="Model/Skeleton3D/attach_node2" instance=ExtResource("fx_2")]
+
+[node name="fx_node13" parent="." instance=ExtResource("fx_3")]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.1985264, 0, -0.9800955, -0.1520017, 0.9879005, 0.03078919, 0.9682369, 0.1550886, -0.1961244, 451.111, 214.323, -90.4959)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.8015, 154.848, -15.2841)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.128567, -1.28485, -0.270407)
+
+[node name="attach_OverHead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.128583, 420.45, -0.270417)
+
+[node name="attach_Sprite_First_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.4665, 54.2348, -127.921)
+
+[node name="attach_Sprite_RallyPoint_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 117.35, -5.96, 136.589)
+
+[node name="attach_Sprite_Second_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.4448, 62.5103, 133.27)
+
+[node name="attach_Sprite_Third_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -110.315, 119.921, 8.24909)
+
+[node name="attach_NagaBirth" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "stand"
+current_animation = "stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

@@ -1,0 +1,50 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Human/ManaShield/ManaShieldCaster.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Human/ManaShield/ManaShieldCaster.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Human/ManaShield/ManaShieldCaster.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Human/ManaShield/ManaShieldCaster.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Human/ManaShield/ManaShieldCaster.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Human/ManaShield/ManaShieldCaster.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Human/ManaShield/ManaShieldCaster.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Human/ManaShield/ManaShieldCaster.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Human/ManaShield/ManaShieldCaster.fx2.tscn" id="fx_2"]
+
+[node name="ManaShieldCaster" type="Node3D"]
+metadata/war3_model_bounds_min = Vector3(-75.805, 4.92482, -94.7381)
+metadata/war3_model_bounds_max = Vector3(75.7283, 186.08, 94.738)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="fx_node24" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node25" parent="." instance=ExtResource("fx_1")]
+
+[node name="fx_node26" parent="." instance=ExtResource("fx_2")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand First"
+current_animation = "Stand First"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

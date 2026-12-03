@@ -1,0 +1,44 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Doodads/Ruins/Props/Brazier/Brazier1.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Ruins/Props/Brazier/Brazier1.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Ruins/Props/Brazier/Brazier1.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Doodads/Ruins/Props/Brazier/Brazier1.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Doodads/Ruins/Props/Brazier/Brazier1.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Ruins/Props/Brazier/Brazier1.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Ruins/Props/Brazier/Brazier1.fx1.tscn" id="fx_1"]
+
+[node name="Brazier1" type="Node3D"]
+metadata/war3_billboard_bones = "Plane04,Plane01"
+metadata/war3_model_bounds_min = Vector3(-41.7266, -0.18219, -44.799)
+metadata/war3_model_bounds_max = Vector3(46.3748, 115.284, 41.5153)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="fx_node3" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node4" parent="." instance=ExtResource("fx_1")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

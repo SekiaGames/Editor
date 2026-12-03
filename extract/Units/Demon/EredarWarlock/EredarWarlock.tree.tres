@@ -1,0 +1,102 @@
+[gd_resource type="AnimationNodeStateMachine" load_steps=27 format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_0"]
+animation = &"Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_1"]
+animation = &"Stand - 2"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_2"]
+animation = &"Walk"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_3"]
+animation = &"Spell Slam"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_4"]
+animation = &"Death"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_5"]
+animation = &"Dissipate"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_6"]
+animation = &"Attack - 1"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_7"]
+animation = &"Attack - 2"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_8"]
+animation = &"Spell"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_0"]
+xfade_time = 0
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_1"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_2"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_3"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_4"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_5"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_6"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_7"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_8"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_9"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_10"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_11"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_12"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_13"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_14"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_15"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_16"]
+xfade_time = 0.15
+
+
+[resource]
+"states/Stand/node" = SubResource("tree_anim_0")
+"states/Stand/position" = Vector2(320, 60)
+"states/Stand - 2/node" = SubResource("tree_anim_1")
+"states/Stand - 2/position" = Vector2(640, 60)
+"states/Walk/node" = SubResource("tree_anim_2")
+"states/Walk/position" = Vector2(960, 60)
+"states/Spell Slam/node" = SubResource("tree_anim_3")
+"states/Spell Slam/position" = Vector2(1280, 60)
+"states/Death/node" = SubResource("tree_anim_4")
+"states/Death/position" = Vector2(320, 240)
+"states/Dissipate/node" = SubResource("tree_anim_5")
+"states/Dissipate/position" = Vector2(640, 240)
+"states/Attack - 1/node" = SubResource("tree_anim_6")
+"states/Attack - 1/position" = Vector2(960, 240)
+"states/Attack - 2/node" = SubResource("tree_anim_7")
+"states/Attack - 2/position" = Vector2(1280, 240)
+"states/Spell/node" = SubResource("tree_anim_8")
+"states/Spell/position" = Vector2(320, 420)
+transitions = ["Start", "Stand", SubResource("tree_trans_0"), "Stand", "Stand - 2", SubResource("tree_trans_1"), "Stand - 2", "Stand", SubResource("tree_trans_2"), "Stand", "Walk", SubResource("tree_trans_3"), "Walk", "Stand", SubResource("tree_trans_4"), "Stand", "Spell Slam", SubResource("tree_trans_5"), "Spell Slam", "Stand", SubResource("tree_trans_6"), "Stand", "Death", SubResource("tree_trans_7"), "Death", "Stand", SubResource("tree_trans_8"), "Stand", "Dissipate", SubResource("tree_trans_9"), "Dissipate", "Stand", SubResource("tree_trans_10"), "Stand", "Attack - 1", SubResource("tree_trans_11"), "Attack - 1", "Stand", SubResource("tree_trans_12"), "Stand", "Attack - 2", SubResource("tree_trans_13"), "Attack - 2", "Stand", SubResource("tree_trans_14"), "Stand", "Spell", SubResource("tree_trans_15"), "Spell", "Stand", SubResource("tree_trans_16")]

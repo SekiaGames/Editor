@@ -1,0 +1,77 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Critters/Raccoon/Raccoon.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Critters/Raccoon/Raccoon.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Critters/Raccoon/Raccoon.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Critters/Raccoon/Raccoon.tree.tres" id="anim_tree"]
+
+[node name="Raccoon" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node35|SNDxDSHP|0.034")
+metadata/war3_model_bounds_min = Vector3(-92.5734, -2.74634, -36.3323)
+metadata/war3_model_bounds_max = Vector3(33.3936, 50.0627, 35.4915)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="attach_chest_ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Neck"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_chest_ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.99088, 2.365201, 0.0569776)
+
+[node name="attach_Head_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Head"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Head_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6982, -8.46293, 0)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+
+[node name="attach_Overhead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0652311, 46.9617, -0)
+
+[node name="attach_Foot_left_ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_ToeL"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_left_ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8333201, 0.420036, 1.3032)
+
+[node name="attach_hand_left_ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_HandL"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_hand_left_ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4853, 0.33051, 1.96825)
+
+[node name="attach_hand_right_ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_HandR"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_hand_right_ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4853, 0.3305, -2.40591)
+
+[node name="attach_foot_right_ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_ToeR"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_foot_right_ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8343301, 0.2767401, 0.8768997)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

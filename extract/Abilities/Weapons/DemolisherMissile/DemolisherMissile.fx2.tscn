@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/DemolisherMissile/DemolisherMissile.fx2.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+
+[sub_resource type="ParticleProcessMaterial" id="process"]
+resource_local_to_scene = true
+direction = Vector3(0, 1, 0)
+spread = 42.5
+initial_velocity_min = 117.3
+initial_velocity_max = 117.3
+gravity = Vector3(0, -0, 0)
+scale_min = 1.0
+scale_max = 1.0
+angle_min = 0.0
+angle_max = 360.0
+emission_shape = 3
+emission_box_extents = Vector3(25, 0.01, 25)
+
+[node name="fx_node7" type="GPUParticles3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.447924, 46.9546, 1.27943)
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 28
+lifetime = 0.785
+local_coords = false
+emitting = false
+visibility_aabb = AABB(-178.1208, -178.1208, -178.1208, 356.2415, 356.2415, 356.2415)
+metadata/war3_filter_mode = 0
+metadata/war3_head_or_tail = 0
+metadata/war3_tail_length = 0.2
+metadata/war3_texture = "Textures/Dust5A.blp"

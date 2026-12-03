@@ -1,0 +1,36 @@
+[gd_resource type="AnimationNodeStateMachine" load_steps=9 format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_0"]
+animation = &"birth"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_1"]
+animation = &"stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_2"]
+animation = &"death"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_0"]
+xfade_time = 0
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_1"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_2"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_3"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_4"]
+xfade_time = 0.15
+
+
+[resource]
+"states/birth/node" = SubResource("tree_anim_0")
+"states/birth/position" = Vector2(320, 60)
+"states/stand/node" = SubResource("tree_anim_1")
+"states/stand/position" = Vector2(640, 60)
+"states/death/node" = SubResource("tree_anim_2")
+"states/death/position" = Vector2(960, 60)
+transitions = ["Start", "stand", SubResource("tree_trans_0"), "stand", "birth", SubResource("tree_trans_1"), "birth", "stand", SubResource("tree_trans_2"), "stand", "death", SubResource("tree_trans_3"), "death", "stand", SubResource("tree_trans_4")]

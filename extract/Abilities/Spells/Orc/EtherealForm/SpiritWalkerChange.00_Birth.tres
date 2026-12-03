@@ -1,0 +1,43 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Birth"
+length = 0.934
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model:Dummy01")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.321729, 0, 0.737232, 0.2335, 1, 0.321729, 12.70478, 0.737232, 0.467, 1, 0.321729, 27.81316, 0.737232, 0.7005, 1, 0.321729, 45.32516, 0.737232, 0.934, 1, 0.321729, 65.2408, 0.737232)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model:Dummy01")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0.7863154, 0, 0.6178253, 0.04, 1, 0, 0.872432, 0, 0.4887355, 0.081, 1, 0, 0.9388841, 0, 0.3442334, 0.121, 1, 0, 0.9808364, 0, 0.1948335, 0.162, 1, 0, 0.9993204, 0, 0.03686144, 0.203, 1, 0, 0.9923299, 0, -0.1236181, 0.243, 1, 0, 0.9602134, 0, -0.2792673, 0.284, 1, 0, 0.902445, 0, -0.4308051, 0.324, 1, 0, 0.8252513, 0, -0.5647657, 0.365, 1, 0, 0.730299, 0, -0.6831277, 0.406, 1, 0, 0.6254258, 0, -0.7802836, 0.446, 1, 0, 0.5164984, 0, -0.8562881, 0.487, 1, 0, 0.3986381, 0, -0.9171084, 0.527, 1, 0, 0.2770787, 0, -0.9608472, 0.568, 1, 0, 0.1446161, 0, -0.9894879, 0.609, 1, 0, 0.003055475, 0, -0.9999954, 0.649, 1, 0, -0.1431519, 0, -0.9897007, 0.69, 1, 0, -0.2954085, 0, -0.955371, 0.73, 1, 0, -0.4388436, 0, -0.8985635, 0.771, 1, 0, 0.01553283, 0, 0.9998794, 0.812, 1, 0, 0.1738633, 0, 0.9847698, 0.852, 1, 0, 0.3241243, 0, 0.9460145, 0.893, 1, 0, 0.4700112, 0, 0.8826604, 0.934, 1, 0, 0.6040084, 0, 0.796978)
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("fx_node1:emitting")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.867),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("fx_node2:emitting")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.867),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}

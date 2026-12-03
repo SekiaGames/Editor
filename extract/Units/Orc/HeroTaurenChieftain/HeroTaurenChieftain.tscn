@@ -1,0 +1,126 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain.mat5.tres" id="mat_5"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain.tree.tres" id="anim_tree"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain.rib0.tres" id="rib_mat_0"]
+
+[node name="HeroTaurenChieftain" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Walk|node82|FPTxFCR3|0.433", "Walk|node83|SNDxFDFR|0.533", "Walk|node84|FPTxFCL3|0.933", "Walk|node85|SNDxFDFL|1", "Attack - 1|node80|SNDXKTC1|0", "Attack - 2|node81|SNDXKTC2|0", "Death|node79|SNDXDTCH|0", "Death|node87|SPLxOBL1|0.7", "Death|node88|SPLyOBS2|0.767", "Death|node91|SPNxOBTC|0", "Spell Slam|node90|SNDXAOWS|0.567", "Dissipate|node86|SNDxDDSO|0.033")
+metadata/war3_billboard_bones = "Plane02,Plane01,Plane03,Plane04,Plane05Glow,Plane06,Plane131,Plane132,Plane133"
+metadata/war3_model_bounds_min = Vector3(-200.509, -45.4108, -192.47)
+metadata/war3_model_bounds_max = Vector3(185.151, 213.939, 193.191)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="attach_node3" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Axe"
+
+[node name="rib_node78" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node3"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+visible = false
+metadata/war3_ribbon_height_above = 48.312
+metadata/war3_ribbon_height_below = 48.372
+metadata/war3_ribbon_alpha = 0.2
+metadata/war3_ribbon_life_span = 0.1
+metadata/war3_ribbon_emission_rate = 40
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "units/Orc/HeroTaurenChieftain/HeroTaurenChieftain.blp"
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0227837, -0.18344, 0.00229927)
+
+[node name="attach_OverHead_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Origin Ref"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_OverHead_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.098781E-06, 189.3844, 2.100132E-07)
+
+[node name="attach_Weapon_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Axe"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Weapon_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.02386, 3.183601, -35.5262)
+
+[node name="attach_Chest_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Chest"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Chest_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.212, 15.0795, 0.859982)
+
+[node name="attach_Hand_Left_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_HandL"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Left_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.200899, 4.238598, 5.967999)
+
+[node name="attach_Hand_Right_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_HandR"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Right_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.143643, 1.0578, -3.368)
+
+[node name="attach_Head_-_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Head"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Head_-_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5308, -5.982002, -1.7075)
+
+[node name="attach_Foot_Left_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_FootL"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Left_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6525, -14.86429, 1.8895)
+
+[node name="attach_Foot_Right_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_FootR"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Right_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.261999, -15.01088, 1.182999)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand -1"
+current_animation = "Stand -1"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

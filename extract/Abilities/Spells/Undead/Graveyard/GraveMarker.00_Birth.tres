@@ -1,0 +1,31 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Birth"
+length = 1.166
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Skeleton3D:Bone_Mesh01")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -3.22517, -236.4275, 0.0382848, 1.033, 1, -3.22517, 26.39058, 0.0382848, 1.166, 1, -3.22517, 22.8915, 0.0382848)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Skeleton3D:Bone_Mesh01")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.166, 1, 0.01742849, 0, -0.0009133877, -0.9998477, 0.366, 1, -0.01742849, 0, 0.0009133897, -0.9998477, 0.566, 1, 0.04791245, 0, -0.002510981, -0.9988484, 0.8, 1, -0.05226422, 0, 0.002739049, -0.9986295, 1.033, 1, 0.01742849, 0, -0.0009133897, -0.9998477, 1.166, 1, 0, 0, 0, 1)
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("fx_node1:emitting")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.966),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}

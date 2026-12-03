@@ -1,0 +1,190 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/NightElf/HeroKeeperOfTheGrove/HeroKeeperoftheGroveGhost.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/HeroKeeperOfTheGrove/HeroKeeperoftheGroveGhost.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/HeroKeeperOfTheGrove/HeroKeeperoftheGroveGhost.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/HeroKeeperOfTheGrove/HeroKeeperoftheGroveGhost.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/HeroKeeperOfTheGrove/HeroKeeperoftheGroveGhost.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/HeroKeeperOfTheGrove/HeroKeeperoftheGroveGhost.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/HeroKeeperOfTheGrove/HeroKeeperoftheGroveGhost.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/HeroKeeperOfTheGrove/HeroKeeperoftheGroveGhost.mat6.tres" id="mat_6"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/HeroKeeperOfTheGrove/HeroKeeperoftheGroveGhost.mat7.tres" id="mat_7"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/HeroKeeperOfTheGrove/HeroKeeperoftheGroveGhost.mat8.tres" id="mat_8"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/HeroKeeperOfTheGrove/HeroKeeperoftheGroveGhost.mat9.tres" id="mat_9"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/HeroKeeperOfTheGrove/HeroKeeperoftheGroveGhost.mat10.tres" id="mat_10"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/HeroKeeperOfTheGrove/HeroKeeperoftheGroveGhost.mat11.tres" id="mat_11"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/HeroKeeperOfTheGrove/HeroKeeperoftheGroveGhost.mat12.tres" id="mat_12"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/HeroKeeperOfTheGrove/HeroKeeperoftheGroveGhost.mat13.tres" id="mat_13"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/NightElf/HeroKeeperOfTheGrove/HeroKeeperoftheGroveGhost.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/NightElf/HeroKeeperOfTheGrove/HeroKeeperoftheGroveGhost.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/NightElf/HeroKeeperOfTheGrove/HeroKeeperoftheGroveGhost.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/NightElf/HeroKeeperOfTheGrove/HeroKeeperoftheGroveGhost.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Units/NightElf/HeroKeeperOfTheGrove/HeroKeeperoftheGroveGhost.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Units/NightElf/HeroKeeperOfTheGrove/HeroKeeperoftheGroveGhost.fx3.tscn" id="fx_3"]
+
+[node name="HeroKeeperoftheGroveGhost" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Walk|node120|FPTxFCR0|0.846", "Walk|node121|FPTxFCL0|1.058", "Walk|node122|FPTyFCR0|0.423", "Walk|node123|FPTyFCL0|0.635", "Death|node124|SNDxDKEE|0", "Dissipate|node125|SNDxDDSN|0.034")
+metadata/war3_billboard_bones = "Glow A03,Glow A04,Plane02,Plane03,Plane04,Plane05"
+metadata/war3_model_bounds_min = Vector3(-247.093, -1.90043, -234.252)
+metadata/war3_model_bounds_max = Vector3(239.509, 234.348, 232.33)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="geoset6" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_6")
+
+[node name="geoset7" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_7")
+
+[node name="geoset8" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_8")
+
+[node name="geoset9" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_9")
+
+[node name="geoset10" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_10")
+
+[node name="geoset11" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_11")
+
+[node name="geoset12" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_12")
+
+[node name="geoset13" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_13")
+
+[node name="attach_node42" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_L"
+
+[node name="fx_node116" parent="Model/Skeleton3D/attach_node42" instance=ExtResource("fx_0")]
+
+[node name="attach_node47" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_R"
+
+[node name="fx_node117" parent="Model/Skeleton3D/attach_node47" instance=ExtResource("fx_1")]
+
+[node name="fx_node118" parent="Model/Skeleton3D/attach_node47" instance=ExtResource("fx_2")]
+
+[node name="fx_node119" parent="." instance=ExtResource("fx_3")]
+
+[node name="attach_Foot_Left_Rear_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hoof_Rear_L"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Left_Rear_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.761002, -19.6219, 0.6496391)
+
+[node name="attach_Foot_Right_Rear_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hoof_Rear_R"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Right_Rear_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.327499, -20.17077, -1.40614)
+
+[node name="attach_Chest_Mount_Rear_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "BONE_PELVIS"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Chest_Mount_Rear_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1019, -20.9963, -0.0454035)
+
+[node name="attach_Foot_Right_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hoof_Front_R"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Right_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0259, -21.07436, 1.0471)
+
+[node name="attach_Foot_Left_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hoof_Front_L"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Left_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.505899, -20.50501, -1.8039)
+
+[node name="attach_Hand_Left_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_L"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Left_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.3013, -4.447998, -4.935802)
+
+[node name="attach_Hand_Right_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_R"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Right_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3234005, -8.18, -0.1867981)
+
+[node name="attach_Weapon_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_R"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Weapon_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3234005, -9.685005, -0.2006989)
+
+[node name="attach_Head_-_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Head"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Head_-_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5063, 0.8899994, -0.2554629)
+
+[node name="attach_Chest_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Chest"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Chest_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.687, 16.472, 0.01810546)
+
+[node name="attach_Chest_Mount_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "BONE_CHEST"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Chest_Mount_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.77915, -23.12849, -0.0451643)
+
+[node name="attach_Chest_Mount_Left_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "BONE_ABDOMEN"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Chest_Mount_Left_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.11635, 6.588799, -30.35221)
+
+[node name="attach_Chest_Mount_Right_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "BONE_ABDOMEN"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Chest_Mount_Right_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.11635, 6.588799, 32.24738)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.210122, 0.00263371)
+
+[node name="attach_OverHead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.22987, 203.188, 0.00263432)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand -2"
+current_animation = "Stand -2"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

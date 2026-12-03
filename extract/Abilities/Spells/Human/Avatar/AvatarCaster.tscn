@@ -1,0 +1,46 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Human/Avatar/AvatarCaster.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Human/Avatar/AvatarCaster.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Human/Avatar/AvatarCaster.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Human/Avatar/AvatarCaster.tree.tres" id="anim_tree"]
+
+[node name="AvatarCaster" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Spell|node15|SNDxAHAV|0")
+metadata/war3_billboard_bones = "1Box10"
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="attach_Head_-_Ref02" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Head02"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Head_-_Ref02"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.218727, 0.3934975, -0.08323997)
+
+[node name="attach_Chest_Ref02" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Chest02v_Avatar"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Chest_Ref02"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.749651, 3.325001, -0.003269911)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Spell"
+current_animation = "Spell"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

@@ -1,0 +1,128 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/TrollBurrow/TrollBurrow.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/TrollBurrow/TrollBurrow.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/TrollBurrow/TrollBurrow.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/TrollBurrow/TrollBurrow.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/TrollBurrow/TrollBurrow.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/TrollBurrow/TrollBurrow.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/TrollBurrow/TrollBurrow.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/TrollBurrow/TrollBurrow.mat6.tres" id="mat_6"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/TrollBurrow/TrollBurrow.mat7.tres" id="mat_7"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Orc/TrollBurrow/TrollBurrow.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Orc/TrollBurrow/TrollBurrow.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/TrollBurrow/TrollBurrow.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/TrollBurrow/TrollBurrow.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/TrollBurrow/TrollBurrow.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/TrollBurrow/TrollBurrow.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/TrollBurrow/TrollBurrow.fx4.tscn" id="fx_4"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/TrollBurrow/TrollBurrow.fx5.tscn" id="fx_5"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/TrollBurrow/TrollBurrow.fx6.tscn" id="fx_6"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/TrollBurrow/TrollBurrow.fx7.tscn" id="fx_7"]
+
+[node name="TrollBurrow" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node45|SNDxDOLB|0", "Death|node46|UBRxDOMB|0")
+metadata/war3_model_bounds_min = Vector3(-109.777, -76.5991, -103.02)
+metadata/war3_model_bounds_max = Vector3(101.515, 80.342, 105.008)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="geoset6" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_6")
+
+[node name="geoset7" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_7")
+
+[node name="fx_node37" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node38" parent="." instance=ExtResource("fx_1")]
+
+[node name="fx_node39" parent="." instance=ExtResource("fx_2")]
+
+[node name="fx_node40" parent="." instance=ExtResource("fx_3")]
+
+[node name="fx_node41" parent="." instance=ExtResource("fx_4")]
+
+[node name="fx_node42" parent="." instance=ExtResource("fx_5")]
+
+[node name="fx_node43" parent="." instance=ExtResource("fx_6")]
+
+[node name="fx_node44" parent="." instance=ExtResource("fx_7")]
+
+[node name="light_node28" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.76431, 88.3565, 0.62918)
+metadata/war3_light_type = 0
+metadata/war3_light_color = Vector3(1, 0.988235, 0.909804)
+metadata/war3_light_intensity = 18
+metadata/war3_light_ambient_color = Vector3(1, 1, 1)
+metadata/war3_light_ambient_intensity = 0
+metadata/war3_light_attenuation_start = 80
+metadata/war3_light_attenuation_end = 200
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.1313892, 0, -0.9913309, -0.4744196, 0.8780503, 0.06287871, 0.8704383, 0.4785684, -0.1153663, 260.328, 181.97, -22.1592)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -113.903, -23.7828, 27.4407)
+
+[node name="attach_origin_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.23537, 0.132896, -1.98987)
+
+[node name="attach_sprite_first_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.8704, 49.3773, 22.7947)
+
+[node name="attach_sprite_second_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.9954, 32.3817, 66.2192)
+
+[node name="attach_sprite_third_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.595, 25.849, -77.059)
+
+[node name="attach_sprite_RallyPoint_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88.6257, 6.35755, 75.5789)
+
+[node name="attach_Sprite_Medium_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82601, 34.2675, -1.98987)
+
+[node name="attach_overhead_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.23536, 116.776, -1.98987)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand - 1"
+current_animation = "Stand - 1"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

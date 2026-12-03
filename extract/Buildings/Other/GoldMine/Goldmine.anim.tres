@@ -1,0 +1,18 @@
+[gd_resource type="AnimationLibrary" load_steps=7 format=3]
+
+[ext_resource type="Animation" path="res://extract/Buildings/Other/GoldMine/Goldmine.00_Stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/GoldMine/Goldmine.01_Stand_Work.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/GoldMine/Goldmine.02_Birth.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/GoldMine/Goldmine.03_Death.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/GoldMine/Goldmine.04_Decay.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/GoldMine/Goldmine.05_Portrait_1.tres" id="anim_5"]
+
+[resource]
+_data = {
+&"Stand": ExtResource("anim_0"),
+&"Stand Work": ExtResource("anim_1"),
+&"Birth": ExtResource("anim_2"),
+&"Death": ExtResource("anim_3"),
+&"Decay": ExtResource("anim_4"),
+&"Portrait -1": ExtResource("anim_5"),
+}

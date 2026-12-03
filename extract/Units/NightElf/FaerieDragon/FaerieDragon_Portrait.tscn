@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/NightElf/FaerieDragon/FaerieDragon_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/FaerieDragon/FaerieDragon_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/FaerieDragon/FaerieDragon_Portrait.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/NightElf/FaerieDragon/FaerieDragon_Portrait.anim.tres" id="anim_lib"]
+[ext_resource type="PackedScene" path="res://extract/Units/NightElf/FaerieDragon/FaerieDragon_Portrait.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/NightElf/FaerieDragon/FaerieDragon_Portrait.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Units/NightElf/FaerieDragon/FaerieDragon_Portrait.fx2.tscn" id="fx_2"]
+
+[node name="FaerieDragon_Portrait" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="attach_node30" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy Clouds"
+
+[node name="fx_node31" parent="Model/Skeleton3D/attach_node30" instance=ExtResource("fx_0")]
+
+[node name="fx_node32" parent="Model/Skeleton3D/attach_node30" instance=ExtResource("fx_1")]
+
+[node name="fx_node33" parent="Model/Skeleton3D/attach_node30" instance=ExtResource("fx_2")]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(0.7588485, 0, -0.6512672, 0.008767007, 0.9999094, 0.01021521, 0.6512082, -0.01346146, 0.7587798, 58.1988, 4.67234, 26.4214)
+fov = 34.4271
+near = 8.0
+far = 8058.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.2215, 5.20933, -3.84703)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+
+[editable path="Model"]

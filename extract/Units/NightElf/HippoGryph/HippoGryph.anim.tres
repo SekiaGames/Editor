@@ -1,0 +1,22 @@
+[gd_resource type="AnimationLibrary" load_steps=9 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/NightElf/HippoGryph/HippoGryph.00_Stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/HippoGryph/HippoGryph.01_Stand_2.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/HippoGryph/HippoGryph.02_Stand_3.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/HippoGryph/HippoGryph.03_Walk.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/HippoGryph/HippoGryph.04_Walk_2.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/HippoGryph/HippoGryph.05_Walk_3.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/HippoGryph/HippoGryph.06_Attack.tres" id="anim_6"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/HippoGryph/HippoGryph.07_Death.tres" id="anim_7"]
+
+[resource]
+_data = {
+&"Stand": ExtResource("anim_0"),
+&"Stand 2": ExtResource("anim_1"),
+&"Stand 3": ExtResource("anim_2"),
+&"Walk": ExtResource("anim_3"),
+&"Walk 2": ExtResource("anim_4"),
+&"Walk 3": ExtResource("anim_5"),
+&"Attack": ExtResource("anim_6"),
+&"Death": ExtResource("anim_7"),
+}

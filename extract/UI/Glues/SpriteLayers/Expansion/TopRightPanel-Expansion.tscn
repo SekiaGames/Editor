@@ -1,0 +1,258 @@
+[gd_scene load_steps=61 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat6.tres" id="mat_6"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat7.tres" id="mat_7"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat8.tres" id="mat_8"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat9.tres" id="mat_9"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat10.tres" id="mat_10"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat11.tres" id="mat_11"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat12.tres" id="mat_12"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat13.tres" id="mat_13"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat14.tres" id="mat_14"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat15.tres" id="mat_15"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat16.tres" id="mat_16"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat17.tres" id="mat_17"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat18.tres" id="mat_18"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat19.tres" id="mat_19"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat20.tres" id="mat_20"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat21.tres" id="mat_21"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat22.tres" id="mat_22"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat23.tres" id="mat_23"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat24.tres" id="mat_24"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat25.tres" id="mat_25"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat26.tres" id="mat_26"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat27.tres" id="mat_27"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat28.tres" id="mat_28"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat29.tres" id="mat_29"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat30.tres" id="mat_30"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat31.tres" id="mat_31"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat32.tres" id="mat_32"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat33.tres" id="mat_33"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat34.tres" id="mat_34"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat35.tres" id="mat_35"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat36.tres" id="mat_36"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat37.tres" id="mat_37"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat38.tres" id="mat_38"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat39.tres" id="mat_39"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat40.tres" id="mat_40"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat41.tres" id="mat_41"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat42.tres" id="mat_42"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat43.tres" id="mat_43"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat44.tres" id="mat_44"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat45.tres" id="mat_45"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat46.tres" id="mat_46"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat47.tres" id="mat_47"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat48.tres" id="mat_48"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat49.tres" id="mat_49"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat50.tres" id="mat_50"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat51.tres" id="mat_51"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat52.tres" id="mat_52"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat53.tres" id="mat_53"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat54.tres" id="mat_54"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat55.tres" id="mat_55"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.mat56.tres" id="mat_56"]
+[ext_resource type="AnimationLibrary" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopRightPanel-Expansion.tree.tres" id="anim_tree"]
+
+[node name="TopRightPanel-Expansion" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("MainMenu Birth|node65|SNDXARPD|0", "MainMenu Death|node66|SNDXARPU|0", "SinglePlayer Birth|node65|SNDXARPD|0", "SinglePlayer Death|node66|SNDXARPU|0", "SinglePlayer Birth Alternate|node65|SNDXARPD|0", "SinglePlayer Death Alternate|node66|SNDXARPU|0", "MainCancelPanel Birth|node65|SNDXARPD|0", "MainCancelPanel Death|node66|SNDXARPU|0", "SinglePlayerSkirmish Birth|node68|SNDXABPD|0", "SinglePlayerSkirmish Death|node67|SNDXABPU|0", "SinglePlayerSkirmish Morph|node65|SNDXARPD|0", "SinglePlayerSkirmish Morph Alternate|node66|SNDXARPU|0", "BattlenetChatRoom Birth|node68|SNDXABPD|0", "BattlenetChatRoom Death|node67|SNDXABPU|0", "BattlenetUserlist Morph|node65|SNDXARPD|0", "BattlenetUserlist Morph Alternate|node66|SNDXARPU|0", "BattlenetWelcome Birth|node68|SNDXABPD|0", "BattlenetWelcome Death|node67|SNDXABPU|0", "BattlenetChannel Birth|node68|SNDXABPD|0", "BattlenetChannel Death|node67|SNDXABPU|0", "BattlenetProfile Birth|node68|SNDXABPD|0", "BattlenetProfile Death|node67|SNDXABPU|0", "BattlenetAMM Birth|node68|SNDXABPD|0", "BattlenetAMM Death|node67|SNDXABPU|0", "BattlenetCustom Birth|node68|SNDXABPD|0", "BattlenetCustom Death|node67|SNDXABPU|0", "BattlenetCustomCreate Birth|node68|SNDXABPD|0", "BattlenetCustomCreate Death|node67|SNDXABPU|0", "BattlenetAdvancedOptions Morph|node65|SNDXARPD|0", "BattlenetAdvancedOptions Morph Alternate|node66|SNDXARPU|0", "BattlenetTeamChat Birth|node68|SNDXABPD|0", "BattlenetTeamChat Death|node67|SNDXABPU|0", "MultiplayerSubmenu Morph|node65|SNDXARPD|0", "MultiplayerSubmenu Morph Alternate|node66|SNDXARPU|0", "MultiplayerPreGameChat Birth|node68|SNDXABPD|0", "MultiplayerPreGameChat Death|node67|SNDXABPU|0", "Options Birth|node65|SNDXARPD|0", "Options Death|node66|SNDXARPU|0")
+metadata/war3_model_bounds_min = Vector3(0.55114, 497.896, -0.75625)
+metadata/war3_model_bounds_max = Vector3(0.97337, 498.621, 0.10716)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="geoset6" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_6")
+
+[node name="geoset7" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_7")
+
+[node name="geoset8" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_8")
+
+[node name="geoset9" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_9")
+
+[node name="geoset10" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_10")
+
+[node name="geoset11" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_11")
+
+[node name="geoset12" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_12")
+
+[node name="geoset13" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_13")
+
+[node name="geoset14" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_14")
+
+[node name="geoset15" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_15")
+
+[node name="geoset16" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_16")
+
+[node name="geoset17" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_17")
+
+[node name="geoset18" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_18")
+
+[node name="geoset19" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_19")
+
+[node name="geoset20" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_20")
+
+[node name="geoset21" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_21")
+
+[node name="geoset22" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_22")
+
+[node name="geoset23" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_23")
+
+[node name="geoset24" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_24")
+
+[node name="geoset25" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_25")
+
+[node name="geoset26" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_26")
+
+[node name="geoset27" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_27")
+
+[node name="geoset28" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_28")
+
+[node name="geoset29" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_29")
+
+[node name="geoset30" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_30")
+
+[node name="geoset31" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_31")
+
+[node name="geoset32" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_32")
+
+[node name="geoset33" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_33")
+
+[node name="geoset34" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_34")
+
+[node name="geoset35" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_35")
+
+[node name="geoset36" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_36")
+
+[node name="geoset37" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_37")
+
+[node name="geoset38" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_38")
+
+[node name="geoset39" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_39")
+
+[node name="geoset40" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_40")
+
+[node name="geoset41" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_41")
+
+[node name="geoset42" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_42")
+
+[node name="geoset43" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_43")
+
+[node name="geoset44" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_44")
+
+[node name="geoset45" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_45")
+
+[node name="geoset46" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_46")
+
+[node name="geoset47" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_47")
+
+[node name="geoset48" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_48")
+
+[node name="geoset49" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_49")
+
+[node name="geoset50" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_50")
+
+[node name="geoset51" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_51")
+
+[node name="geoset52" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_52")
+
+[node name="geoset53" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_53")
+
+[node name="geoset54" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_54")
+
+[node name="geoset55" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_55")
+
+[node name="geoset56" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_56")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

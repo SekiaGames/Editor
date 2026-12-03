@@ -1,0 +1,64 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/BarrelsUnit/BarrelsUnit.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/BarrelsUnit/BarrelsUnit.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/BarrelsUnit/BarrelsUnit.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/BarrelsUnit/BarrelsUnit.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Other/BarrelsUnit/BarrelsUnit.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Other/BarrelsUnit/BarrelsUnit.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/BarrelsUnit/BarrelsUnit.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/BarrelsUnit/BarrelsUnit.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/BarrelsUnit/BarrelsUnit.fx2.tscn" id="fx_2"]
+
+[node name="BarrelsUnit" type="Node3D"]
+metadata/war3_model_bounds_min = Vector3(-26.1996, -17.8246, -26.8644)
+metadata/war3_model_bounds_max = Vector3(38.5047, 43.7112, 26.3143)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="fx_node5" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node6" parent="." instance=ExtResource("fx_1")]
+
+[node name="fx_node7" parent="." instance=ExtResource("fx_2")]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.1163442, 0, -0.993209, -0.2464741, 0.9687192, 0.02887189, 0.9621406, 0.2481593, -0.1127048, 150.98, 61.0904, -26.8028)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.731, 11.6435, -4.34584)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.18039, 12.2142, -0.0128689)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

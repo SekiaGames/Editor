@@ -1,0 +1,22 @@
+[gd_resource type="AnimationLibrary" load_steps=9 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Demon/Felhound/felhound.00_Stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Demon/Felhound/felhound.01_Walk.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Demon/Felhound/felhound.02_Stand_Ready.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/Demon/Felhound/felhound.03_Attack.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/Demon/Felhound/felhound.04_Stand_2.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/Demon/Felhound/felhound.05_Death.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://extract/Units/Demon/Felhound/felhound.06_Decay_Flesh.tres" id="anim_6"]
+[ext_resource type="Animation" path="res://extract/Units/Demon/Felhound/felhound.07_Decay_Bone.tres" id="anim_7"]
+
+[resource]
+_data = {
+&"Stand": ExtResource("anim_0"),
+&"Walk": ExtResource("anim_1"),
+&"Stand Ready": ExtResource("anim_2"),
+&"Attack": ExtResource("anim_3"),
+&"Stand - 2": ExtResource("anim_4"),
+&"Death": ExtResource("anim_5"),
+&"Decay Flesh": ExtResource("anim_6"),
+&"Decay Bone": ExtResource("anim_7"),
+}

@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Critters/Sheep/Sheep_portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Critters/Sheep/Sheep_portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Critters/Sheep/Sheep_portrait.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Critters/Sheep/Sheep_portrait.anim.tres" id="anim_lib"]
+
+[node name="Sheep_portrait" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(0.3949378, 0, -0.9187078, -0.04507413, 0.9987957, -0.01937664, 0.9176015, 0.04906252, 0.3944622, 47.5657, 24.5863, 65.9338)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.51246, 21.5879, 41.8267)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+
+[editable path="Model"]

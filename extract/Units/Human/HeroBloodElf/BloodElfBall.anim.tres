@@ -1,0 +1,12 @@
+[gd_resource type="AnimationLibrary" load_steps=4 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Human/HeroBloodElf/BloodElfBall.00_Stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Human/HeroBloodElf/BloodElfBall.01_Death.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Human/HeroBloodElf/BloodElfBall.02_Bith.tres" id="anim_2"]
+
+[resource]
+_data = {
+&"Stand": ExtResource("anim_0"),
+&"Death": ExtResource("anim_1"),
+&"Bith": ExtResource("anim_2"),
+}

@@ -1,0 +1,72 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Human/HeroArchMage/HeroArchMage_portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/HeroArchMage/HeroArchMage_portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/HeroArchMage/HeroArchMage_portrait.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Human/HeroArchMage/HeroArchMage_portrait.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Human/HeroArchMage/HeroArchMage_portrait.tree.tres" id="anim_tree"]
+
+[node name="HeroArchMage_portrait" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.1443233, 0, -0.9895306, 0.2176843, 0.9755027, -0.03174932, 0.9652897, -0.2199874, -0.1407878, 47.9023, 119.666, -376.883)
+fov = 24.47222
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Portrait_Camera02"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.4019, 124.338, -373.893)
+[node name="camera0_roll" type="Node3D" parent="."]
+metadata/war3_camera_axis = "roll"
+
+[node name="attach_Portrait_Hand_Left_Ref_01" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Portrait_Hand_L01"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Portrait_Hand_Left_Ref_01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.22478, 0.1549988, -4.393005)
+
+[node name="attach_Portrait_Hand_Right_Ref_01" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Portrait_Hand_R01"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Portrait_Hand_Right_Ref_01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39254, 0.262001, 4.341003)
+
+[node name="attach_Portrait_Head_-_Ref01" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Portrait_Head01"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Portrait_Head_-_Ref01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.96039, 0.2939987, -0.1370239)
+
+[node name="attach_Portrait_Chest_Ref01" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Portrait_Chest01"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Portrait_Chest_Ref01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.02261, 8.480003, 0.009002686)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Walk"
+current_animation = "Walk"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

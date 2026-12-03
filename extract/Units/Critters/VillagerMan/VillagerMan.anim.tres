@@ -1,0 +1,32 @@
+[gd_resource type="AnimationLibrary" load_steps=14 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Critters/VillagerMan/VillagerMan.00_Stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/VillagerMan/VillagerMan.01_Stand_2.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/VillagerMan/VillagerMan.02_Stand_3.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/VillagerMan/VillagerMan.03_Stand_4.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/VillagerMan/VillagerMan.04_Attack.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/VillagerMan/VillagerMan.05_Stand_Work.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/VillagerMan/VillagerMan.06_Walk.tres" id="anim_6"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/VillagerMan/VillagerMan.07_Death.tres" id="anim_7"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/VillagerMan/VillagerMan.08_Decay_Flesh.tres" id="anim_8"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/VillagerMan/VillagerMan.09_Decay_Bone.tres" id="anim_9"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/VillagerMan/VillagerMan.10_Stand_Ready.tres" id="anim_10"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/VillagerMan/VillagerMan.11_Stand_Flesh_First.tres" id="anim_11"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/VillagerMan/VillagerMan.12_Stand_Flesh_Second.tres" id="anim_12"]
+
+[resource]
+_data = {
+&"Stand": ExtResource("anim_0"),
+&"Stand -2": ExtResource("anim_1"),
+&"Stand - 3": ExtResource("anim_2"),
+&"Stand - 4": ExtResource("anim_3"),
+&"Attack": ExtResource("anim_4"),
+&"Stand Work": ExtResource("anim_5"),
+&"Walk": ExtResource("anim_6"),
+&"Death": ExtResource("anim_7"),
+&"Decay Flesh": ExtResource("anim_8"),
+&"Decay Bone": ExtResource("anim_9"),
+&"Stand Ready": ExtResource("anim_10"),
+&"Stand Flesh First": ExtResource("anim_11"),
+&"Stand Flesh Second": ExtResource("anim_12"),
+}

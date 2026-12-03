@@ -1,0 +1,129 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/DireWolf/DireWolf.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/DireWolf/DireWolf.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/DireWolf/DireWolf.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/DireWolf/DireWolf.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/DireWolf/DireWolf.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Creeps/DireWolf/DireWolf.tree.tres" id="anim_tree"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/DireWolf/DireWolf.rib0.tres" id="rib_mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/DireWolf/DireWolf.rib1.tres" id="rib_mat_1"]
+
+[node name="DireWolf" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Walk|node56|FPTxFPL0|0.073", "Walk|node57|FPTxFPR0|0.22", "Walk|node58|FPTyFPL0|0.5", "Walk|node59|FPTyFPR0|0.5", "Death|node60|SNDXDDWF|0.1", "Death|node61|SPLxHBL0|1.033", "Death|node62|SPLxHBL3|0.967", "Death|node63|SPLxHBS3|1.3", "Death|node64|SPLxHBS1|1.133")
+metadata/war3_model_bounds_min = Vector3(-90.5682, -2.2449, -44.5519)
+metadata/war3_model_bounds_max = Vector3(91.652, 111.733, 41.2461)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="attach_node40" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Mesh48"
+
+[node name="rib_node54" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node40"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+visible = false
+metadata/war3_ribbon_height_above = 25
+metadata/war3_ribbon_height_below = 25
+metadata/war3_ribbon_alpha = 0.35
+metadata/war3_ribbon_life_span = 0.35
+metadata/war3_ribbon_emission_rate = 40
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "units/Creeps/DireWolf/DireWolf.blp"
+
+[node name="attach_node44" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone FrontL Toe"
+
+[node name="rib_node55" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node44"]
+material_override = ExtResource("rib_mat_1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+visible = false
+metadata/war3_ribbon_height_above = 25
+metadata/war3_ribbon_height_below = 25
+metadata/war3_ribbon_alpha = 0.35
+metadata/war3_ribbon_life_span = 0.35
+metadata/war3_ribbon_emission_rate = 40
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "units/Creeps/DireWolf/DireWolf.blp"
+
+[node name="attach_Chest_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone Wolf Waist"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Chest_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.51415, -6.377098, 0.01560199)
+
+[node name="attach_Foot_Right_Rear_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone Back R Toe"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Right_Rear_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.773098, -10.77413, 0.3759995)
+
+[node name="attach_Foot_Left_Rear_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone Object67"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Left_Rear_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.334396, -10.8552, -1.0166)
+
+[node name="attach_Hand_Right_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Mesh48"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Right_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7036, -10.96364, -3.7029)
+
+[node name="attach_Head_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Head"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Head_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.9182, -4.369003, -0.568676)
+
+[node name="attach_Weapon_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Wolf"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Weapon_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.6187, -8.676399, 0.883918)
+
+[node name="attach_Hand_Left_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone FrontL Toe"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Left_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5958, -10.95503, -2.910001)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.41642, -1.96499, 0.20847)
+
+[node name="attach_OverHead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.949983, 148.291, 0.208471)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

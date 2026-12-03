@@ -1,0 +1,92 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/CentaurTent/CentaurTent.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/CentaurTent/CentaurTent.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/CentaurTent/CentaurTent.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Other/CentaurTent/CentaurTent.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Other/CentaurTent/CentaurTent.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/CentaurTent/CentaurTent.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/CentaurTent/CentaurTent.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/CentaurTent/CentaurTent.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/CentaurTent/CentaurTent.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/CentaurTent/CentaurTent.fx4.tscn" id="fx_4"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/CentaurTent/CentaurTent.fx5.tscn" id="fx_5"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/CentaurTent/CentaurTent.fx6.tscn" id="fx_6"]
+
+[node name="CentaurTent" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node14|SNDxDOLS|0.034")
+metadata/war3_model_bounds_min = Vector3(-113.884, -16.4923, -119.311)
+metadata/war3_model_bounds_max = Vector3(118.797, 219.373, 118.664)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="fx_node7" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node8" parent="." instance=ExtResource("fx_1")]
+
+[node name="fx_node9" parent="." instance=ExtResource("fx_2")]
+
+[node name="fx_node10" parent="." instance=ExtResource("fx_3")]
+
+[node name="fx_node11" parent="." instance=ExtResource("fx_4")]
+
+[node name="fx_node12" parent="." instance=ExtResource("fx_5")]
+
+[node name="fx_node13" parent="." instance=ExtResource("fx_6")]
+
+[node name="light_node2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08928, 119.483, 0.156304)
+metadata/war3_light_type = 0
+metadata/war3_light_color = Vector3(1, 0.984314, 0.87451)
+metadata/war3_light_intensity = 17
+metadata/war3_light_ambient_color = Vector3(1, 1, 1)
+metadata/war3_light_ambient_intensity = 0
+metadata/war3_light_attenuation_start = 80
+metadata/war3_light_attenuation_end = 200
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.01560415, 0, -0.9998782, -0.2389705, 0.9710196, 0.003729385, 0.9709014, 0.2389996, -0.01515194, 409.07, 209.261, 31.1727)
+fov = 28.11338
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -105.269, 82.65, 39.1995)
+
+[node name="attach_origin_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05807, 7.68675, 1.05031)
+
+[node name="attach_overhead_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.11766, 195.647, -14.4713)
+
+[node name="attach_sprite_first_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.32512, 189.626, -24.3761)
+
+[node name="attach_sprite_second_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.6351, 161.311, 8.52227)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

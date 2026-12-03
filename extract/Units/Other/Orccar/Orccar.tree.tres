@@ -1,0 +1,58 @@
+[gd_resource type="AnimationNodeStateMachine" load_steps=15 format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_0"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_1"]
+animation = &"Walk alternate"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_2"]
+animation = &"Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_3"]
+animation = &"stand alternate"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_4"]
+animation = &"victory"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_0"]
+xfade_time = 0
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_1"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_2"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_3"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_4"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_5"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_6"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_7"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_8"]
+xfade_time = 0.15
+
+
+[resource]
+"states/walk/node" = SubResource("tree_anim_0")
+"states/walk/position" = Vector2(320, 60)
+"states/Walk alternate/node" = SubResource("tree_anim_1")
+"states/Walk alternate/position" = Vector2(640, 60)
+"states/Stand/node" = SubResource("tree_anim_2")
+"states/Stand/position" = Vector2(960, 60)
+"states/stand alternate/node" = SubResource("tree_anim_3")
+"states/stand alternate/position" = Vector2(1280, 60)
+"states/victory/node" = SubResource("tree_anim_4")
+"states/victory/position" = Vector2(320, 240)
+transitions = ["Start", "Stand", SubResource("tree_trans_0"), "Stand", "walk", SubResource("tree_trans_1"), "walk", "Stand", SubResource("tree_trans_2"), "Stand", "Walk alternate", SubResource("tree_trans_3"), "Walk alternate", "Stand", SubResource("tree_trans_4"), "Stand", "stand alternate", SubResource("tree_trans_5"), "stand alternate", "Stand", SubResource("tree_trans_6"), "Stand", "victory", SubResource("tree_trans_7"), "victory", "Stand", SubResource("tree_trans_8")]

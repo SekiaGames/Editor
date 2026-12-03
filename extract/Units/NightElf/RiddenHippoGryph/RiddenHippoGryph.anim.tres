@@ -1,0 +1,24 @@
+[gd_resource type="AnimationLibrary" load_steps=10 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/NightElf/RiddenHippoGryph/RiddenHippoGryph.00_Stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/RiddenHippoGryph/RiddenHippoGryph.01_Stand_2.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/RiddenHippoGryph/RiddenHippoGryph.02_Stand_3.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/RiddenHippoGryph/RiddenHippoGryph.03_Walk.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/RiddenHippoGryph/RiddenHippoGryph.04_Walk_2.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/RiddenHippoGryph/RiddenHippoGryph.05_Walk_3.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/RiddenHippoGryph/RiddenHippoGryph.06_Attack.tres" id="anim_6"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/RiddenHippoGryph/RiddenHippoGryph.07_seq.tres" id="anim_7"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/RiddenHippoGryph/RiddenHippoGryph.08_Death.tres" id="anim_8"]
+
+[resource]
+_data = {
+&"Stand": ExtResource("anim_0"),
+&"Stand 2": ExtResource("anim_1"),
+&"Stand 3": ExtResource("anim_2"),
+&"Walk": ExtResource("anim_3"),
+&"Walk 2": ExtResource("anim_4"),
+&"Walk 3": ExtResource("anim_5"),
+&"Attack": ExtResource("anim_6"),
+&"seq": ExtResource("anim_7"),
+&"Death": ExtResource("anim_8"),
+}

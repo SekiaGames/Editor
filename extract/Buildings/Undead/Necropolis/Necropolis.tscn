@@ -1,0 +1,204 @@
+[gd_scene load_steps=32 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/Necropolis/Necropolis.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Necropolis/Necropolis.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Necropolis/Necropolis.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Necropolis/Necropolis.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Necropolis/Necropolis.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Necropolis/Necropolis.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Necropolis/Necropolis.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Necropolis/Necropolis.mat6.tres" id="mat_6"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Necropolis/Necropolis.mat7.tres" id="mat_7"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Necropolis/Necropolis.mat8.tres" id="mat_8"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Necropolis/Necropolis.mat9.tres" id="mat_9"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Necropolis/Necropolis.mat10.tres" id="mat_10"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Undead/Necropolis/Necropolis.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Undead/Necropolis/Necropolis.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/Necropolis/Necropolis.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/Necropolis/Necropolis.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/Necropolis/Necropolis.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/Necropolis/Necropolis.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/Necropolis/Necropolis.fx4.tscn" id="fx_4"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/Necropolis/Necropolis.fx5.tscn" id="fx_5"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/Necropolis/Necropolis.fx6.tscn" id="fx_6"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/Necropolis/Necropolis.fx7.tscn" id="fx_7"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/Necropolis/Necropolis.fx8.tscn" id="fx_8"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/Necropolis/Necropolis.fx9.tscn" id="fx_9"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/Necropolis/Necropolis.fx10.tscn" id="fx_10"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/Necropolis/Necropolis.fx11.tscn" id="fx_11"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/Necropolis/Necropolis.fx12.tscn" id="fx_12"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/Necropolis/Necropolis.fx13.tscn" id="fx_13"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/Necropolis/Necropolis.fx14.tscn" id="fx_14"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Necropolis/Necropolis.rib0.tres" id="rib_mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Necropolis/Necropolis.rib1.tres" id="rib_mat_1"]
+
+[node name="Necropolis" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node34|SNDxDULB|0", "Death|node35|UBRxDULB|0", "Death|node36|SPNxDUME|0")
+metadata/war3_model_bounds_min = Vector3(-198.638, 36.8376, -195.767)
+metadata/war3_model_bounds_max = Vector3(201.119, 417.422, 206.033)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="geoset6" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_6")
+
+[node name="geoset7" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_7")
+
+[node name="geoset8" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_8")
+
+[node name="geoset9" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_9")
+
+[node name="geoset10" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_10")
+
+[node name="attach_node4" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "FloatDummy03"
+
+[node name="fx_node17" parent="Model/Skeleton3D/attach_node4" instance=ExtResource("fx_0")]
+
+[node name="fx_node18" parent="Model/Skeleton3D/attach_node4" instance=ExtResource("fx_1")]
+
+[node name="fx_node19" parent="Model/Skeleton3D/attach_node4" instance=ExtResource("fx_2")]
+
+[node name="fx_node20" parent="Model/Skeleton3D/attach_node4" instance=ExtResource("fx_3")]
+
+[node name="attach_node1" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Necropolis07"
+
+[node name="fx_node21" parent="Model/Skeleton3D/attach_node1" instance=ExtResource("fx_4")]
+
+[node name="fx_node22" parent="Model/Skeleton3D/attach_node1" instance=ExtResource("fx_5")]
+
+[node name="attach_node7" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "FloatDummy04"
+
+[node name="fx_node23" parent="Model/Skeleton3D/attach_node7" instance=ExtResource("fx_6")]
+
+[node name="fx_node24" parent="Model/Skeleton3D/attach_node7" instance=ExtResource("fx_7")]
+
+[node name="fx_node25" parent="." instance=ExtResource("fx_8")]
+
+[node name="fx_node26" parent="." instance=ExtResource("fx_9")]
+
+[node name="fx_node27" parent="." instance=ExtResource("fx_10")]
+
+[node name="fx_node28" parent="." instance=ExtResource("fx_11")]
+
+[node name="attach_node3" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Necropolis05"
+
+[node name="fx_node29" parent="Model/Skeleton3D/attach_node3" instance=ExtResource("fx_12")]
+
+[node name="fx_node30" parent="Model/Skeleton3D/attach_node3" instance=ExtResource("fx_13")]
+
+[node name="fx_node31" parent="." instance=ExtResource("fx_14")]
+
+[node name="attach_node5" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Ghost00"
+
+[node name="rib_node32" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node5"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+visible = false
+metadata/war3_ribbon_height_above = 20
+metadata/war3_ribbon_height_below = 20
+metadata/war3_ribbon_alpha = 1
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/CloudSingle.blp"
+
+[node name="attach_node6" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Ghost01"
+
+[node name="rib_node33" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node6"]
+material_override = ExtResource("rib_mat_1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+visible = false
+metadata/war3_ribbon_height_above = 20
+metadata/war3_ribbon_height_below = 20
+metadata/war3_ribbon_alpha = 1
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/CloudSingle.blp"
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.1172582, 0, -0.9931015, -0.08798396, 0.9960677, 0.01038851, 0.9891963, 0.08859514, -0.1167971, 363.787, 128.886, -36.6693)
+fov = 39.0658
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.08463, 96.8492, 5.56561)
+
+[node name="attach_Overhead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.184366, 478.005, -0.916756)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.184387, 0.152695, -0.916756)
+
+[node name="attach_Sprite_First_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.0883, 15.1306, -47.6989)
+
+[node name="attach_Sprite_Second_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.1565, 85.896, -23.3062)
+
+[node name="attach_BirthLink" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.914264, 0, 1.46089)
+
+[node name="attach_Sprite_RallyPoint_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160.284, 0, 124.467)
+
+[node name="attach_Sprite_Third_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101.045, 243.286, 63.2806)
+
+[node name="attach_Sprite_fourth_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.56293, 234.128, 99.8293)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

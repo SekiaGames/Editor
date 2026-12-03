@@ -1,0 +1,124 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/Shade/Shade.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/Shade/Shade.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/Shade/Shade.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/Shade/Shade.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Undead/Shade/Shade.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Undead/Shade/Shade.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/Shade/Shade.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/Shade/Shade.fx1.tscn" id="fx_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/Shade/Shade.rib0.tres" id="rib_mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/Shade/Shade.rib1.tres" id="rib_mat_1"]
+
+[node name="Shade" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node50|SNDXDSHD|0.034")
+metadata/war3_model_bounds_min = Vector3(-29.2204, 46.408, -42.6353)
+metadata/war3_model_bounds_max = Vector3(39.9313, 142.536, 40.8785)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="attach_node31" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy Main Root"
+
+[node name="fx_node46" parent="Model/Skeleton3D/attach_node31" instance=ExtResource("fx_0")]
+
+[node name="fx_node47" parent="Model/Skeleton3D/attach_node31" instance=ExtResource("fx_1")]
+
+[node name="attach_node34" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy Chain A 2"
+
+[node name="rib_node48" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node34"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 22
+metadata/war3_ribbon_height_below = 22
+metadata/war3_ribbon_alpha = 1
+metadata/war3_ribbon_life_span = 0.6
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 5
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/Shade.blp"
+
+[node name="attach_node35" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy Chain B 4"
+
+[node name="rib_node49" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node35"]
+material_override = ExtResource("rib_mat_1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 22
+metadata/war3_ribbon_height_below = 22
+metadata/war3_ribbon_alpha = 1
+metadata/war3_ribbon_life_span = 0.6
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 5
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/Shade.blp"
+
+[node name="attach_Hand_Right_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_R"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Right_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05787, -7.765701, -0.4875984)
+
+[node name="attach_Hand_Left_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_L"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Left_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.61866, -7.873497, 0.3530998)
+
+[node name="attach_Head_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Head"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Head_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2805, 0.8529968, -0.2449879)
+
+[node name="attach_Chest_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Chest"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Chest_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.535849, 15.7959, 0.017363)
+
+[node name="attach_Foot_Left_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4713, 20.8847, -0.589183)
+
+[node name="attach_Foot_Right_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.45885, 20.6129, -0.107048)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.166763, 0.00209024)
+
+[node name="attach_OverHead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 146.956, 0.00209024)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand - 1"
+current_animation = "Stand - 1"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

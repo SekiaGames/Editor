@@ -1,0 +1,89 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/FountainOfPower/FountainOfPower.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/FountainOfPower/FountainOfPower.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/FountainOfPower/FountainOfPower.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/FountainOfPower/FountainOfPower.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/FountainOfPower/FountainOfPower.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/FountainOfPower/FountainOfPower.mat4.tres" id="mat_4"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Other/FountainOfPower/FountainOfPower.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Other/FountainOfPower/FountainOfPower.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/FountainOfPower/FountainOfPower.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/FountainOfPower/FountainOfPower.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/FountainOfPower/FountainOfPower.fx2.tscn" id="fx_2"]
+
+[node name="FountainOfPower" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node16|SPNxDNAM|0")
+metadata/war3_billboard_bones = "Wisp00,Wisp02,Wisp03,Wisp01"
+metadata/war3_model_bounds_min = Vector3(-184.43, -47.1074, -204.216)
+metadata/war3_model_bounds_max = Vector3(207.191, 233.883, 178.704)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="attach_node0" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "GroundPad"
+
+[node name="fx_node13" parent="Model/Skeleton3D/attach_node0" instance=ExtResource("fx_0")]
+
+[node name="fx_node14" parent="Model/Skeleton3D/attach_node0" instance=ExtResource("fx_1")]
+
+[node name="fx_node15" parent="Model/Skeleton3D/attach_node0" instance=ExtResource("fx_2")]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(0.475521, 0, -0.8797044, -0.5126817, 0.8126239, -0.2771282, 0.7148687, 0.5827886, 0.3864197, 357.281, 354.964, 196.914)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.9598, 45.7922, -8.08327)
+
+[node name="attach_Overhead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.184379, 174.165, -0.916756)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.184387, 0.152695, -0.916756)
+
+[node name="attach_Sprite_First_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.9367, 17.3802, 59.7357)
+
+[node name="attach_Sprite_Second_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.2101, 149.239, -5.65126)
+
+[node name="attach_Sprite_RallyPoint_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 124.019, -0.658552, 88.0102)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

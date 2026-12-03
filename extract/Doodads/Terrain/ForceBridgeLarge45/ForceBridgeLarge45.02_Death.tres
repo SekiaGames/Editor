@@ -1,0 +1,125 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Death"
+length = 2.733
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Skeleton3D/geoset0:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Skeleton3D/geoset1:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Skeleton3D/geoset0:surface_material_override/0:shader_parameter/geoset_tint")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16, 0.2, 0.241, 0.281, 0.321, 0.361, 0.401, 0.442, 0.482, 0.522, 0.562, 0.602, 0.643, 0.683, 0.723, 0.763, 0.803, 0.844, 0.884, 0.924, 0.964, 1.004, 1.044, 1.085, 1.125, 1.165, 1.205, 1.245, 1.286, 1.326, 1.366, 1.406, 1.446, 1.487, 1.527, 1.567, 1.607, 1.647, 1.688, 1.728, 1.768, 1.808, 1.848, 1.888, 1.929, 1.969, 2.009, 2.049, 2.089, 2.13, 2.17, 2.21, 2.25, 2.29, 2.331, 2.371, 2.411, 2.451, 2.491, 2.532, 2.572, 2.612, 2.652, 2.692, 2.733),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.9140131, 0.4201306, 0.270588, 1), Color(0.9226405, 0.4358169, 0.270588, 1), Color(0.9312679, 0.4515031, 0.270588, 1), Color(0.9398953, 0.4671894, 0.270588, 1), Color(0.9485227, 0.4828757, 0.270588, 1), Color(0.9571501, 0.498562, 0.270588, 1), Color(0.9619715, 0.5073282, 0.270588, 1), Color(0.9527246, 0.4905154, 0.270588, 1), Color(0.9434775, 0.4737027, 0.270588, 1), Color(0.9342306, 0.4568899, 0.270588, 1), Color(0.9249836, 0.4400772, 0.270588, 1), Color(0.9155055, 0.4228442, 0.270588, 1), Color(0.9062586, 0.4060315, 0.270588, 1), Color(0.8970116, 0.3892187, 0.270588, 1), Color(0.8877646, 0.3724059, 0.270588, 1), Color(0.8785176, 0.3555932, 0.270588, 1), Color(0.8690397, 0.3383602, 0.270588, 1), Color(0.8597926, 0.3215474, 0.270588, 1), Color(0.8505456, 0.3047347, 0.270588, 1), Color(0.8412986, 0.287922, 0.270588, 1), Color(0.8320516, 0.2711092, 0.270588, 1), Color(0.8225735, 0.2538761, 0.270588, 1), Color(0.8133265, 0.2370634, 0.270588, 1), Color(0.8040794, 0.2202507, 0.270588, 1), Color(0.7948325, 0.203438, 0.270588, 1), Color(0.7855854, 0.1866252, 0.270588, 1), Color(0.7763383, 0.1698125, 0.270588, 1), Color(0.7668601, 0.1525795, 0.270588, 1), Color(0.7576131, 0.1357667, 0.270588, 1), Color(0.748366, 0.118954, 0.270588, 1), Color(0.7569935, 0.1346403, 0.270588, 1), Color(0.7656211, 0.1503266, 0.270588, 1), Color(0.7744642, 0.166405, 0.270588, 1), Color(0.7830917, 0.1820913, 0.270588, 1), Color(0.7917193, 0.1977776, 0.270588, 1), Color(0.8003467, 0.2134638, 0.270588, 1), Color(0.8089741, 0.2291501, 0.270588, 1), Color(0.8178172, 0.2452285, 0.270588, 1), Color(0.8264447, 0.2609148, 0.270588, 1), Color(0.8350722, 0.2766011, 0.270588, 1), Color(0.8436996, 0.2922874, 0.270588, 1), Color(0.8523271, 0.3079737, 0.270588, 1), Color(0.8611702, 0.3240521, 0.270588, 1), Color(0.8697976, 0.3397384, 0.270588, 1), Color(0.878425, 0.3554247, 0.270588, 1), Color(0.8870524, 0.3711109, 0.270588, 1), Color(0.8956798, 0.3867972, 0.270588, 1), Color(0.9043072, 0.4024835, 0.270588, 1), Color(0.9131503, 0.4185619, 0.270588, 1), Color(0.9217777, 0.4342482, 0.270588, 1), Color(0.9304051, 0.4499345, 0.270588, 1), Color(0.9390326, 0.4656208, 0.270588, 1), Color(0.94766, 0.4813071, 0.270588, 1), Color(0.956503, 0.4973855, 0.270588, 1), Color(0.9628962, 0.5090094, 0.270588, 1), Color(0.9536493, 0.4921967, 0.2705881, 1), Color(0.9444022, 0.4753839, 0.270588, 1), Color(0.9351553, 0.4585713, 0.270588, 1), Color(0.9256771, 0.4413382, 0.270588, 1), Color(0.9164303, 0.4245254, 0.270588, 1), Color(0.9071834, 0.4077128, 0.270588, 1), Color(0.8979363, 0.3909, 0.270588, 1), Color(0.8886893, 0.3740872, 0.270588, 1), Color(0.8792112, 0.3568542, 0.270588, 1), Color(0.8699644, 0.3400415, 0.270588, 1), Color(0.8607172, 0.3232287, 0.270588, 1), Color(0.8514704, 0.306416, 0.270588, 1), Color(0.8422233, 0.2896032, 0.270588, 1), Color(0.8327452, 0.2723702, 0.270588, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Model/Skeleton3D/geoset1:surface_material_override/0:shader_parameter/geoset_tint")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16, 0.2, 0.241, 0.281, 0.321, 0.361, 0.401, 0.442, 0.482, 0.522, 0.562, 0.602, 0.643, 0.683, 0.723, 0.763, 0.803, 0.844, 0.884, 0.924, 0.964, 1.004, 1.044, 1.085, 1.125, 1.165, 1.205, 1.245, 1.286, 1.326, 1.366, 1.406, 1.446, 1.487, 1.527, 1.567, 1.607, 1.647, 1.688, 1.728, 1.768, 1.808, 1.848, 1.888, 1.929, 1.969, 2.009, 2.049, 2.089, 2.13, 2.17, 2.21, 2.25, 2.29, 2.331, 2.371, 2.411, 2.451, 2.491, 2.532, 2.572, 2.612, 2.652, 2.692, 2.733),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.9140131, 0.4201306, 0.270588, 1), Color(0.9226405, 0.4358169, 0.270588, 1), Color(0.9312679, 0.4515031, 0.270588, 1), Color(0.9398953, 0.4671894, 0.270588, 1), Color(0.9485227, 0.4828757, 0.270588, 1), Color(0.9571501, 0.498562, 0.270588, 1), Color(0.9619715, 0.5073282, 0.270588, 1), Color(0.9527246, 0.4905154, 0.270588, 1), Color(0.9434775, 0.4737027, 0.270588, 1), Color(0.9342306, 0.4568899, 0.270588, 1), Color(0.9249836, 0.4400772, 0.270588, 1), Color(0.9155055, 0.4228442, 0.270588, 1), Color(0.9062586, 0.4060315, 0.270588, 1), Color(0.8970116, 0.3892187, 0.270588, 1), Color(0.8877646, 0.3724059, 0.270588, 1), Color(0.8785176, 0.3555932, 0.270588, 1), Color(0.8690397, 0.3383602, 0.270588, 1), Color(0.8597926, 0.3215474, 0.270588, 1), Color(0.8505456, 0.3047347, 0.270588, 1), Color(0.8412986, 0.287922, 0.270588, 1), Color(0.8320516, 0.2711092, 0.270588, 1), Color(0.8225735, 0.2538761, 0.270588, 1), Color(0.8133265, 0.2370634, 0.270588, 1), Color(0.8040794, 0.2202507, 0.270588, 1), Color(0.7948325, 0.203438, 0.270588, 1), Color(0.7855854, 0.1866252, 0.270588, 1), Color(0.7763383, 0.1698125, 0.270588, 1), Color(0.7668601, 0.1525795, 0.270588, 1), Color(0.7576131, 0.1357667, 0.270588, 1), Color(0.748366, 0.118954, 0.270588, 1), Color(0.7569935, 0.1346403, 0.270588, 1), Color(0.7656211, 0.1503266, 0.270588, 1), Color(0.7744642, 0.166405, 0.270588, 1), Color(0.7830917, 0.1820913, 0.270588, 1), Color(0.7917193, 0.1977776, 0.270588, 1), Color(0.8003467, 0.2134638, 0.270588, 1), Color(0.8089741, 0.2291501, 0.270588, 1), Color(0.8178172, 0.2452285, 0.270588, 1), Color(0.8264447, 0.2609148, 0.270588, 1), Color(0.8350722, 0.2766011, 0.270588, 1), Color(0.8436996, 0.2922874, 0.270588, 1), Color(0.8523271, 0.3079737, 0.270588, 1), Color(0.8611702, 0.3240521, 0.270588, 1), Color(0.8697976, 0.3397384, 0.270588, 1), Color(0.878425, 0.3554247, 0.270588, 1), Color(0.8870524, 0.3711109, 0.270588, 1), Color(0.8956798, 0.3867972, 0.270588, 1), Color(0.9043072, 0.4024835, 0.270588, 1), Color(0.9131503, 0.4185619, 0.270588, 1), Color(0.9217777, 0.4342482, 0.270588, 1), Color(0.9304051, 0.4499345, 0.270588, 1), Color(0.9390326, 0.4656208, 0.270588, 1), Color(0.94766, 0.4813071, 0.270588, 1), Color(0.956503, 0.4973855, 0.270588, 1), Color(0.9628962, 0.5090094, 0.270588, 1), Color(0.9536493, 0.4921967, 0.2705881, 1), Color(0.9444022, 0.4753839, 0.270588, 1), Color(0.9351553, 0.4585713, 0.270588, 1), Color(0.9256771, 0.4413382, 0.270588, 1), Color(0.9164303, 0.4245254, 0.270588, 1), Color(0.9071834, 0.4077128, 0.270588, 1), Color(0.8979363, 0.3909, 0.270588, 1), Color(0.8886893, 0.3740872, 0.270588, 1), Color(0.8792112, 0.3568542, 0.270588, 1), Color(0.8699644, 0.3400415, 0.270588, 1), Color(0.8607172, 0.3232287, 0.270588, 1), Color(0.8514704, 0.306416, 0.270588, 1), Color(0.8422233, 0.2896032, 0.270588, 1), Color(0.8327452, 0.2723702, 0.270588, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Model/Skeleton3D/attach_node3/fx_node10:emitting")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Model/Skeleton3D/attach_node3/fx_node11:emitting")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Model/Skeleton3D/attach_node3/fx_node12:emitting")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.867),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Model/Skeleton3D/attach_node5/rib_node13:visible")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.367),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Model/Skeleton3D/attach_node7/rib_node14:visible")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 2.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Model/Skeleton3D/attach_node9/rib_node15:visible")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 2.033),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}

@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/IronGolem/IronGolem_portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/IronGolem/IronGolem_portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/IronGolem/IronGolem_portrait.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/IronGolem/IronGolem_portrait.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/IronGolem/IronGolem_portrait.anim.tres" id="anim_lib"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/IronGolem/IronGolem_portrait.fx0.tscn" id="fx_0"]
+
+[node name="IronGolem_portrait" type="Node3D"]
+metadata/war3_billboard_bones = "Plane12,Plane17,Plane13,Plane20,Plane11,Plane14,Plane18,Plane19,Plane15,Plane16"
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="attach_node0" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Box01"
+
+[node name="fx_node14" parent="Model/Skeleton3D/attach_node0" instance=ExtResource("fx_0")]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.4249993, 0, -0.9051937, 0.1317799, 0.9893462, -0.06187226, 0.8955499, -0.145582, -0.4204715, 51.6767, 123.324, -24.4086)
+fov = 38.35558
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.40596, 132.766, 2.86191)
+[node name="camera0_roll" type="Node3D" parent="."]
+metadata/war3_camera_axis = "roll"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+
+[editable path="Model"]

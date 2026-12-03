@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/NightElf/ManaBurn/ManaBurnTarget.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/ManaBurn/ManaBurnTarget.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/NightElf/ManaBurn/ManaBurnTarget.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/NightElf/ManaBurn/ManaBurnTarget.tree.tres" id="anim_tree"]
+
+[node name="ManaBurnTarget" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node6|SNDXAESO|0")
+metadata/war3_billboard_bones = "Plane04,Plane22,Plane23"
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="light_node5" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 92.902, 0.261547)
+metadata/war3_light_type = 0
+metadata/war3_light_color = Vector3(0.529412, 1, 0.270588)
+metadata/war3_light_intensity = 8
+metadata/war3_light_ambient_color = Vector3(1, 1, 1)
+metadata/war3_light_ambient_intensity = 0
+metadata/war3_light_attenuation_start = 40
+metadata/war3_light_attenuation_end = 52
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Birth"
+current_animation = "Birth"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

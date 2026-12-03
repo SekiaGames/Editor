@@ -1,0 +1,113 @@
+[gd_resource type="AnimationNodeStateMachine" load_steps=30 format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_0"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_1"]
+animation = &"Stand - 1"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_2"]
+animation = &"Attack - 1"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_3"]
+animation = &"Death"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_4"]
+animation = &"Decay Flesh"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_5"]
+animation = &"Attack - 2"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_6"]
+animation = &"Spell"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_7"]
+animation = &"Spell Slam"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_8"]
+animation = &"Stand Ready"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_9"]
+animation = &"Decay Bone"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_0"]
+xfade_time = 0
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_1"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_2"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_3"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_4"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_5"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_6"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_7"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_8"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_9"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_10"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_11"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_12"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_13"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_14"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_15"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_16"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_17"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_18"]
+xfade_time = 0.15
+
+
+[resource]
+"states/walk/node" = SubResource("tree_anim_0")
+"states/walk/position" = Vector2(320, 60)
+"states/Stand - 1/node" = SubResource("tree_anim_1")
+"states/Stand - 1/position" = Vector2(640, 60)
+"states/Attack - 1/node" = SubResource("tree_anim_2")
+"states/Attack - 1/position" = Vector2(960, 60)
+"states/Death/node" = SubResource("tree_anim_3")
+"states/Death/position" = Vector2(1280, 60)
+"states/Decay Flesh/node" = SubResource("tree_anim_4")
+"states/Decay Flesh/position" = Vector2(320, 240)
+"states/Attack - 2/node" = SubResource("tree_anim_5")
+"states/Attack - 2/position" = Vector2(640, 240)
+"states/Spell/node" = SubResource("tree_anim_6")
+"states/Spell/position" = Vector2(960, 240)
+"states/Spell Slam/node" = SubResource("tree_anim_7")
+"states/Spell Slam/position" = Vector2(1280, 240)
+"states/Stand Ready/node" = SubResource("tree_anim_8")
+"states/Stand Ready/position" = Vector2(320, 420)
+"states/Decay Bone/node" = SubResource("tree_anim_9")
+"states/Decay Bone/position" = Vector2(640, 420)
+transitions = ["Start", "Stand - 1", SubResource("tree_trans_0"), "Stand - 1", "walk", SubResource("tree_trans_1"), "walk", "Stand - 1", SubResource("tree_trans_2"), "Stand - 1", "Attack - 1", SubResource("tree_trans_3"), "Attack - 1", "Stand - 1", SubResource("tree_trans_4"), "Stand - 1", "Death", SubResource("tree_trans_5"), "Death", "Stand - 1", SubResource("tree_trans_6"), "Stand - 1", "Decay Flesh", SubResource("tree_trans_7"), "Decay Flesh", "Stand - 1", SubResource("tree_trans_8"), "Stand - 1", "Attack - 2", SubResource("tree_trans_9"), "Attack - 2", "Stand - 1", SubResource("tree_trans_10"), "Stand - 1", "Spell", SubResource("tree_trans_11"), "Spell", "Stand - 1", SubResource("tree_trans_12"), "Stand - 1", "Spell Slam", SubResource("tree_trans_13"), "Spell Slam", "Stand - 1", SubResource("tree_trans_14"), "Stand - 1", "Stand Ready", SubResource("tree_trans_15"), "Stand Ready", "Stand - 1", SubResource("tree_trans_16"), "Stand - 1", "Decay Bone", SubResource("tree_trans_17"), "Decay Bone", "Stand - 1", SubResource("tree_trans_18")]

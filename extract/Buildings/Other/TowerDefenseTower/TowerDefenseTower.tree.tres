@@ -1,0 +1,157 @@
+[gd_resource type="AnimationNodeStateMachine" load_steps=42 format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_0"]
+animation = &"Birth"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_1"]
+animation = &"Birth Upgrade"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_2"]
+animation = &"Death"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_3"]
+animation = &"Decay"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_4"]
+animation = &"Stand First Attack Ready"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_5"]
+animation = &"Stand First Attack Ready Upgrade"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_6"]
+animation = &"Stand Second Attack Ready"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_7"]
+animation = &"Stand Second Attack Ready Upgrade"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_8"]
+animation = &"Stand Third Attack Ready"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_9"]
+animation = &"Stand Third Attack Ready Upgrade"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_10"]
+animation = &"Stand Fourth Attack Ready"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_11"]
+animation = &"Stand Fourth Attack Ready Upgrade"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_12"]
+animation = &"Stand Fifth Attack Ready"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_13"]
+animation = &"Stand Fifth Attack Ready Upgrade"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_0"]
+xfade_time = 0
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_1"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_2"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_3"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_4"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_5"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_6"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_7"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_8"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_9"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_10"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_11"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_12"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_13"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_14"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_15"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_16"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_17"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_18"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_19"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_20"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_21"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_22"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_23"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_24"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_25"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_26"]
+xfade_time = 0.15
+
+
+[resource]
+"states/Birth/node" = SubResource("tree_anim_0")
+"states/Birth/position" = Vector2(320, 60)
+"states/Birth Upgrade/node" = SubResource("tree_anim_1")
+"states/Birth Upgrade/position" = Vector2(640, 60)
+"states/Death/node" = SubResource("tree_anim_2")
+"states/Death/position" = Vector2(960, 60)
+"states/Decay/node" = SubResource("tree_anim_3")
+"states/Decay/position" = Vector2(1280, 60)
+"states/Stand First Attack Ready/node" = SubResource("tree_anim_4")
+"states/Stand First Attack Ready/position" = Vector2(320, 240)
+"states/Stand First Attack Ready Upgrade/node" = SubResource("tree_anim_5")
+"states/Stand First Attack Ready Upgrade/position" = Vector2(640, 240)
+"states/Stand Second Attack Ready/node" = SubResource("tree_anim_6")
+"states/Stand Second Attack Ready/position" = Vector2(960, 240)
+"states/Stand Second Attack Ready Upgrade/node" = SubResource("tree_anim_7")
+"states/Stand Second Attack Ready Upgrade/position" = Vector2(1280, 240)
+"states/Stand Third Attack Ready/node" = SubResource("tree_anim_8")
+"states/Stand Third Attack Ready/position" = Vector2(320, 420)
+"states/Stand Third Attack Ready Upgrade/node" = SubResource("tree_anim_9")
+"states/Stand Third Attack Ready Upgrade/position" = Vector2(640, 420)
+"states/Stand Fourth Attack Ready/node" = SubResource("tree_anim_10")
+"states/Stand Fourth Attack Ready/position" = Vector2(960, 420)
+"states/Stand Fourth Attack Ready Upgrade/node" = SubResource("tree_anim_11")
+"states/Stand Fourth Attack Ready Upgrade/position" = Vector2(1280, 420)
+"states/Stand Fifth Attack Ready/node" = SubResource("tree_anim_12")
+"states/Stand Fifth Attack Ready/position" = Vector2(320, 600)
+"states/Stand Fifth Attack Ready Upgrade/node" = SubResource("tree_anim_13")
+"states/Stand Fifth Attack Ready Upgrade/position" = Vector2(640, 600)
+transitions = ["Start", "Stand First Attack Ready", SubResource("tree_trans_0"), "Stand First Attack Ready", "Birth", SubResource("tree_trans_1"), "Birth", "Stand First Attack Ready", SubResource("tree_trans_2"), "Stand First Attack Ready", "Birth Upgrade", SubResource("tree_trans_3"), "Birth Upgrade", "Stand First Attack Ready", SubResource("tree_trans_4"), "Stand First Attack Ready", "Death", SubResource("tree_trans_5"), "Death", "Stand First Attack Ready", SubResource("tree_trans_6"), "Stand First Attack Ready", "Decay", SubResource("tree_trans_7"), "Decay", "Stand First Attack Ready", SubResource("tree_trans_8"), "Stand First Attack Ready", "Stand First Attack Ready Upgrade", SubResource("tree_trans_9"), "Stand First Attack Ready Upgrade", "Stand First Attack Ready", SubResource("tree_trans_10"), "Stand First Attack Ready", "Stand Second Attack Ready", SubResource("tree_trans_11"), "Stand Second Attack Ready", "Stand First Attack Ready", SubResource("tree_trans_12"), "Stand First Attack Ready", "Stand Second Attack Ready Upgrade", SubResource("tree_trans_13"), "Stand Second Attack Ready Upgrade", "Stand First Attack Ready", SubResource("tree_trans_14"), "Stand First Attack Ready", "Stand Third Attack Ready", SubResource("tree_trans_15"), "Stand Third Attack Ready", "Stand First Attack Ready", SubResource("tree_trans_16"), "Stand First Attack Ready", "Stand Third Attack Ready Upgrade", SubResource("tree_trans_17"), "Stand Third Attack Ready Upgrade", "Stand First Attack Ready", SubResource("tree_trans_18"), "Stand First Attack Ready", "Stand Fourth Attack Ready", SubResource("tree_trans_19"), "Stand Fourth Attack Ready", "Stand First Attack Ready", SubResource("tree_trans_20"), "Stand First Attack Ready", "Stand Fourth Attack Ready Upgrade", SubResource("tree_trans_21"), "Stand Fourth Attack Ready Upgrade", "Stand First Attack Ready", SubResource("tree_trans_22"), "Stand First Attack Ready", "Stand Fifth Attack Ready", SubResource("tree_trans_23"), "Stand Fifth Attack Ready", "Stand First Attack Ready", SubResource("tree_trans_24"), "Stand First Attack Ready", "Stand Fifth Attack Ready Upgrade", SubResource("tree_trans_25"), "Stand Fifth Attack Ready Upgrade", "Stand First Attack Ready", SubResource("tree_trans_26")]

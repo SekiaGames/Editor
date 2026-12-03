@@ -1,0 +1,105 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Death Alternate"
+length = 0.333
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Skeleton3D:Bone_PenParticlemaster")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -113.098, 98.0289, -114.693, 0.041, 1, -97.28615, 98.0289, -127.0489, 0.083, 1, -77.49408, 98.0289, -136.0737, 0.124, 1, -54.66422, 98.0289, -141.3376, 0.166, 1, -27.683, 98.0289, -143.0974, 0.208, 1, 2.936157, 98.0289, -141.1809, 0.249, 1, 36.33528, 98.0289, -135.7641, 0.291, 1, 74.14368, 98.0289, -126.5827, 0.333, 1, 115.59, 98.0289, -113.725)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Skeleton3D:Bone_PenParticlemaster")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0.7071068, 0, 0.7071068, 0.041, 1, 0, 0.6355321, 0, 0.7720745, 0.083, 1, 0, 0.5560604, 0, 0.8311419, 0.124, 1, 0, 0.4732158, 0, 0.8809466, 0.166, 1, 0, 0.3837727, 0, 0.9234276, 0.208, 1, 0, 0.2905668, 0, 0.9568548, 0.249, 1, 0, 0.196825, 0, 0.9804386, 0.291, 1, 0, 0.09889729, 0, 0.9950977, 0.333, 1, 0, 0, 0, 1)
+tracks/2/type = "position_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Skeleton3D:Bone_PenParticleRotator")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 5.918762, 15.00598, 0.9836006, 0.041, 1, 17.06035, 18.24653, 2.681329, 0.083, 1, 21.89029, 13.11046, -6.099684, 0.124, 1, 20.72881, 4.316618, -18.05468, 0.166, 1, 14.62239, -0.02497431, -20.64151, 0.208, 1, 1.25975, 5.609566, -3.487013, 0.249, 1, -14.57006, 13.53244, 17.95414, 0.291, 1, -23.74826, 15.47595, 24.41047, 0.333, 1, -27.6596, 12.79436, 18.98853)
+tracks/3/type = "position_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Model/Skeleton3D:Bone_PenParticleRotator01")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 14.4255, 0, -20.47515, 0.041, 1, 19.27821, 6.845797, -13.77511, 0.083, 1, 18.1899, 16.75866, 0.3306541, 0.124, 1, 9.740715, 17.07308, 2.822031, 0.166, 1, -6.18939, 10.22499, -2.536985, 0.208, 1, -25.07446, 2.337524, -6.14605, 0.249, 1, -25.61302, 11.26001, 14.92739, 0.291, 1, -21.11198, 15.09503, 22.92596, 0.333, 1, -9.2451, 11.23455, 11.89532)
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("fx_node7:emitting")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("fx_node8:emitting")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("fx_node9:emitting")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("fx_node10:emitting")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Model/Skeleton3D/attach_node5/rib_node11:visible")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Model/Skeleton3D/attach_node6/rib_node12:visible")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}

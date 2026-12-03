@@ -1,0 +1,41 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Stand"
+length = 3.333
+loop_mode = 1
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Skeleton3D:Plane01")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 1.65176, 3.53879, 4.72559, 0.8, 1, 0.06104994, 3.53879, 3.53842, 1.967, 1, -3.96849, 3.53879, 4.922837, 2.567, 1, -2.63852, 3.53879, 6.56822, 3.333, 1, 1.65176, 3.53879, 4.72559)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Skeleton3D:Plane01")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.8, 1, 0, 0.0198431, 0, 0.9998031, 2.567, 1, 0, -0.02617691, 0, 0.9996573, 3.333, 1, 0, 0, 0, 1)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Skeleton3D:Plane02")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.45, 1, 0, 0.02923516, 0, 0.9995726, 0.9, 1, 0, 0.0392598, 0, 0.9992291, 1.7335, 1, 0, -0.03925341, 0, 0.9992293, 2.15025, 1, 0, -0.08363558, 0, 0.9964964, 2.567, 1, 0, 0.106925, 0, -0.9942671, 2.95, 1, 0, 0.06844925, 0, -0.9976546, 3.333, 1, 0, 0, 0, 1)
+tracks/3/type = "position_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Model/Skeleton3D:Plane03")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, -3.21706, 1.92016, 1.42899, 0.4165, 1, -6.069407, 1.92016, 3.807845, 0.833, 1, -8.09376, 1.92016, 4.07209, 1.633, 1, -9.65948, 1.92016, -1.3482, 2.567, 1, -4.186286, 1.92016, -2.10769, 3.333, 1, -3.21706, 1.92016, 1.42899)
+tracks/4/type = "scale_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Model/Skeleton3D:Plane03")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.8165, 1, 1.060801, 1.060801, 1.060801, 1.633, 1, 1.08, 1.08, 1.08, 2.483, 1, 1.061649, 1.061649, 1.061649, 3.333, 1, 1, 1, 1)

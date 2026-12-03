@@ -1,0 +1,101 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Naga/TempleofTides/NagaBirth.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/TempleofTides/NagaBirth.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/TempleofTides/NagaBirth.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/TempleofTides/NagaBirth.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Naga/TempleofTides/NagaBirth.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Naga/TempleofTides/NagaBirth.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Naga/TempleofTides/NagaBirth.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Naga/TempleofTides/NagaBirth.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Naga/TempleofTides/NagaBirth.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Naga/TempleofTides/NagaBirth.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Naga/TempleofTides/NagaBirth.fx4.tscn" id="fx_4"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Naga/TempleofTides/NagaBirth.fx5.tscn" id="fx_5"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Naga/TempleofTides/NagaBirth.fx6.tscn" id="fx_6"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/TempleofTides/NagaBirth.rib0.tres" id="rib_mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/TempleofTides/NagaBirth.rib1.tres" id="rib_mat_1"]
+
+[node name="NagaBirth" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="fx_node19" parent="." instance=ExtResource("fx_0")]
+
+[node name="attach_node19" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "BlizParticle02stand01"
+
+[node name="fx_node20" parent="Model/Skeleton3D/attach_node19" instance=ExtResource("fx_1")]
+
+[node name="fx_node21" parent="." instance=ExtResource("fx_2")]
+
+[node name="fx_node22" parent="." instance=ExtResource("fx_3")]
+
+[node name="fx_node23" parent="." instance=ExtResource("fx_4")]
+
+[node name="fx_node24" parent="." instance=ExtResource("fx_5")]
+
+[node name="attach_node17" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "OuterParticleSpinDummy"
+
+[node name="fx_node25" parent="Model/Skeleton3D/attach_node17" instance=ExtResource("fx_6")]
+
+[node name="attach_node18" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "OuterParticleSpinDummy02"
+
+[node name="rib_node26" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node18"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(0.03250426, -0.9836136, 0.1773353, 0.9836136, -1.192093E-07, -0.1802895, 0.1773353, 0.1802895, 0.9674957, 16.71453, 2.217412, -3.06366)
+visible = false
+metadata/war3_ribbon_height_above = 18
+metadata/war3_ribbon_height_below = 18
+metadata/war3_ribbon_alpha = 0.76
+metadata/war3_ribbon_life_span = 3
+metadata/war3_ribbon_emission_rate = 40
+metadata/war3_ribbon_gravity = 50
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/BarrensNatural03.blp"
+
+[node name="rib_node27" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node18"]
+material_override = ExtResource("rib_mat_1")
+transform = Transform3D(0.03250426, -0.9836136, 0.1773353, 0.9836136, -1.192093E-07, -0.1802895, 0.1773353, 0.1802895, 0.9674957, 4.387858, 14.74944, -0.8042641)
+visible = false
+metadata/war3_ribbon_height_above = 17
+metadata/war3_ribbon_height_below = 17
+metadata/war3_ribbon_alpha = 0.76
+metadata/war3_ribbon_life_span = 3
+metadata/war3_ribbon_emission_rate = 40
+metadata/war3_ribbon_gravity = 50
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/BarrensNatural03.blp"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Birth"
+current_animation = "Birth"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

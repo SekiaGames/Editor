@@ -1,0 +1,685 @@
+[gd_resource type="AnimationNodeStateMachine" load_steps=186 format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_0"]
+animation = &"Death"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_1"]
+animation = &"Stand Alternate"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_2"]
+animation = &"Birth"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_3"]
+animation = &"Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_4"]
+animation = &"MainMenu Birth"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_5"]
+animation = &"MainMenu Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_6"]
+animation = &"MainMenu Death"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_7"]
+animation = &"RealmSelection Birth"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_8"]
+animation = &"RealmSelection Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_9"]
+animation = &"RealmSelection Death"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_10"]
+animation = &"SinglePlayer Birth"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_11"]
+animation = &"SinglePlayer Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_12"]
+animation = &"SinglePlayer Death"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_13"]
+animation = &"SinglePlayer Birth Alternate"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_14"]
+animation = &"SinglePlayer Death Alternate"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_15"]
+animation = &"MainCancelPanel Birth"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_16"]
+animation = &"MainCancelPanel Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_17"]
+animation = &"MainCancelPanel Death"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_18"]
+animation = &"SinglePlayerSkirmish Birth"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_19"]
+animation = &"SinglePlayerSkirmish Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_20"]
+animation = &"SinglePlayerSkirmish Death"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_21"]
+animation = &"SinglePlayerSkirmish Morph"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_22"]
+animation = &"SinglePlayerSkirmish Morph Alternate"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_23"]
+animation = &"BattlenetChatRoom Birth"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_24"]
+animation = &"BattlenetChatRoom Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_25"]
+animation = &"BattlenetChatRoom Death"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_26"]
+animation = &"BattlenetUserlist Morph"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_27"]
+animation = &"BattlenetUserlist Morph Alternate"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_28"]
+animation = &"BattlenetWelcome Birth"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_29"]
+animation = &"BattlenetWelcome Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_30"]
+animation = &"BattlenetWelcome Death"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_31"]
+animation = &"BattlenetChannel Birth"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_32"]
+animation = &"BattlenetChannel Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_33"]
+animation = &"BattlenetChannel Death"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_34"]
+animation = &"BattlenetProfile Birth"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_35"]
+animation = &"BattlenetProfile Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_36"]
+animation = &"BattlenetProfile Death"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_37"]
+animation = &"BattlenetAMM Birth"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_38"]
+animation = &"BattlenetAMM Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_39"]
+animation = &"BattlenetAMM Death"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_40"]
+animation = &"BattlenetCustom Birth"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_41"]
+animation = &"BattlenetCustom Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_42"]
+animation = &"BattlenetCustom Death"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_43"]
+animation = &"BattlenetCustomCreate Birth"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_44"]
+animation = &"BattlenetCustomCreate Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_45"]
+animation = &"BattlenetCustomCreate Death"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_46"]
+animation = &"BattlenetAdvancedOptions Morph"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_47"]
+animation = &"BattlenetAdvancedOptions Morph Alternate"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_48"]
+animation = &"BattlenetTeamChat Birth"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_49"]
+animation = &"BattlenetTeamChat Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_50"]
+animation = &"BattlenetTeamChat Death"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_51"]
+animation = &"MultiplayerSubmenu Morph"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_52"]
+animation = &"MultiplayerSubmenu Morph Alternate"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_53"]
+animation = &"MultiplayerPreGameChat Birth"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_54"]
+animation = &"MultiplayerPreGameChat Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_55"]
+animation = &"MultiplayerPreGameChat Death"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_56"]
+animation = &"Options Birth"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_57"]
+animation = &"Options Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_58"]
+animation = &"Options Death"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_59"]
+animation = &"Options Morph"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_60"]
+animation = &"Options Stand Alternate"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_61"]
+animation = &"Options Morph Alternate"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_0"]
+xfade_time = 0
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_1"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_2"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_3"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_4"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_5"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_6"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_7"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_8"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_9"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_10"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_11"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_12"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_13"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_14"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_15"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_16"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_17"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_18"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_19"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_20"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_21"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_22"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_23"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_24"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_25"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_26"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_27"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_28"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_29"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_30"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_31"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_32"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_33"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_34"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_35"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_36"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_37"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_38"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_39"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_40"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_41"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_42"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_43"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_44"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_45"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_46"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_47"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_48"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_49"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_50"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_51"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_52"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_53"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_54"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_55"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_56"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_57"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_58"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_59"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_60"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_61"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_62"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_63"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_64"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_65"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_66"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_67"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_68"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_69"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_70"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_71"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_72"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_73"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_74"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_75"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_76"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_77"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_78"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_79"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_80"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_81"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_82"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_83"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_84"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_85"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_86"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_87"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_88"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_89"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_90"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_91"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_92"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_93"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_94"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_95"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_96"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_97"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_98"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_99"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_100"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_101"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_102"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_103"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_104"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_105"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_106"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_107"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_108"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_109"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_110"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_111"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_112"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_113"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_114"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_115"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_116"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_117"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_118"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_119"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_120"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_121"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_122"]
+xfade_time = 0.15
+
+
+[resource]
+"states/Death/node" = SubResource("tree_anim_0")
+"states/Death/position" = Vector2(320, 60)
+"states/Stand Alternate/node" = SubResource("tree_anim_1")
+"states/Stand Alternate/position" = Vector2(640, 60)
+"states/Birth/node" = SubResource("tree_anim_2")
+"states/Birth/position" = Vector2(960, 60)
+"states/Stand/node" = SubResource("tree_anim_3")
+"states/Stand/position" = Vector2(1280, 60)
+"states/MainMenu Birth/node" = SubResource("tree_anim_4")
+"states/MainMenu Birth/position" = Vector2(320, 240)
+"states/MainMenu Stand/node" = SubResource("tree_anim_5")
+"states/MainMenu Stand/position" = Vector2(640, 240)
+"states/MainMenu Death/node" = SubResource("tree_anim_6")
+"states/MainMenu Death/position" = Vector2(960, 240)
+"states/RealmSelection Birth/node" = SubResource("tree_anim_7")
+"states/RealmSelection Birth/position" = Vector2(1280, 240)
+"states/RealmSelection Stand/node" = SubResource("tree_anim_8")
+"states/RealmSelection Stand/position" = Vector2(320, 420)
+"states/RealmSelection Death/node" = SubResource("tree_anim_9")
+"states/RealmSelection Death/position" = Vector2(640, 420)
+"states/SinglePlayer Birth/node" = SubResource("tree_anim_10")
+"states/SinglePlayer Birth/position" = Vector2(960, 420)
+"states/SinglePlayer Stand/node" = SubResource("tree_anim_11")
+"states/SinglePlayer Stand/position" = Vector2(1280, 420)
+"states/SinglePlayer Death/node" = SubResource("tree_anim_12")
+"states/SinglePlayer Death/position" = Vector2(320, 600)
+"states/SinglePlayer Birth Alternate/node" = SubResource("tree_anim_13")
+"states/SinglePlayer Birth Alternate/position" = Vector2(640, 600)
+"states/SinglePlayer Death Alternate/node" = SubResource("tree_anim_14")
+"states/SinglePlayer Death Alternate/position" = Vector2(960, 600)
+"states/MainCancelPanel Birth/node" = SubResource("tree_anim_15")
+"states/MainCancelPanel Birth/position" = Vector2(1280, 600)
+"states/MainCancelPanel Stand/node" = SubResource("tree_anim_16")
+"states/MainCancelPanel Stand/position" = Vector2(320, 780)
+"states/MainCancelPanel Death/node" = SubResource("tree_anim_17")
+"states/MainCancelPanel Death/position" = Vector2(640, 780)
+"states/SinglePlayerSkirmish Birth/node" = SubResource("tree_anim_18")
+"states/SinglePlayerSkirmish Birth/position" = Vector2(960, 780)
+"states/SinglePlayerSkirmish Stand/node" = SubResource("tree_anim_19")
+"states/SinglePlayerSkirmish Stand/position" = Vector2(1280, 780)
+"states/SinglePlayerSkirmish Death/node" = SubResource("tree_anim_20")
+"states/SinglePlayerSkirmish Death/position" = Vector2(320, 960)
+"states/SinglePlayerSkirmish Morph/node" = SubResource("tree_anim_21")
+"states/SinglePlayerSkirmish Morph/position" = Vector2(640, 960)
+"states/SinglePlayerSkirmish Morph Alternate/node" = SubResource("tree_anim_22")
+"states/SinglePlayerSkirmish Morph Alternate/position" = Vector2(960, 960)
+"states/BattlenetChatRoom Birth/node" = SubResource("tree_anim_23")
+"states/BattlenetChatRoom Birth/position" = Vector2(1280, 960)
+"states/BattlenetChatRoom Stand/node" = SubResource("tree_anim_24")
+"states/BattlenetChatRoom Stand/position" = Vector2(320, 1140)
+"states/BattlenetChatRoom Death/node" = SubResource("tree_anim_25")
+"states/BattlenetChatRoom Death/position" = Vector2(640, 1140)
+"states/BattlenetUserlist Morph/node" = SubResource("tree_anim_26")
+"states/BattlenetUserlist Morph/position" = Vector2(960, 1140)
+"states/BattlenetUserlist Morph Alternate/node" = SubResource("tree_anim_27")
+"states/BattlenetUserlist Morph Alternate/position" = Vector2(1280, 1140)
+"states/BattlenetWelcome Birth/node" = SubResource("tree_anim_28")
+"states/BattlenetWelcome Birth/position" = Vector2(320, 1320)
+"states/BattlenetWelcome Stand/node" = SubResource("tree_anim_29")
+"states/BattlenetWelcome Stand/position" = Vector2(640, 1320)
+"states/BattlenetWelcome Death/node" = SubResource("tree_anim_30")
+"states/BattlenetWelcome Death/position" = Vector2(960, 1320)
+"states/BattlenetChannel Birth/node" = SubResource("tree_anim_31")
+"states/BattlenetChannel Birth/position" = Vector2(1280, 1320)
+"states/BattlenetChannel Stand/node" = SubResource("tree_anim_32")
+"states/BattlenetChannel Stand/position" = Vector2(320, 1500)
+"states/BattlenetChannel Death/node" = SubResource("tree_anim_33")
+"states/BattlenetChannel Death/position" = Vector2(640, 1500)
+"states/BattlenetProfile Birth/node" = SubResource("tree_anim_34")
+"states/BattlenetProfile Birth/position" = Vector2(960, 1500)
+"states/BattlenetProfile Stand/node" = SubResource("tree_anim_35")
+"states/BattlenetProfile Stand/position" = Vector2(1280, 1500)
+"states/BattlenetProfile Death/node" = SubResource("tree_anim_36")
+"states/BattlenetProfile Death/position" = Vector2(320, 1680)
+"states/BattlenetAMM Birth/node" = SubResource("tree_anim_37")
+"states/BattlenetAMM Birth/position" = Vector2(640, 1680)
+"states/BattlenetAMM Stand/node" = SubResource("tree_anim_38")
+"states/BattlenetAMM Stand/position" = Vector2(960, 1680)
+"states/BattlenetAMM Death/node" = SubResource("tree_anim_39")
+"states/BattlenetAMM Death/position" = Vector2(1280, 1680)
+"states/BattlenetCustom Birth/node" = SubResource("tree_anim_40")
+"states/BattlenetCustom Birth/position" = Vector2(320, 1860)
+"states/BattlenetCustom Stand/node" = SubResource("tree_anim_41")
+"states/BattlenetCustom Stand/position" = Vector2(640, 1860)
+"states/BattlenetCustom Death/node" = SubResource("tree_anim_42")
+"states/BattlenetCustom Death/position" = Vector2(960, 1860)
+"states/BattlenetCustomCreate Birth/node" = SubResource("tree_anim_43")
+"states/BattlenetCustomCreate Birth/position" = Vector2(1280, 1860)
+"states/BattlenetCustomCreate Stand/node" = SubResource("tree_anim_44")
+"states/BattlenetCustomCreate Stand/position" = Vector2(320, 2040)
+"states/BattlenetCustomCreate Death/node" = SubResource("tree_anim_45")
+"states/BattlenetCustomCreate Death/position" = Vector2(640, 2040)
+"states/BattlenetAdvancedOptions Morph/node" = SubResource("tree_anim_46")
+"states/BattlenetAdvancedOptions Morph/position" = Vector2(960, 2040)
+"states/BattlenetAdvancedOptions Morph Alternate/node" = SubResource("tree_anim_47")
+"states/BattlenetAdvancedOptions Morph Alternate/position" = Vector2(1280, 2040)
+"states/BattlenetTeamChat Birth/node" = SubResource("tree_anim_48")
+"states/BattlenetTeamChat Birth/position" = Vector2(320, 2220)
+"states/BattlenetTeamChat Stand/node" = SubResource("tree_anim_49")
+"states/BattlenetTeamChat Stand/position" = Vector2(640, 2220)
+"states/BattlenetTeamChat Death/node" = SubResource("tree_anim_50")
+"states/BattlenetTeamChat Death/position" = Vector2(960, 2220)
+"states/MultiplayerSubmenu Morph/node" = SubResource("tree_anim_51")
+"states/MultiplayerSubmenu Morph/position" = Vector2(1280, 2220)
+"states/MultiplayerSubmenu Morph Alternate/node" = SubResource("tree_anim_52")
+"states/MultiplayerSubmenu Morph Alternate/position" = Vector2(320, 2400)
+"states/MultiplayerPreGameChat Birth/node" = SubResource("tree_anim_53")
+"states/MultiplayerPreGameChat Birth/position" = Vector2(640, 2400)
+"states/MultiplayerPreGameChat Stand/node" = SubResource("tree_anim_54")
+"states/MultiplayerPreGameChat Stand/position" = Vector2(960, 2400)
+"states/MultiplayerPreGameChat Death/node" = SubResource("tree_anim_55")
+"states/MultiplayerPreGameChat Death/position" = Vector2(1280, 2400)
+"states/Options Birth/node" = SubResource("tree_anim_56")
+"states/Options Birth/position" = Vector2(320, 2580)
+"states/Options Stand/node" = SubResource("tree_anim_57")
+"states/Options Stand/position" = Vector2(640, 2580)
+"states/Options Death/node" = SubResource("tree_anim_58")
+"states/Options Death/position" = Vector2(960, 2580)
+"states/Options Morph/node" = SubResource("tree_anim_59")
+"states/Options Morph/position" = Vector2(1280, 2580)
+"states/Options Stand Alternate/node" = SubResource("tree_anim_60")
+"states/Options Stand Alternate/position" = Vector2(320, 2760)
+"states/Options Morph Alternate/node" = SubResource("tree_anim_61")
+"states/Options Morph Alternate/position" = Vector2(640, 2760)
+transitions = ["Start", "Stand", SubResource("tree_trans_0"), "Stand", "Death", SubResource("tree_trans_1"), "Death", "Stand", SubResource("tree_trans_2"), "Stand", "Stand Alternate", SubResource("tree_trans_3"), "Stand Alternate", "Stand", SubResource("tree_trans_4"), "Stand", "Birth", SubResource("tree_trans_5"), "Birth", "Stand", SubResource("tree_trans_6"), "Stand", "MainMenu Birth", SubResource("tree_trans_7"), "MainMenu Birth", "Stand", SubResource("tree_trans_8"), "Stand", "MainMenu Stand", SubResource("tree_trans_9"), "MainMenu Stand", "Stand", SubResource("tree_trans_10"), "Stand", "MainMenu Death", SubResource("tree_trans_11"), "MainMenu Death", "Stand", SubResource("tree_trans_12"), "Stand", "RealmSelection Birth", SubResource("tree_trans_13"), "RealmSelection Birth", "Stand", SubResource("tree_trans_14"), "Stand", "RealmSelection Stand", SubResource("tree_trans_15"), "RealmSelection Stand", "Stand", SubResource("tree_trans_16"), "Stand", "RealmSelection Death", SubResource("tree_trans_17"), "RealmSelection Death", "Stand", SubResource("tree_trans_18"), "Stand", "SinglePlayer Birth", SubResource("tree_trans_19"), "SinglePlayer Birth", "Stand", SubResource("tree_trans_20"), "Stand", "SinglePlayer Stand", SubResource("tree_trans_21"), "SinglePlayer Stand", "Stand", SubResource("tree_trans_22"), "Stand", "SinglePlayer Death", SubResource("tree_trans_23"), "SinglePlayer Death", "Stand", SubResource("tree_trans_24"), "Stand", "SinglePlayer Birth Alternate", SubResource("tree_trans_25"), "SinglePlayer Birth Alternate", "Stand", SubResource("tree_trans_26"), "Stand", "SinglePlayer Death Alternate", SubResource("tree_trans_27"), "SinglePlayer Death Alternate", "Stand", SubResource("tree_trans_28"), "Stand", "MainCancelPanel Birth", SubResource("tree_trans_29"), "MainCancelPanel Birth", "Stand", SubResource("tree_trans_30"), "Stand", "MainCancelPanel Stand", SubResource("tree_trans_31"), "MainCancelPanel Stand", "Stand", SubResource("tree_trans_32"), "Stand", "MainCancelPanel Death", SubResource("tree_trans_33"), "MainCancelPanel Death", "Stand", SubResource("tree_trans_34"), "Stand", "SinglePlayerSkirmish Birth", SubResource("tree_trans_35"), "SinglePlayerSkirmish Birth", "Stand", SubResource("tree_trans_36"), "Stand", "SinglePlayerSkirmish Stand", SubResource("tree_trans_37"), "SinglePlayerSkirmish Stand", "Stand", SubResource("tree_trans_38"), "Stand", "SinglePlayerSkirmish Death", SubResource("tree_trans_39"), "SinglePlayerSkirmish Death", "Stand", SubResource("tree_trans_40"), "Stand", "SinglePlayerSkirmish Morph", SubResource("tree_trans_41"), "SinglePlayerSkirmish Morph", "Stand", SubResource("tree_trans_42"), "Stand", "SinglePlayerSkirmish Morph Alternate", SubResource("tree_trans_43"), "SinglePlayerSkirmish Morph Alternate", "Stand", SubResource("tree_trans_44"), "Stand", "BattlenetChatRoom Birth", SubResource("tree_trans_45"), "BattlenetChatRoom Birth", "Stand", SubResource("tree_trans_46"), "Stand", "BattlenetChatRoom Stand", SubResource("tree_trans_47"), "BattlenetChatRoom Stand", "Stand", SubResource("tree_trans_48"), "Stand", "BattlenetChatRoom Death", SubResource("tree_trans_49"), "BattlenetChatRoom Death", "Stand", SubResource("tree_trans_50"), "Stand", "BattlenetUserlist Morph", SubResource("tree_trans_51"), "BattlenetUserlist Morph", "Stand", SubResource("tree_trans_52"), "Stand", "BattlenetUserlist Morph Alternate", SubResource("tree_trans_53"), "BattlenetUserlist Morph Alternate", "Stand", SubResource("tree_trans_54"), "Stand", "BattlenetWelcome Birth", SubResource("tree_trans_55"), "BattlenetWelcome Birth", "Stand", SubResource("tree_trans_56"), "Stand", "BattlenetWelcome Stand", SubResource("tree_trans_57"), "BattlenetWelcome Stand", "Stand", SubResource("tree_trans_58"), "Stand", "BattlenetWelcome Death", SubResource("tree_trans_59"), "BattlenetWelcome Death", "Stand", SubResource("tree_trans_60"), "Stand", "BattlenetChannel Birth", SubResource("tree_trans_61"), "BattlenetChannel Birth", "Stand", SubResource("tree_trans_62"), "Stand", "BattlenetChannel Stand", SubResource("tree_trans_63"), "BattlenetChannel Stand", "Stand", SubResource("tree_trans_64"), "Stand", "BattlenetChannel Death", SubResource("tree_trans_65"), "BattlenetChannel Death", "Stand", SubResource("tree_trans_66"), "Stand", "BattlenetProfile Birth", SubResource("tree_trans_67"), "BattlenetProfile Birth", "Stand", SubResource("tree_trans_68"), "Stand", "BattlenetProfile Stand", SubResource("tree_trans_69"), "BattlenetProfile Stand", "Stand", SubResource("tree_trans_70"), "Stand", "BattlenetProfile Death", SubResource("tree_trans_71"), "BattlenetProfile Death", "Stand", SubResource("tree_trans_72"), "Stand", "BattlenetAMM Birth", SubResource("tree_trans_73"), "BattlenetAMM Birth", "Stand", SubResource("tree_trans_74"), "Stand", "BattlenetAMM Stand", SubResource("tree_trans_75"), "BattlenetAMM Stand", "Stand", SubResource("tree_trans_76"), "Stand", "BattlenetAMM Death", SubResource("tree_trans_77"), "BattlenetAMM Death", "Stand", SubResource("tree_trans_78"), "Stand", "BattlenetCustom Birth", SubResource("tree_trans_79"), "BattlenetCustom Birth", "Stand", SubResource("tree_trans_80"), "Stand", "BattlenetCustom Stand", SubResource("tree_trans_81"), "BattlenetCustom Stand", "Stand", SubResource("tree_trans_82"), "Stand", "BattlenetCustom Death", SubResource("tree_trans_83"), "BattlenetCustom Death", "Stand", SubResource("tree_trans_84"), "Stand", "BattlenetCustomCreate Birth", SubResource("tree_trans_85"), "BattlenetCustomCreate Birth", "Stand", SubResource("tree_trans_86"), "Stand", "BattlenetCustomCreate Stand", SubResource("tree_trans_87"), "BattlenetCustomCreate Stand", "Stand", SubResource("tree_trans_88"), "Stand", "BattlenetCustomCreate Death", SubResource("tree_trans_89"), "BattlenetCustomCreate Death", "Stand", SubResource("tree_trans_90"), "Stand", "BattlenetAdvancedOptions Morph", SubResource("tree_trans_91"), "BattlenetAdvancedOptions Morph", "Stand", SubResource("tree_trans_92"), "Stand", "BattlenetAdvancedOptions Morph Alternate", SubResource("tree_trans_93"), "BattlenetAdvancedOptions Morph Alternate", "Stand", SubResource("tree_trans_94"), "Stand", "BattlenetTeamChat Birth", SubResource("tree_trans_95"), "BattlenetTeamChat Birth", "Stand", SubResource("tree_trans_96"), "Stand", "BattlenetTeamChat Stand", SubResource("tree_trans_97"), "BattlenetTeamChat Stand", "Stand", SubResource("tree_trans_98"), "Stand", "BattlenetTeamChat Death", SubResource("tree_trans_99"), "BattlenetTeamChat Death", "Stand", SubResource("tree_trans_100"), "Stand", "MultiplayerSubmenu Morph", SubResource("tree_trans_101"), "MultiplayerSubmenu Morph", "Stand", SubResource("tree_trans_102"), "Stand", "MultiplayerSubmenu Morph Alternate", SubResource("tree_trans_103"), "MultiplayerSubmenu Morph Alternate", "Stand", SubResource("tree_trans_104"), "Stand", "MultiplayerPreGameChat Birth", SubResource("tree_trans_105"), "MultiplayerPreGameChat Birth", "Stand", SubResource("tree_trans_106"), "Stand", "MultiplayerPreGameChat Stand", SubResource("tree_trans_107"), "MultiplayerPreGameChat Stand", "Stand", SubResource("tree_trans_108"), "Stand", "MultiplayerPreGameChat Death", SubResource("tree_trans_109"), "MultiplayerPreGameChat Death", "Stand", SubResource("tree_trans_110"), "Stand", "Options Birth", SubResource("tree_trans_111"), "Options Birth", "Stand", SubResource("tree_trans_112"), "Stand", "Options Stand", SubResource("tree_trans_113"), "Options Stand", "Stand", SubResource("tree_trans_114"), "Stand", "Options Death", SubResource("tree_trans_115"), "Options Death", "Stand", SubResource("tree_trans_116"), "Stand", "Options Morph", SubResource("tree_trans_117"), "Options Morph", "Stand", SubResource("tree_trans_118"), "Stand", "Options Stand Alternate", SubResource("tree_trans_119"), "Options Stand Alternate", "Stand", SubResource("tree_trans_120"), "Stand", "Options Morph Alternate", SubResource("tree_trans_121"), "Options Morph Alternate", "Stand", SubResource("tree_trans_122")]

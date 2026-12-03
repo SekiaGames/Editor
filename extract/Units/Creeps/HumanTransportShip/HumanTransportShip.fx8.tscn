@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HumanTransportShip/HumanTransportShip.fx8.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+
+[sub_resource type="ParticleProcessMaterial" id="process"]
+resource_local_to_scene = true
+direction = Vector3(0, 1, 0)
+spread = 26.0
+initial_velocity_min = 125.44
+initial_velocity_max = 125.76
+gravity = Vector3(0, -250, 0)
+scale_min = 1.0
+scale_max = 1.0
+angle_min = 0.0
+angle_max = 360.0
+emission_shape = 3
+emission_box_extents = Vector3(25.5065, 0.01, 15.50305)
+
+[node name="fx_node26" type="GPUParticles3D"]
+transform = Transform3D(0.9921858, -0.1246967, 0.004254253, 0.1247104, 0.9921883, -0.003113555, -0.00383277, 0.003619774, 0.9999861, 75.0063, -10.8636, -16.8295)
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 180
+lifetime = 0.99
+local_coords = false
+emitting = false
+visibility_aabb = AABB(-226.516, -226.516, -226.516, 453.032, 453.032, 453.032)
+metadata/war3_filter_mode = 1
+metadata/war3_head_or_tail = 0
+metadata/war3_tail_length = 1
+metadata/war3_texture = "Textures/White_64_Foam1.blp"

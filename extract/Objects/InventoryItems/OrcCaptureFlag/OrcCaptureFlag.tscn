@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Objects/InventoryItems/OrcCaptureFlag/OrcCaptureFlag.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/OrcCaptureFlag/OrcCaptureFlag.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/OrcCaptureFlag/OrcCaptureFlag.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Objects/InventoryItems/OrcCaptureFlag/OrcCaptureFlag.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Objects/InventoryItems/OrcCaptureFlag/OrcCaptureFlag.tree.tres" id="anim_tree"]
+
+[node name="OrcCaptureFlag" type="Node3D"]
+metadata/war3_model_bounds_min = Vector3(-23.1415, -35.5994, -36.167)
+metadata/war3_model_bounds_max = Vector3(23.7649, 138.674, 27.0002)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.6383365, 0, -0.7697574, -0.3613789, 0.8829478, 0.2996805, 0.6796556, 0.4694711, -0.5636178, 242.81, 255.705, -192.185)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.0311, 75.5294, 24.1226)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

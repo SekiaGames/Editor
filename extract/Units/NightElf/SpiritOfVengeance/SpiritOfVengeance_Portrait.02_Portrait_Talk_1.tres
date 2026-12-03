@@ -1,0 +1,47 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Portrait Talk - 1"
+length = 1.667
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Skeleton3D:Bone_Root")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -10.6788, 104.7051, -0.139853)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Skeleton3D:Bone_Chest")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0.0354079, -0.3690872, 0.04284132, -0.9277314, 0.433, 1, 0.03742254, -0.413173, 0.04109317, -0.9089549, 0.867, 1, 0.05611995, -0.4559799, 0.06975219, -0.8854759, 1.367, 1, 0.03467411, -0.4037722, 0.03797233, -0.9134133, 1.667, 1, 0.0354079, -0.3690872, 0.04284132, -0.9277314)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Skeleton3D:Bone_Head")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0.004480779, 0.116066, 0.03980981, 0.9924332, 0.2, 1, 0.00447464, 0.167737, 0.03756336, 0.9851058, 0.4, 1, -0.001727164, 0.2105111, 0.04127222, 0.9767184, 0.5835, 1, -0.02582255, 0.1525984, 0.06581844, 0.985756, 0.767, 1, -0.04474986, 0.0824699, 0.0861493, 0.9918541, 1, 1, -0.03105188, 0.06427672, 0.07550835, 0.9945868, 1.233, 1, -0.009868504, 0.07025333, 0.05677193, 0.9958635, 1.667, 1, 0.004480779, 0.116066, 0.03980981, 0.9924332)
+tracks/3/type = "position_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("camera0:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 151.733, 167.221, 77.7464)
+tracks/4/type = "position_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("camera0_target:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 2.53978, 145.446, 1.1503)
+tracks/5/type = "rotation_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("camera0_roll:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)

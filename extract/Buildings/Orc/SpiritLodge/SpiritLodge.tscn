@@ -1,0 +1,135 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/SpiritLodge/SpiritLodge.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/SpiritLodge/SpiritLodge.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/SpiritLodge/SpiritLodge.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/SpiritLodge/SpiritLodge.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/SpiritLodge/SpiritLodge.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/SpiritLodge/SpiritLodge.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/SpiritLodge/SpiritLodge.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/SpiritLodge/SpiritLodge.mat6.tres" id="mat_6"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/SpiritLodge/SpiritLodge.mat7.tres" id="mat_7"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/SpiritLodge/SpiritLodge.mat8.tres" id="mat_8"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Orc/SpiritLodge/SpiritLodge.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Orc/SpiritLodge/SpiritLodge.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/SpiritLodge/SpiritLodge.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/SpiritLodge/SpiritLodge.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/SpiritLodge/SpiritLodge.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/SpiritLodge/SpiritLodge.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/SpiritLodge/SpiritLodge.fx4.tscn" id="fx_4"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/SpiritLodge/SpiritLodge.fx5.tscn" id="fx_5"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/SpiritLodge/SpiritLodge.fx6.tscn" id="fx_6"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/SpiritLodge/SpiritLodge.fx7.tscn" id="fx_7"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/SpiritLodge/SpiritLodge.fx8.tscn" id="fx_8"]
+
+[node name="SpiritLodge" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node57|SNDxDOLB|0", "Death|node58|UBRxDOMB|0.033")
+metadata/war3_model_bounds_min = Vector3(-118.058, -75.9011, -119.949)
+metadata/war3_model_bounds_max = Vector3(118.348, 248.692, 117.565)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="geoset6" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_6")
+
+[node name="geoset7" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_7")
+
+[node name="geoset8" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_8")
+
+[node name="fx_node48" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node49" parent="." instance=ExtResource("fx_1")]
+
+[node name="fx_node50" parent="." instance=ExtResource("fx_2")]
+
+[node name="fx_node51" parent="." instance=ExtResource("fx_3")]
+
+[node name="fx_node52" parent="." instance=ExtResource("fx_4")]
+
+[node name="fx_node53" parent="." instance=ExtResource("fx_5")]
+
+[node name="fx_node54" parent="." instance=ExtResource("fx_6")]
+
+[node name="fx_node55" parent="." instance=ExtResource("fx_7")]
+
+[node name="fx_node56" parent="." instance=ExtResource("fx_8")]
+
+[node name="light_node39" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.76431, 88.3565, 0.62918)
+metadata/war3_light_type = 0
+metadata/war3_light_color = Vector3(1, 1, 1)
+metadata/war3_light_intensity = 18
+metadata/war3_light_ambient_color = Vector3(1, 1, 1)
+metadata/war3_light_ambient_intensity = 0
+metadata/war3_light_attenuation_start = 80
+metadata/war3_light_attenuation_end = 200
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.1349268, 0, -0.9908556, 0.1464574, 0.989016, -0.0199434, 0.979972, -0.147809, -0.1334448, 386.394, 46.3909, -58.0238)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -167.363, 129.914, 17.3824)
+
+[node name="attach_origin_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1629, 20.8603, -2.37141)
+
+[node name="attach_overhead_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9317, 265.03, -21.0033)
+
+[node name="attach_sprite_first_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.67114, 187.28, -5.87241)
+
+[node name="attach_sprite_second_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.982, 57.735, 39.2367)
+
+[node name="attach_sprite_third_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5175, 57.735, -94.8159)
+
+[node name="attach_Sprite_RallyPoint_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 127.574, 19.6062, 83.9073)
+
+[node name="attach_Sprite_Medium_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.1529, 20.8603, -2.37141)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

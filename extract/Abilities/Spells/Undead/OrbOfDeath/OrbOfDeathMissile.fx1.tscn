@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Undead/OrbOfDeath/OrbOfDeathMissile.fx1.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+[ext_resource type="Shader" path="res://assets/shaders/war3_particle_process.gdshader" id="process_shader"]
+
+[sub_resource type="ShaderMaterial" id="process"]
+resource_local_to_scene = true
+shader = ExtResource("process_shader")
+shader_parameter/emit_direction = Vector3(0, 1, 0)
+shader_parameter/emit_spread = 0.0
+shader_parameter/speed_min = 110.0
+shader_parameter/speed_max = 110.0
+shader_parameter/gravity_accel = 0.0
+shader_parameter/emit_box = Vector2(21.0693, 18.0295)
+shader_parameter/emit_local = false
+
+[node name="fx_node8" type="GPUParticles3D"]
+transform = Transform3D(5.960464E-08, 0.9999999, 0, -0.9999999, 5.960464E-08, -0, -0, 0, 1, -19.6674, 8.16133, -1.48694)
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 15
+lifetime = 0.485
+local_coords = false
+emitting = true
+visibility_aabb = AABB(-120.025, -120.025, -120.025, 240.05, 240.05, 240.05)
+metadata/war3_filter_mode = 1
+metadata/war3_head_or_tail = 1
+metadata/war3_tail_length = 1.6
+metadata/war3_texture = "Textures/Star8b.blp"

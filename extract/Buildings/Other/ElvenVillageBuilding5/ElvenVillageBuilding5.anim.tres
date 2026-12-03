@@ -1,0 +1,14 @@
+[gd_resource type="AnimationLibrary" load_steps=5 format=3]
+
+[ext_resource type="Animation" path="res://extract/Buildings/Other/ElvenVillageBuilding5/ElvenVillageBuilding5.00_Stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/ElvenVillageBuilding5/ElvenVillageBuilding5.01_Portrait_1.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/ElvenVillageBuilding5/ElvenVillageBuilding5.02_Death.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/ElvenVillageBuilding5/ElvenVillageBuilding5.03_Decay.tres" id="anim_3"]
+
+[resource]
+_data = {
+&"Stand": ExtResource("anim_0"),
+&"Portrait -1": ExtResource("anim_1"),
+&"Death": ExtResource("anim_2"),
+&"Decay": ExtResource("anim_3"),
+}

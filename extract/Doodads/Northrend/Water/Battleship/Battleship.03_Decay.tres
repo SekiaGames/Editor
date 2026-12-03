@@ -1,0 +1,55 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Decay"
+length = 60.1
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Skeleton3D:BoneDeathmaster")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 13.4676, -76.82419, -0, 0.1, 1, 13.4676, -76.78879, -0, 3.85, 1, 13.4676, -76.66298, -0, 7.6, 1, 13.4676, -78.8748, -0, 11.35, 1, 13.4676, -83.42426, -0, 15.1, 1, 13.4676, -90.31133, -0, 18.85, 1, 13.4676, -99.53603, -0, 22.6, 1, 13.4676, -111.0984, -0, 26.35, 1, 13.4676, -124.9983, -0, 30.1, 1, 13.4676, -141.2359, -0, 33.85, 1, 13.4676, -159.8111, -0, 37.6, 1, 13.4676, -180.7239, -0, 41.35, 1, 13.4676, -203.9743, -0, 45.1, 1, 13.4676, -229.5623, -0, 48.85, 1, 13.4676, -257.4879, -0, 52.6, 1, 13.4676, -287.7512, -0, 56.35, 1, 13.4676, -320.352, -0, 60.1, 1, 13.4676, -355.2905, -0)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Skeleton3D:BoneDeathmaster")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0.152698, 0, -0.000170655, -0.9882729)
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Skeleton3D/geoset0:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Model/Skeleton3D/geoset1:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Model/Skeleton3D/geoset2:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 59.066),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}

@@ -1,0 +1,97 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/GoldMine/Goldmine.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/GoldMine/Goldmine.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/GoldMine/Goldmine.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/GoldMine/Goldmine.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/GoldMine/Goldmine.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/GoldMine/Goldmine.mat4.tres" id="mat_4"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Other/GoldMine/Goldmine.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Other/GoldMine/Goldmine.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/GoldMine/Goldmine.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/GoldMine/Goldmine.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/GoldMine/Goldmine.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/GoldMine/Goldmine.fx3.tscn" id="fx_3"]
+
+[node name="Goldmine" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node10|SNDXDGLD|0.033")
+metadata/war3_model_bounds_min = Vector3(-172.916, -112.959, -121.026)
+metadata/war3_model_bounds_max = Vector3(145.783, 152.904, 153.073)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="attach_node0" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "MineExtra"
+
+[node name="fx_node6" parent="Model/Skeleton3D/attach_node0" instance=ExtResource("fx_0")]
+
+[node name="fx_node7" parent="Model/Skeleton3D/attach_node0" instance=ExtResource("fx_1")]
+
+[node name="fx_node8" parent="Model/Skeleton3D/attach_node0" instance=ExtResource("fx_2")]
+
+[node name="attach_node2" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy02"
+
+[node name="fx_node9" parent="Model/Skeleton3D/attach_node2" instance=ExtResource("fx_3")]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(0.1392556, 0, -0.9902565, -0, 1, 0, 0.9902565, 0, 0.1392556, 329.858, 76, 100.52)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.22135, 76, 54.3052)
+
+[node name="attach_origin_ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "MineExtra"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_origin_ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.0075, -27.67705, -19.63569)
+
+[node name="attach_Sprite_RallyPoint" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "MineExtra"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Sprite_RallyPoint"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95.87711, -35.81573, 22.6621)
+
+[node name="attach_Overhead_ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "MineExtra"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Overhead_ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.0074, 128.5066, -19.63569)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

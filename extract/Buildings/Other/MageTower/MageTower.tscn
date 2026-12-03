@@ -1,0 +1,135 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/MageTower/MageTower.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/MageTower/MageTower.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/MageTower/MageTower.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/MageTower/MageTower.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/MageTower/MageTower.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/MageTower/MageTower.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/MageTower/MageTower.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/MageTower/MageTower.mat6.tres" id="mat_6"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/MageTower/MageTower.mat7.tres" id="mat_7"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/MageTower/MageTower.mat8.tres" id="mat_8"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/MageTower/MageTower.mat9.tres" id="mat_9"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Other/MageTower/MageTower.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Other/MageTower/MageTower.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/MageTower/MageTower.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/MageTower/MageTower.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/MageTower/MageTower.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/MageTower/MageTower.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/MageTower/MageTower.fx4.tscn" id="fx_4"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/MageTower/MageTower.fx5.tscn" id="fx_5"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/MageTower/MageTower.fx6.tscn" id="fx_6"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/MageTower/MageTower.fx7.tscn" id="fx_7"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/MageTower/MageTower.fx8.tscn" id="fx_8"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/MageTower/MageTower.fx9.tscn" id="fx_9"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/MageTower/MageTower.fx10.tscn" id="fx_10"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/MageTower/MageTower.fx11.tscn" id="fx_11"]
+
+[node name="MageTower" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node32|SNDxDHLB|0")
+metadata/war3_model_bounds_min = Vector3(-155.887, -142.76, -145.644)
+metadata/war3_model_bounds_max = Vector3(137.101, 239.217, 128.051)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="geoset6" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_6")
+
+[node name="geoset7" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_7")
+
+[node name="geoset8" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_8")
+
+[node name="geoset9" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_9")
+
+[node name="fx_node20" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node21" parent="." instance=ExtResource("fx_1")]
+
+[node name="fx_node22" parent="." instance=ExtResource("fx_2")]
+
+[node name="fx_node23" parent="." instance=ExtResource("fx_3")]
+
+[node name="fx_node24" parent="." instance=ExtResource("fx_4")]
+
+[node name="fx_node25" parent="." instance=ExtResource("fx_5")]
+
+[node name="fx_node26" parent="." instance=ExtResource("fx_6")]
+
+[node name="fx_node27" parent="." instance=ExtResource("fx_7")]
+
+[node name="fx_node28" parent="." instance=ExtResource("fx_8")]
+
+[node name="fx_node29" parent="." instance=ExtResource("fx_9")]
+
+[node name="fx_node30" parent="." instance=ExtResource("fx_10")]
+
+[node name="fx_node31" parent="." instance=ExtResource("fx_11")]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(0.3597789, 0, -0.9330376, -0.2098882, 0.9743699, -0.0809328, 0.9091238, 0.2249515, 0.3505578, 446.094, 224.104, 167.447)
+fov = 33.05197
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.1226, 117.218, 0.878992)
+
+[node name="attach_Overhead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.184376, 242.284, -0.916756)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.184387, 4.92417, -0.916756)
+
+[node name="attach_Sprite_First_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.74, -0.759561, -22.0237)
+
+[node name="attach_Sprite_Second_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.267, 40.1842, 45.7033)
+
+[node name="attach_Sprite_Third_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.2815, 166.74, -77.5725)
+
+[node name="attach_Sprite_RallyPoint_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.7546, 0, -50.5981)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

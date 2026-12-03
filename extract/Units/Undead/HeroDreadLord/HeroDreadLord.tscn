@@ -1,0 +1,161 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/HeroDreadLord/HeroDreadLord.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/HeroDreadLord/HeroDreadLord.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/HeroDreadLord/HeroDreadLord.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/HeroDreadLord/HeroDreadLord.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/HeroDreadLord/HeroDreadLord.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/HeroDreadLord/HeroDreadLord.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/HeroDreadLord/HeroDreadLord.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/HeroDreadLord/HeroDreadLord.mat6.tres" id="mat_6"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/HeroDreadLord/HeroDreadLord.mat7.tres" id="mat_7"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/HeroDreadLord/HeroDreadLord.mat8.tres" id="mat_8"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/HeroDreadLord/HeroDreadLord.mat9.tres" id="mat_9"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/HeroDreadLord/HeroDreadLord.mat10.tres" id="mat_10"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/HeroDreadLord/HeroDreadLord.mat11.tres" id="mat_11"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Undead/HeroDreadLord/HeroDreadLord.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Undead/HeroDreadLord/HeroDreadLord.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/HeroDreadLord/HeroDreadLord.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/HeroDreadLord/HeroDreadLord.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/HeroDreadLord/HeroDreadLord.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/HeroDreadLord/HeroDreadLord.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/HeroDreadLord/HeroDreadLord.fx4.tscn" id="fx_4"]
+
+[node name="HeroDreadLord" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Walk|node186|FPTxFBL1|0.167", "Walk|node187|FPTxFBR1|0.667", "Death|node182|SNDXDDRL|0", "Dissipate|node183|SPNXUDIS|0")
+metadata/war3_billboard_bones = "Plane15w,Plane14,Plane11,Plane16,Plane19ww,Plane12,Plane09,Plane10,Plane08w,Plane07,Plane06,Plane02w,Plane01,Plane20,Plane05,Plane03"
+metadata/war3_model_bounds_min = Vector3(-147.817, -6.03654, -156.696)
+metadata/war3_model_bounds_max = Vector3(174.313, 161.958, 165.434)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="geoset6" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_6")
+
+[node name="geoset7" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_7")
+
+[node name="geoset8" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_8")
+
+[node name="geoset9" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_9")
+
+[node name="geoset10" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_10")
+
+[node name="geoset11" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_11")
+
+[node name="attach_node156" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_R"
+
+[node name="fx_node177" parent="Model/Skeleton3D/attach_node156" instance=ExtResource("fx_0")]
+
+[node name="attach_node162" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_L"
+
+[node name="fx_node178" parent="Model/Skeleton3D/attach_node162" instance=ExtResource("fx_1")]
+
+[node name="fx_node179" parent="Model/Skeleton3D/attach_node162" instance=ExtResource("fx_2")]
+
+[node name="attach_node145" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Root"
+
+[node name="fx_node180" parent="Model/Skeleton3D/attach_node145" instance=ExtResource("fx_3")]
+
+[node name="fx_node181" parent="." instance=ExtResource("fx_4")]
+
+[node name="attach_Foot_Right_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Foot_L"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Right_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2565, -20.40308, -2.306999)
+
+[node name="attach_Foot_Left_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Foot_R"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Left_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.13748, -19.28627, -2.411401)
+
+[node name="attach_Hand_Right_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_R"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Right_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.31497, -26.3643, -3.295601)
+
+[node name="attach_Weapon_Right_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_R"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Weapon_Right_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.31497, -42.681, -3.295601)
+
+[node name="attach_Hand_Left_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_L"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Left_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.64981, -27.1719, -3.2131)
+
+[node name="attach_Weapon_Left_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_L"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Weapon_Left_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.64981, -43.4886, -3.2131)
+
+[node name="attach_Head_-_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Head"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Head_-_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8864, 8.491096, -0.1437958)
+
+[node name="attach_Chest_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Chest"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Chest_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.70513, 12.08511, 0.0132837)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.166763, 0.00209024)
+
+[node name="attach_OverHead_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Origin Ref"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_OverHead_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 132.6648, 0)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

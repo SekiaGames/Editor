@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Doodads/Outland/Rocks/Outland_MagmaRock/Outland_MagmaRock1.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Outland/Rocks/Outland_MagmaRock/Outland_MagmaRock1.mat0.tres" id="mat_0"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Outland/Rocks/Outland_MagmaRock/Outland_MagmaRock1.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Outland/Rocks/Outland_MagmaRock/Outland_MagmaRock1.fx1.tscn" id="fx_1"]
+
+[node name="Outland_MagmaRock1" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="fx_node1" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node2" parent="." instance=ExtResource("fx_1")]
+
+[editable path="Model"]

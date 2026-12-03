@@ -1,0 +1,96 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Doodads/Icecrown/Terrain/IceCrownThroneGate/IceCrownThroneGate.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Icecrown/Terrain/IceCrownThroneGate/IceCrownThroneGate.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Icecrown/Terrain/IceCrownThroneGate/IceCrownThroneGate.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Icecrown/Terrain/IceCrownThroneGate/IceCrownThroneGate.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Icecrown/Terrain/IceCrownThroneGate/IceCrownThroneGate.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Icecrown/Terrain/IceCrownThroneGate/IceCrownThroneGate.mat4.tres" id="mat_4"]
+[ext_resource type="AnimationLibrary" path="res://extract/Doodads/Icecrown/Terrain/IceCrownThroneGate/IceCrownThroneGate.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Doodads/Icecrown/Terrain/IceCrownThroneGate/IceCrownThroneGate.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Icecrown/Terrain/IceCrownThroneGate/IceCrownThroneGate.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Icecrown/Terrain/IceCrownThroneGate/IceCrownThroneGate.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Icecrown/Terrain/IceCrownThroneGate/IceCrownThroneGate.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Icecrown/Terrain/IceCrownThroneGate/IceCrownThroneGate.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Icecrown/Terrain/IceCrownThroneGate/IceCrownThroneGate.fx4.tscn" id="fx_4"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Icecrown/Terrain/IceCrownThroneGate/IceCrownThroneGate.fx5.tscn" id="fx_5"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Icecrown/Terrain/IceCrownThroneGate/IceCrownThroneGate.fx6.tscn" id="fx_6"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Icecrown/Terrain/IceCrownThroneGate/IceCrownThroneGate.fx7.tscn" id="fx_7"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Icecrown/Terrain/IceCrownThroneGate/IceCrownThroneGate.fx8.tscn" id="fx_8"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Icecrown/Terrain/IceCrownThroneGate/IceCrownThroneGate.fx9.tscn" id="fx_9"]
+
+[node name="IceCrownThroneGate" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("death|node20|SNDXDGAT|0.06")
+metadata/war3_model_bounds_min = Vector3(-109.701, -19.3258, -262.856)
+metadata/war3_model_bounds_max = Vector3(66.1507, 276.546, 267.023)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="attach_node1" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Box06"
+
+[node name="fx_node10" parent="Model/Skeleton3D/attach_node1" instance=ExtResource("fx_0")]
+
+[node name="fx_node11" parent="Model/Skeleton3D/attach_node1" instance=ExtResource("fx_1")]
+
+[node name="attach_node2" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Box03"
+
+[node name="fx_node12" parent="Model/Skeleton3D/attach_node2" instance=ExtResource("fx_2")]
+
+[node name="fx_node13" parent="Model/Skeleton3D/attach_node2" instance=ExtResource("fx_3")]
+
+[node name="fx_node14" parent="." instance=ExtResource("fx_4")]
+
+[node name="fx_node15" parent="." instance=ExtResource("fx_5")]
+
+[node name="fx_node16" parent="." instance=ExtResource("fx_6")]
+
+[node name="fx_node17" parent="." instance=ExtResource("fx_7")]
+
+[node name="fx_node18" parent="." instance=ExtResource("fx_8")]
+
+[node name="fx_node19" parent="." instance=ExtResource("fx_9")]
+
+[node name="light_node8" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.51085, 100.29, -43.001)
+metadata/war3_light_type = 0
+metadata/war3_light_color = Vector3(0.74902, 0.913726, 0.988235)
+metadata/war3_light_intensity = 0
+metadata/war3_light_ambient_color = Vector3(1, 1, 1)
+metadata/war3_light_ambient_intensity = 0
+metadata/war3_light_attenuation_start = 80
+metadata/war3_light_attenuation_end = 200
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "stand"
+current_animation = "stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

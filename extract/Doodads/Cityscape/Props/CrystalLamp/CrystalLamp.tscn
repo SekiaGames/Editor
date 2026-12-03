@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Doodads/Cityscape/Props/CrystalLamp/CrystalLamp.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Cityscape/Props/CrystalLamp/CrystalLamp.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Cityscape/Props/CrystalLamp/CrystalLamp.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Cityscape/Props/CrystalLamp/CrystalLamp.mat2.tres" id="mat_2"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Cityscape/Props/CrystalLamp/CrystalLamp.fx0.tscn" id="fx_0"]
+
+[node name="CrystalLamp" type="Node3D"]
+metadata/war3_model_bounds_min = Vector3(-29.3094, 9.16786, -42.9594)
+metadata/war3_model_bounds_max = Vector3(34.2816, 144.939, 47.9872)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="fx_node2" parent="." instance=ExtResource("fx_0")]
+
+[editable path="Model"]

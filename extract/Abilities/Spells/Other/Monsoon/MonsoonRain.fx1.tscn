@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Other/Monsoon/MonsoonRain.fx1.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+
+[sub_resource type="ParticleProcessMaterial" id="process"]
+resource_local_to_scene = true
+direction = Vector3(0, 1, 0)
+spread = 19.0
+initial_velocity_min = 199.81
+initial_velocity_max = 200.19
+gravity = Vector3(0, -0, 0)
+scale_min = 1.0
+scale_max = 1.0
+angle_min = 0.0
+angle_max = 360.0
+emission_shape = 3
+emission_box_extents = Vector3(403.495, 0.01, 122.735)
+
+[node name="fx_node1" type="GPUParticles3D"]
+transform = Transform3D(0, 0, 1, -0.9396928, -0.3420197, 0, 0.3420197, -0.9396928, 0, 43.5112, 460.922, 640.353)
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 8
+lifetime = 5
+local_coords = false
+emitting = true
+visibility_aabb = AABB(-1540, -1540, -1540, 3080, 3080, 3080)
+metadata/war3_filter_mode = 0
+metadata/war3_head_or_tail = 0
+metadata/war3_tail_length = 1
+metadata/war3_texture = "Textures/Dust5A.blp"

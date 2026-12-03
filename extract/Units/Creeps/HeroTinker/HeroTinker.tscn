@@ -1,0 +1,275 @@
+[gd_scene load_steps=40 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.mat6.tres" id="mat_6"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.mat7.tres" id="mat_7"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.mat8.tres" id="mat_8"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.mat9.tres" id="mat_9"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.mat10.tres" id="mat_10"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.mat11.tres" id="mat_11"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.mat12.tres" id="mat_12"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.mat13.tres" id="mat_13"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.mat14.tres" id="mat_14"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.mat15.tres" id="mat_15"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.mat16.tres" id="mat_16"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.mat17.tres" id="mat_17"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.mat18.tres" id="mat_18"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.mat19.tres" id="mat_19"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.mat20.tres" id="mat_20"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.mat21.tres" id="mat_21"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.mat22.tres" id="mat_22"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.mat23.tres" id="mat_23"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.fx4.tscn" id="fx_4"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.fx5.tscn" id="fx_5"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.fx6.tscn" id="fx_6"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.fx7.tscn" id="fx_7"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.fx8.tscn" id="fx_8"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.fx9.tscn" id="fx_9"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.fx10.tscn" id="fx_10"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HeroTinker/HeroTinker.fx11.tscn" id="fx_11"]
+
+[node name="HeroTinker" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Walk|node240|FPTxFBR1|0.2", "Walk|node241|FPTxFBL1|0.634", "death|node244|SNDxDHTI|0", "Morph|node246|SNDxAHTI|0", "Morph|node248|SNDxSHTM|0", "Morph Alternate|node247|SNDxAHTT|0", "Morph Alternate|node249|SNDxSHTA|0", "Walk Alternate|node242|FPTxFWR1|0.1,0.5,0.866", "Walk Alternate|node243|FPTxFWL1|0.1,0.5,0.866", "Death Alternate|node245|SNDxDHTT|0")
+metadata/war3_billboard_bones = "FlameGlow,FlameGlow01,FlameGlow02,Plane07,Plane01,Plane15_Tank,Plane16_Tank,Morph_Plane15_Tank,Morph_Plane16_Tank,FlameGlow05,FlameGlow03,FlameGlow04"
+metadata/war3_model_bounds_min = Vector3(-202.245, 1.11103, -194.205)
+metadata/war3_model_bounds_max = Vector3(186.886, 153.346, 194.926)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="geoset6" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_6")
+
+[node name="geoset7" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_7")
+
+[node name="geoset8" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_8")
+
+[node name="geoset9" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_9")
+
+[node name="geoset10" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_10")
+
+[node name="geoset11" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_11")
+
+[node name="geoset12" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_12")
+
+[node name="geoset13" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_13")
+
+[node name="geoset14" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_14")
+
+[node name="geoset15" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_15")
+
+[node name="geoset16" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_16")
+
+[node name="geoset17" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_17")
+
+[node name="geoset18" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_18")
+
+[node name="geoset19" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_19")
+
+[node name="geoset20" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_20")
+
+[node name="geoset21" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_21")
+
+[node name="geoset22" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_22")
+
+[node name="geoset23" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_23")
+
+[node name="attach_node149" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_BackPack_Smoker_Left"
+
+[node name="fx_node228" parent="Model/Skeleton3D/attach_node149" instance=ExtResource("fx_0")]
+
+[node name="attach_node150" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_BackPack_Smoker_Right"
+
+[node name="fx_node229" parent="Model/Skeleton3D/attach_node150" instance=ExtResource("fx_1")]
+
+[node name="attach_node151" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_BackPack_Missles"
+
+[node name="fx_node230" parent="Model/Skeleton3D/attach_node151" instance=ExtResource("fx_2")]
+
+[node name="fx_node231" parent="Model/Skeleton3D/attach_node151" instance=ExtResource("fx_3")]
+
+[node name="attach_node161" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_BackPack_Smoker_Left02_Tank"
+
+[node name="fx_node232" parent="Model/Skeleton3D/attach_node161" instance=ExtResource("fx_4")]
+
+[node name="attach_node162" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_BackPack_Smoker_Right02_Tank"
+
+[node name="fx_node233" parent="Model/Skeleton3D/attach_node162" instance=ExtResource("fx_5")]
+
+[node name="attach_node166" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_LauncherRight_Tank"
+
+[node name="fx_node234" parent="Model/Skeleton3D/attach_node166" instance=ExtResource("fx_6")]
+
+[node name="fx_node235" parent="Model/Skeleton3D/attach_node166" instance=ExtResource("fx_7")]
+
+[node name="attach_node165" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Turret_Tank"
+
+[node name="fx_node236" parent="Model/Skeleton3D/attach_node165" instance=ExtResource("fx_8")]
+
+[node name="fx_node237" parent="Model/Skeleton3D/attach_node165" instance=ExtResource("fx_9")]
+
+[node name="fx_node238" parent="Model/Skeleton3D/attach_node165" instance=ExtResource("fx_10")]
+
+[node name="fx_node239" parent="Model/Skeleton3D/attach_node165" instance=ExtResource("fx_11")]
+
+[node name="attach_Hand_Right_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_R01"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Right_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.021045, -7.371, 0.9403)
+
+[node name="attach_Hand_Left_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_L01"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Left_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.979564, -9.5264, -0.1274014)
+
+[node name="attach_Head_-_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Head01"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Head_-_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4447, 2.206505, -0.469007)
+
+[node name="attach_Weapon_Left_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Mesh25"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Weapon_Left_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.17843, -0.105011, 3.343601)
+
+[node name="attach_Chest_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Chest01"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Chest_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008840084, 2.791801, -0.426295)
+
+[node name="attach_Foot_Left_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Foot_L01"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Left_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.51778, -17.6248, -4.87924)
+
+[node name="attach_Foot_Right_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Foot_R01"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Right_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6574402, -17.19049, 3.03761)
+
+[node name="attach_Hand_Right__Alternate_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_R03_Tank"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Right__Alternate_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4801998, -6.977997, 0.4386997)
+
+[node name="attach_Hand_Left__Alternate_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_L03_Tank"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Left__Alternate_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1644001, -5.470001, -1.3002)
+
+[node name="attach_Head_Alternate_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Head03_Tank"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Head_Alternate_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.836174, 0.9329987, -0.859088)
+
+[node name="attach_Chest_Alternate_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Chest03_Tank"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Chest_Alternate_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38657, 1.110992, -0.02409399)
+
+[node name="attach_Weapon_Left_Alternate_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Mesh67_Tank"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Weapon_Left_Alternate_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.5626, 26.1284, -72.73579)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+
+[node name="attach_OverHead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 158.155, 0.170321)
+
+[node name="attach_Origin__Alternate_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+
+[node name="attach_OverHead__Alternate_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 213.041, -0.664063)
+
+[node name="attach_Foot_Left__Alternate_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.92132, 0.449106, -75.219)
+
+[node name="attach_Foot_Right__Alternate_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.77896, 0.704402, 74.0035)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Undead/UndeadMine/UndeadMineCircle.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Undead/UndeadMine/UndeadMineCircle.mat0.tres" id="mat_0"]
+
+[node name="UndeadMineCircle" type="Node3D"]
+metadata/war3_model_bounds_min = Vector3(-63.4682, 9.74689, -60.5675)
+metadata/war3_model_bounds_max = Vector3(62.3777, 9.74689, 60.9761)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Origin_Ref/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02946, 9.04978, 0.00241566)
+
+
+[editable path="Model"]

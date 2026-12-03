@@ -1,0 +1,37 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Stand"
+length = 1.133
+loop_mode = 1
+tracks/0/type = "scale_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Skeleton3D:Plane01")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.04, 1, 0.9886809, 0.9886809, 0.9886809, 0.08, 1, 0.9774747, 0.9774747, 0.9774747, 0.121, 1, 0.9662236, 0.9662236, 0.9662236, 0.161, 1, 0.9555916, 0.9555916, 0.9555916, 0.202, 1, 0.9451661, 0.9451661, 0.9451661, 0.242, 1, 0.935571, 0.935571, 0.935571, 0.283, 1, 0.9264456, 0.9264456, 0.9264456, 0.323, 1, 0.9183502, 0.9183502, 0.9183502, 0.364, 1, 0.9109992, 0.9109992, 0.9109992, 0.404, 1, 0.9048663, 0.9048663, 0.9048663, 0.445, 1, 0.899764, 0.899764, 0.899764, 0.485, 1, 0.8960564, 0.8960564, 0.8960564, 0.526, 1, 0.8936771, 0.8936771, 0.8936771, 0.566, 1, 0.8928575, 0.8928575, 0.8928575, 0.606, 1, 0.8935213, 0.8935213, 0.8935213, 0.647, 1, 0.8955871, 0.8955871, 0.8955871, 0.687, 1, 0.898857, 0.898857, 0.898857, 0.728, 1, 0.9033939, 0.9033939, 0.9033939, 0.768, 1, 0.9088792, 0.9088792, 0.9088792, 0.809, 1, 0.9154867, 0.9154867, 0.9154867, 0.849, 1, 0.922797, 0.922797, 0.922797, 0.89, 1, 0.9310749, 0.9310749, 0.9310749, 0.93, 1, 0.9398195, 0.9398195, 0.9398195, 0.971, 1, 0.9493675, 0.9493675, 0.9493675, 1.011, 1, 0.9591559, 0.9591559, 0.9591559, 1.052, 1, 0.9695737, 0.9695737, 0.9695737, 1.092, 1, 0.9800154, 0.9800154, 0.9800154, 1.133, 1, 0.9909026, 0.9909026, 0.9909026)
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Skeleton3D/geoset1:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.133),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("fx_node3:emitting")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.133),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}

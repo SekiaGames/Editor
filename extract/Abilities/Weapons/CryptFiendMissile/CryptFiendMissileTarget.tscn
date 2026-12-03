@@ -1,0 +1,74 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/CryptFiendMissile/CryptFiendMissileTarget.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/CryptFiendMissile/CryptFiendMissileTarget.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/CryptFiendMissile/CryptFiendMissileTarget.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Weapons/CryptFiendMissile/CryptFiendMissileTarget.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Weapons/CryptFiendMissile/CryptFiendMissileTarget.tree.tres" id="anim_tree"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/CryptFiendMissile/CryptFiendMissileTarget.rib0.tres" id="rib_mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/CryptFiendMissile/CryptFiendMissileTarget.rib1.tres" id="rib_mat_1"]
+
+[node name="CryptFiendMissileTarget" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death - 1|node21|SPLTDBS1|0.067", "Death - 2|node22|SPLTDBS0|0.133", "Death - 3|node23|SPLTDBS2|0.033")
+metadata/war3_model_bounds_min = Vector3(-100.856, -5.0096, -24.7786)
+metadata/war3_model_bounds_max = Vector3(3.43591, 59.806, 61.3592)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="attach_node17" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy05"
+
+[node name="rib_node19" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node17"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 10
+metadata/war3_ribbon_height_below = 10
+metadata/war3_ribbon_alpha = 0.4
+metadata/war3_ribbon_life_span = 0.4
+metadata/war3_ribbon_emission_rate = 6
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/CryptFiend.blp"
+
+[node name="attach_node18" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy06"
+
+[node name="rib_node20" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node18"]
+material_override = ExtResource("rib_mat_1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 10
+metadata/war3_ribbon_height_below = 10
+metadata/war3_ribbon_alpha = 0.4
+metadata/war3_ribbon_life_span = 0.4
+metadata/war3_ribbon_emission_rate = 6
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/CryptFiend.blp"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

@@ -1,0 +1,28 @@
+[gd_resource type="AnimationLibrary" load_steps=12 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Human/Militia/Militia.00_Stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Human/Militia/Militia.01_Stand_2.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Human/Militia/Militia.02_Stand_4.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/Human/Militia/Militia.03_Attack.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/Human/Militia/Militia.04_Attack_2.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/Human/Militia/Militia.05_Walk.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://extract/Units/Human/Militia/Militia.06_Death.tres" id="anim_6"]
+[ext_resource type="Animation" path="res://extract/Units/Human/Militia/Militia.07_Decay_Flesh.tres" id="anim_7"]
+[ext_resource type="Animation" path="res://extract/Units/Human/Militia/Militia.08_Decay_Bone.tres" id="anim_8"]
+[ext_resource type="Animation" path="res://extract/Units/Human/Militia/Militia.09_Stand_Ready.tres" id="anim_9"]
+[ext_resource type="Animation" path="res://extract/Units/Human/Militia/Militia.10_Stand_Work.tres" id="anim_10"]
+
+[resource]
+_data = {
+&"Stand": ExtResource("anim_0"),
+&"Stand -2": ExtResource("anim_1"),
+&"Stand - 4": ExtResource("anim_2"),
+&"Attack": ExtResource("anim_3"),
+&"Attack -2 ": ExtResource("anim_4"),
+&"Walk": ExtResource("anim_5"),
+&"Death": ExtResource("anim_6"),
+&"Decay Flesh": ExtResource("anim_7"),
+&"Decay Bone": ExtResource("anim_8"),
+&"Stand Ready": ExtResource("anim_9"),
+&"Stand Work": ExtResource("anim_10"),
+}

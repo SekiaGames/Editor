@@ -1,0 +1,32 @@
+[gd_resource type="AnimationLibrary" load_steps=14 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Demon/Demoness/Demoness.00_Stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Demon/Demoness/Demoness.01_Stand_2.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Demon/Demoness/Demoness.02_Stand_3.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/Demon/Demoness/Demoness.03_Stand_5.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/Demon/Demoness/Demoness.04_Death.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/Demon/Demoness/Demoness.05_Attack_1.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://extract/Units/Demon/Demoness/Demoness.06_Attack_2.tres" id="anim_6"]
+[ext_resource type="Animation" path="res://extract/Units/Demon/Demoness/Demoness.07_Walk.tres" id="anim_7"]
+[ext_resource type="Animation" path="res://extract/Units/Demon/Demoness/Demoness.08_Stand_Ready.tres" id="anim_8"]
+[ext_resource type="Animation" path="res://extract/Units/Demon/Demoness/Demoness.09_Spell_Slam.tres" id="anim_9"]
+[ext_resource type="Animation" path="res://extract/Units/Demon/Demoness/Demoness.10_Spell.tres" id="anim_10"]
+[ext_resource type="Animation" path="res://extract/Units/Demon/Demoness/Demoness.11_Decay_Flesh.tres" id="anim_11"]
+[ext_resource type="Animation" path="res://extract/Units/Demon/Demoness/Demoness.12_Decay_Bone.tres" id="anim_12"]
+
+[resource]
+_data = {
+&"Stand": ExtResource("anim_0"),
+&"Stand - 2": ExtResource("anim_1"),
+&"Stand - 3": ExtResource("anim_2"),
+&"Stand - 5": ExtResource("anim_3"),
+&"Death": ExtResource("anim_4"),
+&"Attack - 1": ExtResource("anim_5"),
+&"Attack - 2": ExtResource("anim_6"),
+&"Walk": ExtResource("anim_7"),
+&"Stand Ready": ExtResource("anim_8"),
+&"Spell Slam": ExtResource("anim_9"),
+&"Spell": ExtResource("anim_10"),
+&"Decay Flesh": ExtResource("anim_11"),
+&"Decay Bone": ExtResource("anim_12"),
+}

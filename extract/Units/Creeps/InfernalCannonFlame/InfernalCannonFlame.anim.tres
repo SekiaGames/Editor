@@ -1,0 +1,18 @@
+[gd_resource type="AnimationLibrary" load_steps=7 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Creeps/InfernalCannonFlame/InfernalCannonFlame.00_Death.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/InfernalCannonFlame/InfernalCannonFlame.01_Decay.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/InfernalCannonFlame/InfernalCannonFlame.02_Stand.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/InfernalCannonFlame/InfernalCannonFlame.03_walk.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/InfernalCannonFlame/InfernalCannonFlame.04_Spell.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/InfernalCannonFlame/InfernalCannonFlame.05_Attack.tres" id="anim_5"]
+
+[resource]
+_data = {
+&"Death": ExtResource("anim_0"),
+&"Decay": ExtResource("anim_1"),
+&"Stand": ExtResource("anim_2"),
+&"walk": ExtResource("anim_3"),
+&"Spell": ExtResource("anim_4"),
+&"Attack": ExtResource("anim_5"),
+}

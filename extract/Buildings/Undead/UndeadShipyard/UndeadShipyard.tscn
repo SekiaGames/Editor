@@ -1,0 +1,114 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/UndeadShipyard/UndeadShipyard.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/UndeadShipyard/UndeadShipyard.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/UndeadShipyard/UndeadShipyard.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/UndeadShipyard/UndeadShipyard.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/UndeadShipyard/UndeadShipyard.mat3.tres" id="mat_3"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Undead/UndeadShipyard/UndeadShipyard.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Undead/UndeadShipyard/UndeadShipyard.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/UndeadShipyard/UndeadShipyard.fx0.tscn" id="fx_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/UndeadShipyard/UndeadShipyard.rib0.tres" id="rib_mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/UndeadShipyard/UndeadShipyard.rib1.tres" id="rib_mat_1"]
+
+[node name="UndeadShipyard" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node16|UBRxDULB|0", "Death|node17|SPNxDUME|0", "Death|node18|SNDxDULB|0")
+metadata/war3_model_bounds_min = Vector3(-148.675, -27.5925, -133.54)
+metadata/war3_model_bounds_max = Vector3(146.407, 163.069, 145.216)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="fx_node13" parent="." instance=ExtResource("fx_0")]
+
+[node name="rib_node14" type="MeshInstance3D" parent="Model"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 25
+metadata/war3_ribbon_height_below = 20
+metadata/war3_ribbon_alpha = 0.7
+metadata/war3_ribbon_life_span = 0.8
+metadata/war3_ribbon_emission_rate = 50
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "buildings/Undead/UndeadShipyard/UndeadShipyard.blp"
+
+[node name="rib_node15" type="MeshInstance3D" parent="Model"]
+material_override = ExtResource("rib_mat_1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 25
+metadata/war3_ribbon_height_below = 15
+metadata/war3_ribbon_alpha = 0.7
+metadata/war3_ribbon_life_span = 0.8
+metadata/war3_ribbon_emission_rate = 35
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "buildings/Undead/UndeadShipyard/UndeadShipyard.blp"
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(0.3034846, 0, -0.9528363, -0.5028955, 0.8493763, -0.1601755, 0.8093166, 0.5277879, 0.2577727, 448.492, 385.392, 138.353)
+fov = 25.58996
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.543, 84.0804, -8.80819)
+
+[node name="attach_BirthLink" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25625, -20.771, 1.24861)
+
+[node name="attach_origin_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.512932, -27.6292, 1.01889)
+
+[node name="attach_overhead_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.14529, 356.177, 2.31923)
+
+[node name="attach_sprite_RallyPoint_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120.64, 5.1246, 148.182)
+
+[node name="attach_sprite_first_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.48, 45.0315, 91.7568)
+
+[node name="attach_sprite_fourth_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 92.6855, 48.0085, -39.6802)
+
+[node name="attach_sprite_second_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.591, 126.052, -30.9795)
+
+[node name="attach_sprite_third_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -89.3859, 45.7599, -82.2441)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

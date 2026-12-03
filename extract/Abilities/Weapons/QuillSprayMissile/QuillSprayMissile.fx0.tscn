@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/QuillSprayMissile/QuillSprayMissile.fx0.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+[ext_resource type="Shader" path="res://assets/shaders/war3_particle_process.gdshader" id="process_shader"]
+
+[sub_resource type="ShaderMaterial" id="process"]
+resource_local_to_scene = true
+shader = ExtResource("process_shader")
+shader_parameter/emit_direction = Vector3(0, 1, 0)
+shader_parameter/emit_spread = 180.0
+shader_parameter/speed_min = 299.9
+shader_parameter/speed_max = 300.1
+shader_parameter/gravity_accel = 0.0
+shader_parameter/emit_box = Vector2(0.5, 0.5)
+shader_parameter/emit_local = false
+
+[node name="fx_node1" type="GPUParticles3D"]
+transform = Transform3D(0.03876173, 0.9991877, 0.01101878, 0.06011915, -0.01333904, 0.9981021, 0.9974383, -0.03802574, -0.06058729, 1.54744, 0, 0.438003)
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 28
+lifetime = 0.335
+local_coords = false
+emitting = false
+visibility_aabb = AABB(-190.75, -190.75, -190.75, 381.5, 381.5, 381.5)
+metadata/war3_filter_mode = 1
+metadata/war3_head_or_tail = 1
+metadata/war3_tail_length = 0.25
+metadata/war3_texture = "Textures/Yellow_Glow3.blp"

@@ -1,0 +1,61 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Stand"
+length = 0.567
+loop_mode = 1
+tracks/0/type = "scale_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Skeleton3D:Plane08")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.5678568, 0.5678568, 0.5678568, 0.04, 1, 0.5197753, 0.5197753, 0.5197753, 0.081, 1, 0.4704918, 0.4704918, 0.4704918, 0.121, 1, 0.5127443, 0.5127443, 0.5127443, 0.162, 1, 0.6486455, 0.6486455, 0.6486455, 0.202, 1, 0.7812321, 0.7812321, 0.7812321, 0.243, 1, 0.9171334, 0.9171334, 0.9171334, 0.283, 1, 0.9307671, 0.9307671, 0.9307671, 0.324, 1, 0.7415305, 0.7415305, 0.7415305, 0.364, 1, 0.5569094, 0.5569094, 0.5569094, 0.405, 1, 0.3927078, 0.3927078, 0.3927078, 0.445, 1, 0.4584352, 0.4584352, 0.4584352, 0.486, 1, 0.5258058, 0.5258058, 0.5258058, 0.526, 1, 0.5915333, 0.5915333, 0.5915333, 0.567, 1, 0.5678568, 0.5678568, 0.5678568)
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Skeleton3D/geoset0:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Skeleton3D/geoset0:surface_material_override/0:shader_parameter/geoset_tint")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0.521569, 0, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("fx_node1:emitting")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("fx_node2:emitting")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}

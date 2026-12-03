@@ -1,0 +1,47 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Portrait"
+length = 1.666
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Skeleton3D:Bone_Root")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.696242, 67.30997, 0.0799238, 0.8, 1, 0.696242, 68.04619, 0.0799238, 1.666, 1, 0.696242, 67.30997, 0.0799238)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Skeleton3D:Bone_Chest")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, -0.000941217, -0.008269572, -0.0127554, 0.999884)
+tracks/2/type = "position_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Skeleton3D:Bone_Arm1_R")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, -4.28454, 16.862, 10.14359, 0.8, 1, -4.301522, 17.40933, 11.47272, 1.666, 1, -4.28454, 16.862, 10.14359)
+tracks/3/type = "position_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Model/Skeleton3D:Bone_Arm1_L")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, -4.28454, 16.91109, -10.84141, 0.8, 1, -4.299764, 17.55332, -12.24148, 1.666, 1, -4.28454, 16.91109, -10.84141)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Model/Skeleton3D:Bone_Head")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, -0.02724734, 0.156836, -0.1643931, 0.9734654, 0.8, 1, -0.03338358, 0.155646, -0.202485, 0.9662607, 1.666, 1, -0.02724734, 0.156836, -0.1643931, 0.9734654)
+tracks/5/type = "rotation_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Model/Skeleton3D:Jaw")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.8, 1, 0, 0, -0.0130896, 0.9999143, 1.666, 1, 0, 0, 0, 1)

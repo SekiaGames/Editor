@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/InfernalBirth.fx5.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+
+[sub_resource type="ParticleProcessMaterial" id="process"]
+resource_local_to_scene = true
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 500.0
+initial_velocity_max = 500.0
+gravity = Vector3(0, -0, 0)
+scale_min = 1.0
+scale_max = 1.0
+angle_min = 0.0
+angle_max = 360.0
+
+[node name="fx_node27" type="GPUParticles3D"]
+transform = Transform3D(-0.01745212, 0.9998477, 0, -0.9998477, -0.01745212, -0, -0, 0, 1, -0.228831, 114.67, 1.41854)
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 30
+lifetime = 0.5
+local_coords = false
+one_shot = true
+emitting = false
+visibility_aabb = AABB(-415, -415, -415, 830, 830, 830)
+metadata/war3_filter_mode = 1
+metadata/war3_head_or_tail = 0
+metadata/war3_tail_length = 0.5
+metadata/war3_texture = "Textures/Dust5A.blp"

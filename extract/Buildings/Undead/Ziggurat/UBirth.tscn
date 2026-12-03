@@ -1,0 +1,111 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/Ziggurat/UBirth.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Ziggurat/UBirth.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Ziggurat/UBirth.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Ziggurat/UBirth.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Ziggurat/UBirth.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Ziggurat/UBirth.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Ziggurat/UBirth.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Ziggurat/UBirth.mat6.tres" id="mat_6"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Ziggurat/UBirth.mat7.tres" id="mat_7"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Ziggurat/UBirth.mat8.tres" id="mat_8"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Undead/Ziggurat/UBirth.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Undead/Ziggurat/UBirth.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/Ziggurat/UBirth.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/Ziggurat/UBirth.fx1.tscn" id="fx_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Ziggurat/UBirth.rib0.tres" id="rib_mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Ziggurat/UBirth.rib1.tres" id="rib_mat_1"]
+
+[node name="UBirth" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node66|SNDXAUB1|0.034", "Birth|node67|SNDXAUB2|1.7", "Birth|node68|SNDXAUB3|14.3", "Birth|node69|SNDXAUB4|59.967")
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="geoset6" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_6")
+
+[node name="geoset7" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_7")
+
+[node name="geoset8" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_8")
+
+[node name="attach_node34" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "OuterParticleSpinDummy"
+
+[node name="fx_node62" parent="Model/Skeleton3D/attach_node34" instance=ExtResource("fx_0")]
+
+[node name="fx_node63" parent="." instance=ExtResource("fx_1")]
+
+[node name="attach_node59" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy01ribbon03"
+
+[node name="rib_node64" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node59"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+visible = false
+metadata/war3_ribbon_height_above = 18
+metadata/war3_ribbon_height_below = 18
+metadata/war3_ribbon_alpha = 0.7
+metadata/war3_ribbon_life_span = 0.7
+metadata/war3_ribbon_emission_rate = 15
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/Star8b.blp"
+
+[node name="attach_node61" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy01ribbon02"
+
+[node name="rib_node65" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node61"]
+material_override = ExtResource("rib_mat_1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+visible = false
+metadata/war3_ribbon_height_above = 18
+metadata/war3_ribbon_height_below = 18
+metadata/war3_ribbon_alpha = 0.7
+metadata/war3_ribbon_life_span = 0.7
+metadata/war3_ribbon_emission_rate = 15
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/Star8b.blp"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Birth"
+current_animation = "Birth"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

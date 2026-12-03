@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/MortarTeam/MortarTeam.fx0.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+
+[sub_resource type="ParticleProcessMaterial" id="process"]
+resource_local_to_scene = true
+direction = Vector3(0, 1, 0)
+spread = 43.0
+initial_velocity_min = 62.14
+initial_velocity_max = 62.34
+gravity = Vector3(0, -0, 0)
+scale_min = 1.0
+scale_max = 1.0
+angle_min = 0.0
+angle_max = 360.0
+emission_shape = 3
+emission_box_extents = Vector3(1.065, 0.01, 1.365)
+
+[node name="fx_node95" type="GPUParticles3D"]
+transform = Transform3D(0.3309318, 0.94365, -0.002978576, -0.9436488, 0.3309168, -0.004592459, -0.003348012, 0.00433052, 0.999985, 35.9774, 35.6536, 21.4319)
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 36
+lifetime = 0.695
+local_coords = false
+emitting = false
+visibility_aabb = AABB(-104.8852, -104.8852, -104.8852, 209.7704, 209.7704, 209.7704)
+metadata/war3_filter_mode = 1
+metadata/war3_head_or_tail = 0
+metadata/war3_tail_length = 1
+metadata/war3_texture = "Textures/Clouds32_anim.blp"

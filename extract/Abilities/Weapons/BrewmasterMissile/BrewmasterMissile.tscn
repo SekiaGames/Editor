@@ -1,0 +1,49 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/BrewmasterMissile/BrewmasterMissile.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/BrewmasterMissile/BrewmasterMissile.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Weapons/BrewmasterMissile/BrewmasterMissile.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Weapons/BrewmasterMissile/BrewmasterMissile.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/BrewmasterMissile/BrewmasterMissile.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/BrewmasterMissile/BrewmasterMissile.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/BrewmasterMissile/BrewmasterMissile.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/BrewmasterMissile/BrewmasterMissile.fx3.tscn" id="fx_3"]
+
+[node name="BrewmasterMissile" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node6|SNDXANSM|0")
+metadata/war3_model_bounds_min = Vector3(-19.3289, -16.801, -11.7614)
+metadata/war3_model_bounds_max = Vector3(15.6254, 18.5873, 15.1647)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="attach_node0" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Cylinder01"
+
+[node name="fx_node2" parent="Model/Skeleton3D/attach_node0" instance=ExtResource("fx_0")]
+
+[node name="fx_node3" parent="." instance=ExtResource("fx_1")]
+
+[node name="fx_node4" parent="." instance=ExtResource("fx_2")]
+
+[node name="fx_node5" parent="." instance=ExtResource("fx_3")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

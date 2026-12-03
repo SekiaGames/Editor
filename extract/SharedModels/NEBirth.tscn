@@ -1,0 +1,143 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/SharedModels/NEBirth.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/SharedModels/NEBirth.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/SharedModels/NEBirth.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/SharedModels/NEBirth.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/SharedModels/NEBirth.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/SharedModels/NEBirth.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/SharedModels/NEBirth.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/SharedModels/NEBirth.mat6.tres" id="mat_6"]
+[ext_resource type="ShaderMaterial" path="res://extract/SharedModels/NEBirth.mat7.tres" id="mat_7"]
+[ext_resource type="ShaderMaterial" path="res://extract/SharedModels/NEBirth.mat8.tres" id="mat_8"]
+[ext_resource type="AnimationLibrary" path="res://extract/SharedModels/NEBirth.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/SharedModels/NEBirth.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/SharedModels/NEBirth.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/SharedModels/NEBirth.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/SharedModels/NEBirth.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/SharedModels/NEBirth.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/SharedModels/NEBirth.fx4.tscn" id="fx_4"]
+[ext_resource type="PackedScene" path="res://extract/SharedModels/NEBirth.fx5.tscn" id="fx_5"]
+[ext_resource type="PackedScene" path="res://extract/SharedModels/NEBirth.fx6.tscn" id="fx_6"]
+[ext_resource type="ShaderMaterial" path="res://extract/SharedModels/NEBirth.rib0.tres" id="rib_mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/SharedModels/NEBirth.rib1.tres" id="rib_mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/SharedModels/NEBirth.rib2.tres" id="rib_mat_2"]
+
+[node name="NEBirth" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node111|SNDXASWE|0")
+metadata/war3_billboard_bones = "Plane08,Plane07,Plane35"
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="geoset6" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_6")
+
+[node name="geoset7" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_7")
+
+[node name="geoset8" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_8")
+
+[node name="fx_node101" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node102" parent="." instance=ExtResource("fx_1")]
+
+[node name="fx_node103" parent="." instance=ExtResource("fx_2")]
+
+[node name="fx_node104" parent="." instance=ExtResource("fx_3")]
+
+[node name="fx_node105" parent="." instance=ExtResource("fx_4")]
+
+[node name="fx_node106" parent="." instance=ExtResource("fx_5")]
+
+[node name="fx_node107" parent="." instance=ExtResource("fx_6")]
+
+[node name="attach_node93" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy02z"
+
+[node name="rib_node108" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node93"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+visible = false
+metadata/war3_ribbon_height_above = 18
+metadata/war3_ribbon_height_below = 18
+metadata/war3_ribbon_alpha = 1
+metadata/war3_ribbon_life_span = 0.7
+metadata/war3_ribbon_emission_rate = 13
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "SharedModels/NightElfBirth2.blp"
+
+[node name="attach_node96" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy09"
+
+[node name="rib_node109" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node96"]
+material_override = ExtResource("rib_mat_1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+visible = false
+metadata/war3_ribbon_height_above = 20
+metadata/war3_ribbon_height_below = 20
+metadata/war3_ribbon_alpha = 0.8
+metadata/war3_ribbon_life_span = 0.8
+metadata/war3_ribbon_emission_rate = 13
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "SharedModels/NightElfBirth2.blp"
+
+[node name="attach_node99" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy12"
+
+[node name="rib_node110" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node99"]
+material_override = ExtResource("rib_mat_2")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+visible = false
+metadata/war3_ribbon_height_above = 20
+metadata/war3_ribbon_height_below = 20
+metadata/war3_ribbon_alpha = 0.8
+metadata/war3_ribbon_life_span = 1
+metadata/war3_ribbon_emission_rate = 13
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "SharedModels/NightElfBirth2.blp"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Birth"
+current_animation = "Birth"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

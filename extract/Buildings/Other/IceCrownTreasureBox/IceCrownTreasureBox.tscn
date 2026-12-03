@@ -1,0 +1,96 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/IceCrownTreasureBox/IceCrownTreasureBox.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/IceCrownTreasureBox/IceCrownTreasureBox.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/IceCrownTreasureBox/IceCrownTreasureBox.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/IceCrownTreasureBox/IceCrownTreasureBox.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/IceCrownTreasureBox/IceCrownTreasureBox.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/IceCrownTreasureBox/IceCrownTreasureBox.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/IceCrownTreasureBox/IceCrownTreasureBox.mat5.tres" id="mat_5"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Other/IceCrownTreasureBox/IceCrownTreasureBox.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Other/IceCrownTreasureBox/IceCrownTreasureBox.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/IceCrownTreasureBox/IceCrownTreasureBox.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/IceCrownTreasureBox/IceCrownTreasureBox.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/IceCrownTreasureBox/IceCrownTreasureBox.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/IceCrownTreasureBox/IceCrownTreasureBox.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/IceCrownTreasureBox/IceCrownTreasureBox.fx4.tscn" id="fx_4"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/IceCrownTreasureBox/IceCrownTreasureBox.fx5.tscn" id="fx_5"]
+
+[node name="IceCrownTreasureBox" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node17|SNDXDFRM|0")
+metadata/war3_model_bounds_min = Vector3(-104.808, -20.5357, -113.875)
+metadata/war3_model_bounds_max = Vector3(127.601, 290.55, 93.4132)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="fx_node11" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node12" parent="." instance=ExtResource("fx_1")]
+
+[node name="fx_node13" parent="." instance=ExtResource("fx_2")]
+
+[node name="fx_node14" parent="." instance=ExtResource("fx_3")]
+
+[node name="fx_node15" parent="." instance=ExtResource("fx_4")]
+
+[node name="fx_node16" parent="." instance=ExtResource("fx_5")]
+
+[node name="light_node9" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.8287, 139.762, 12.3162)
+metadata/war3_light_type = 0
+metadata/war3_light_color = Vector3(0, 0.470588, 1)
+metadata/war3_light_intensity = 8
+metadata/war3_light_ambient_color = Vector3(1, 1, 1)
+metadata/war3_light_ambient_intensity = 0
+metadata/war3_light_attenuation_start = 80
+metadata/war3_light_attenuation_end = 200
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.05733516, 0, -0.998355, -0.3302786, 0.9436928, 0.01896778, 0.9421404, 0.3308228, -0.05410678, 647.199, 372.901, -5.35893)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.9719, 123.883, 35.3685)
+
+[node name="attach_Sprite_RallyPoint_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 127.339, -11.5961, 70.7331)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand Third"
+current_animation = "Stand Third"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

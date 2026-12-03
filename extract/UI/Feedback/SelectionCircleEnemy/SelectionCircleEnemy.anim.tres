@@ -1,0 +1,14 @@
+[gd_resource type="AnimationLibrary" load_steps=5 format=3]
+
+[ext_resource type="Animation" path="res://extract/UI/Feedback/SelectionCircleEnemy/SelectionCircleEnemy.00_medium.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/UI/Feedback/SelectionCircleEnemy/SelectionCircleEnemy.01_small.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/UI/Feedback/SelectionCircleEnemy/SelectionCircleEnemy.02_Large.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/UI/Feedback/SelectionCircleEnemy/SelectionCircleEnemy.03_Larger.tres" id="anim_3"]
+
+[resource]
+_data = {
+&"medium": ExtResource("anim_0"),
+&"small": ExtResource("anim_1"),
+&"Large": ExtResource("anim_2"),
+&"Larger": ExtResource("anim_3"),
+}

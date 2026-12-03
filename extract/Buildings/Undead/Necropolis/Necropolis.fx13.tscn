@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/Necropolis/Necropolis.fx13.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+[ext_resource type="Shader" path="res://assets/shaders/war3_particle_process.gdshader" id="process_shader"]
+
+[sub_resource type="ShaderMaterial" id="process"]
+resource_local_to_scene = true
+shader = ExtResource("process_shader")
+shader_parameter/emit_direction = Vector3(0, 1, 0)
+shader_parameter/emit_spread = 0.0
+shader_parameter/speed_min = 159.98
+shader_parameter/speed_max = 160.02
+shader_parameter/gravity_accel = 0.0
+shader_parameter/emit_box = Vector2(8.0, 8.0)
+shader_parameter/emit_local = false
+
+[node name="fx_node30" type="GPUParticles3D"]
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 3
+lifetime = 0.3
+local_coords = false
+emitting = true
+visibility_aabb = AABB(-112, -112, -112, 224, 224, 224)
+metadata/war3_filter_mode = 1
+metadata/war3_head_or_tail = 1
+metadata/war3_tail_length = 1
+metadata/war3_texture = "Textures/CloudSingle.blp"

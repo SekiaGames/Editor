@@ -1,0 +1,146 @@
+[gd_resource type="AnimationNodeStateMachine" load_steps=39 format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_0"]
+animation = &"birth - 1"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_1"]
+animation = &"birth - 2"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_2"]
+animation = &"birth - 3"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_3"]
+animation = &"birth - 4"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_4"]
+animation = &"birth - 5"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_5"]
+animation = &"birth - 6"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_6"]
+animation = &"birth - 7"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_7"]
+animation = &"birth - 8"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_8"]
+animation = &"birth - 9"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_9"]
+animation = &"birth - 10"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_10"]
+animation = &"Death"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_11"]
+animation = &"Death 2"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_12"]
+animation = &"Death 3"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_0"]
+xfade_time = 0
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_1"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_2"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_3"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_4"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_5"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_6"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_7"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_8"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_9"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_10"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_11"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_12"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_13"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_14"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_15"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_16"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_17"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_18"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_19"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_20"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_21"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_22"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_23"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_24"]
+xfade_time = 0.15
+
+
+[resource]
+"states/birth - 1/node" = SubResource("tree_anim_0")
+"states/birth - 1/position" = Vector2(320, 60)
+"states/birth - 2/node" = SubResource("tree_anim_1")
+"states/birth - 2/position" = Vector2(640, 60)
+"states/birth - 3/node" = SubResource("tree_anim_2")
+"states/birth - 3/position" = Vector2(960, 60)
+"states/birth - 4/node" = SubResource("tree_anim_3")
+"states/birth - 4/position" = Vector2(1280, 60)
+"states/birth - 5/node" = SubResource("tree_anim_4")
+"states/birth - 5/position" = Vector2(320, 240)
+"states/birth - 6/node" = SubResource("tree_anim_5")
+"states/birth - 6/position" = Vector2(640, 240)
+"states/birth - 7/node" = SubResource("tree_anim_6")
+"states/birth - 7/position" = Vector2(960, 240)
+"states/birth - 8/node" = SubResource("tree_anim_7")
+"states/birth - 8/position" = Vector2(1280, 240)
+"states/birth - 9/node" = SubResource("tree_anim_8")
+"states/birth - 9/position" = Vector2(320, 420)
+"states/birth - 10/node" = SubResource("tree_anim_9")
+"states/birth - 10/position" = Vector2(640, 420)
+"states/Death/node" = SubResource("tree_anim_10")
+"states/Death/position" = Vector2(960, 420)
+"states/Death 2/node" = SubResource("tree_anim_11")
+"states/Death 2/position" = Vector2(1280, 420)
+"states/Death 3/node" = SubResource("tree_anim_12")
+"states/Death 3/position" = Vector2(320, 600)
+transitions = ["Start", "birth - 1", SubResource("tree_trans_0"), "birth - 1", "birth - 2", SubResource("tree_trans_1"), "birth - 2", "birth - 1", SubResource("tree_trans_2"), "birth - 1", "birth - 3", SubResource("tree_trans_3"), "birth - 3", "birth - 1", SubResource("tree_trans_4"), "birth - 1", "birth - 4", SubResource("tree_trans_5"), "birth - 4", "birth - 1", SubResource("tree_trans_6"), "birth - 1", "birth - 5", SubResource("tree_trans_7"), "birth - 5", "birth - 1", SubResource("tree_trans_8"), "birth - 1", "birth - 6", SubResource("tree_trans_9"), "birth - 6", "birth - 1", SubResource("tree_trans_10"), "birth - 1", "birth - 7", SubResource("tree_trans_11"), "birth - 7", "birth - 1", SubResource("tree_trans_12"), "birth - 1", "birth - 8", SubResource("tree_trans_13"), "birth - 8", "birth - 1", SubResource("tree_trans_14"), "birth - 1", "birth - 9", SubResource("tree_trans_15"), "birth - 9", "birth - 1", SubResource("tree_trans_16"), "birth - 1", "birth - 10", SubResource("tree_trans_17"), "birth - 10", "birth - 1", SubResource("tree_trans_18"), "birth - 1", "Death", SubResource("tree_trans_19"), "Death", "birth - 1", SubResource("tree_trans_20"), "birth - 1", "Death 2", SubResource("tree_trans_21"), "Death 2", "birth - 1", SubResource("tree_trans_22"), "birth - 1", "Death 3", SubResource("tree_trans_23"), "Death 3", "birth - 1", SubResource("tree_trans_24")]

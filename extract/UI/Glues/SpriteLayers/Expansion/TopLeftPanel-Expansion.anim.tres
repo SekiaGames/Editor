@@ -1,0 +1,130 @@
+[gd_resource type="AnimationLibrary" load_steps=63 format=3]
+
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.00_Death.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.01_Stand_Alternate.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.02_Birth.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.03_Stand.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.04_MainMenu_Birth.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.05_MainMenu_Stand.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.06_MainMenu_Death.tres" id="anim_6"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.07_RealmSelection_Birth.tres" id="anim_7"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.08_RealmSelection_Stand.tres" id="anim_8"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.09_RealmSelection_Death.tres" id="anim_9"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.10_SinglePlayer_Birth.tres" id="anim_10"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.11_SinglePlayer_Stand.tres" id="anim_11"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.12_SinglePlayer_Death.tres" id="anim_12"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.13_SinglePlayer_Birth_Alternate.tres" id="anim_13"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.14_SinglePlayer_Death_Alternate.tres" id="anim_14"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.15_MainCancelPanel_Birth.tres" id="anim_15"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.16_MainCancelPanel_Stand.tres" id="anim_16"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.17_MainCancelPanel_Death.tres" id="anim_17"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.18_SinglePlayerSkirmish_Birth.tres" id="anim_18"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.19_SinglePlayerSkirmish_Stand.tres" id="anim_19"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.20_SinglePlayerSkirmish_Death.tres" id="anim_20"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.21_SinglePlayerSkirmish_Morph.tres" id="anim_21"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.22_SinglePlayerSkirmish_Morph_Alternate.tres" id="anim_22"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.23_BattlenetChatRoom_Birth.tres" id="anim_23"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.24_BattlenetChatRoom_Stand.tres" id="anim_24"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.25_BattlenetChatRoom_Death.tres" id="anim_25"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.26_BattlenetUserlist_Morph.tres" id="anim_26"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.27_BattlenetUserlist_Morph_Alternate.tres" id="anim_27"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.28_BattlenetWelcome_Birth.tres" id="anim_28"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.29_BattlenetWelcome_Stand.tres" id="anim_29"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.30_BattlenetWelcome_Death.tres" id="anim_30"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.31_BattlenetChannel_Birth.tres" id="anim_31"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.32_BattlenetChannel_Stand.tres" id="anim_32"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.33_BattlenetChannel_Death.tres" id="anim_33"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.34_BattlenetProfile_Birth.tres" id="anim_34"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.35_BattlenetProfile_Stand.tres" id="anim_35"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.36_BattlenetProfile_Death.tres" id="anim_36"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.37_BattlenetAMM_Birth.tres" id="anim_37"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.38_BattlenetAMM_Stand.tres" id="anim_38"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.39_BattlenetAMM_Death.tres" id="anim_39"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.40_BattlenetCustom_Birth.tres" id="anim_40"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.41_BattlenetCustom_Stand.tres" id="anim_41"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.42_BattlenetCustom_Death.tres" id="anim_42"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.43_BattlenetCustomCreate_Birth.tres" id="anim_43"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.44_BattlenetCustomCreate_Stand.tres" id="anim_44"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.45_BattlenetCustomCreate_Death.tres" id="anim_45"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.46_BattlenetAdvancedOptions_Morph.tres" id="anim_46"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.47_BattlenetAdvancedOptions_Morph_Alternate.tres" id="anim_47"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.48_BattlenetTeamChat_Birth.tres" id="anim_48"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.49_BattlenetTeamChat_Stand.tres" id="anim_49"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.50_BattlenetTeamChat_Death.tres" id="anim_50"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.51_MultiplayerSubmenu_Morph.tres" id="anim_51"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.52_MultiplayerSubmenu_Morph_Alternate.tres" id="anim_52"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.53_MultiplayerPreGameChat_Birth.tres" id="anim_53"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.54_MultiplayerPreGameChat_Stand.tres" id="anim_54"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.55_MultiplayerPreGameChat_Death.tres" id="anim_55"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.56_Options_Birth.tres" id="anim_56"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.57_Options_Stand.tres" id="anim_57"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.58_Options_Death.tres" id="anim_58"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.59_Options_Morph.tres" id="anim_59"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.60_Options_Stand_Alternate.tres" id="anim_60"]
+[ext_resource type="Animation" path="res://extract/UI/Glues/SpriteLayers/Expansion/TopLeftPanel-Expansion.61_Options_Morph_Alternate.tres" id="anim_61"]
+
+[resource]
+_data = {
+&"Death": ExtResource("anim_0"),
+&"Stand Alternate": ExtResource("anim_1"),
+&"Birth": ExtResource("anim_2"),
+&"Stand": ExtResource("anim_3"),
+&"MainMenu Birth": ExtResource("anim_4"),
+&"MainMenu Stand": ExtResource("anim_5"),
+&"MainMenu Death": ExtResource("anim_6"),
+&"RealmSelection Birth": ExtResource("anim_7"),
+&"RealmSelection Stand": ExtResource("anim_8"),
+&"RealmSelection Death": ExtResource("anim_9"),
+&"SinglePlayer Birth": ExtResource("anim_10"),
+&"SinglePlayer Stand": ExtResource("anim_11"),
+&"SinglePlayer Death": ExtResource("anim_12"),
+&"SinglePlayer Birth Alternate": ExtResource("anim_13"),
+&"SinglePlayer Death Alternate": ExtResource("anim_14"),
+&"MainCancelPanel Birth": ExtResource("anim_15"),
+&"MainCancelPanel Stand": ExtResource("anim_16"),
+&"MainCancelPanel Death": ExtResource("anim_17"),
+&"SinglePlayerSkirmish Birth": ExtResource("anim_18"),
+&"SinglePlayerSkirmish Stand": ExtResource("anim_19"),
+&"SinglePlayerSkirmish Death": ExtResource("anim_20"),
+&"SinglePlayerSkirmish Morph": ExtResource("anim_21"),
+&"SinglePlayerSkirmish Morph Alternate": ExtResource("anim_22"),
+&"BattlenetChatRoom Birth": ExtResource("anim_23"),
+&"BattlenetChatRoom Stand": ExtResource("anim_24"),
+&"BattlenetChatRoom Death": ExtResource("anim_25"),
+&"BattlenetUserlist Morph": ExtResource("anim_26"),
+&"BattlenetUserlist Morph Alternate": ExtResource("anim_27"),
+&"BattlenetWelcome Birth": ExtResource("anim_28"),
+&"BattlenetWelcome Stand": ExtResource("anim_29"),
+&"BattlenetWelcome Death": ExtResource("anim_30"),
+&"BattlenetChannel Birth": ExtResource("anim_31"),
+&"BattlenetChannel Stand": ExtResource("anim_32"),
+&"BattlenetChannel Death": ExtResource("anim_33"),
+&"BattlenetProfile Birth": ExtResource("anim_34"),
+&"BattlenetProfile Stand": ExtResource("anim_35"),
+&"BattlenetProfile Death": ExtResource("anim_36"),
+&"BattlenetAMM Birth": ExtResource("anim_37"),
+&"BattlenetAMM Stand": ExtResource("anim_38"),
+&"BattlenetAMM Death": ExtResource("anim_39"),
+&"BattlenetCustom Birth": ExtResource("anim_40"),
+&"BattlenetCustom Stand": ExtResource("anim_41"),
+&"BattlenetCustom Death": ExtResource("anim_42"),
+&"BattlenetCustomCreate Birth": ExtResource("anim_43"),
+&"BattlenetCustomCreate Stand": ExtResource("anim_44"),
+&"BattlenetCustomCreate Death": ExtResource("anim_45"),
+&"BattlenetAdvancedOptions Morph": ExtResource("anim_46"),
+&"BattlenetAdvancedOptions Morph Alternate": ExtResource("anim_47"),
+&"BattlenetTeamChat Birth": ExtResource("anim_48"),
+&"BattlenetTeamChat Stand": ExtResource("anim_49"),
+&"BattlenetTeamChat Death": ExtResource("anim_50"),
+&"MultiplayerSubmenu Morph": ExtResource("anim_51"),
+&"MultiplayerSubmenu Morph Alternate": ExtResource("anim_52"),
+&"MultiplayerPreGameChat Birth": ExtResource("anim_53"),
+&"MultiplayerPreGameChat Stand": ExtResource("anim_54"),
+&"MultiplayerPreGameChat Death": ExtResource("anim_55"),
+&"Options Birth": ExtResource("anim_56"),
+&"Options Stand": ExtResource("anim_57"),
+&"Options Death": ExtResource("anim_58"),
+&"Options Morph": ExtResource("anim_59"),
+&"Options Stand Alternate": ExtResource("anim_60"),
+&"Options Morph Alternate": ExtResource("anim_61"),
+}

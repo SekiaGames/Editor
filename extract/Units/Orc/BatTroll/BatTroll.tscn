@@ -1,0 +1,159 @@
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Orc/BatTroll/BatTroll.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/BatTroll/BatTroll.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/BatTroll/BatTroll.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/BatTroll/BatTroll.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/BatTroll/BatTroll.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/BatTroll/BatTroll.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/BatTroll/BatTroll.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/BatTroll/BatTroll.mat6.tres" id="mat_6"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/BatTroll/BatTroll.mat7.tres" id="mat_7"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/BatTroll/BatTroll.mat8.tres" id="mat_8"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/BatTroll/BatTroll.mat9.tres" id="mat_9"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/BatTroll/BatTroll.mat10.tres" id="mat_10"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/BatTroll/BatTroll.mat11.tres" id="mat_11"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/BatTroll/BatTroll.mat12.tres" id="mat_12"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/BatTroll/BatTroll.mat13.tres" id="mat_13"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/BatTroll/BatTroll.mat14.tres" id="mat_14"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/BatTroll/BatTroll.mat15.tres" id="mat_15"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Orc/BatTroll/BatTroll.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Orc/BatTroll/BatTroll.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/Orc/BatTroll/BatTroll.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/Orc/BatTroll/BatTroll.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Units/Orc/BatTroll/BatTroll.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Units/Orc/BatTroll/BatTroll.fx3.tscn" id="fx_3"]
+
+[node name="BatTroll" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node96|SNDXDBAT|0", "Death|node98|SPNxOBBT|0.033", "Death Spell|node97|SNDXAUCO|0")
+metadata/war3_billboard_bones = "Plane07,Plane05,Plane04,Box03"
+metadata/war3_model_bounds_min = Vector3(-85.538, -37.6372, -84.663)
+metadata/war3_model_bounds_max = Vector3(59.1038, 107.467, 82.8162)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="geoset6" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_6")
+
+[node name="geoset7" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_7")
+
+[node name="geoset8" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_8")
+
+[node name="geoset9" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_9")
+
+[node name="geoset10" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_10")
+
+[node name="geoset11" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_11")
+
+[node name="geoset12" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_12")
+
+[node name="geoset13" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_13")
+
+[node name="geoset14" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_14")
+
+[node name="geoset15" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_15")
+
+[node name="attach_node37" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Mesh05"
+
+[node name="fx_node92" parent="Model/Skeleton3D/attach_node37" instance=ExtResource("fx_0")]
+
+[node name="fx_node93" parent="Model/Skeleton3D/attach_node37" instance=ExtResource("fx_1")]
+
+[node name="fx_node94" parent="." instance=ExtResource("fx_2")]
+
+[node name="fx_node95" parent="." instance=ExtResource("fx_3")]
+
+[node name="attach_Head_Mount_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_head"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Head_Mount_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.613901, 2.548, 0.480764)
+
+[node name="attach_Chest_Mount_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone ROOT"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Chest_Mount_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4443398, 14.96587, 2.7322)
+
+[node name="attach_Weapon_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Mesh05"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Weapon_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5591011, -4.5489, -13.8343)
+
+[node name="attach_Hand_Right_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_L Rider"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Right_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1665, -5.3885, 0.3699989)
+
+[node name="attach_Head_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Head Rider"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Head_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.1304, 2.112106, -0.413045)
+
+[node name="attach_Hand_Left_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_R Rider"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Left_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.166401, -5.4555, -0.8626003)
+
+[node name="attach_Chest_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Chest Rider"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Chest_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3810005, 4.774601, -0.295129)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.746727, -27.2487, 0.00209021)
+
+[node name="attach_OverHead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 139.147, 0.00209024)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

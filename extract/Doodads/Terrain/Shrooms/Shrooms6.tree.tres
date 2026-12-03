@@ -1,0 +1,58 @@
+[gd_resource type="AnimationNodeStateMachine" load_steps=15 format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_0"]
+animation = &"stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_1"]
+animation = &"stand hit"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_2"]
+animation = &"death"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_3"]
+animation = &"Birth"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_4"]
+animation = &"Spell EatTree"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_0"]
+xfade_time = 0
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_1"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_2"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_3"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_4"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_5"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_6"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_7"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_8"]
+xfade_time = 0.15
+
+
+[resource]
+"states/stand/node" = SubResource("tree_anim_0")
+"states/stand/position" = Vector2(320, 60)
+"states/stand hit/node" = SubResource("tree_anim_1")
+"states/stand hit/position" = Vector2(640, 60)
+"states/death/node" = SubResource("tree_anim_2")
+"states/death/position" = Vector2(960, 60)
+"states/Birth/node" = SubResource("tree_anim_3")
+"states/Birth/position" = Vector2(1280, 60)
+"states/Spell EatTree/node" = SubResource("tree_anim_4")
+"states/Spell EatTree/position" = Vector2(320, 240)
+transitions = ["Start", "stand", SubResource("tree_trans_0"), "stand", "stand hit", SubResource("tree_trans_1"), "stand hit", "stand", SubResource("tree_trans_2"), "stand", "death", SubResource("tree_trans_3"), "death", "stand", SubResource("tree_trans_4"), "stand", "Birth", SubResource("tree_trans_5"), "Birth", "stand", SubResource("tree_trans_6"), "stand", "Spell EatTree", SubResource("tree_trans_7"), "Spell EatTree", "stand", SubResource("tree_trans_8")]

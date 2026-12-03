@@ -1,0 +1,26 @@
+[gd_resource type="AnimationLibrary" load_steps=11 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Undead/Scarab/Scarab.00_Stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Undead/Scarab/Scarab.01_Stand_2.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Undead/Scarab/Scarab.02_Walk.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/Undead/Scarab/Scarab.03_Death.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/Undead/Scarab/Scarab.04_Attack.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/Undead/Scarab/Scarab.05_Attack_2.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://extract/Units/Undead/Scarab/Scarab.06_Birth.tres" id="anim_6"]
+[ext_resource type="Animation" path="res://extract/Units/Undead/Scarab/Scarab.07_Morph.tres" id="anim_7"]
+[ext_resource type="Animation" path="res://extract/Units/Undead/Scarab/Scarab.08_Stand_Alternate.tres" id="anim_8"]
+[ext_resource type="Animation" path="res://extract/Units/Undead/Scarab/Scarab.09_Morph_Alternate.tres" id="anim_9"]
+
+[resource]
+_data = {
+&"Stand": ExtResource("anim_0"),
+&"Stand - 2": ExtResource("anim_1"),
+&"Walk": ExtResource("anim_2"),
+&"Death": ExtResource("anim_3"),
+&"Attack": ExtResource("anim_4"),
+&"Attack - 2": ExtResource("anim_5"),
+&"Birth": ExtResource("anim_6"),
+&"Morph": ExtResource("anim_7"),
+&"Stand Alternate": ExtResource("anim_8"),
+&"Morph Alternate": ExtResource("anim_9"),
+}

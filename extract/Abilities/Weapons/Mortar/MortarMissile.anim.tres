@@ -1,0 +1,14 @@
+[gd_resource type="AnimationLibrary" load_steps=5 format=3]
+
+[ext_resource type="Animation" path="res://extract/Abilities/Weapons/Mortar/MortarMissile.00_Stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Abilities/Weapons/Mortar/MortarMissile.01_Death.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Abilities/Weapons/Mortar/MortarMissile.02_Death_2.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Abilities/Weapons/Mortar/MortarMissile.03_Death_3.tres" id="anim_3"]
+
+[resource]
+_data = {
+&"Stand": ExtResource("anim_0"),
+&"Death": ExtResource("anim_1"),
+&"Death - 2": ExtResource("anim_2"),
+&"Death - 3": ExtResource("anim_3"),
+}

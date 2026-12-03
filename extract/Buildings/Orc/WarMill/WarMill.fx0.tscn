@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/WarMill/WarMill.fx0.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+
+[sub_resource type="ParticleProcessMaterial" id="process"]
+resource_local_to_scene = true
+direction = Vector3(0, 1, 0)
+spread = 16.5
+initial_velocity_min = 73.98
+initial_velocity_max = 74.02
+gravity = Vector3(0, -0, 0)
+scale_min = 1.0
+scale_max = 1.0
+angle_min = 0.0
+angle_max = 360.0
+emission_shape = 3
+emission_box_extents = Vector3(10, 0.01, 10)
+
+[node name="fx_node53" type="GPUParticles3D"]
+transform = Transform3D(0.4851258, 0.01676108, 0.8742837, -0.01173583, 0.999851, -0.01265634, -0.8743656, -0.00412053, 0.4852502, 62.8951, 33.4018, -82.8092)
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 13
+lifetime = 1.715
+local_coords = false
+emitting = false
+visibility_aabb = AABB(-230.365, -230.365, -230.365, 460.73, 460.73, 460.73)
+metadata/war3_filter_mode = 0
+metadata/war3_head_or_tail = 0
+metadata/war3_tail_length = 1
+metadata/war3_texture = "Textures/CloudSingleBlend.blp"

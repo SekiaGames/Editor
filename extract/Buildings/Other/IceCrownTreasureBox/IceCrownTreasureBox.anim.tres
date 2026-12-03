@@ -1,0 +1,16 @@
+[gd_resource type="AnimationLibrary" load_steps=6 format=3]
+
+[ext_resource type="Animation" path="res://extract/Buildings/Other/IceCrownTreasureBox/IceCrownTreasureBox.00_Birth.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/IceCrownTreasureBox/IceCrownTreasureBox.01_Stand_Portrait.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/IceCrownTreasureBox/IceCrownTreasureBox.02_Stand_Third.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/IceCrownTreasureBox/IceCrownTreasureBox.03_Stand_Second.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/IceCrownTreasureBox/IceCrownTreasureBox.04_Death.tres" id="anim_4"]
+
+[resource]
+_data = {
+&"Birth": ExtResource("anim_0"),
+&"Stand Portrait": ExtResource("anim_1"),
+&"Stand Third": ExtResource("anim_2"),
+&"Stand Second": ExtResource("anim_3"),
+&"Death": ExtResource("anim_4"),
+}

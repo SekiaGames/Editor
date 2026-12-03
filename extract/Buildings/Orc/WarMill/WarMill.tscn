@@ -1,0 +1,160 @@
+[gd_scene load_steps=28 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/WarMill/WarMill.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/WarMill/WarMill.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/WarMill/WarMill.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/WarMill/WarMill.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/WarMill/WarMill.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/WarMill/WarMill.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/WarMill/WarMill.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/WarMill/WarMill.mat6.tres" id="mat_6"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/WarMill/WarMill.mat7.tres" id="mat_7"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/WarMill/WarMill.mat8.tres" id="mat_8"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/WarMill/WarMill.mat9.tres" id="mat_9"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/WarMill/WarMill.mat10.tres" id="mat_10"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/WarMill/WarMill.mat11.tres" id="mat_11"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/WarMill/WarMill.mat12.tres" id="mat_12"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/WarMill/WarMill.mat13.tres" id="mat_13"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/WarMill/WarMill.mat14.tres" id="mat_14"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Orc/WarMill/WarMill.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Orc/WarMill/WarMill.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/WarMill/WarMill.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/WarMill/WarMill.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/WarMill/WarMill.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/WarMill/WarMill.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/WarMill/WarMill.fx4.tscn" id="fx_4"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/WarMill/WarMill.fx5.tscn" id="fx_5"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/WarMill/WarMill.fx6.tscn" id="fx_6"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/WarMill/WarMill.fx7.tscn" id="fx_7"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Orc/WarMill/WarMill.fx8.tscn" id="fx_8"]
+
+[node name="WarMill" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node62|SNDxDOLS|0", "Death|node63|UBRxDOMB|0")
+metadata/war3_billboard_bones = "Plane22,Plane24,Plane25,Plane20,Plane18,Plane17,Plane19"
+metadata/war3_model_bounds_min = Vector3(-172.55, -98.6894, -139.217)
+metadata/war3_model_bounds_max = Vector3(122.356, 166.097, 152.423)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="geoset6" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_6")
+
+[node name="geoset7" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_7")
+
+[node name="geoset8" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_8")
+
+[node name="geoset9" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_9")
+
+[node name="geoset10" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_10")
+
+[node name="geoset11" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_11")
+
+[node name="geoset12" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_12")
+
+[node name="geoset13" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_13")
+
+[node name="geoset14" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_14")
+
+[node name="fx_node53" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node54" parent="." instance=ExtResource("fx_1")]
+
+[node name="fx_node55" parent="." instance=ExtResource("fx_2")]
+
+[node name="fx_node56" parent="." instance=ExtResource("fx_3")]
+
+[node name="fx_node57" parent="." instance=ExtResource("fx_4")]
+
+[node name="fx_node58" parent="." instance=ExtResource("fx_5")]
+
+[node name="fx_node59" parent="." instance=ExtResource("fx_6")]
+
+[node name="fx_node60" parent="." instance=ExtResource("fx_7")]
+
+[node name="fx_node61" parent="." instance=ExtResource("fx_8")]
+
+[node name="light_node44" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.671222, 103.866, 0.892891)
+metadata/war3_light_type = 0
+metadata/war3_light_color = Vector3(1, 1, 1)
+metadata/war3_light_intensity = 18
+metadata/war3_light_ambient_color = Vector3(1, 1, 1)
+metadata/war3_light_ambient_intensity = 0
+metadata/war3_light_attenuation_start = 80
+metadata/war3_light_attenuation_end = 200
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.3730088, 0, -0.9278278, -0.1867213, 0.9795408, 0.07506639, 0.9088452, 0.2012456, -0.3653773, 326.265, 142.844, -146.491)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -171.131, 32.7056, 53.474)
+
+[node name="attach_origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.1714, 33.624, 2.25355)
+
+[node name="attach_overhead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.29391, 326.628, -20.1047)
+
+[node name="attach_sprite_first_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.1616, 81.2249, -12.3859)
+
+[node name="attach_sprite_second_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.3387, 134.625, 66.266)
+
+[node name="attach_sprite_third_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96.07, 141.908, -9.73963)
+
+[node name="attach_sprite_RallyPoint_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131.713, 64.1592, 116.114)
+
+[node name="attach_Sprite_Medium_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.7446, 33.624, 2.25355)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

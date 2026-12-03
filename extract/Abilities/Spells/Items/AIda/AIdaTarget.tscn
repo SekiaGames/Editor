@@ -1,0 +1,51 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Items/AIda/AIdaTarget.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Items/AIda/AIdaTarget.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Items/AIda/AIdaTarget.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Items/AIda/AIdaTarget.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Items/AIda/AIdaTarget.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Items/AIda/AIdaTarget.mat4.tres" id="mat_4"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Items/AIda/AIdaTarget.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Items/AIda/AIdaTarget.tree.tres" id="anim_tree"]
+
+[node name="AIdaTarget" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node22|Point01|0")
+metadata/war3_billboard_bones = "Plane04,Plane19,Plane18,Plane20,Plane17,Plane21,Plane10,Plane09,Plane12,Plane11,Plane14,Plane15,Plane16,Plane13"
+metadata/war3_model_bounds_min = Vector3(-59.1164, -49.0532, -46.7917)
+metadata/war3_model_bounds_max = Vector3(48.4733, 61.6938, 58.5731)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

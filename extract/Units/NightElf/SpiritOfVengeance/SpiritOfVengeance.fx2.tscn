@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/SpiritOfVengeance/SpiritOfVengeance.fx2.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+[ext_resource type="Shader" path="res://assets/shaders/war3_particle_process.gdshader" id="process_shader"]
+
+[sub_resource type="ShaderMaterial" id="process"]
+resource_local_to_scene = true
+shader = ExtResource("process_shader")
+shader_parameter/emit_direction = Vector3(0, 1, 0)
+shader_parameter/emit_spread = 28.0
+shader_parameter/speed_min = 558.43
+shader_parameter/speed_max = 558.77
+shader_parameter/gravity_accel = 1206.2
+shader_parameter/emit_box = Vector2(0.005, 0.005)
+shader_parameter/emit_local = false
+
+[node name="fx_node126" type="GPUParticles3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.37842, 35.917, -1.85951)
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 51
+lifetime = 0.8
+local_coords = false
+emitting = false
+visibility_aabb = AABB(-710.3199, -710.3199, -710.3199, 1420.64, 1420.64, 1420.64)
+metadata/war3_filter_mode = 1
+metadata/war3_head_or_tail = 2
+metadata/war3_tail_length = 0.5
+metadata/war3_texture = "Textures/Purple_Star.blp"

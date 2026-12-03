@@ -1,0 +1,16 @@
+[gd_resource type="AnimationLibrary" load_steps=6 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Orc/SerpentWard/SerpentWard.00_Birth.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Orc/SerpentWard/SerpentWard.01_Stand.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Orc/SerpentWard/SerpentWard.02_Attack.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/Orc/SerpentWard/SerpentWard.03_Death.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/Orc/SerpentWard/SerpentWard.04_Portrait.tres" id="anim_4"]
+
+[resource]
+_data = {
+&"Birth": ExtResource("anim_0"),
+&"Stand": ExtResource("anim_1"),
+&"Attack": ExtResource("anim_2"),
+&"Death": ExtResource("anim_3"),
+&"Portrait": ExtResource("anim_4"),
+}

@@ -1,0 +1,25 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/UI/Console/NightElf/NightElfUI.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Console/NightElf/NightElfUI.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Console/NightElf/NightElfUI.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Console/NightElf/NightElfUI.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Console/NightElf/NightElfUI.mat3.tres" id="mat_3"]
+
+[node name="NightElfUI" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[editable path="Model"]

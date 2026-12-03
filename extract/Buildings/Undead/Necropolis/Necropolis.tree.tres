@@ -1,0 +1,124 @@
+[gd_resource type="AnimationNodeStateMachine" load_steps=33 format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_0"]
+animation = &"birth"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_1"]
+animation = &"Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_2"]
+animation = &"Stand Work"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_3"]
+animation = &"Birth Upgrade First"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_4"]
+animation = &"Stand Upgrade First"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_5"]
+animation = &"Stand Work Upgrade First"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_6"]
+animation = &"Death"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_7"]
+animation = &"Decay"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_8"]
+animation = &"Birth Upgrade Second"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_9"]
+animation = &"Stand Upgrade Second"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_10"]
+animation = &"Stand Work Upgrade Second"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_0"]
+xfade_time = 0
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_1"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_2"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_3"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_4"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_5"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_6"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_7"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_8"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_9"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_10"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_11"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_12"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_13"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_14"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_15"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_16"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_17"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_18"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_19"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_20"]
+xfade_time = 0.15
+
+
+[resource]
+"states/birth/node" = SubResource("tree_anim_0")
+"states/birth/position" = Vector2(320, 60)
+"states/Stand/node" = SubResource("tree_anim_1")
+"states/Stand/position" = Vector2(640, 60)
+"states/Stand Work/node" = SubResource("tree_anim_2")
+"states/Stand Work/position" = Vector2(960, 60)
+"states/Birth Upgrade First/node" = SubResource("tree_anim_3")
+"states/Birth Upgrade First/position" = Vector2(1280, 60)
+"states/Stand Upgrade First/node" = SubResource("tree_anim_4")
+"states/Stand Upgrade First/position" = Vector2(320, 240)
+"states/Stand Work Upgrade First/node" = SubResource("tree_anim_5")
+"states/Stand Work Upgrade First/position" = Vector2(640, 240)
+"states/Death/node" = SubResource("tree_anim_6")
+"states/Death/position" = Vector2(960, 240)
+"states/Decay/node" = SubResource("tree_anim_7")
+"states/Decay/position" = Vector2(1280, 240)
+"states/Birth Upgrade Second/node" = SubResource("tree_anim_8")
+"states/Birth Upgrade Second/position" = Vector2(320, 420)
+"states/Stand Upgrade Second/node" = SubResource("tree_anim_9")
+"states/Stand Upgrade Second/position" = Vector2(640, 420)
+"states/Stand Work Upgrade Second/node" = SubResource("tree_anim_10")
+"states/Stand Work Upgrade Second/position" = Vector2(960, 420)
+transitions = ["Start", "Stand", SubResource("tree_trans_0"), "Stand", "birth", SubResource("tree_trans_1"), "birth", "Stand", SubResource("tree_trans_2"), "Stand", "Stand Work", SubResource("tree_trans_3"), "Stand Work", "Stand", SubResource("tree_trans_4"), "Stand", "Birth Upgrade First", SubResource("tree_trans_5"), "Birth Upgrade First", "Stand", SubResource("tree_trans_6"), "Stand", "Stand Upgrade First", SubResource("tree_trans_7"), "Stand Upgrade First", "Stand", SubResource("tree_trans_8"), "Stand", "Stand Work Upgrade First", SubResource("tree_trans_9"), "Stand Work Upgrade First", "Stand", SubResource("tree_trans_10"), "Stand", "Death", SubResource("tree_trans_11"), "Death", "Stand", SubResource("tree_trans_12"), "Stand", "Decay", SubResource("tree_trans_13"), "Decay", "Stand", SubResource("tree_trans_14"), "Stand", "Birth Upgrade Second", SubResource("tree_trans_15"), "Birth Upgrade Second", "Stand", SubResource("tree_trans_16"), "Stand", "Stand Upgrade Second", SubResource("tree_trans_17"), "Stand Upgrade Second", "Stand", SubResource("tree_trans_18"), "Stand", "Stand Work Upgrade Second", SubResource("tree_trans_19"), "Stand Work Upgrade Second", "Stand", SubResource("tree_trans_20")]

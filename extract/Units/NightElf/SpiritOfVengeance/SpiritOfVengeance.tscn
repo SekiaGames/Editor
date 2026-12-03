@@ -1,0 +1,162 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/NightElf/SpiritOfVengeance/SpiritOfVengeance.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/SpiritOfVengeance/SpiritOfVengeance.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/SpiritOfVengeance/SpiritOfVengeance.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/SpiritOfVengeance/SpiritOfVengeance.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/SpiritOfVengeance/SpiritOfVengeance.mat3.tres" id="mat_3"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/NightElf/SpiritOfVengeance/SpiritOfVengeance.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/NightElf/SpiritOfVengeance/SpiritOfVengeance.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/NightElf/SpiritOfVengeance/SpiritOfVengeance.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/NightElf/SpiritOfVengeance/SpiritOfVengeance.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Units/NightElf/SpiritOfVengeance/SpiritOfVengeance.fx2.tscn" id="fx_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/SpiritOfVengeance/SpiritOfVengeance.rib0.tres" id="rib_mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/SpiritOfVengeance/SpiritOfVengeance.rib1.tres" id="rib_mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/SpiritOfVengeance/SpiritOfVengeance.rib2.tres" id="rib_mat_2"]
+
+[node name="SpiritOfVengeance" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Walk|node130|FPTxFBR1|0.134", "Walk|node131|FPTxFBL1|0.448")
+metadata/war3_billboard_bones = "Plane01,Plane02,Plane03,Plane04,Plane05,Plane06,Plane07,Plane08,Plane09,Plane81,Plane82,Plane83,Plane84,Plane85,Plane86,Plane87,Plane88,Plane89,Plane90,Plane91"
+metadata/war3_model_bounds_min = Vector3(-110.805, -31.1421, -81.0675)
+metadata/war3_model_bounds_max = Vector3(67.5144, 236.153, 112.881)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="attach_node68" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Root"
+
+[node name="fx_node124" parent="Model/Skeleton3D/attach_node68" instance=ExtResource("fx_0")]
+
+[node name="fx_node125" parent="." instance=ExtResource("fx_1")]
+
+[node name="fx_node126" parent="." instance=ExtResource("fx_2")]
+
+[node name="attach_node103" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy06"
+
+[node name="rib_node127" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node103"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 3
+metadata/war3_ribbon_height_below = 3
+metadata/war3_ribbon_alpha = 0.5
+metadata/war3_ribbon_life_span = 0.6
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "units/NightElf/SpiritOfVengeance/Black128.blp"
+
+[node name="attach_node105" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy09"
+
+[node name="rib_node128" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node105"]
+material_override = ExtResource("rib_mat_1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 3
+metadata/war3_ribbon_height_below = 3
+metadata/war3_ribbon_alpha = 0.5
+metadata/war3_ribbon_life_span = 0.6
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "units/NightElf/SpiritOfVengeance/Black128.blp"
+
+[node name="attach_node113" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy15"
+
+[node name="rib_node129" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node113"]
+material_override = ExtResource("rib_mat_2")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 3
+metadata/war3_ribbon_height_below = 3
+metadata/war3_ribbon_alpha = 0.5
+metadata/war3_ribbon_life_span = 0.6
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "units/NightElf/SpiritOfVengeance/Black128.blp"
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8925, 3.40178, -0.70554)
+
+[node name="attach_OverHead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.89249, 224.844, -0.70554)
+
+[node name="attach_Foot_Left_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Foot_L"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Left_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.26297, -10.42245, -2.3384)
+
+[node name="attach_Foot_Right_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Foot_R"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Right_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.99679, -9.92031, 0.08290005)
+
+[node name="attach_Hand_Right_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_R"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Right_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2046013, -8.999298, 2.7309)
+
+[node name="attach_Weapon_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Object08"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Weapon_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4439001, -30.0812, 9.671101)
+
+[node name="attach_Head_-_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Head"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Head_-_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.46419, 1.206009, -0.346301)
+
+[node name="attach_Hand_Left_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_L"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Left_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.4661, -9.1297, -1.4053)
+
+[node name="attach_Chest_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Chest"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Chest_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.998, 22.329, 0.02454399)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand - 1"
+current_animation = "Stand - 1"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

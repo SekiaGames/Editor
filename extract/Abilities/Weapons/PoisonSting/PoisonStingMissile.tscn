@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/PoisonSting/PoisonStingMissile.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/PoisonSting/PoisonStingMissile.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/PoisonSting/PoisonStingMissile.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Weapons/PoisonSting/PoisonStingMissile.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Weapons/PoisonSting/PoisonStingMissile.tree.tres" id="anim_tree"]
+
+[node name="PoisonStingMissile" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node5|Point01|0")
+metadata/war3_billboard_bones = "Plane01,Plane02"
+metadata/war3_model_bounds_min = Vector3(-142.499, 179.516, -18.9326)
+metadata/war3_model_bounds_max = Vector3(-6.11494, 217.351, 18.8959)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

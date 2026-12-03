@@ -1,0 +1,58 @@
+[gd_resource type="AnimationNodeStateMachine" load_steps=15 format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_0"]
+animation = &"Tab1"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_1"]
+animation = &"Tab2"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_2"]
+animation = &"Tab3"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_3"]
+animation = &"Tab4"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_4"]
+animation = &"Tab5"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_0"]
+xfade_time = 0
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_1"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_2"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_3"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_4"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_5"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_6"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_7"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_8"]
+xfade_time = 0.15
+
+
+[resource]
+"states/Tab1/node" = SubResource("tree_anim_0")
+"states/Tab1/position" = Vector2(320, 60)
+"states/Tab2/node" = SubResource("tree_anim_1")
+"states/Tab2/position" = Vector2(640, 60)
+"states/Tab3/node" = SubResource("tree_anim_2")
+"states/Tab3/position" = Vector2(960, 60)
+"states/Tab4/node" = SubResource("tree_anim_3")
+"states/Tab4/position" = Vector2(1280, 60)
+"states/Tab5/node" = SubResource("tree_anim_4")
+"states/Tab5/position" = Vector2(320, 240)
+transitions = ["Start", "Tab1", SubResource("tree_trans_0"), "Tab1", "Tab2", SubResource("tree_trans_1"), "Tab2", "Tab1", SubResource("tree_trans_2"), "Tab1", "Tab3", SubResource("tree_trans_3"), "Tab3", "Tab1", SubResource("tree_trans_4"), "Tab1", "Tab4", SubResource("tree_trans_5"), "Tab4", "Tab1", SubResource("tree_trans_6"), "Tab1", "Tab5", SubResource("tree_trans_7"), "Tab5", "Tab1", SubResource("tree_trans_8")]

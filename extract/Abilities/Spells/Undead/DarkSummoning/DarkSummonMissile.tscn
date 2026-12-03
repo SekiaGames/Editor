@@ -1,0 +1,71 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Undead/DarkSummoning/DarkSummonMissile.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Undead/DarkSummoning/DarkSummonMissile.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Undead/DarkSummoning/DarkSummonMissile.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Undead/DarkSummoning/DarkSummonMissile.tree.tres" id="anim_tree"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Undead/DarkSummoning/DarkSummonMissile.rib0.tres" id="rib_mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Undead/DarkSummoning/DarkSummonMissile.rib1.tres" id="rib_mat_1"]
+
+[node name="DarkSummonMissile" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node11|SNDXAUDM|0")
+metadata/war3_billboard_bones = "Plane04,Plane05,Plane08"
+metadata/war3_model_bounds_min = Vector3(-131.695, -117.964, -118.967)
+metadata/war3_model_bounds_max = Vector3(105.666, 119.397, 118.394)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="attach_node5" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy06"
+
+[node name="rib_node9" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node5"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 35
+metadata/war3_ribbon_height_below = 35
+metadata/war3_ribbon_alpha = 1
+metadata/war3_ribbon_life_span = 0.4
+metadata/war3_ribbon_emission_rate = 33
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/Ghost2.blp"
+
+[node name="attach_node8" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy09"
+
+[node name="rib_node10" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node8"]
+material_override = ExtResource("rib_mat_1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 30
+metadata/war3_ribbon_height_below = 30
+metadata/war3_ribbon_alpha = 1
+metadata/war3_ribbon_life_span = 0.4
+metadata/war3_ribbon_emission_rate = 33
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/Ghost2.blp"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

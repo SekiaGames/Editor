@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Human/HumanLumberMill/HumanLumberMill.fx4.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+[ext_resource type="Shader" path="res://assets/shaders/war3_particle_process.gdshader" id="process_shader"]
+
+[sub_resource type="ShaderMaterial" id="process"]
+resource_local_to_scene = true
+shader = ExtResource("process_shader")
+shader_parameter/emit_direction = Vector3(0, 1, 0)
+shader_parameter/emit_spread = 24.0
+shader_parameter/speed_min = 431.976
+shader_parameter/speed_max = 432.024
+shader_parameter/gravity_accel = 0.0
+shader_parameter/emit_box = Vector2(4.8, 4.8)
+shader_parameter/emit_local = false
+
+[node name="fx_node29" type="GPUParticles3D"]
+transform = Transform3D(0.43046, 0.4304587, 0.7933533, -0.7071069, 0.7071066, 1.2815E-06, -0.5609848, -0.5609862, 0.6087614, 32.5719, 64.6914, -39.2418)
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 9
+lifetime = 0.3
+local_coords = false
+emitting = false
+visibility_aabb = AABB(-234.4, -234.4, -234.4, 468.8, 468.8, 468.8)
+metadata/war3_filter_mode = 1
+metadata/war3_head_or_tail = 1
+metadata/war3_tail_length = 0.05
+metadata/war3_texture = "Textures/CloudSingle.blp"

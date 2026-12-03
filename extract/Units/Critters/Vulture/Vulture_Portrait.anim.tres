@@ -1,0 +1,12 @@
+[gd_resource type="AnimationLibrary" load_steps=4 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Critters/Vulture/Vulture_Portrait.00_Portrait.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/Vulture/Vulture_Portrait.01_Portrait_Talk.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/Vulture/Vulture_Portrait.02_Portrait_2.tres" id="anim_2"]
+
+[resource]
+_data = {
+&"Portrait": ExtResource("anim_0"),
+&"Portrait Talk": ExtResource("anim_1"),
+&"Portrait - 2": ExtResource("anim_2"),
+}

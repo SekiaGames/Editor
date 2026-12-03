@@ -1,0 +1,63 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/Shade/Shade_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/Shade/Shade_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/Shade/Shade_Portrait.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/Shade/Shade_Portrait.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Undead/Shade/Shade_Portrait.anim.tres" id="anim_lib"]
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/Shade/Shade_Portrait.fx0.tscn" id="fx_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/Shade/Shade_Portrait.rib0.tres" id="rib_mat_0"]
+
+[node name="Shade_Portrait" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="attach_node17" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy Main Root"
+
+[node name="fx_node24" parent="Model/Skeleton3D/attach_node17" instance=ExtResource("fx_0")]
+
+[node name="attach_node23" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy Chain C 3"
+
+[node name="rib_node25" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node23"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 22
+metadata/war3_ribbon_height_below = 22
+metadata/war3_ribbon_alpha = 1
+metadata/war3_ribbon_life_span = 0.6
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 5
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/Shade.blp"
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(0.2573068, 0, -0.9663298, -0.2470682, 0.9667623, -0.06578741, 0.9342112, 0.2556769, 0.2487545, 94.0404, 125.9, 17.0616)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.9189, 106.709, -1.60981)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+
+[editable path="Model"]

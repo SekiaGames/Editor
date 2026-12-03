@@ -1,0 +1,20 @@
+[gd_resource type="AnimationLibrary" load_steps=8 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Creeps/GoblinZeppelin/GoblinZeppelin.00_Stand_1.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/GoblinZeppelin/GoblinZeppelin.01_Walk.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/GoblinZeppelin/GoblinZeppelin.02_Stand_2.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/GoblinZeppelin/GoblinZeppelin.03_Stand_3.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/GoblinZeppelin/GoblinZeppelin.04_Walk_2.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/GoblinZeppelin/GoblinZeppelin.05_Walk_3.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/GoblinZeppelin/GoblinZeppelin.06_Death.tres" id="anim_6"]
+
+[resource]
+_data = {
+&"Stand - 1": ExtResource("anim_0"),
+&"Walk": ExtResource("anim_1"),
+&"Stand - 2": ExtResource("anim_2"),
+&"Stand - 3": ExtResource("anim_3"),
+&"Walk - 2": ExtResource("anim_4"),
+&"Walk - 3": ExtResource("anim_5"),
+&"Death": ExtResource("anim_6"),
+}

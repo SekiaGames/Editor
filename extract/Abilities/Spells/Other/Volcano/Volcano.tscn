@@ -1,0 +1,60 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Other/Volcano/Volcano.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Other/Volcano/Volcano.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Other/Volcano/Volcano.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Other/Volcano/Volcano.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Other/Volcano/Volcano.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Other/Volcano/Volcano.mat4.tres" id="mat_4"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Other/Volcano/Volcano.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Other/Volcano/Volcano.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Other/Volcano/Volcano.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Other/Volcano/Volcano.fx1.tscn" id="fx_1"]
+
+[node name="Volcano" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node17|SNDXAEQK|0")
+metadata/war3_billboard_bones = "Plane60,Plane61"
+metadata/war3_model_bounds_min = Vector3(-319.47, -116.497, -281.988)
+metadata/war3_model_bounds_max = Vector3(311.699, 200.353, 278.437)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="attach_node0" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Tube01"
+
+[node name="fx_node15" parent="Model/Skeleton3D/attach_node0" instance=ExtResource("fx_0")]
+
+[node name="fx_node16" parent="Model/Skeleton3D/attach_node0" instance=ExtResource("fx_1")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

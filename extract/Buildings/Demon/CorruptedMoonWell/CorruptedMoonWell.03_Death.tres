@@ -1,0 +1,55 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Death"
+length = 1.667
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Skeleton3D:MoonWellVisDummy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 2.13978, -70.8976, -7.99941, 0.041625, 1, 2.13978, -101.5502, -7.99941, 0.08325, 1, 2.13978, -128.3227, -7.99941, 0.124875, 1, 2.13978, -151.2152, -7.99941, 0.1665, 1, 2.13978, -170.2276, -7.99941, 0.208125, 1, 2.13978, -185.36, -7.99941, 0.24975, 1, 2.13978, -196.6122, -7.99941, 0.291375, 1, 2.13978, -203.9845, -7.99941, 0.333, 1, 2.13978, -207.4766, -7.99941, 0.367, 1, 2.13978, -207.4766, -7.99941, 1.667, 1, 2.13978, -207.4766, -7.99941)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Skeleton3D:MoonWellVisDummy")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.08325, 1, 0, 0, 0.03033016, 0.9995399, 0.1665, 1, 0, 0, 0.1027331, 0.994709, 0.333, 1, 0, 0, 0.2630311, 0.9647874, 0.367, 1, 0, 0, 0.2630311, 0.9647874, 1.667, 1, 0, 0, 0.2630311, 0.9647874)
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Skeleton3D/geoset0:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Model/Skeleton3D/geoset1:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Model/Skeleton3D/geoset2:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}

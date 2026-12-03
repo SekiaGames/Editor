@@ -1,0 +1,14 @@
+[gd_resource type="AnimationNodeStateMachine" load_steps=3 format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_0"]
+animation = &"Portriat Talk"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_0"]
+xfade_time = 0
+advance_mode = 2
+
+
+[resource]
+"states/Portriat Talk/node" = SubResource("tree_anim_0")
+"states/Portriat Talk/position" = Vector2(320, 60)
+transitions = ["Start", "Portriat Talk", SubResource("tree_trans_0")]

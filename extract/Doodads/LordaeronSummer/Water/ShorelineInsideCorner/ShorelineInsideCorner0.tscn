@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Doodads/LordaeronSummer/Water/ShorelineInsideCorner/ShorelineInsideCorner0.glb" id="1_model"]
+[ext_resource type="AnimationLibrary" path="res://extract/Doodads/LordaeronSummer/Water/ShorelineInsideCorner/ShorelineInsideCorner0.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Doodads/LordaeronSummer/Water/ShorelineInsideCorner/ShorelineInsideCorner0.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/LordaeronSummer/Water/ShorelineInsideCorner/ShorelineInsideCorner0.fx0.tscn" id="fx_0"]
+
+[node name="ShorelineInsideCorner0" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="fx_node0" parent="." instance=ExtResource("fx_0")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand 2"
+current_animation = "Stand 2"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

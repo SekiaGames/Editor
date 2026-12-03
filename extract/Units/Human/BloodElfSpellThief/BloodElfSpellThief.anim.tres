@@ -1,0 +1,30 @@
+[gd_resource type="AnimationLibrary" load_steps=13 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Human/BloodElfSpellThief/BloodElfSpellThief.00_Stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Human/BloodElfSpellThief/BloodElfSpellThief.01_Walk.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Human/BloodElfSpellThief/BloodElfSpellThief.02_Attack.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/Human/BloodElfSpellThief/BloodElfSpellThief.03_Stand_Ready.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/Human/BloodElfSpellThief/BloodElfSpellThief.04_Spell.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/Human/BloodElfSpellThief/BloodElfSpellThief.05_Stand_2.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://extract/Units/Human/BloodElfSpellThief/BloodElfSpellThief.06_Death.tres" id="anim_6"]
+[ext_resource type="Animation" path="res://extract/Units/Human/BloodElfSpellThief/BloodElfSpellThief.07_decay_flesh.tres" id="anim_7"]
+[ext_resource type="Animation" path="res://extract/Units/Human/BloodElfSpellThief/BloodElfSpellThief.08_decay_Bone.tres" id="anim_8"]
+[ext_resource type="Animation" path="res://extract/Units/Human/BloodElfSpellThief/BloodElfSpellThief.09_Stand_Defend.tres" id="anim_9"]
+[ext_resource type="Animation" path="res://extract/Units/Human/BloodElfSpellThief/BloodElfSpellThief.10_Walk_Defend.tres" id="anim_10"]
+[ext_resource type="Animation" path="res://extract/Units/Human/BloodElfSpellThief/BloodElfSpellThief.11_Attack_Defend.tres" id="anim_11"]
+
+[resource]
+_data = {
+&"Stand": ExtResource("anim_0"),
+&"Walk": ExtResource("anim_1"),
+&"Attack": ExtResource("anim_2"),
+&"Stand Ready": ExtResource("anim_3"),
+&"Spell": ExtResource("anim_4"),
+&"Stand - 2": ExtResource("anim_5"),
+&"Death": ExtResource("anim_6"),
+&"decay flesh": ExtResource("anim_7"),
+&"decay Bone": ExtResource("anim_8"),
+&"Stand Defend": ExtResource("anim_9"),
+&"Walk Defend": ExtResource("anim_10"),
+&"Attack Defend": ExtResource("anim_11"),
+}

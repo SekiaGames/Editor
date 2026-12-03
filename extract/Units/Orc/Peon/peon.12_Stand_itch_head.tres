@@ -1,0 +1,171 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Stand - itch head"
+length = 1.667
+loop_mode = 1
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Skeleton3D:Bone_Root")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.610172, 42.8922, 0.04470637, 0.834, 1, 0.610172, 39.3239, 0.04470637, 1.667, 1, 0.610172, 42.8922, 0.04470637)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Skeleton3D:Bone_Root")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, -0.0006440449, 0.00244364, -0.9999968)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Skeleton3D:Bone_Pelvis")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0.001589119, 0.00107199, 0.000100098, 0.9999982)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Model/Skeleton3D:Bone_Leg1_L")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0.002548486, 0.03086081, -0.00207624, 0.9995183, 0.834, 1, 0.01747894, 0.0265669, 0.04487941, 0.9984862, 1.667, 1, 0.002548486, 0.03086081, -0.00207623, 0.9995183)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Model/Skeleton3D:Bone_Leg2_L")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, -0.006522805, 0.0548863, -0.170154, 0.9838662, 0.417, 1, 0.03274703, 0.1239888, -0.2870656, 0.949288, 0.6255, 1, 0.04958949, 0.1531889, -0.3359587, 0.9280118, 0.834, 1, 0.0565061, 0.165102, -0.355814, 0.9181202, 1.04225, 1, 0.04958949, 0.1531889, -0.3359587, 0.9280118, 1.2505, 1, 0.03274703, 0.1239888, -0.2870656, 0.949288, 1.667, 1, -0.006522805, 0.0548863, -0.170154, 0.9838662)
+tracks/5/type = "rotation_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Model/Skeleton3D:Bone_Foot_L")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 0.078789, -0.172705, 0.3967721, 0.8980742, 0.417, 1, 0.01810461, -0.2542556, 0.506539, 0.8236775, 0.6255, 1, -0.008437456, -0.2875026, 0.5498608, 0.784171, 0.834, 1, -0.01941747, -0.3008309, 0.5669588, 0.7666038, 1.04225, 1, -0.008437545, -0.2875026, 0.5498608, 0.784171, 1.2505, 1, 0.01810449, -0.2542557, 0.5065388, 0.8236775, 1.667, 1, 0.07878891, -0.172705, 0.3967721, 0.8980742)
+tracks/6/type = "rotation_3d"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Model/Skeleton3D:Bone_Leg1_R")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, -0.05225739, 0.01701919, 0.15162, 0.9869098, 0.417, 1, -0.08092067, 0.01929746, 0.2121453, 0.9736909, 0.834, 1, -0.09829631, 0.0206489, 0.2487401, 0.9633483, 1.2505, 1, -0.08092061, 0.01929746, 0.212145, 0.9736909, 1.667, 1, -0.05225739, 0.01701919, 0.15162, 0.9869098)
+tracks/7/type = "rotation_3d"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Model/Skeleton3D:Bone_Leg2_R")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = PackedFloat32Array(0, 1, 0.209329, 0.02415021, -0.1899001, 0.9589244, 0.417, 1, 0.2126529, -0.03915303, -0.2828656, 0.9344693, 0.6255, 1, 0.2132185, -0.06646012, -0.3220391, 0.9200064, 0.834, 1, 0.213297, -0.07771712, -0.3380231, 0.9133481, 1.04225, 1, 0.2132185, -0.06646015, -0.3220392, 0.9200064, 1.2505, 1, 0.2126529, -0.03915309, -0.2828656, 0.9344693, 1.667, 1, 0.2093291, 0.02415011, -0.1899001, 0.9589245)
+tracks/8/type = "rotation_3d"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Model/Skeleton3D:Bone_Foot_R")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array(0, 1, -0.2133629, 0.225464, 0.238596, 0.9201708)
+tracks/9/type = "rotation_3d"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Model/Skeleton3D:Bone_Chest")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = PackedFloat32Array(0, 1, -0.0003927052, 0, 0.09149951, -0.9958051, 0.4, 1, 0.04698688, -0.01134861, -0.09605644, 0.9942015, 0.6, 1, -0.01649073, 0.004250069, -0.09649845, 0.9951875, 0.8835, 1, -0.02807984, -0.005313181, -0.09520509, 0.9950474, 1.167, 1, -0.01920328, -0.01754711, -0.09361724, 0.9952684, 1.467, 1, 0.03385881, -0.01907271, -0.09159854, 0.9950375, 1.667, 1, -0.0003927052, 0, 0.09149951, -0.9958051)
+tracks/10/type = "rotation_3d"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Model/Skeleton3D:Bone_Arm1_R")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = PackedFloat32Array(0, 1, 0.006283344, 0.04641903, 0.1029641, 0.9935815, 0.367, 1, -0.01978695, 0.04399019, 0.102634, 0.993549, 0.634, 1, -0.02388966, 0.147189, -0.0104206, 0.9887649, 0.984, 1, -0.02164015, 0.1639537, -0.07628966, 0.9832755, 1.159, 1, -0.0192295, 0.1587652, -0.0934256, 0.9826981, 1.334, 1, -0.01516742, 0.145726, -0.08833953, 0.9852563, 1.41725, 1, -0.01137763, 0.1301922, -0.061503, 0.989514, 1.5005, 1, -0.005686611, 0.1038595, -0.009842725, 0.994527, 1.667, 1, 0.006279797, 0.0464095, 0.102984, 0.9935799)
+tracks/11/type = "rotation_3d"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Model/Skeleton3D:Bone_Arm2_R")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = PackedFloat32Array(0, 1, 0.01372695, 0.101208, 0.2239671, 0.9692303)
+tracks/12/type = "rotation_3d"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Model/Skeleton3D:Bone_Arm1_L")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = PackedFloat32Array(0, 1, 0.01501691, 0.09728052, -0.197532, -0.975342, 0.3, 1, -0.09230688, 0.2762132, -0.6603534, -0.6921843, 0.45, 1, -0.1761902, 0.3216907, -0.7955605, -0.4822403, 0.525, 1, -0.2157573, 0.3325227, -0.8345115, -0.3827114, 0.6, 1, -0.2409411, 0.3369851, -0.8552632, -0.3113091, 0.6835, 1, -0.2527155, 0.3374648, -0.8656343, -0.270055, 0.767, 1, -0.2557113, 0.3354591, -0.8691748, -0.2580973, 0.8505, 1, -0.2516074, 0.3325838, -0.867169, -0.2722125, 0.934, 1, -0.2415151, 0.3296922, -0.8589392, -0.3085401, 1.0255, 1, -0.2201665, 0.3265323, -0.8397773, -0.3737345, 1.117, 1, -0.1880003, 0.3204263, -0.8057739, -0.4612064, 1.3, 1, -0.1157731, 0.2861581, -0.6846824, -0.6602424, 1.667, 1, 0.01502305, 0.09731913, -0.1976091, -0.9753225)
+tracks/13/type = "rotation_3d"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Model/Skeleton3D:Bone_Arm2_L")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = PackedFloat32Array(0, 1, -0.005338878, -0.03458451, 0.07022422, 0.9969172, 0.3, 1, -0.02869239, -0.1858637, 0.377398, 0.9067537, 0.6, 1, -0.0472689, -0.3061981, 0.6217391, 0.7193392, 0.667, 1, -0.04369447, -0.283044, 0.574724, 0.7665959, 0.7005, 1, -0.04893047, -0.3169615, 0.643594, 0.6949301, 0.71725, 1, -0.05175621, -0.3352663, 0.6807618, 0.6492158, 0.734, 1, -0.05290166, -0.342687, 0.6958289, 0.6289589, 0.7505, 1, -0.0515284, -0.3337905, 0.6777651, 0.6531181, 0.767, 1, -0.04839006, -0.3134606, 0.6364853, 0.7030557, 0.7835, 1, -0.04492009, -0.2909828, 0.590844, 0.7511422, 0.8, 1, -0.04295504, -0.2782539, 0.5649979, 0.7755689, 0.8335, 1, -0.04327664, -0.280337, 0.5692274, 0.7716985, 0.867, 1, -0.04522425, -0.2929533, 0.5948446, 0.7471902, 0.9005, 1, -0.04707304, -0.3049294, 0.6191624, 0.7221082, 0.934, 1, -0.04726902, -0.306199, 0.62174, 0.719338, 1.11725, 1, -0.03949243, -0.2558244, 0.5194538, 0.8143476, 1.3005, 1, -0.02908942, -0.1884356, 0.3826204, 0.9040174, 1.667, 1, -0.005338878, -0.03458431, 0.07022382, 0.9969173)
+tracks/14/type = "rotation_3d"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Model/Skeleton3D:Bone_Head")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, 0.05702588, 0.003128109, 0, -0.9983678, 0.5, 1, -0.04326719, -0.08909796, -0.06917116, 0.9926756, 0.667, 1, -0.04173482, -0.09133653, -0.08397153, 0.9913953, 0.8, 1, -0.0145736, -0.07647909, -0.05991, 0.995163, 0.967, 1, -0.04594869, -0.06688351, -0.009786441, 0.9966542, 1.667, 1, 0, 0, 0, 1)
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Model/Skeleton3D/geoset0:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/15/interp = 0
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Model/Skeleton3D/geoset1:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/16/interp = 0
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Model/Skeleton3D/geoset2:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/17/interp = 0
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Model/Skeleton3D/geoset3:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/18/interp = 0
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Model/Skeleton3D/geoset4:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/19/interp = 0
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}

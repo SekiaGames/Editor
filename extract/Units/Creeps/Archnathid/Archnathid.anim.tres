@@ -1,0 +1,26 @@
+[gd_resource type="AnimationLibrary" load_steps=11 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Creeps/Archnathid/Archnathid.00_Stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/Archnathid/Archnathid.01_Walk.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/Archnathid/Archnathid.02_Attack.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/Archnathid/Archnathid.03_DEATH.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/Archnathid/Archnathid.04_Spell.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/Archnathid/Archnathid.05_Decay_Flesh.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/Archnathid/Archnathid.06_Decay_BONE.tres" id="anim_6"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/Archnathid/Archnathid.07_Morph.tres" id="anim_7"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/Archnathid/Archnathid.08_Stand_Alternate.tres" id="anim_8"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/Archnathid/Archnathid.09_Morph_ALTERNATE.tres" id="anim_9"]
+
+[resource]
+_data = {
+&"Stand": ExtResource("anim_0"),
+&"Walk": ExtResource("anim_1"),
+&"Attack": ExtResource("anim_2"),
+&"DEATH": ExtResource("anim_3"),
+&"Spell": ExtResource("anim_4"),
+&"Decay Flesh": ExtResource("anim_5"),
+&"Decay BONE": ExtResource("anim_6"),
+&"Morph": ExtResource("anim_7"),
+&"Stand Alternate": ExtResource("anim_8"),
+&"Morph ALTERNATE": ExtResource("anim_9"),
+}

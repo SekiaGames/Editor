@@ -1,0 +1,24 @@
+[gd_resource type="AnimationLibrary" load_steps=10 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/NightElf/HeroMoonPriestess/HeroMoonPriestess.00_Stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/HeroMoonPriestess/HeroMoonPriestess.01_Spell.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/HeroMoonPriestess/HeroMoonPriestess.02_Stand_2.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/HeroMoonPriestess/HeroMoonPriestess.03_Stand_3.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/HeroMoonPriestess/HeroMoonPriestess.04_Stand_Ready.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/HeroMoonPriestess/HeroMoonPriestess.05_Attack.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/HeroMoonPriestess/HeroMoonPriestess.06_Walk.tres" id="anim_6"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/HeroMoonPriestess/HeroMoonPriestess.07_Death.tres" id="anim_7"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/HeroMoonPriestess/HeroMoonPriestess.08_Dissipate.tres" id="anim_8"]
+
+[resource]
+_data = {
+&"Stand": ExtResource("anim_0"),
+&"Spell": ExtResource("anim_1"),
+&"Stand 2": ExtResource("anim_2"),
+&"Stand 3": ExtResource("anim_3"),
+&"Stand Ready": ExtResource("anim_4"),
+&"Attack": ExtResource("anim_5"),
+&"Walk": ExtResource("anim_6"),
+&"Death": ExtResource("anim_7"),
+&"Dissipate": ExtResource("anim_8"),
+}

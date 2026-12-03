@@ -1,0 +1,16 @@
+[gd_resource type="AnimationLibrary" load_steps=6 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Critters/EasterRabbit/EasterRabbit.00_Walk.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/EasterRabbit/EasterRabbit.01_Walk_Var_1.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/EasterRabbit/EasterRabbit.02_Stand.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/EasterRabbit/EasterRabbit.03_Death.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/EasterRabbit/EasterRabbit.04_Stand_Var1.tres" id="anim_4"]
+
+[resource]
+_data = {
+&"Walk": ExtResource("anim_0"),
+&"Walk Var-1": ExtResource("anim_1"),
+&"Stand": ExtResource("anim_2"),
+&"Death": ExtResource("anim_3"),
+&"Stand - Var1": ExtResource("anim_4"),
+}

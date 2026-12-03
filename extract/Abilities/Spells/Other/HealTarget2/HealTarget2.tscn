@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Other/HealTarget2/HealTarget2.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Other/HealTarget2/HealTarget2.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Other/HealTarget2/HealTarget2.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Other/HealTarget2/HealTarget2.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Other/HealTarget2/HealTarget2.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Other/HealTarget2/HealTarget2.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Other/HealTarget2/HealTarget2.fx2.tscn" id="fx_2"]
+
+[node name="HealTarget2" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Stand|node6|SNDXAHEA|0")
+metadata/war3_billboard_bones = "Plane38,Plane33"
+metadata/war3_model_bounds_min = Vector3(-83.4092, -6.24761, -84.3605)
+metadata/war3_model_bounds_max = Vector3(83.4092, 160.571, 82.4579)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="fx_node3" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node4" parent="." instance=ExtResource("fx_1")]
+
+[node name="attach_node2" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy02"
+
+[node name="fx_node5" parent="Model/Skeleton3D/attach_node2" instance=ExtResource("fx_2")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

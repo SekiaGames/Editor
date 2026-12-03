@@ -1,0 +1,81 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/UI/Console/NightElf/NightElfUI-TimeIndicator.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Console/NightElf/NightElfUI-TimeIndicator.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Console/NightElf/NightElfUI-TimeIndicator.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Console/NightElf/NightElfUI-TimeIndicator.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Console/NightElf/NightElfUI-TimeIndicator.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Console/NightElf/NightElfUI-TimeIndicator.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Console/NightElf/NightElfUI-TimeIndicator.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Console/NightElf/NightElfUI-TimeIndicator.mat6.tres" id="mat_6"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Console/NightElf/NightElfUI-TimeIndicator.mat7.tres" id="mat_7"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Console/NightElf/NightElfUI-TimeIndicator.mat8.tres" id="mat_8"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Console/NightElf/NightElfUI-TimeIndicator.mat9.tres" id="mat_9"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Console/NightElf/NightElfUI-TimeIndicator.mat10.tres" id="mat_10"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Console/NightElf/NightElfUI-TimeIndicator.mat11.tres" id="mat_11"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Console/NightElf/NightElfUI-TimeIndicator.mat12.tres" id="mat_12"]
+[ext_resource type="AnimationLibrary" path="res://extract/UI/Console/NightElf/NightElfUI-TimeIndicator.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/UI/Console/NightElf/NightElfUI-TimeIndicator.tree.tres" id="anim_tree"]
+
+[node name="NightElfUI-TimeIndicator" type="Node3D"]
+metadata/war3_model_bounds_min = Vector3(0.337, 0.3736, -0.615346)
+metadata/war3_model_bounds_max = Vector3(0.465, 0.677281, -0.536)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="geoset6" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_6")
+
+[node name="geoset7" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_7")
+
+[node name="geoset8" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_8")
+
+[node name="geoset9" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_9")
+
+[node name="geoset10" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_10")
+
+[node name="geoset11" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_11")
+
+[node name="geoset12" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_12")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

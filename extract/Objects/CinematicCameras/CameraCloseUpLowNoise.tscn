@@ -1,0 +1,18 @@
+[gd_scene load_steps=1 format=3]
+
+
+[node name="CameraCloseUpLowNoise" type="Node3D"]
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(0, 0, -1, 0.08716695, 0.9961938, 0, 0.9961938, -0.08716695, 0, 400, 45, -0)
+fov = 41.99116
+near = 8.0
+far = 6000.0
+current = false
+metadata/war3_camera_name = "Camera02"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 80, -0)
+[node name="camera0_roll" type="Node3D" parent="."]
+metadata/war3_camera_axis = "roll"

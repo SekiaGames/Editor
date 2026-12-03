@@ -1,0 +1,48 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/HeroDreadLord/HeroDreadLord_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/HeroDreadLord/HeroDreadLord_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/HeroDreadLord/HeroDreadLord_Portrait.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/HeroDreadLord/HeroDreadLord_Portrait.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Undead/HeroDreadLord/HeroDreadLord_Portrait.anim.tres" id="anim_lib"]
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/HeroDreadLord/HeroDreadLord_Portrait.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/HeroDreadLord/HeroDreadLord_Portrait.fx1.tscn" id="fx_1"]
+
+[node name="HeroDreadLord_Portrait" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="attach_node4" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Head01"
+
+[node name="fx_node23" parent="Model/Skeleton3D/attach_node4" instance=ExtResource("fx_0")]
+
+[node name="fx_node24" parent="Model/Skeleton3D/attach_node4" instance=ExtResource("fx_1")]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(0.4659215, 0, -0.8848261, 0.4485501, 0.8619837, 0.2361923, 0.7627057, -0.5069359, 0.4016168, 22.641, 130.835, -222.264)
+fov = 38.35558
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8563, 143.985, -232.682)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+
+[editable path="Model"]

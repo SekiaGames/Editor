@@ -1,0 +1,32 @@
+[gd_resource type="AnimationLibrary" load_steps=14 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Creeps/GolemStatue/GolemStatue.00_Stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/GolemStatue/GolemStatue.01_Stand_2.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/GolemStatue/GolemStatue.02_Stand_3.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/GolemStatue/GolemStatue.03_Stand_Ready.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/GolemStatue/GolemStatue.04_Attack.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/GolemStatue/GolemStatue.05_Attack_spell.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/GolemStatue/GolemStatue.06_Spell_Slam.tres" id="anim_6"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/GolemStatue/GolemStatue.07_Sleep.tres" id="anim_7"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/GolemStatue/GolemStatue.08_Walk.tres" id="anim_8"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/GolemStatue/GolemStatue.09_Birth.tres" id="anim_9"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/GolemStatue/GolemStatue.10_Death.tres" id="anim_10"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/GolemStatue/GolemStatue.11_decay.tres" id="anim_11"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/GolemStatue/GolemStatue.12_Portrait.tres" id="anim_12"]
+
+[resource]
+_data = {
+&"Stand": ExtResource("anim_0"),
+&"Stand 2": ExtResource("anim_1"),
+&"Stand 3": ExtResource("anim_2"),
+&"Stand Ready": ExtResource("anim_3"),
+&"Attack": ExtResource("anim_4"),
+&"Attack spell": ExtResource("anim_5"),
+&"Spell Slam": ExtResource("anim_6"),
+&"Sleep": ExtResource("anim_7"),
+&"Walk": ExtResource("anim_8"),
+&"Birth": ExtResource("anim_9"),
+&"Death": ExtResource("anim_10"),
+&"decay": ExtResource("anim_11"),
+&"Portrait": ExtResource("anim_12"),
+}

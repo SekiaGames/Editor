@@ -1,0 +1,79 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallCaster.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallCaster.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallCaster.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallCaster.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallCaster.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallCaster.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallCaster.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallCaster.mat6.tres" id="mat_6"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallCaster.mat7.tres" id="mat_7"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallCaster.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallCaster.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallCaster.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallCaster.fx1.tscn" id="fx_1"]
+
+[node name="StarfallCaster" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node22|SNDXAESF|0")
+metadata/war3_billboard_bones = "Plane178,Plane194,Plane182,Plane187,Plane188,Plane189,Plane190,Plane191,Plane192,Plane193"
+metadata/war3_model_bounds_min = Vector3(-206.611, -88.3434, -206.843)
+metadata/war3_model_bounds_max = Vector3(206.833, 1290.52, 206.601)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="geoset6" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_6")
+
+[node name="geoset7" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_7")
+
+[node name="fx_node20" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node21" parent="." instance=ExtResource("fx_1")]
+
+[node name="light_node18" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 53.9892, -1.0265)
+metadata/war3_light_type = 0
+metadata/war3_light_color = Vector3(0.52549, 0.780392, 0.929412)
+metadata/war3_light_intensity = 25
+metadata/war3_light_ambient_color = Vector3(1, 1, 1)
+metadata/war3_light_ambient_intensity = 0
+metadata/war3_light_attenuation_start = 80
+metadata/war3_light_attenuation_end = 200
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

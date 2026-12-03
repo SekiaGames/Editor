@@ -1,0 +1,78 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Human/Phoenix/PhoenixEgg.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/Phoenix/PhoenixEgg.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/Phoenix/PhoenixEgg.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/Phoenix/PhoenixEgg.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Human/Phoenix/PhoenixEgg.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Human/Phoenix/PhoenixEgg.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/Human/Phoenix/PhoenixEgg.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/Human/Phoenix/PhoenixEgg.fx1.tscn" id="fx_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/Phoenix/PhoenixEgg.rib0.tres" id="rib_mat_0"]
+
+[node name="PhoenixEgg" type="Node3D"]
+metadata/war3_model_bounds_min = Vector3(-47.7488, -2.6017, -49.549)
+metadata/war3_model_bounds_max = Vector3(48.1812, 33.7718, 46.3809)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="attach_node0" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "egg"
+
+[node name="fx_node5" parent="Model/Skeleton3D/attach_node0" instance=ExtResource("fx_0")]
+
+[node name="fx_node6" parent="." instance=ExtResource("fx_1")]
+
+[node name="attach_node4" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy01"
+
+[node name="rib_node7" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node4"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 5
+metadata/war3_ribbon_height_below = 5
+metadata/war3_ribbon_alpha = 1
+metadata/war3_ribbon_life_span = 0.7
+metadata/war3_ribbon_emission_rate = 33
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "units/Human/Phoenix/Egg1.blp"
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.01626934, 0, -0.9998676, -0.5735009, 0.8191517, 0.009331714, 0.8190433, 0.5735769, -0.01332705, 116.46, 109.363, -2.0301)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.2462, 15.7284, 0.145499)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

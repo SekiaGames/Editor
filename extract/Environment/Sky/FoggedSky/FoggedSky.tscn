@@ -1,0 +1,42 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Environment/Sky/FoggedSky/FoggedSky.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Environment/Sky/FoggedSky/FoggedSky.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Environment/Sky/FoggedSky/FoggedSky.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Environment/Sky/FoggedSky/FoggedSky.tree.tres" id="anim_tree"]
+
+[node name="FoggedSky" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="light_node1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 162.271, 444.411, -182.147)
+metadata/war3_light_type = 1
+metadata/war3_light_color = Vector3(1, 1, 1)
+metadata/war3_light_intensity = 1.3
+metadata/war3_light_ambient_color = Vector3(1, 1, 1)
+metadata/war3_light_ambient_intensity = 0.8
+metadata/war3_light_attenuation_start = 80
+metadata/war3_light_attenuation_end = 200
+metadata/war3_light_direction = Vector3(-0.6754564, 0.6156616, 0.4058564)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

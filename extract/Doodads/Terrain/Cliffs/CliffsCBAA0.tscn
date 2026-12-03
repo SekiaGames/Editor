@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Doodads/Terrain/Cliffs/CliffsCBAA0.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Terrain/Cliffs/CliffsCBAA0.mat0.tres" id="mat_0"]
+
+[node name="CliffsCBAA0" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[editable path="Model"]

@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Doodads/Icecrown/Terrain/IceCrownWall90/IceCrownWall904.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Icecrown/Terrain/IceCrownWall90/IceCrownWall904.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Doodads/Icecrown/Terrain/IceCrownWall90/IceCrownWall904.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Doodads/Icecrown/Terrain/IceCrownWall90/IceCrownWall904.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Icecrown/Terrain/IceCrownWall90/IceCrownWall904.fx0.tscn" id="fx_0"]
+
+[node name="IceCrownWall904" type="Node3D"]
+metadata/war3_model_bounds_min = Vector3(-116.333, -25.6382, -39.3036)
+metadata/war3_model_bounds_max = Vector3(115.593, 117.364, 39.7267)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="fx_node2" parent="." instance=ExtResource("fx_0")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

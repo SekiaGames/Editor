@@ -1,0 +1,16 @@
+[gd_resource type="AnimationLibrary" load_steps=6 format=3]
+
+[ext_resource type="Animation" path="res://extract/Doodads/Terrain/OutlandMushroomTree/OutlandMushroomTree3.00_stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Doodads/Terrain/OutlandMushroomTree/OutlandMushroomTree3.01_stand_hit.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Doodads/Terrain/OutlandMushroomTree/OutlandMushroomTree3.02_death.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Doodads/Terrain/OutlandMushroomTree/OutlandMushroomTree3.03_Birth.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Doodads/Terrain/OutlandMushroomTree/OutlandMushroomTree3.04_Spell_EatTree.tres" id="anim_4"]
+
+[resource]
+_data = {
+&"stand": ExtResource("anim_0"),
+&"stand hit": ExtResource("anim_1"),
+&"death": ExtResource("anim_2"),
+&"Birth": ExtResource("anim_3"),
+&"Spell EatTree": ExtResource("anim_4"),
+}

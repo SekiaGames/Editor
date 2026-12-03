@@ -1,0 +1,51 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/DruidoftheTalonMissile/DruidoftheTalonMissile.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/DruidoftheTalonMissile/DruidoftheTalonMissile.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/DruidoftheTalonMissile/DruidoftheTalonMissile.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/DruidoftheTalonMissile/DruidoftheTalonMissile.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/DruidoftheTalonMissile/DruidoftheTalonMissile.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/DruidoftheTalonMissile/DruidoftheTalonMissile.mat4.tres" id="mat_4"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Weapons/DruidoftheTalonMissile/DruidoftheTalonMissile.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Weapons/DruidoftheTalonMissile/DruidoftheTalonMissile.tree.tres" id="anim_tree"]
+
+[node name="DruidoftheTalonMissile" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("birth|node12|SNDXMDTL|0", "Death|node13|SNDXMDTH|0")
+metadata/war3_billboard_bones = "Plane09,Plane18,Plane17,Plane16,Plane10,Plane08,Plane07,Plane06,Plane03,Plane02"
+metadata/war3_model_bounds_min = Vector3(-59.0062, -58.3722, -58.6036)
+metadata/war3_model_bounds_max = Vector3(57.3745, 58.0085, 57.7771)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

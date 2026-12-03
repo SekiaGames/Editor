@@ -1,0 +1,63 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/AncestralGuardianMissile/AncestralGuardianMissile.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/AncestralGuardianMissile/AncestralGuardianMissile.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/AncestralGuardianMissile/AncestralGuardianMissile.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/AncestralGuardianMissile/AncestralGuardianMissile.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/AncestralGuardianMissile/AncestralGuardianMissile.mat3.tres" id="mat_3"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Weapons/AncestralGuardianMissile/AncestralGuardianMissile.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Weapons/AncestralGuardianMissile/AncestralGuardianMissile.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/AncestralGuardianMissile/AncestralGuardianMissile.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/AncestralGuardianMissile/AncestralGuardianMissile.fx1.tscn" id="fx_1"]
+
+[node name="AncestralGuardianMissile" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node12|SNDXMANL|0", "Death|node11|SNDXMANG|0")
+metadata/war3_billboard_bones = "Plane58,Box02,Box08"
+metadata/war3_model_bounds_min = Vector3(-57.4586, -50.2723, -127.412)
+metadata/war3_model_bounds_max = Vector3(627.606, 140.661, 63.5214)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="fx_node9" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node10" parent="." instance=ExtResource("fx_1")]
+
+[node name="light_node8" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.1482, -0.586174)
+metadata/war3_light_type = 0
+metadata/war3_light_color = Vector3(0.541176, 1, 0.960784)
+metadata/war3_light_intensity = 7
+metadata/war3_light_ambient_color = Vector3(1, 1, 1)
+metadata/war3_light_ambient_intensity = 0
+metadata/war3_light_attenuation_start = 80
+metadata/war3_light_attenuation_end = 200
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

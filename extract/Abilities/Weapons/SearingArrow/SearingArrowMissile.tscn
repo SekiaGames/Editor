@@ -1,0 +1,72 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/SearingArrow/SearingArrowMissile.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/SearingArrow/SearingArrowMissile.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/SearingArrow/SearingArrowMissile.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Weapons/SearingArrow/SearingArrowMissile.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Weapons/SearingArrow/SearingArrowMissile.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/SearingArrow/SearingArrowMissile.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/SearingArrow/SearingArrowMissile.fx1.tscn" id="fx_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/SearingArrow/SearingArrowMissile.rib0.tres" id="rib_mat_0"]
+
+[node name="SearingArrowMissile" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node9|SNDXMFLL|0", "Death|node8|SNDxMFLA|0")
+metadata/war3_model_bounds_min = Vector3(-72.9734, -21.0925, -1.30253)
+metadata/war3_model_bounds_max = Vector3(43.2982, 26.0186, 3.56599)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="attach_node3" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy01"
+
+[node name="fx_node5" parent="Model/Skeleton3D/attach_node3" instance=ExtResource("fx_0")]
+
+[node name="fx_node6" parent="." instance=ExtResource("fx_1")]
+
+[node name="light_node2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.22198, -9.72518, -0)
+metadata/war3_light_type = 0
+metadata/war3_light_color = Vector3(1, 0.870588, 0.478431)
+metadata/war3_light_intensity = 7
+metadata/war3_light_ambient_color = Vector3(1, 1, 1)
+metadata/war3_light_ambient_intensity = 0
+metadata/war3_light_attenuation_start = 80
+metadata/war3_light_attenuation_end = 200
+
+[node name="rib_node7" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node3"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 20
+metadata/war3_ribbon_height_below = 20
+metadata/war3_ribbon_alpha = 1
+metadata/war3_ribbon_life_span = 1
+metadata/war3_ribbon_emission_rate = 15
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/Yellow_Glow.blp"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

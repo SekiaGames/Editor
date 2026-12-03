@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/war3_particle_add.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://extract/Textures/Water_Particles.png" id="tex"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/particle_texture = ExtResource("tex")
+shader_parameter/color_start = Color(0.184314, 0.588235, 0.901961, 1)
+shader_parameter/color_middle = Color(0.662745, 0.847059, 0.988235, 1)
+shader_parameter/color_end = Color(0.941177, 0.952941, 1, 1)
+shader_parameter/alpha_start = 0.0
+shader_parameter/alpha_middle = 0.6745098
+shader_parameter/alpha_end = 0.05098039
+shader_parameter/scale_start = 8.5
+shader_parameter/scale_middle = 9.8
+shader_parameter/scale_end = 11.8
+shader_parameter/time_middle = 0.5
+shader_parameter/atlas_columns_rows = Vector2(1, 1)
+shader_parameter/interval_first = Vector2(0, 0)
+shader_parameter/tail_stretch = 9.795918
+shader_parameter/tail_direction = Vector3(1, 5.960465E-08, 0)
+shader_parameter/custom_velocity = true
+shader_parameter/tail_extent = 96.0
+shader_parameter/interval_middle = Vector2(0, 0)

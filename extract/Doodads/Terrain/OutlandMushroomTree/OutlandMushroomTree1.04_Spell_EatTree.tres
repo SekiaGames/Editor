@@ -1,0 +1,31 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Spell EatTree"
+length = 2
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Skeleton3D:BoneDeath01")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -2.70991, 1.78938, -0.186066, 2, 1, -2.70991, -319.9276, -0.186066)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Skeleton3D:BoneDeath01")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.066, 1, -0.05570987, 0, 0.0419804, -0.9975641, 0.116, 1, 0.003545791, 0.000169857, 0.0005729122, -0.9999936, 0.141, 1, 0.03838253, 0.0001905039, -0.02528404, -0.9989432, 0.166, 1, 0.05223328, 0, -0.03936069, -0.9978589, 0.1995, 1, 0.02824274, -0.001022991, -0.03712699, -0.9989109, 0.233, 1, -0.01924989, -0.002536111, -0.02410673, -0.9995208, 0.2665, 1, -0.06427757, -0.003560642, -0.008562799, -0.997889, 0.3, 1, 0.08098517, 0.003137869, -0.00108016, 0.9967098, 0.325, 1, 0.05673176, 4.971517E-05, 0.001446394, 0.9983884, 0.35, 1, 0.006132871, -0.005106544, 0.009671718, 0.9999214, 0.4, 1, -0.09427399, -0.0101799, 0.0123333, 0.9954178, 0.5165, 1, -0.2334116, 0.01094314, -0.07516684, 0.9694067, 0.57475, 1, -0.2853807, 0.0230661, -0.1205375, 0.9505244, 0.633, 1, -0.312557, 0.02982919, -0.144358, 0.9383918, 0.708, 1, -0.307169, 0.02956245, -0.1389482, 0.9409924, 0.783, 1, -0.2741455, 0.02448325, -0.1130485, 0.9547067, 0.933, 1, -0.209939, 0.0131683, -0.05914809, 0.975835, 2, 1, -0.146058, -0.0176205, 0.07953552, 0.9859162)
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Skeleton3D/geoset0:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.933),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}

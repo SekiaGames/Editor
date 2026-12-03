@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/NightElf/EntanglingRoots/EntanglingRootsTarget.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/EntanglingRoots/EntanglingRootsTarget.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/NightElf/EntanglingRoots/EntanglingRootsTarget.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/NightElf/EntanglingRoots/EntanglingRootsTarget.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/NightElf/EntanglingRoots/EntanglingRootsTarget.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/NightElf/EntanglingRoots/EntanglingRootsTarget.fx1.tscn" id="fx_1"]
+
+[node name="EntanglingRootsTarget" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node23|SNDXAESV|0", "Death|node24|SNDXAERD |0", "Birth Medium|node23|SNDXAESV|0.034", "Death Medium|node24|SNDXAERD |0.033", "Birth Large|node23|SNDXAESV|0.033", "Death Large|node24|SNDXAERD |0.033")
+metadata/war3_model_bounds_min = Vector3(-77.7447, -5.18975, -74.9846)
+metadata/war3_model_bounds_max = Vector3(74.1019, 89.0763, 71.1864)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="fx_node21" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node22" parent="." instance=ExtResource("fx_1")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

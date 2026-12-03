@@ -1,0 +1,16 @@
+[gd_resource type="AnimationLibrary" load_steps=6 format=3]
+
+[ext_resource type="Animation" path="res://extract/Buildings/Other/FountainOfLifeBlood/FountainOfLifeBlood.00_Stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/FountainOfLifeBlood/FountainOfLifeBlood.01_Portrait_1.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/FountainOfLifeBlood/FountainOfLifeBlood.02_Death.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/FountainOfLifeBlood/FountainOfLifeBlood.03_Stand_Third.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/FountainOfLifeBlood/FountainOfLifeBlood.04_Morph_Third.tres" id="anim_4"]
+
+[resource]
+_data = {
+&"Stand": ExtResource("anim_0"),
+&"Portrait -1": ExtResource("anim_1"),
+&"Death": ExtResource("anim_2"),
+&"Stand Third": ExtResource("anim_3"),
+&"Morph Third": ExtResource("anim_4"),
+}

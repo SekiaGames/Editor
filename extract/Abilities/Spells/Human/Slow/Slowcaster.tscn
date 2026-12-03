@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Human/Slow/Slowcaster.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Human/Slow/Slowcaster.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Human/Slow/Slowcaster.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Human/Slow/Slowcaster.tree.tres" id="anim_tree"]
+
+[node name="Slowcaster" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node34|SNDXASLC|0")
+metadata/war3_billboard_bones = "Spell12,Spell13,Spell14,Spell15,Spell17,Spell18,Spell19,Spell20,Spell21,Spell22,Spell24,Spell25,Spell26,Spell27,Spell28,Spell29,Spell30,Spell31,Spell32,Spell33,Spell34,Spell35,Spell36,Spell37,Spell38,Spell39,Spell40,Spell41,Spell42,Spell43,Spell44,Spell45,Spell47"
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Birth"
+current_animation = "Birth"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

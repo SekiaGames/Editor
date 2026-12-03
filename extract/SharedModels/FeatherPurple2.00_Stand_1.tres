@@ -1,0 +1,32 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Stand - 1"
+length = 1.067
+loop_mode = 1
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Skeleton3D:Plane01")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 5.50558, 1.31362, -4.1746, 0.25, 1, -6.432408, -2.095745, 5.093166, 0.5, 1, -11.06142, -3.41774, 8.6868, 0.64175, 1, -9.34, -2.926121, 7.350413, 0.7835, 1, -4.538159, -1.554766, 3.622619, 1.067, 1, 5.50558, 1.31362, -4.1746)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Skeleton3D:Plane01")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.1165, 1, 0.2663127, 0.06583948, 0.1990866, 0.9408014, 0.17475, 1, 0.3716859, 0.09189045, 0.2778602, 0.8810218, 0.233, 1, 0.4128697, 0.1020719, 0.3086478, 0.8507975, 0.266375, 1, 0.3985026, 0.09852017, 0.2979075, 0.861824, 0.29975, 1, 0.3594209, 0.0888582, 0.2686912, 0.8892277, 0.3665, 1, 0.2312679, 0.05717549, 0.1728882, 0.9556965, 0.43325, 1, 0.08730534, 0.02158414, 0.06526647, 0.993807, 0.466625, 1, 0.03198329, 0.007907093, 0.02390961, 0.9991711, 0.5, 1, 0, 0, 0, 1, 0.64175, 1, -0.04154995, -0.01027226, -0.03106152, 0.9986007, 0.7835, 1, -0.03693691, -0.009131789, -0.02761294, 0.9988943, 1.067, 1, 0, 0, 0, 1)
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Skeleton3D/geoset0:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.767, 1.067),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.5]
+}

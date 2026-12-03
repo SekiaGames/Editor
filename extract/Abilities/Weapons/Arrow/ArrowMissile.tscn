@@ -1,0 +1,49 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/Arrow/ArrowMissile.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/Arrow/ArrowMissile.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Weapons/Arrow/ArrowMissile.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Weapons/Arrow/ArrowMissile.tree.tres" id="anim_tree"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/Arrow/ArrowMissile.rib0.tres" id="rib_mat_0"]
+
+[node name="ArrowMissile" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node3|SNDXMARL|0", "Death|node2|SNDXMARR|0")
+metadata/war3_model_bounds_min = Vector3(-9.82442, -31.7269, -30.7396)
+metadata/war3_model_bounds_max = Vector3(51.2058, 29.3033, 30.2905)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="rib_node1" type="MeshInstance3D" parent="Model"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 6
+metadata/war3_ribbon_height_below = 6
+metadata/war3_ribbon_alpha = 0.4
+metadata/war3_ribbon_life_span = 0.4
+metadata/war3_ribbon_emission_rate = 12
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/ArrowMissile.blp"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

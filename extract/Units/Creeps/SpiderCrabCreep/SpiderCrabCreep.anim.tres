@@ -1,0 +1,24 @@
+[gd_resource type="AnimationLibrary" load_steps=10 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Creeps/SpiderCrabCreep/SpiderCrabCreep.00_Walk.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/SpiderCrabCreep/SpiderCrabCreep.01_Stand_Var1.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/SpiderCrabCreep/SpiderCrabCreep.02_Stand_Var2.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/SpiderCrabCreep/SpiderCrabCreep.03_Stand_Var3.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/SpiderCrabCreep/SpiderCrabCreep.04_Attack_Var1.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/SpiderCrabCreep/SpiderCrabCreep.05_Stand_Ready.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/SpiderCrabCreep/SpiderCrabCreep.06_Death.tres" id="anim_6"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/SpiderCrabCreep/SpiderCrabCreep.07_Decay_Flesh.tres" id="anim_7"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/SpiderCrabCreep/SpiderCrabCreep.08_Decay_Bone.tres" id="anim_8"]
+
+[resource]
+_data = {
+&"Walk": ExtResource("anim_0"),
+&"Stand - Var1": ExtResource("anim_1"),
+&"Stand - Var2": ExtResource("anim_2"),
+&"Stand - Var3": ExtResource("anim_3"),
+&"Attack - Var1": ExtResource("anim_4"),
+&"Stand Ready": ExtResource("anim_5"),
+&"Death": ExtResource("anim_6"),
+&"Decay Flesh": ExtResource("anim_7"),
+&"Decay Bone": ExtResource("anim_8"),
+}

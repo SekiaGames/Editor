@@ -1,0 +1,14 @@
+[gd_resource type="AnimationLibrary" load_steps=5 format=3]
+
+[ext_resource type="Animation" path="res://extract/Abilities/Spells/Human/ManaShield/ManaShieldCaster.00_nothing.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Abilities/Spells/Human/ManaShield/ManaShieldCaster.01_Stand_First.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Abilities/Spells/Human/ManaShield/ManaShieldCaster.02_Stand_Second.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Abilities/Spells/Human/ManaShield/ManaShieldCaster.03_Stand_Third.tres" id="anim_3"]
+
+[resource]
+_data = {
+&"nothing": ExtResource("anim_0"),
+&"Stand First": ExtResource("anim_1"),
+&"Stand Second": ExtResource("anim_2"),
+&"Stand Third": ExtResource("anim_3"),
+}

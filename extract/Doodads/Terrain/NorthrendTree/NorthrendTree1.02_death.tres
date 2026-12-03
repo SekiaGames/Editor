@@ -1,0 +1,50 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "death"
+length = 1.5
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Skeleton3D:BoneDeath01")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -2.70991, 1.78938, -0.186066, 0.3, 1, -2.70991, -13.90632, -0.186066, 0.8, 1, -2.70991, -50.74742, -0.186066, 1.5, 1, -2.70991, -115.9276, -0.186066)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Skeleton3D:BoneDeath01")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.067, 1, 0.02734226, 0, -0.0206039, 0.9994138, 0.134, 1, -0.07088376, 0, 0.05341472, 0.9960534, 0.3, 1, 0.101287, 0, -0.07632522, -0.9919251, 0.8, 1, 0.3156501, 0, -0.2378591, -0.9185793, 1.15, 1, 0.4770528, 0, -0.359485, -0.801992, 1.325, 1, 0.5356017, 0, -0.4036047, -0.7417776, 1.5, 1, 0.552267, 0, -0.4161629, -0.7223639)
+tracks/2/type = "scale_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Skeleton3D:BoneDeath01")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.3, 1, 0.982673, 0.97002, 0.97002, 0.8, 1, 0.944303, 0.90363, 0.90363, 1.5, 1, 0.881297, 0.794613, 0.794613)
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Model/Skeleton3D/geoset0:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.167),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Model/Skeleton3D/geoset1:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}

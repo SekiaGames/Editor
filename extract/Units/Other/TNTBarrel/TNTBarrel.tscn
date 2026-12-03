@@ -1,0 +1,65 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Other/TNTBarrel/TNTBarrel.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Other/TNTBarrel/TNTBarrel.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Other/TNTBarrel/TNTBarrel.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Other/TNTBarrel/TNTBarrel.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Other/TNTBarrel/TNTBarrel.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Other/TNTBarrel/TNTBarrel.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/Other/TNTBarrel/TNTBarrel.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/Other/TNTBarrel/TNTBarrel.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Units/Other/TNTBarrel/TNTBarrel.fx2.tscn" id="fx_2"]
+
+[node name="TNTBarrel" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node8|SPNxDNBL|0.033")
+metadata/war3_model_bounds_min = Vector3(-39.4014, -0.19866, -35.2085)
+metadata/war3_model_bounds_max = Vector3(40.8255, 62.3353, 38.5547)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="fx_node5" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node6" parent="." instance=ExtResource("fx_1")]
+
+[node name="fx_node7" parent="." instance=ExtResource("fx_2")]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.3665319, 0, -0.9304055, -0.4581547, 0.8703551, 0.1804894, 0.8097831, 0.4924248, -0.3190129, 119.448, 112.291, -69.5494)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.0649, 11.6435, -4.34584)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.561985, 12.2142, -0.0128689)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

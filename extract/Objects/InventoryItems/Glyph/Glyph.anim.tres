@@ -1,0 +1,16 @@
+[gd_resource type="AnimationLibrary" load_steps=6 format=3]
+
+[ext_resource type="Animation" path="res://extract/Objects/InventoryItems/Glyph/Glyph.00_Portrait.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Objects/InventoryItems/Glyph/Glyph.01_Birth.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Objects/InventoryItems/Glyph/Glyph.02_Death.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Objects/InventoryItems/Glyph/Glyph.03_Stand_1.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Objects/InventoryItems/Glyph/Glyph.04_Stand_2.tres" id="anim_4"]
+
+[resource]
+_data = {
+&"Portrait": ExtResource("anim_0"),
+&"Birth": ExtResource("anim_1"),
+&"Death": ExtResource("anim_2"),
+&"Stand - 1": ExtResource("anim_3"),
+&"Stand - 2": ExtResource("anim_4"),
+}

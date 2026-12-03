@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Doodads/LordaeronSummer/Structures/FarmScorched/FarmScorched.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/LordaeronSummer/Structures/FarmScorched/FarmScorched.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/LordaeronSummer/Structures/FarmScorched/FarmScorched.mat1.tres" id="mat_1"]
+
+[node name="FarmScorched" type="Node3D"]
+metadata/war3_model_bounds_min = Vector3(-106.915, -72.2175, -119.877)
+metadata/war3_model_bounds_max = Vector3(130.631, 193.956, 115.102)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[editable path="Model"]

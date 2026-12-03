@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/WarWagon/WarWagon.fx6.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+
+[sub_resource type="ParticleProcessMaterial" id="process"]
+resource_local_to_scene = true
+direction = Vector3(0, 1, 0)
+spread = 8.5
+initial_velocity_min = 254.4
+initial_velocity_max = 254.4
+gravity = Vector3(0, -0, 0)
+scale_min = 1.0
+scale_max = 1.0
+angle_min = 0.0
+angle_max = 360.0
+
+[node name="fx_node49" type="GPUParticles3D"]
+transform = Transform3D(-0.9169736, -0.343814, -0.2023647, 0.01361722, 0.4799767, -0.8771756, 0.3987155, -0.8071024, -0.4354442, -59.6915, 84.0728, -15.8673)
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 13
+lifetime = 0.43
+local_coords = false
+emitting = false
+visibility_aabb = AABB(-204.088, -204.088, -204.088, 408.176, 408.176, 408.176)
+metadata/war3_filter_mode = 0
+metadata/war3_head_or_tail = 0
+metadata/war3_tail_length = 1
+metadata/war3_texture = "Textures/Dust5A.blp"

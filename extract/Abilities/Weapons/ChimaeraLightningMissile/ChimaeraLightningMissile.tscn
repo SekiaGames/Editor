@@ -1,0 +1,54 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/ChimaeraLightningMissile/ChimaeraLightningMissile.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/ChimaeraLightningMissile/ChimaeraLightningMissile.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/ChimaeraLightningMissile/ChimaeraLightningMissile.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/ChimaeraLightningMissile/ChimaeraLightningMissile.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Weapons/ChimaeraLightningMissile/ChimaeraLightningMissile.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Weapons/ChimaeraLightningMissile/ChimaeraLightningMissile.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/ChimaeraLightningMissile/ChimaeraLightningMissile.fx0.tscn" id="fx_0"]
+
+[node name="ChimaeraLightningMissile" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node9|SNDXKFAR |0", "Death|node8|SNDXAOLB|0")
+metadata/war3_billboard_bones = "Centerball09,Centerball08,Centerball07,Plane54"
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="fx_node7" parent="." instance=ExtResource("fx_0")]
+
+[node name="light_node5" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.50628, 34.4972, -1.14243)
+metadata/war3_light_type = 0
+metadata/war3_light_color = Vector3(0.309804, 0.811765, 1)
+metadata/war3_light_intensity = 7
+metadata/war3_light_ambient_color = Vector3(1, 1, 1)
+metadata/war3_light_ambient_intensity = 0
+metadata/war3_light_attenuation_start = 80
+metadata/war3_light_attenuation_end = 200
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

@@ -1,0 +1,55 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Human/InnerFire/InnerFireTarget.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Human/InnerFire/InnerFireTarget.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Human/InnerFire/InnerFireTarget.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Human/InnerFire/InnerFireTarget.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Human/InnerFire/InnerFireTarget.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Human/InnerFire/InnerFireTarget.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Human/InnerFire/InnerFireTarget.mat5.tres" id="mat_5"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Human/InnerFire/InnerFireTarget.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Human/InnerFire/InnerFireTarget.tree.tres" id="anim_tree"]
+
+[node name="InnerFireTarget" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node13|SNDXAINF|0")
+metadata/war3_billboard_bones = "Plane04,Plane02"
+metadata/war3_model_bounds_min = Vector3(-93.641, -71.4581, -91.1172)
+metadata/war3_model_bounds_max = Vector3(92.2151, 114.398, 94.7388)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

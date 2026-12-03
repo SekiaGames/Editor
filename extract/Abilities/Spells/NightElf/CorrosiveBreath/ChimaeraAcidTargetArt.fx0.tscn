@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/CorrosiveBreath/ChimaeraAcidTargetArt.fx0.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+[ext_resource type="Shader" path="res://assets/shaders/war3_particle_process.gdshader" id="process_shader"]
+
+[sub_resource type="ShaderMaterial" id="process"]
+resource_local_to_scene = true
+shader = ExtResource("process_shader")
+shader_parameter/emit_direction = Vector3(0, 1, 0)
+shader_parameter/emit_spread = 24.0
+shader_parameter/speed_min = 360.0
+shader_parameter/speed_max = 360.0
+shader_parameter/gravity_accel = 1333.5
+shader_parameter/emit_box = Vector2(0.005, 0.005)
+shader_parameter/emit_local = false
+
+[node name="fx_node0" type="GPUParticles3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.918712, 96.3093, 0.932709)
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 35
+lifetime = 0.7
+local_coords = false
+one_shot = true
+emitting = false
+visibility_aabb = AABB(-418, -418, -418, 836, 836, 836)
+metadata/war3_filter_mode = 1
+metadata/war3_head_or_tail = 1
+metadata/war3_tail_length = 0.1
+metadata/war3_texture = "Textures/AcidSplash1.blp"

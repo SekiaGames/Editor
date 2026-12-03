@@ -1,0 +1,308 @@
+[gd_scene load_steps=66 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat6.tres" id="mat_6"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat7.tres" id="mat_7"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat8.tres" id="mat_8"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat9.tres" id="mat_9"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat10.tres" id="mat_10"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat11.tres" id="mat_11"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat12.tres" id="mat_12"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat13.tres" id="mat_13"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat14.tres" id="mat_14"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat15.tres" id="mat_15"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat16.tres" id="mat_16"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat17.tres" id="mat_17"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat18.tres" id="mat_18"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat19.tres" id="mat_19"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat20.tres" id="mat_20"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat21.tres" id="mat_21"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat22.tres" id="mat_22"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat23.tres" id="mat_23"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat24.tres" id="mat_24"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat25.tres" id="mat_25"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat26.tres" id="mat_26"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat27.tres" id="mat_27"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat28.tres" id="mat_28"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat29.tres" id="mat_29"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat30.tres" id="mat_30"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat31.tres" id="mat_31"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat32.tres" id="mat_32"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.mat33.tres" id="mat_33"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx4.tscn" id="fx_4"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx5.tscn" id="fx_5"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx6.tscn" id="fx_6"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx7.tscn" id="fx_7"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx8.tscn" id="fx_8"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx9.tscn" id="fx_9"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx10.tscn" id="fx_10"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx11.tscn" id="fx_11"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx12.tscn" id="fx_12"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx13.tscn" id="fx_13"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx14.tscn" id="fx_14"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx15.tscn" id="fx_15"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx16.tscn" id="fx_16"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx17.tscn" id="fx_17"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx18.tscn" id="fx_18"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx19.tscn" id="fx_19"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx20.tscn" id="fx_20"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx21.tscn" id="fx_21"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx22.tscn" id="fx_22"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx23.tscn" id="fx_23"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx24.tscn" id="fx_24"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx25.tscn" id="fx_25"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx26.tscn" id="fx_26"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/ArcaneObservatory/ArcaneObservatory.fx27.tscn" id="fx_27"]
+
+[node name="ArcaneObservatory" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node84|SNDxDHLB|0.07", "Death|node85|UBRxDHLB|0.07")
+metadata/war3_billboard_bones = "Plane02,Plane05,Plane04,Plane03,Plane06,Plane07"
+metadata/war3_model_bounds_min = Vector3(-185.319, -95.0491, -209.444)
+metadata/war3_model_bounds_max = Vector3(236.094, 833.509, 212.24)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="geoset6" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_6")
+
+[node name="geoset7" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_7")
+
+[node name="geoset8" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_8")
+
+[node name="geoset9" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_9")
+
+[node name="geoset10" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_10")
+
+[node name="geoset11" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_11")
+
+[node name="geoset12" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_12")
+
+[node name="geoset13" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_13")
+
+[node name="geoset14" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_14")
+
+[node name="geoset15" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_15")
+
+[node name="geoset16" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_16")
+
+[node name="geoset17" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_17")
+
+[node name="geoset18" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_18")
+
+[node name="geoset19" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_19")
+
+[node name="geoset20" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_20")
+
+[node name="geoset21" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_21")
+
+[node name="geoset22" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_22")
+
+[node name="geoset23" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_23")
+
+[node name="geoset24" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_24")
+
+[node name="geoset25" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_25")
+
+[node name="geoset26" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_26")
+
+[node name="geoset27" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_27")
+
+[node name="geoset28" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_28")
+
+[node name="geoset29" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_29")
+
+[node name="geoset30" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_30")
+
+[node name="geoset31" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_31")
+
+[node name="geoset32" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_32")
+
+[node name="geoset33" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_33")
+
+[node name="fx_node56" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node57" parent="." instance=ExtResource("fx_1")]
+
+[node name="fx_node58" parent="." instance=ExtResource("fx_2")]
+
+[node name="fx_node59" parent="." instance=ExtResource("fx_3")]
+
+[node name="fx_node60" parent="." instance=ExtResource("fx_4")]
+
+[node name="fx_node61" parent="." instance=ExtResource("fx_5")]
+
+[node name="fx_node62" parent="." instance=ExtResource("fx_6")]
+
+[node name="fx_node63" parent="." instance=ExtResource("fx_7")]
+
+[node name="fx_node64" parent="." instance=ExtResource("fx_8")]
+
+[node name="fx_node65" parent="." instance=ExtResource("fx_9")]
+
+[node name="fx_node66" parent="." instance=ExtResource("fx_10")]
+
+[node name="fx_node67" parent="." instance=ExtResource("fx_11")]
+
+[node name="fx_node68" parent="." instance=ExtResource("fx_12")]
+
+[node name="attach_node13" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "DalTower0"
+
+[node name="fx_node69" parent="Model/Skeleton3D/attach_node13" instance=ExtResource("fx_13")]
+
+[node name="fx_node70" parent="Model/Skeleton3D/attach_node13" instance=ExtResource("fx_14")]
+
+[node name="attach_node34" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Tube01"
+
+[node name="fx_node71" parent="Model/Skeleton3D/attach_node34" instance=ExtResource("fx_15")]
+
+[node name="fx_node72" parent="Model/Skeleton3D/attach_node34" instance=ExtResource("fx_16")]
+
+[node name="fx_node73" parent="Model/Skeleton3D/attach_node34" instance=ExtResource("fx_17")]
+
+[node name="attach_node15" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "DalTower03"
+
+[node name="fx_node74" parent="Model/Skeleton3D/attach_node15" instance=ExtResource("fx_18")]
+
+[node name="fx_node75" parent="." instance=ExtResource("fx_19")]
+
+[node name="fx_node76" parent="." instance=ExtResource("fx_20")]
+
+[node name="fx_node77" parent="." instance=ExtResource("fx_21")]
+
+[node name="fx_node78" parent="." instance=ExtResource("fx_22")]
+
+[node name="attach_node17" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "LowPolyTower"
+
+[node name="fx_node79" parent="Model/Skeleton3D/attach_node17" instance=ExtResource("fx_23")]
+
+[node name="fx_node80" parent="." instance=ExtResource("fx_24")]
+
+[node name="fx_node81" parent="." instance=ExtResource("fx_25")]
+
+[node name="fx_node82" parent="." instance=ExtResource("fx_26")]
+
+[node name="fx_node83" parent="." instance=ExtResource("fx_27")]
+
+[node name="light_node44" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.46615, 88.3565, 5.28294)
+metadata/war3_light_type = 0
+metadata/war3_light_color = Vector3(1, 1, 1)
+metadata/war3_light_intensity = 20
+metadata/war3_light_ambient_color = Vector3(1, 1, 1)
+metadata/war3_light_ambient_intensity = 0
+metadata/war3_light_attenuation_start = 80
+metadata/war3_light_attenuation_end = 200
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.0786399, 0, -0.9969031, 0.1966483, 0.9803515, -0.01551244, 0.9773154, -0.1972591, -0.07709473, 546.937, 122.912, -58.7862)
+fov = 49.61716
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 165.938, 199.812, -28.7314)
+
+[node name="attach_Overhead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.19032, 352.133, 2.90326)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.19032, 5.41956, 2.90325)
+
+[node name="attach_Sprite_First_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.50401, 28.1036, -119.517)
+
+[node name="attach_Sprite_Second_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -79.4583, 153.06, -11.6002)
+
+[node name="attach_Sprite_Third_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.273, 28.3162, -42.058)
+
+[node name="attach_Sprite_RallyPoint_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 167.301, 0, 164.724)
+
+[node name="attach_Sprite_Fourth_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.744, 151.85, 11.2687)
+
+[node name="attach_Sprite_Fifth_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.6519, 1.76579, 46.8425)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

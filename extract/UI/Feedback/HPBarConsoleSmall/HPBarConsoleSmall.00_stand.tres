@@ -1,0 +1,37 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "stand"
+length = 1.07
+loop_mode = 1
+tracks/0/type = "scale_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Skeleton3D:Health Meter")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.0372462, 1, 1, 1, 1, 1.44899, 1, 1, 1.04, 1, 0.0372208, 1, 1, 1.07, 1, 0.0372208, 1, 1)
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Skeleton3D/geoset0:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Skeleton3D/geoset0:surface_material_override/0:shader_parameter/geoset_tint")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.21, 0.215, 0.22, 0.225, 0.23, 0.24, 0.25, 0.26, 0.27, 0.275, 0.28, 0.285, 0.29, 0.54, 0.545, 0.55, 0.555, 0.56, 0.57, 0.58, 0.59, 0.6, 0.605, 0.61, 0.615, 0.62, 1, 1.04, 1.07),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0.862745, 1), Color(0, 0, 0.862745, 1), Color(0, 0.009733076, 0.8642864, 1), Color(0, 0.0372396, 0.8686427, 1), Color(0, 0.07998049, 0.8754116, 1), Color(0, 0.1354167, 0.884191, 1), Color(0, 0.2742188, 0.9061733, 1), Color(0, 0.4333335, 0.9313725, 1), Color(0, 0.5924481, 0.9565716, 1), Color(0, 0.7312502, 0.9785539, 1), Color(0, 0.7866864, 0.9873334, 1), Color(0, 0.8294274, 0.9941024, 1), Color(0, 0.856934, 0.9984586, 1), Color(0, 0.866667, 1, 1), Color(0, 0.866667, 1, 1), Color(0, 0.8654779, 0.991456, 1), Color(0, 0.8621174, 0.9673101, 1), Color(0, 0.8568955, 0.9297909, 1), Color(0, 0.8501227, 0.8811275, 1), Color(0, 0.8331649, 0.7592832, 1), Color(0, 0.8137255, 0.619608, 1), Color(0, 0.794286, 0.4799328, 1), Color(0, 0.7773283, 0.3580885, 1), Color(0, 0.7705554, 0.3094251, 1), Color(0, 0.7653336, 0.2719059, 1), Color(0, 0.7619731, 0.24776, 1), Color(0, 0.760784, 0.239216, 1), Color(0, 0.760784, 0.239216, 1), Color(0, 0.760784, 0.239216, 1), Color(0, 0.760784, 0.239216, 1)]
+}

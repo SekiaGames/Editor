@@ -1,0 +1,12 @@
+[gd_resource type="AnimationLibrary" load_steps=4 format=3]
+
+[ext_resource type="Animation" path="res://extract/Abilities/Spells/Undead/OrbOfDeath/AnnihilationMissile.00_Birth.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Abilities/Spells/Undead/OrbOfDeath/AnnihilationMissile.01_Stand.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Abilities/Spells/Undead/OrbOfDeath/AnnihilationMissile.02_Death.tres" id="anim_2"]
+
+[resource]
+_data = {
+&"Birth": ExtResource("anim_0"),
+&"Stand": ExtResource("anim_1"),
+&"Death": ExtResource("anim_2"),
+}

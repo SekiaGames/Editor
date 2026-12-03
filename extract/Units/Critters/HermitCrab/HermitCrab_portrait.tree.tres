@@ -1,0 +1,36 @@
+[gd_resource type="AnimationNodeStateMachine" load_steps=9 format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_0"]
+animation = &"Stand - Var1"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_1"]
+animation = &"Decay Flesh"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_2"]
+animation = &"Decay Bone"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_0"]
+xfade_time = 0
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_1"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_2"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_3"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_4"]
+xfade_time = 0.15
+
+
+[resource]
+"states/Stand - Var1/node" = SubResource("tree_anim_0")
+"states/Stand - Var1/position" = Vector2(320, 60)
+"states/Decay Flesh/node" = SubResource("tree_anim_1")
+"states/Decay Flesh/position" = Vector2(640, 60)
+"states/Decay Bone/node" = SubResource("tree_anim_2")
+"states/Decay Bone/position" = Vector2(960, 60)
+transitions = ["Start", "Stand - Var1", SubResource("tree_trans_0"), "Stand - Var1", "Decay Flesh", SubResource("tree_trans_1"), "Decay Flesh", "Stand - Var1", SubResource("tree_trans_2"), "Stand - Var1", "Decay Bone", SubResource("tree_trans_3"), "Decay Bone", "Stand - Var1", SubResource("tree_trans_4")]

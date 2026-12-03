@@ -1,0 +1,49 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Stand"
+length = 5.5
+loop_mode = 1
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model:Blood_Dummy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 1.134, 1, 0.02516294, -0.417749, -0.204522, 0.884886, 2.1, 1, 0, 0, 0, 1, 3.267, 1, -0.1940191, -0.142743, 0.5066441, 0.8278242, 4.534, 1, -0.48062, -0.0661972, 0.1012, 0.868551, 5.5, 1, 0, 0, -0.4146931, -0.9099613)
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("fx_node1:emitting")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.334, 1.067, 1.234, 1.8, 2.867, 3.6, 3.734, 4.334, 4.567, 4.734, 5.1, 5.467),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true, false, true, false, true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("fx_node1:process_material:initial_velocity_min")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.267, 0.634, 0.834, 1.267, 2.534, 2.8, 3.167, 3.367, 3.8, 4.5, 4.934),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [32.7215, 32.7215, 147.411, 150.464, 39.7, 32.7215, 32.7215, 147.411, 150.464, 39.7, 150.464, 39.7]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("fx_node1:process_material:initial_velocity_max")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.267, 0.634, 0.834, 1.267, 2.534, 2.8, 3.167, 3.367, 3.8, 4.5, 4.934),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [33.3215, 33.3215, 148.011, 151.064, 40.3, 33.3215, 33.3215, 148.011, 151.064, 40.3, 151.064, 40.3]
+}

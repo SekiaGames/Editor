@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Critters/VillagerWoman/VillagerWoman_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Critters/VillagerWoman/VillagerWoman_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Critters/VillagerWoman/VillagerWoman_Portrait.anim.tres" id="anim_lib"]
+
+[node name="VillagerWoman_Portrait" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.3535907, 0, -0.9354002, -0.3475991, 0.9283911, 0.131396, 0.8684173, 0.3716047, -0.3282705, 31.2015, 104.469, 144.367)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.70227, 88.6775, 158.317)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+
+[editable path="Model"]

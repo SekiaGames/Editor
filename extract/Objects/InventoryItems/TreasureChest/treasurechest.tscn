@@ -1,0 +1,70 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Objects/InventoryItems/TreasureChest/treasurechest.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/TreasureChest/treasurechest.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/TreasureChest/treasurechest.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/TreasureChest/treasurechest.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/TreasureChest/treasurechest.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/TreasureChest/treasurechest.mat4.tres" id="mat_4"]
+[ext_resource type="AnimationLibrary" path="res://extract/Objects/InventoryItems/TreasureChest/treasurechest.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Objects/InventoryItems/TreasureChest/treasurechest.tree.tres" id="anim_tree"]
+
+[node name="treasurechest" type="Node3D"]
+metadata/war3_billboard_bones = "Plane05,Plane07,Plane08,Plane09"
+metadata/war3_model_bounds_min = Vector3(-42.3056, 1.4987, -31.6535)
+metadata/war3_model_bounds_max = Vector3(21.8043, 66.5024, 32.0061)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(0, 0, -1, -0.5122831, 0.8588167, 0, 0.8588167, 0.5122831, 0, 147.55, 119.939, -0)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.20388, 28.8215, -0)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.586406, 0, 0.606583)
+
+[node name="attach_Chest_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.586407, 32.0337, 0.606583)
+
+[node name="attach_Overhead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.586409, 71.298, 0.606583)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand - 1"
+current_animation = "Stand - 1"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

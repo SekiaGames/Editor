@@ -1,0 +1,57 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/NightElf/Tranquility/Tranquility.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/Tranquility/Tranquility.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/Tranquility/Tranquility.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/Tranquility/Tranquility.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/NightElf/Tranquility/Tranquility.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/NightElf/Tranquility/Tranquility.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/NightElf/Tranquility/Tranquility.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/NightElf/Tranquility/Tranquility.fx1.tscn" id="fx_1"]
+
+[node name="Tranquility" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node174|SNDXAETQ|0")
+metadata/war3_billboard_bones = "Plane92,Plane02,Plane06,Plane07,Plane08,Plane10,Plane11,Plane13,Plane15,Plane16,Plane19,Plane20,Plane22,Plane23,Plane24,Plane25,Plane26,Plane27,Plane28,Plane29,Plane30,Plane106,Plane34,Plane36,Plane37,Plane38,Plane40,Plane41,Plane43,Plane45,Plane46,Plane49,Plane50,Plane52,Plane53,Plane54,Plane55,Plane56,Plane57,Plane58,Plane59,Plane60,Plane62,Plane64,Plane65,Plane66,Plane68,Plane69,Plane71,Plane73,Plane74,Plane77,Plane78,Plane80,Plane81,Plane82,Plane83,Plane84,Plane85,Plane86,Plane87,Plane88,Plane90,Plane93,Plane94,Plane96,Plane97,Plane99,Plane101,Plane102,Plane105,Plane143,Plane108,Plane109,Plane110,Plane111,Plane112,Plane113,Plane114,Plane115,Plane116,Plane118,Plane120,Plane121,Plane122,Plane124,Plane125,Plane127,Plane129,Plane130,Plane133,Plane134,Plane136,Plane137,Plane138,Plane139,Plane140,Plane141,Plane142,Plane162,Plane144,Plane146,Plane148,Plane149,Plane150,Plane152,Plane153,Plane155,Plane157,Plane158,Plane161,Plane171,Plane164,Plane165,Plane166,Plane167,Plane168,Plane169,Plane170,Plane172"
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="fx_node172" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node173" parent="." instance=ExtResource("fx_1")]
+
+[node name="light_node171" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0608408, 138.575, 9.12308)
+metadata/war3_light_type = 0
+metadata/war3_light_color = Vector3(0.717647, 0.996078, 0.87451)
+metadata/war3_light_intensity = 30
+metadata/war3_light_ambient_color = Vector3(1, 1, 1)
+metadata/war3_light_ambient_intensity = 0
+metadata/war3_light_attenuation_start = 80
+metadata/war3_light_attenuation_end = 200
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

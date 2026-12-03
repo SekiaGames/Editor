@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/Spawnmodels/Undead/UndeadBlood/UndeadBloodAcolyte.fx1.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+[ext_resource type="Shader" path="res://assets/shaders/war3_particle_process.gdshader" id="process_shader"]
+
+[sub_resource type="ShaderMaterial" id="process"]
+resource_local_to_scene = true
+shader = ExtResource("process_shader")
+shader_parameter/emit_direction = Vector3(0, 1, 0)
+shader_parameter/emit_spread = 28.5
+shader_parameter/speed_min = 121.51
+shader_parameter/speed_max = 121.75
+shader_parameter/gravity_accel = 1000.0
+shader_parameter/emit_box = Vector2(7.1037, 4.41465)
+shader_parameter/emit_local = false
+
+[node name="fx_node3" type="GPUParticles3D"]
+transform = Transform3D(-0.9921234, -0.09656342, 0.07979402, -0.09642465, 0.9953246, 0.005599649, -0.07996167, -0.002138568, -0.9967958, -4.41396, 86.0236, 0.78852)
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 220
+lifetime = 1.1
+local_coords = false
+emitting = false
+visibility_aabb = AABB(-240.6895, -240.6895, -240.6895, 481.379, 481.379, 481.379)
+metadata/war3_filter_mode = 0
+metadata/war3_head_or_tail = 2
+metadata/war3_tail_length = 0.15
+metadata/war3_texture = "Textures/BloodWhiteSmall.blp"

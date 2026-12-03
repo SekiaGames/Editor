@@ -1,0 +1,36 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Doodads/Cityscape/Structures/CityBuildingSmall45_0_Ruined/CityBuildingSmall45_0_Ruined.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Cityscape/Structures/CityBuildingSmall45_0_Ruined/CityBuildingSmall45_0_Ruined.mat0.tres" id="mat_0"]
+
+[node name="CityBuildingSmall45_0_Ruined" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.7432815, 0, -0.6689787, 0.00583817, 0.9999619, -0.006486611, 0.6689532, -0.00872699, -0.7432532, 406.365, 187.654, -415.93)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78.0837, 193.974, 122.326)
+
+[node name="attach_Sprite_First_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133.343, 0, 69.915)
+
+[node name="attach_Sprite_Second_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.8181, 207.543, -119.852)
+
+[node name="attach_Sprite_Third_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.8181, 207.543, 114.49)
+
+[node name="attach_Sprite_Fourth_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140.738, 126.947, -13.4323)
+
+
+[editable path="Model"]

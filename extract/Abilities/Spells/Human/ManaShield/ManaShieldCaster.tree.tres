@@ -1,0 +1,47 @@
+[gd_resource type="AnimationNodeStateMachine" load_steps=12 format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_0"]
+animation = &"nothing"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_1"]
+animation = &"Stand First"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_2"]
+animation = &"Stand Second"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_3"]
+animation = &"Stand Third"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_0"]
+xfade_time = 0
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_1"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_2"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_3"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_4"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_5"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_6"]
+xfade_time = 0.15
+
+
+[resource]
+"states/nothing/node" = SubResource("tree_anim_0")
+"states/nothing/position" = Vector2(320, 60)
+"states/Stand First/node" = SubResource("tree_anim_1")
+"states/Stand First/position" = Vector2(640, 60)
+"states/Stand Second/node" = SubResource("tree_anim_2")
+"states/Stand Second/position" = Vector2(960, 60)
+"states/Stand Third/node" = SubResource("tree_anim_3")
+"states/Stand Third/position" = Vector2(1280, 60)
+transitions = ["Start", "Stand First", SubResource("tree_trans_0"), "Stand First", "nothing", SubResource("tree_trans_1"), "nothing", "Stand First", SubResource("tree_trans_2"), "Stand First", "Stand Second", SubResource("tree_trans_3"), "Stand Second", "Stand First", SubResource("tree_trans_4"), "Stand First", "Stand Third", SubResource("tree_trans_5"), "Stand Third", "Stand First", SubResource("tree_trans_6")]

@@ -1,0 +1,18 @@
+[gd_resource type="AnimationLibrary" load_steps=7 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Other/Orccar/Orccar.00_walk.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Other/Orccar/Orccar.01_Walk_alternate.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Other/Orccar/Orccar.02_Stand.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/Other/Orccar/Orccar.03_stand_alternate.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/Other/Orccar/Orccar.04_Portrait.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/Other/Orccar/Orccar.05_victory.tres" id="anim_5"]
+
+[resource]
+_data = {
+&"walk": ExtResource("anim_0"),
+&"Walk alternate": ExtResource("anim_1"),
+&"Stand": ExtResource("anim_2"),
+&"stand alternate": ExtResource("anim_3"),
+&"Portrait": ExtResource("anim_4"),
+&"victory": ExtResource("anim_5"),
+}

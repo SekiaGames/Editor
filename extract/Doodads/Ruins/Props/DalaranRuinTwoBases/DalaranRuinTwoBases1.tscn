@@ -1,0 +1,59 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Doodads/Ruins/Props/DalaranRuinTwoBases/DalaranRuinTwoBases1.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Ruins/Props/DalaranRuinTwoBases/DalaranRuinTwoBases1.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Doodads/Ruins/Props/DalaranRuinTwoBases/DalaranRuinTwoBases1.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Doodads/Ruins/Props/DalaranRuinTwoBases/DalaranRuinTwoBases1.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Ruins/Props/DalaranRuinTwoBases/DalaranRuinTwoBases1.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Ruins/Props/DalaranRuinTwoBases/DalaranRuinTwoBases1.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Ruins/Props/DalaranRuinTwoBases/DalaranRuinTwoBases1.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Ruins/Props/DalaranRuinTwoBases/DalaranRuinTwoBases1.fx3.tscn" id="fx_3"]
+
+[node name="DalaranRuinTwoBases1" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node10|SNDxDCBL|0.034", "Death|node11|UBRxDNCS|0.034")
+metadata/war3_model_bounds_min = Vector3(-237.012, -28.9993, -245.674)
+metadata/war3_model_bounds_max = Vector3(214.057, 284.611, 292.878)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="fx_node6" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node7" parent="." instance=ExtResource("fx_1")]
+
+[node name="fx_node8" parent="." instance=ExtResource("fx_2")]
+
+[node name="fx_node9" parent="." instance=ExtResource("fx_3")]
+
+[node name="attach_Sprite_First_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133.343, 0, 81.9823)
+
+[node name="attach_Sprite_Second_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.8181, 207.543, -107.784)
+
+[node name="attach_Sprite_Third_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.8181, 207.543, 126.557)
+
+[node name="attach_Sprite_Fourth_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140.738, 126.947, -1.36499)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

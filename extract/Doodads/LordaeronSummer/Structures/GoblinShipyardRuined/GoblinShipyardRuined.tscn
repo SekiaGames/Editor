@@ -1,0 +1,76 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Doodads/LordaeronSummer/Structures/GoblinShipyardRuined/GoblinShipyardRuined.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/LordaeronSummer/Structures/GoblinShipyardRuined/GoblinShipyardRuined.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/LordaeronSummer/Structures/GoblinShipyardRuined/GoblinShipyardRuined.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/LordaeronSummer/Structures/GoblinShipyardRuined/GoblinShipyardRuined.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Doodads/LordaeronSummer/Structures/GoblinShipyardRuined/GoblinShipyardRuined.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Doodads/LordaeronSummer/Structures/GoblinShipyardRuined/GoblinShipyardRuined.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/LordaeronSummer/Structures/GoblinShipyardRuined/GoblinShipyardRuined.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/LordaeronSummer/Structures/GoblinShipyardRuined/GoblinShipyardRuined.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/LordaeronSummer/Structures/GoblinShipyardRuined/GoblinShipyardRuined.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/LordaeronSummer/Structures/GoblinShipyardRuined/GoblinShipyardRuined.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/LordaeronSummer/Structures/GoblinShipyardRuined/GoblinShipyardRuined.fx4.tscn" id="fx_4"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/LordaeronSummer/Structures/GoblinShipyardRuined/GoblinShipyardRuined.fx5.tscn" id="fx_5"]
+
+[node name="GoblinShipyardRuined" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="fx_node7" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node8" parent="." instance=ExtResource("fx_1")]
+
+[node name="fx_node9" parent="." instance=ExtResource("fx_2")]
+
+[node name="fx_node10" parent="." instance=ExtResource("fx_3")]
+
+[node name="fx_node11" parent="." instance=ExtResource("fx_4")]
+
+[node name="fx_node12" parent="." instance=ExtResource("fx_5")]
+
+[node name="attach_origin_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.512931, 0.87697, 1.01889)
+
+[node name="attach_overhead_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0670829, 282.084, 2.31923)
+
+[node name="attach_sprite_first_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.27912, 23.7329, 102.477)
+
+[node name="attach_sprite_fourth_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104.718, 205.178, -39.6802)
+
+[node name="attach_sprite_second_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.591, 146.241, -30.9795)
+
+[node name="attach_sprite_third_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -219.624, 26.981, -62.7983)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "stand"
+current_animation = "stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

@@ -1,0 +1,31 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Spell EatTree"
+length = 2
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Skeleton3D:BoneDeath09")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -2.68727, 1.78938, -0.127051, 2, 1, -2.68727, -319.9276, -0.127051)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Skeleton3D:BoneDeath09")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.033, 1, 0.01034606, 0, 0.0373066, 0.9992504, 0.066, 1, -0.01864147, 0, -0.0672193, -0.9975641, 0.116, 1, -0.001832485, 0.0001698527, 0.003089098, -0.9999936, 0.141, 1, 0.009457588, 0.0001905002, 0.04497835, -0.9989432, 0.166, 1, 0.01747841, 0, 0.0630247, -0.9978589, 0.1995, 1, 0.02419272, -0.001022995, 0.0398845, -0.9989108, 0.233, 1, 0.02948457, -0.002536109, -0.009075473, -0.9995208, 0.2665, 1, 0.03152502, -0.00356064, -0.05666681, -0.997889, 0.3, 1, -0.02867627, 0.003137872, 0.07574579, 0.9967098, 0.325, 1, -0.02213815, 4.970656E-05, 0.05225414, 0.9983884, 0.35, 1, -0.01124662, -0.005106549, 0.002161527, 0.9999214, 0.4, 1, 0.02307636, -0.0101799, -0.09223448, 0.9954178, 0.5165, 1, 0.1554821, 0.0109432, -0.1896216, 0.9694066, 0.57475, 1, 0.2167427, 0.02306617, -0.221346, 0.9505243, 0.633, 1, 0.248866, 0.0298293, -0.237901, 0.9383918, 0.708, 1, 0.2418576, 0.02956252, -0.2348708, 0.9409924, 0.783, 1, 0.2056569, 0.02448332, -0.2136375, 0.9547067, 0.933, 1, 0.1319749, 0.01316831, -0.173653, 0.975835, 2, 1, -0.02047113, -0.01762051, -0.1650441, 0.9859163)
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Skeleton3D/geoset0:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.933),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}

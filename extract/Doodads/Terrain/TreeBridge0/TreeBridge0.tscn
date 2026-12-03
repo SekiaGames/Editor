@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Doodads/Terrain/TreeBridge0/TreeBridge0.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Terrain/TreeBridge0/TreeBridge0.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Doodads/Terrain/TreeBridge0/TreeBridge0.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Doodads/Terrain/TreeBridge0/TreeBridge0.tree.tres" id="anim_tree"]
+
+[node name="TreeBridge0" type="Node3D"]
+metadata/war3_model_bounds_min = Vector3(-141.76, -6.25423, -391.581)
+metadata/war3_model_bounds_max = Vector3(130.679, 569.96, 302.456)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Death"
+current_animation = "Death"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

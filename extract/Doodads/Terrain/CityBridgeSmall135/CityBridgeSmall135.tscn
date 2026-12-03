@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Doodads/Terrain/CityBridgeSmall135/CityBridgeSmall135.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Terrain/CityBridgeSmall135/CityBridgeSmall135.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Doodads/Terrain/CityBridgeSmall135/CityBridgeSmall135.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Doodads/Terrain/CityBridgeSmall135/CityBridgeSmall135.tree.tres" id="anim_tree"]
+
+[node name="CityBridgeSmall135" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node4|SPLBWSX1|0.833", "Death|node5|SPLAWSX0|0.433", "Death|node6|SPLAWSX1|0.8", "Death|node7|SPLFWSX1|0.567", "Death|node8|SPLEWSX1|0.767", "Death|node9|SPLLWSX0|0.9", "Death|node10|SPLMWSX0|0.633", "Death|node11|SPLNWSX0|0.867", "Death|node12|SPLOWSX0|0.9", "Death|node13|SPLLWSX1|0.933", "Death|node14|SPLPWSX0|0.567", "Death|node15|SPLPWSX1|0.933", "Birth|node2|SPLBWSX0|0.267", "Birth|node3|SPLCWSX0|0.567", "Birth|node4|SPLBWSX1|0.767,2.767,5.067", "Birth|node5|SPLAWSX0|1.3,3.534", "Birth|node6|SPLAWSX1|1.534,5.1", "Birth|node7|SPLFWSX1|0.067,1.767,4.067", "Birth|node8|SPLEWSX1|1.9,5.467", "Birth|node9|SPLLWSX0|0.167,2.734,4.5", "Birth|node10|SPLMWSX0|0.034,2.134,3.134,6.334", "Birth|node11|SPLNWSX0|0.467,2.167,4.934", "Birth|node12|SPLOWSX0|0.2,2.9,6.467", "Birth|node13|SPLLWSX1|0.8,2.134,5.1", "Birth|node14|SPLPWSX0|0.434,3.4", "Birth|node15|SPLPWSX1|0.934,3,5.067,6.567")
+metadata/war3_model_bounds_min = Vector3(-303.999, -134.294, -304.018)
+metadata/war3_model_bounds_max = Vector3(304.126, 333.103, 303.884)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Death"
+current_animation = "Death"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

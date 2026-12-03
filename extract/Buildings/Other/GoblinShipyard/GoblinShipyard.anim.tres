@@ -1,0 +1,14 @@
+[gd_resource type="AnimationLibrary" load_steps=5 format=3]
+
+[ext_resource type="Animation" path="res://extract/Buildings/Other/GoblinShipyard/GoblinShipyard.00_stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/GoblinShipyard/GoblinShipyard.01_portrait_1.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/GoblinShipyard/GoblinShipyard.02_Stand_Work.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/GoblinShipyard/GoblinShipyard.03_Death.tres" id="anim_3"]
+
+[resource]
+_data = {
+&"stand": ExtResource("anim_0"),
+&"portrait -1": ExtResource("anim_1"),
+&"Stand Work": ExtResource("anim_2"),
+&"Death": ExtResource("anim_3"),
+}

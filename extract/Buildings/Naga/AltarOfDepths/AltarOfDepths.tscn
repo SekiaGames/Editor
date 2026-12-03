@@ -1,0 +1,108 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Naga/AltarOfDepths/AltarOfDepths.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/AltarOfDepths/AltarOfDepths.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/AltarOfDepths/AltarOfDepths.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/AltarOfDepths/AltarOfDepths.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/AltarOfDepths/AltarOfDepths.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/AltarOfDepths/AltarOfDepths.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Naga/AltarOfDepths/AltarOfDepths.mat5.tres" id="mat_5"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Naga/AltarOfDepths/AltarOfDepths.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Naga/AltarOfDepths/AltarOfDepths.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Naga/AltarOfDepths/AltarOfDepths.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Naga/AltarOfDepths/AltarOfDepths.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Naga/AltarOfDepths/AltarOfDepths.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Naga/AltarOfDepths/AltarOfDepths.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Naga/AltarOfDepths/AltarOfDepths.fx4.tscn" id="fx_4"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Naga/AltarOfDepths/AltarOfDepths.fx5.tscn" id="fx_5"]
+
+[node name="AltarOfDepths" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node20|SNDxDHLB|0.033", "Death|node21|UBRxDHMB|0.033", "Death|node22|SPNxDNBD|0.033")
+metadata/war3_billboard_bones = "orb,orb0glow01,orb0glow"
+metadata/war3_model_bounds_min = Vector3(-132.346, -78.2314, -130.124)
+metadata/war3_model_bounds_max = Vector3(136.358, 201.315, 129.786)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="attach_node2" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "BASE"
+
+[node name="fx_node14" parent="Model/Skeleton3D/attach_node2" instance=ExtResource("fx_0")]
+
+[node name="fx_node15" parent="Model/Skeleton3D/attach_node2" instance=ExtResource("fx_1")]
+
+[node name="fx_node16" parent="Model/Skeleton3D/attach_node2" instance=ExtResource("fx_2")]
+
+[node name="fx_node17" parent="Model/Skeleton3D/attach_node2" instance=ExtResource("fx_3")]
+
+[node name="fx_node18" parent="." instance=ExtResource("fx_4")]
+
+[node name="fx_node19" parent="." instance=ExtResource("fx_5")]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(0.3381511, 0, -0.9410918, -0.3250828, 0.938444, -0.116808, 0.883162, 0.3454315, 0.3173358, 279.817, 216.637, 103.625)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.65681, 103.415, -0.388091)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.218034, -1.09816, -0.133983)
+
+[node name="attach_OverHead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21805, 359.359, -0.133983)
+
+[node name="attach_Sprite_First_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.6411, 98.8027, -11.956)
+
+[node name="attach_Sprite_RallyPoint_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 103.974, 43.0326, 115.557)
+
+[node name="attach_Sprite_Second_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.9384, 103.058, 50.7411)
+
+[node name="attach_Sprite_Third_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.8902, 174.057, -65.6997)
+
+[node name="attach_NagaBirth" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "stand"
+current_animation = "stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

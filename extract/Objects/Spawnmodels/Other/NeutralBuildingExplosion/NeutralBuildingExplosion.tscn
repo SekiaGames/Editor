@@ -1,0 +1,46 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Objects/Spawnmodels/Other/NeutralBuildingExplosion/NeutralBuildingExplosion.glb" id="1_model"]
+[ext_resource type="AnimationLibrary" path="res://extract/Objects/Spawnmodels/Other/NeutralBuildingExplosion/NeutralBuildingExplosion.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Objects/Spawnmodels/Other/NeutralBuildingExplosion/NeutralBuildingExplosion.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Objects/Spawnmodels/Other/NeutralBuildingExplosion/NeutralBuildingExplosion.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Objects/Spawnmodels/Other/NeutralBuildingExplosion/NeutralBuildingExplosion.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Objects/Spawnmodels/Other/NeutralBuildingExplosion/NeutralBuildingExplosion.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Objects/Spawnmodels/Other/NeutralBuildingExplosion/NeutralBuildingExplosion.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Objects/Spawnmodels/Other/NeutralBuildingExplosion/NeutralBuildingExplosion.fx4.tscn" id="fx_4"]
+[ext_resource type="PackedScene" path="res://extract/Objects/Spawnmodels/Other/NeutralBuildingExplosion/NeutralBuildingExplosion.fx5.tscn" id="fx_5"]
+
+[node name="NeutralBuildingExplosion" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node6|SNDxDHLB|0.033", "Birth|node7|UBRxDHLB|0.033")
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="fx_node0" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node1" parent="." instance=ExtResource("fx_1")]
+
+[node name="fx_node2" parent="." instance=ExtResource("fx_2")]
+
+[node name="fx_node3" parent="." instance=ExtResource("fx_3")]
+
+[node name="fx_node4" parent="." instance=ExtResource("fx_4")]
+
+[node name="fx_node5" parent="." instance=ExtResource("fx_5")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Birth"
+current_animation = "Birth"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

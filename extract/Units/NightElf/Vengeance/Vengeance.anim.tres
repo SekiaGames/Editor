@@ -1,0 +1,20 @@
+[gd_resource type="AnimationLibrary" load_steps=8 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/NightElf/Vengeance/Vengeance.00_Stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/Vengeance/Vengeance.01_Stand_2.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/Vengeance/Vengeance.02_Stand_3.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/Vengeance/Vengeance.03_Stand_4.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/Vengeance/Vengeance.04_Attack.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/Vengeance/Vengeance.05_Walk.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/Vengeance/Vengeance.06_Death.tres" id="anim_6"]
+
+[resource]
+_data = {
+&"Stand": ExtResource("anim_0"),
+&"Stand - 2": ExtResource("anim_1"),
+&"Stand - 3": ExtResource("anim_2"),
+&"Stand - 4": ExtResource("anim_3"),
+&"Attack": ExtResource("anim_4"),
+&"Walk": ExtResource("anim_5"),
+&"Death": ExtResource("anim_6"),
+}

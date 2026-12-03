@@ -1,0 +1,119 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Demon/Infernal/InfernalBirth.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/InfernalBirth.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/InfernalBirth.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/InfernalBirth.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/InfernalBirth.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/InfernalBirth.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/InfernalBirth.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/InfernalBirth.mat6.tres" id="mat_6"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Demon/Infernal/InfernalBirth.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Demon/Infernal/InfernalBirth.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/Demon/Infernal/InfernalBirth.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/Demon/Infernal/InfernalBirth.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Units/Demon/Infernal/InfernalBirth.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Units/Demon/Infernal/InfernalBirth.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Units/Demon/Infernal/InfernalBirth.fx4.tscn" id="fx_4"]
+[ext_resource type="PackedScene" path="res://extract/Units/Demon/Infernal/InfernalBirth.fx5.tscn" id="fx_5"]
+[ext_resource type="PackedScene" path="res://extract/Units/Demon/Infernal/InfernalBirth.fx6.tscn" id="fx_6"]
+[ext_resource type="PackedScene" path="res://extract/Units/Demon/Infernal/InfernalBirth.fx7.tscn" id="fx_7"]
+
+[node name="InfernalBirth" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node30|SNDXAINB|0.033", "Birth|node31|UBRxTHND|1")
+metadata/war3_billboard_bones = "Fire34,Fire36,Plane68"
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="geoset6" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_6")
+
+[node name="attach_node13" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy02"
+
+[node name="fx_node22" parent="Model/Skeleton3D/attach_node13" instance=ExtResource("fx_0")]
+
+[node name="fx_node23" parent="Model/Skeleton3D/attach_node13" instance=ExtResource("fx_1")]
+
+[node name="fx_node24" parent="Model/Skeleton3D/attach_node13" instance=ExtResource("fx_2")]
+
+[node name="fx_node25" parent="." instance=ExtResource("fx_3")]
+
+[node name="fx_node26" parent="." instance=ExtResource("fx_4")]
+
+[node name="fx_node27" parent="." instance=ExtResource("fx_5")]
+
+[node name="fx_node28" parent="." instance=ExtResource("fx_6")]
+
+[node name="fx_node29" parent="." instance=ExtResource("fx_7")]
+
+[node name="light_node10" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.708111, 55.6929, -0.345338)
+metadata/war3_light_type = 0
+metadata/war3_light_color = Vector3(0.835294, 1, 0.388235)
+metadata/war3_light_intensity = 10
+metadata/war3_light_ambient_color = Vector3(1, 1, 1)
+metadata/war3_light_ambient_intensity = 0
+metadata/war3_light_attenuation_start = 80
+metadata/war3_light_attenuation_end = 200
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.708114, 5.07152, 0.0495544)
+
+[node name="attach_OverHead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.708114, 245.254, 0.0495544)
+
+[node name="attach_Hand_Right_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.76313, -122.268, 93.4574)
+
+[node name="attach_Hand_Left_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0648132, -129.538, -83.4323)
+
+[node name="attach_Head_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.60934, -0.0775108, -3.98535)
+
+[node name="attach_Chest_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.66036, -58.4943, -1.4994)
+
+[node name="attach_Foot_Right_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.98662, -204.268, 41.8569)
+
+[node name="attach_Foot_Left_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.98662, -204.268, -48.001)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Birth"
+current_animation = "Birth"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

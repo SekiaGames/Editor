@@ -1,0 +1,190 @@
+[gd_resource type="AnimationNodeStateMachine" load_steps=51 format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_0"]
+animation = &"Stand -2"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_1"]
+animation = &"Walk"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_2"]
+animation = &"Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_3"]
+animation = &"Attack -2"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_4"]
+animation = &"Stand -3"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_5"]
+animation = &"Attack -1"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_6"]
+animation = &"Death"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_7"]
+animation = &"Decay Flesh"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_8"]
+animation = &"Decay Bone"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_9"]
+animation = &"Stand Ready"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_10"]
+animation = &"Stand Victory"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_11"]
+animation = &"Stand Channel"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_12"]
+animation = &"Stand Lumber"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_13"]
+animation = &"Attack Lumber"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_14"]
+animation = &"Walk Lumber"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_15"]
+animation = &"Stand Ready Lumber"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_16"]
+animation = &"Stand Channel Lumber"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_0"]
+xfade_time = 0
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_1"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_2"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_3"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_4"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_5"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_6"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_7"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_8"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_9"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_10"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_11"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_12"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_13"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_14"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_15"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_16"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_17"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_18"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_19"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_20"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_21"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_22"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_23"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_24"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_25"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_26"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_27"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_28"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_29"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_30"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_31"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_32"]
+xfade_time = 0.15
+
+
+[resource]
+"states/Stand -2/node" = SubResource("tree_anim_0")
+"states/Stand -2/position" = Vector2(320, 60)
+"states/Walk/node" = SubResource("tree_anim_1")
+"states/Walk/position" = Vector2(640, 60)
+"states/Stand/node" = SubResource("tree_anim_2")
+"states/Stand/position" = Vector2(960, 60)
+"states/Attack -2/node" = SubResource("tree_anim_3")
+"states/Attack -2/position" = Vector2(1280, 60)
+"states/Stand -3/node" = SubResource("tree_anim_4")
+"states/Stand -3/position" = Vector2(320, 240)
+"states/Attack -1/node" = SubResource("tree_anim_5")
+"states/Attack -1/position" = Vector2(640, 240)
+"states/Death/node" = SubResource("tree_anim_6")
+"states/Death/position" = Vector2(960, 240)
+"states/Decay Flesh/node" = SubResource("tree_anim_7")
+"states/Decay Flesh/position" = Vector2(1280, 240)
+"states/Decay Bone/node" = SubResource("tree_anim_8")
+"states/Decay Bone/position" = Vector2(320, 420)
+"states/Stand Ready/node" = SubResource("tree_anim_9")
+"states/Stand Ready/position" = Vector2(640, 420)
+"states/Stand Victory/node" = SubResource("tree_anim_10")
+"states/Stand Victory/position" = Vector2(960, 420)
+"states/Stand Channel/node" = SubResource("tree_anim_11")
+"states/Stand Channel/position" = Vector2(1280, 420)
+"states/Stand Lumber/node" = SubResource("tree_anim_12")
+"states/Stand Lumber/position" = Vector2(320, 600)
+"states/Attack Lumber/node" = SubResource("tree_anim_13")
+"states/Attack Lumber/position" = Vector2(640, 600)
+"states/Walk Lumber/node" = SubResource("tree_anim_14")
+"states/Walk Lumber/position" = Vector2(960, 600)
+"states/Stand Ready Lumber/node" = SubResource("tree_anim_15")
+"states/Stand Ready Lumber/position" = Vector2(1280, 600)
+"states/Stand Channel Lumber/node" = SubResource("tree_anim_16")
+"states/Stand Channel Lumber/position" = Vector2(320, 780)
+transitions = ["Start", "Stand", SubResource("tree_trans_0"), "Stand", "Stand -2", SubResource("tree_trans_1"), "Stand -2", "Stand", SubResource("tree_trans_2"), "Stand", "Walk", SubResource("tree_trans_3"), "Walk", "Stand", SubResource("tree_trans_4"), "Stand", "Attack -2", SubResource("tree_trans_5"), "Attack -2", "Stand", SubResource("tree_trans_6"), "Stand", "Stand -3", SubResource("tree_trans_7"), "Stand -3", "Stand", SubResource("tree_trans_8"), "Stand", "Attack -1", SubResource("tree_trans_9"), "Attack -1", "Stand", SubResource("tree_trans_10"), "Stand", "Death", SubResource("tree_trans_11"), "Death", "Stand", SubResource("tree_trans_12"), "Stand", "Decay Flesh", SubResource("tree_trans_13"), "Decay Flesh", "Stand", SubResource("tree_trans_14"), "Stand", "Decay Bone", SubResource("tree_trans_15"), "Decay Bone", "Stand", SubResource("tree_trans_16"), "Stand", "Stand Ready", SubResource("tree_trans_17"), "Stand Ready", "Stand", SubResource("tree_trans_18"), "Stand", "Stand Victory", SubResource("tree_trans_19"), "Stand Victory", "Stand", SubResource("tree_trans_20"), "Stand", "Stand Channel", SubResource("tree_trans_21"), "Stand Channel", "Stand", SubResource("tree_trans_22"), "Stand", "Stand Lumber", SubResource("tree_trans_23"), "Stand Lumber", "Stand", SubResource("tree_trans_24"), "Stand", "Attack Lumber", SubResource("tree_trans_25"), "Attack Lumber", "Stand", SubResource("tree_trans_26"), "Stand", "Walk Lumber", SubResource("tree_trans_27"), "Walk Lumber", "Stand", SubResource("tree_trans_28"), "Stand", "Stand Ready Lumber", SubResource("tree_trans_29"), "Stand Ready Lumber", "Stand", SubResource("tree_trans_30"), "Stand", "Stand Channel Lumber", SubResource("tree_trans_31"), "Stand Channel Lumber", "Stand", SubResource("tree_trans_32")]

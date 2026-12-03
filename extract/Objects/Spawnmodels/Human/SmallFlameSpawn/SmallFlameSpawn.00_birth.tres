@@ -1,0 +1,176 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "birth"
+length = 6.667
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Skeleton3D:rINGS")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.797259, -17.3842, -2.39178, 1.65825, 1, 0.797259, 0.8271675, -2.39178, 3.3165, 1, 0.797259, 13.8502, -2.39178, 4.97475, 1, 0.797259, 21.68489, -2.39178, 6.633, 1, 0.797259, 24.3312, -2.39178, 6.667, 1, 0.797259, 24.3312, -2.39178)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Skeleton3D:rINGS")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.3335, 1, 0, 0.3992797, 0, 0.9168292, 0.667, 1, 0, 0.7071068, 0, 0.7071068, 1.15, 1, 0, 0.9460829, 0, 0.3239246, 1.3915, 1, 0, 0.9903278, 0, 0.1387472, 1.633, 1, 0, -1, 0, 0, 1.8455, 1, 0, -0.9968904, 0, 0.07880148, 2.058, 1, 0, -0.9911495, 0, 0.1327505, 2.483, 1, 0, -0.9800637, 0, 0.1986838, 2.908, 1, 0, -0.9650785, 0, 0.2619611, 3.1205, 1, 0, -0.9501676, 0, 0.3117397, 3.333, 1, 0, 0.9238793, 0, -0.3826841, 3.833, 1, 0, 0.8015247, 0, -0.5979617, 4.333, 1, 0, 0.5892866, 0, -0.807924, 5.333, 1, 0, 0, 0, -1, 6.667, 1, 0, -0.7071068, 0, -0.7071068)
+tracks/2/type = "scale_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Skeleton3D:rINGS")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.167, 1, 0.01, 0.01, 0.01, 0.433, 1, 0.0570022, 0.0570022, 0.0570022, 0.833, 1, 0.253138, 0.253138, 0.253138, 1.2, 1, 0.363145, 0.363145, 0.363145, 1.633, 1, 0.443954, 0.443954, 0.443954, 2.1, 1, 0.504579, 0.504579, 0.504579, 2.7, 1, 0.554275, 0.554275, 0.554275, 3.267, 1, 0.582252, 0.582252, 0.582252, 4.3, 1, 0.621565, 0.621565, 0.621566, 5.3, 1, 0.646345, 0.646345, 0.646345, 6.633, 1, 0.66112, 0.661119, 0.66112, 6.667, 1, 0.66112, 0.661119, 0.66112)
+tracks/3/type = "scale_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Model/Skeleton3D:Bone_OuterBlastDummy")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.433, 1, 0.126375, 2.71863, 0.126376, 0.533, 1, 0.204853, 2.71656, 0.204854, 0.667, 1, 6.09501, 2.82332, 6.09501, 1, 1, 10.0969, 3.06163, 10.0969, 2.033, 1, 14.0171, 3.72362, 14.0171, 6.633, 1, 19.6934, 5.15205, 19.6934, 6.667, 1, 19.6934, 5.15205, 19.6934)
+tracks/4/type = "scale_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Model/Skeleton3D:Bone_InnerBlastDummy01")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.433, 1, 0.126375, 2.71863, 0.126376, 0.833, 1, 0.204853, 2.71656, 0.204854, 0.967, 1, 6.09501, 2.82332, 6.09501, 1.3, 1, 10.0969, 3.06163, 10.0969, 2.333, 1, 14.0171, 3.72362, 14.0171, 6.633, 1, 19.6934, 5.15206, 19.6934, 6.667, 1, 19.6934, 5.15206, 19.6934)
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Model/Skeleton3D/geoset0:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Model/Skeleton3D/geoset1:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Model/Skeleton3D/geoset2:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Model/Skeleton3D/geoset0:surface_material_override/0:shader_parameter/uv_offset")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16, 0.2, 0.24, 0.281, 0.321, 0.361, 0.401, 0.441, 0.481, 0.522, 0.562, 0.602, 0.642, 0.682, 0.722, 0.763, 0.803, 0.843, 0.883, 0.923, 0.963, 1.004, 1.044, 1.084, 1.124, 1.164, 1.204, 1.245, 1.285, 1.325, 1.365, 1.405, 1.445, 1.486, 1.526, 1.566, 1.606, 1.646, 1.686, 1.726, 1.767, 1.807, 1.847, 1.887, 1.927, 1.967, 2.008, 2.048, 2.088, 2.128, 2.168, 2.208, 2.249, 2.289, 2.329, 2.369, 2.409, 2.449, 2.49, 2.53, 2.57, 2.61, 2.65, 2.69, 2.731, 2.771, 2.811, 2.851, 2.891, 2.931, 2.972, 3.012, 3.052, 3.092, 3.132, 3.172, 3.213, 3.253, 3.293, 3.333, 3.373, 3.413, 3.453, 3.494, 3.534, 3.574, 3.614, 3.654, 3.694, 3.735, 3.775, 3.815, 3.855, 3.895, 3.935, 3.976, 4.016, 4.056, 4.096, 4.136, 4.176, 4.217, 4.257, 4.297, 4.337, 4.377, 4.417, 4.458, 4.498, 4.538, 4.578, 4.618, 4.658, 4.699, 4.739, 4.779, 4.819, 4.859, 4.899, 4.94, 4.98, 5.02, 5.06, 5.1, 5.14, 5.18, 5.221, 5.261, 5.301, 5.341, 5.381, 5.421, 5.462, 5.502, 5.542, 5.582, 5.622, 5.662, 5.703, 5.743, 5.783, 5.823, 5.863, 5.903, 5.944, 5.984, 6.024, 6.064, 6.104, 6.144, 6.185, 6.225, 6.265, 6.305, 6.345, 6.385, 6.426, 6.466, 6.506, 6.546, 6.586, 6.626, 6.667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0.753276, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Model/Skeleton3D/geoset1:surface_material_override/0:shader_parameter/uv_offset")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16, 0.2, 0.24, 0.281, 0.321, 0.361, 0.401, 0.441, 0.481, 0.522, 0.562, 0.602, 0.642, 0.682, 0.722, 0.763, 0.803, 0.843, 0.883, 0.923, 0.963, 1.004, 1.044, 1.084, 1.124, 1.164, 1.204, 1.245, 1.285, 1.325, 1.365, 1.405, 1.445, 1.486, 1.526, 1.566, 1.606, 1.646, 1.686, 1.726, 1.767, 1.807, 1.847, 1.887, 1.927, 1.967, 2.008, 2.048, 2.088, 2.128, 2.168, 2.208, 2.249, 2.289, 2.329, 2.369, 2.409, 2.449, 2.49, 2.53, 2.57, 2.61, 2.65, 2.69, 2.731, 2.771, 2.811, 2.851, 2.891, 2.931, 2.972, 3.012, 3.052, 3.092, 3.132, 3.172, 3.213, 3.253, 3.293, 3.333, 3.373, 3.413, 3.453, 3.494, 3.534, 3.574, 3.614, 3.654, 3.694, 3.735, 3.775, 3.815, 3.855, 3.895, 3.935, 3.976, 4.016, 4.056, 4.096, 4.136, 4.176, 4.217, 4.257, 4.297, 4.337, 4.377, 4.417, 4.458, 4.498, 4.538, 4.578, 4.618, 4.658, 4.699, 4.739, 4.779, 4.819, 4.859, 4.899, 4.94, 4.98, 5.02, 5.06, 5.1, 5.14, 5.18, 5.221, 5.261, 5.301, 5.341, 5.381, 5.421, 5.462, 5.502, 5.542, 5.582, 5.622, 5.662, 5.703, 5.743, 5.783, 5.823, 5.863, 5.903, 5.944, 5.984, 6.024, 6.064, 6.104, 6.144, 6.185, 6.225, 6.265, 6.305, 6.345, 6.385, 6.426, 6.466, 6.506, 6.546, 6.586, 6.626, 6.667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0.255028, 0), Vector2(0.255028, 0), Vector2(0.502745, 0), Vector2(0.502745, 0), Vector2(0.753276, 0), Vector2(0.753276, 0), Vector2(0.753276, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("fx_node7:emitting")
+tracks/10/interp = 0
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("fx_node8:emitting")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("fx_node9:emitting")
+tracks/12/interp = 0
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/13/type = "rotation_3d"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("fx_node9:rotation")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = PackedFloat32Array(0, 1, 0, 0, 0.7071068, 0.7071068)
+tracks/14/type = "position_3d"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("fx_node9:position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = PackedFloat32Array(0, 1, -3.52749, -22.69, -0.0834589, 0.167, 1, -3.52749, -13.50102, -0.0834589, 1, 1, -3.52749, 490.302, -0.0834589, 4.333, 1, -3.52749, 469.885, -0.0834589, 6.667, 1, -3.52749, -22.69, -0.0834589)
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("fx_node10:emitting")
+tracks/15/interp = 0
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/16/type = "rotation_3d"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("fx_node10:rotation")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = PackedFloat32Array(0, 1, 0, 0, 0.7071068, 0.7071068)
+tracks/17/type = "position_3d"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("fx_node10:position")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = PackedFloat32Array(0, 1, -3.52749, -2.13348, -0.0834589, 0.167, 1, -3.52749, -2.375294, -0.0834589, 0.5, 1, -3.52749, -34.79248, -0.0834589, 1.5, 1, -3.52749, 377.7345, -0.0834589, 4.333, 1, -3.52749, 377.7345, -0.0834589, 6.667, 1, -3.52749, -2.13348, -0.0834589)

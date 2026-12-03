@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Doodads/Cityscape/Props/WhaleStatue/WhaleStatue.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Cityscape/Props/WhaleStatue/WhaleStatue.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Doodads/Cityscape/Props/WhaleStatue/WhaleStatue.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Doodads/Cityscape/Props/WhaleStatue/WhaleStatue.tree.tres" id="anim_tree"]
+
+[node name="WhaleStatue" type="Node3D"]
+metadata/war3_model_bounds_min = Vector3(-227.348, -1.59791, -95.3531)
+metadata/war3_model_bounds_max = Vector3(172.708, 250.464, 96.5815)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.7193819, 0, -0.6946148, -0.1325387, 0.9816272, 0.1372645, 0.6818527, 0.190809, -0.7061648, 317.251, 224.811, -259.631)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.765, 149.958, 17.3925)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Death"
+current_animation = "Death"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

@@ -1,0 +1,12 @@
+[gd_resource type="AnimationLibrary" load_steps=4 format=3]
+
+[ext_resource type="Animation" path="res://extract/Doodads/Terrain/Portraits/DalaranMagicalPen_portrait/DalaranMagicalPen_portrait.00_stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Doodads/Terrain/Portraits/DalaranMagicalPen_portrait/DalaranMagicalPen_portrait.01_Death_Alternate.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Doodads/Terrain/Portraits/DalaranMagicalPen_portrait/DalaranMagicalPen_portrait.02_Death.tres" id="anim_2"]
+
+[resource]
+_data = {
+&"stand": ExtResource("anim_0"),
+&"Death Alternate": ExtResource("anim_1"),
+&"Death": ExtResource("anim_2"),
+}

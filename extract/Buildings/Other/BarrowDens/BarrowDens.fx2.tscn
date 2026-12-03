@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/BarrowDens/BarrowDens.fx2.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+[ext_resource type="Shader" path="res://assets/shaders/war3_particle_process.gdshader" id="process_shader"]
+
+[sub_resource type="ShaderMaterial" id="process"]
+resource_local_to_scene = true
+shader = ExtResource("process_shader")
+shader_parameter/emit_direction = Vector3(0, 1, 0)
+shader_parameter/emit_spread = 180.0
+shader_parameter/speed_min = 99.98
+shader_parameter/speed_max = 100.02
+shader_parameter/gravity_accel = 0.0
+shader_parameter/emit_box = Vector2(5.2, 8.505)
+shader_parameter/emit_local = false
+
+[node name="fx_node13" type="GPUParticles3D"]
+transform = Transform3D(-7.152557E-07, 0.601815, 0.7986357, -1, 5.364418E-07, -1.2815E-06, -1.2815E-06, -0.7986357, 0.6018149, -133.733, 61.896, -329.991)
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 29
+lifetime = 0.585
+local_coords = false
+emitting = false
+visibility_aabb = AABB(-127.75, -127.75, -127.75, 255.5, 255.5, 255.5)
+metadata/war3_filter_mode = 1
+metadata/war3_head_or_tail = 1
+metadata/war3_tail_length = 0.4
+metadata/war3_texture = "Textures/Yellow_Glow.blp"

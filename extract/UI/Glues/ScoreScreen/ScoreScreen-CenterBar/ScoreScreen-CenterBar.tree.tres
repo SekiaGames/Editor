@@ -1,0 +1,135 @@
+[gd_resource type="AnimationNodeStateMachine" load_steps=36 format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_0"]
+animation = &"TeamColor02 Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_1"]
+animation = &"TeamColor00 Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_2"]
+animation = &"TeamColor11 Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_3"]
+animation = &"TeamColor04 Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_4"]
+animation = &"TeamColor03 Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_5"]
+animation = &"TeamColor05 Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_6"]
+animation = &"TeamColor08 Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_7"]
+animation = &"TeamColor09 Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_8"]
+animation = &"TeamColor10 Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_9"]
+animation = &"TeamColor07 Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_10"]
+animation = &"TeamColor01 Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_11"]
+animation = &"TeamColor06 Stand"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_0"]
+xfade_time = 0
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_1"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_2"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_3"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_4"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_5"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_6"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_7"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_8"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_9"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_10"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_11"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_12"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_13"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_14"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_15"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_16"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_17"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_18"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_19"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_20"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_21"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_22"]
+xfade_time = 0.15
+
+
+[resource]
+"states/TeamColor02 Stand/node" = SubResource("tree_anim_0")
+"states/TeamColor02 Stand/position" = Vector2(320, 60)
+"states/TeamColor00 Stand/node" = SubResource("tree_anim_1")
+"states/TeamColor00 Stand/position" = Vector2(640, 60)
+"states/TeamColor11 Stand/node" = SubResource("tree_anim_2")
+"states/TeamColor11 Stand/position" = Vector2(960, 60)
+"states/TeamColor04 Stand/node" = SubResource("tree_anim_3")
+"states/TeamColor04 Stand/position" = Vector2(1280, 60)
+"states/TeamColor03 Stand/node" = SubResource("tree_anim_4")
+"states/TeamColor03 Stand/position" = Vector2(320, 240)
+"states/TeamColor05 Stand/node" = SubResource("tree_anim_5")
+"states/TeamColor05 Stand/position" = Vector2(640, 240)
+"states/TeamColor08 Stand/node" = SubResource("tree_anim_6")
+"states/TeamColor08 Stand/position" = Vector2(960, 240)
+"states/TeamColor09 Stand/node" = SubResource("tree_anim_7")
+"states/TeamColor09 Stand/position" = Vector2(1280, 240)
+"states/TeamColor10 Stand/node" = SubResource("tree_anim_8")
+"states/TeamColor10 Stand/position" = Vector2(320, 420)
+"states/TeamColor07 Stand/node" = SubResource("tree_anim_9")
+"states/TeamColor07 Stand/position" = Vector2(640, 420)
+"states/TeamColor01 Stand/node" = SubResource("tree_anim_10")
+"states/TeamColor01 Stand/position" = Vector2(960, 420)
+"states/TeamColor06 Stand/node" = SubResource("tree_anim_11")
+"states/TeamColor06 Stand/position" = Vector2(1280, 420)
+transitions = ["Start", "TeamColor02 Stand", SubResource("tree_trans_0"), "TeamColor02 Stand", "TeamColor00 Stand", SubResource("tree_trans_1"), "TeamColor00 Stand", "TeamColor02 Stand", SubResource("tree_trans_2"), "TeamColor02 Stand", "TeamColor11 Stand", SubResource("tree_trans_3"), "TeamColor11 Stand", "TeamColor02 Stand", SubResource("tree_trans_4"), "TeamColor02 Stand", "TeamColor04 Stand", SubResource("tree_trans_5"), "TeamColor04 Stand", "TeamColor02 Stand", SubResource("tree_trans_6"), "TeamColor02 Stand", "TeamColor03 Stand", SubResource("tree_trans_7"), "TeamColor03 Stand", "TeamColor02 Stand", SubResource("tree_trans_8"), "TeamColor02 Stand", "TeamColor05 Stand", SubResource("tree_trans_9"), "TeamColor05 Stand", "TeamColor02 Stand", SubResource("tree_trans_10"), "TeamColor02 Stand", "TeamColor08 Stand", SubResource("tree_trans_11"), "TeamColor08 Stand", "TeamColor02 Stand", SubResource("tree_trans_12"), "TeamColor02 Stand", "TeamColor09 Stand", SubResource("tree_trans_13"), "TeamColor09 Stand", "TeamColor02 Stand", SubResource("tree_trans_14"), "TeamColor02 Stand", "TeamColor10 Stand", SubResource("tree_trans_15"), "TeamColor10 Stand", "TeamColor02 Stand", SubResource("tree_trans_16"), "TeamColor02 Stand", "TeamColor07 Stand", SubResource("tree_trans_17"), "TeamColor07 Stand", "TeamColor02 Stand", SubResource("tree_trans_18"), "TeamColor02 Stand", "TeamColor01 Stand", SubResource("tree_trans_19"), "TeamColor01 Stand", "TeamColor02 Stand", SubResource("tree_trans_20"), "TeamColor02 Stand", "TeamColor06 Stand", SubResource("tree_trans_21"), "TeamColor06 Stand", "TeamColor02 Stand", SubResource("tree_trans_22")]

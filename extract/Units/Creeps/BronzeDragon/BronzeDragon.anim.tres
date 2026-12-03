@@ -1,0 +1,20 @@
+[gd_resource type="AnimationLibrary" load_steps=8 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Creeps/BronzeDragon/BronzeDragon.00_Stand_1.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/BronzeDragon/BronzeDragon.01_Attack_1.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/BronzeDragon/BronzeDragon.02_Stand_3.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/BronzeDragon/BronzeDragon.03_Walk.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/BronzeDragon/BronzeDragon.04_Walk_2.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/BronzeDragon/BronzeDragon.05_Death.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/BronzeDragon/BronzeDragon.06_Spell_Devour.tres" id="anim_6"]
+
+[resource]
+_data = {
+&"Stand - 1": ExtResource("anim_0"),
+&"Attack 1": ExtResource("anim_1"),
+&"Stand - 3": ExtResource("anim_2"),
+&"Walk": ExtResource("anim_3"),
+&"Walk - 2": ExtResource("anim_4"),
+&"Death": ExtResource("anim_5"),
+&"Spell Devour": ExtResource("anim_6"),
+}

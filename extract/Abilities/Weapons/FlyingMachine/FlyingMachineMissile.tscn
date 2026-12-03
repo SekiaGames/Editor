@@ -1,0 +1,69 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/FlyingMachine/FlyingMachineMissile.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/FlyingMachine/FlyingMachineMissile.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/FlyingMachine/FlyingMachineMissile.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/FlyingMachine/FlyingMachineMissile.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/FlyingMachine/FlyingMachineMissile.mat3.tres" id="mat_3"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Weapons/FlyingMachine/FlyingMachineMissile.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Weapons/FlyingMachine/FlyingMachineMissile.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/FlyingMachine/FlyingMachineMissile.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/FlyingMachine/FlyingMachineMissile.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/FlyingMachine/FlyingMachineMissile.fx2.tscn" id="fx_2"]
+
+[node name="FlyingMachineMissile" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node11|SNDXKCAN|0", "Death|node12|SNDXMMTI|0")
+metadata/war3_billboard_bones = "Plane20,Plane21,Plane22"
+metadata/war3_model_bounds_min = Vector3(-22.3623, -8.82516, -10.0093)
+metadata/war3_model_bounds_max = Vector3(18.3379, 22.7566, 9.12097)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="fx_node8" parent="." instance=ExtResource("fx_0")]
+
+[node name="attach_node2" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Cylinder01"
+
+[node name="fx_node9" parent="Model/Skeleton3D/attach_node2" instance=ExtResource("fx_1")]
+
+[node name="fx_node10" parent="." instance=ExtResource("fx_2")]
+
+[node name="light_node7" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.7127, -0.168155)
+metadata/war3_light_type = 0
+metadata/war3_light_color = Vector3(0.988235, 0.823529, 0.317647)
+metadata/war3_light_intensity = 15
+metadata/war3_light_ambient_color = Vector3(1, 1, 1)
+metadata/war3_light_ambient_intensity = 0
+metadata/war3_light_attenuation_start = 80
+metadata/war3_light_attenuation_end = 200
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

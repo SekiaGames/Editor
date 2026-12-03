@@ -1,0 +1,79 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Attack"
+length = 0.867
+tracks/0/type = "scale_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Skeleton3D:Plane01")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.7718357, 0.7718357, 0.7718356, 0.041, 1, 0.8874574, 0.8874573, 0.8874573, 0.082, 1, 1.019424, 1.019424, 1.019424, 0.123, 1, 1.113802, 1.113802, 1.113802, 0.165, 1, 1.137654, 1.137654, 1.137654, 0.206, 1, 1.120612, 1.120612, 1.120612, 0.247, 1, 1.076967, 1.076967, 1.076967, 0.289, 1, 1.016804, 1.016804, 1.016804, 0.33, 1, 0.9218686, 0.9218685, 0.9218685, 0.371, 1, 0.82567, 0.8256698, 0.8256698, 0.412, 1, 0.7552426, 0.7552425, 0.7552425, 0.454, 1, 0.7253758, 0.7253758, 0.7253758, 0.495, 1, 0.7614635, 0.7614634, 0.7614634, 0.536, 1, 0.8714021, 0.8714021, 0.871402, 0.578, 1, 1.007335, 1.007335, 1.007335, 0.619, 1, 1.107755, 1.107755, 1.107755, 0.66, 1, 1.137351, 1.137351, 1.137351, 0.701, 1, 1.124347, 1.124347, 1.124347, 0.743, 1, 1.082072, 1.082072, 1.082072, 0.784, 1, 1.024382, 1.024382, 1.024382, 0.825, 1, 0.9346431, 0.9346431, 0.9346431, 0.867, 1, 0.8341603, 0.8341602, 0.8341602)
+tracks/1/type = "scale_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Skeleton3D:Plane02")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0.7718357, 0.7718356, 0.7718357, 0.041, 1, 0.8874574, 0.8874573, 0.8874574, 0.082, 1, 1.019424, 1.019424, 1.019424, 0.123, 1, 1.113802, 1.113802, 1.113802, 0.165, 1, 1.137654, 1.137654, 1.137654, 0.206, 1, 1.120612, 1.120612, 1.120612, 0.247, 1, 1.076967, 1.076967, 1.076967, 0.289, 1, 1.016804, 1.016804, 1.016804, 0.33, 1, 0.9218686, 0.9218686, 0.9218685, 0.371, 1, 0.82567, 0.8256699, 0.8256698, 0.412, 1, 0.7552426, 0.7552426, 0.7552425, 0.454, 1, 0.7253758, 0.7253758, 0.7253757, 0.495, 1, 0.7614635, 0.7614633, 0.7614635, 0.536, 1, 0.8714021, 0.871402, 0.8714021, 0.578, 1, 1.007335, 1.007335, 1.007335, 0.619, 1, 1.107755, 1.107755, 1.107755, 0.66, 1, 1.137351, 1.137351, 1.137351, 0.701, 1, 1.124347, 1.124347, 1.124347, 0.743, 1, 1.082072, 1.082072, 1.082072, 0.784, 1, 1.024382, 1.024382, 1.024382, 0.825, 1, 0.9346431, 0.9346431, 0.9346431, 0.867, 1, 0.8341603, 0.8341603, 0.8341602)
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Skeleton3D/geoset0:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.033, 0.833),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Model/Skeleton3D/geoset0:surface_material_override/0:shader_parameter/geoset_tint")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.917647, 0.541176, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Model/Skeleton3D/attach_node3/fx_node4:emitting")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Model/Skeleton3D/attach_node3/fx_node5:emitting")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Model/Skeleton3D/attach_node3/fx_node6:emitting")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}

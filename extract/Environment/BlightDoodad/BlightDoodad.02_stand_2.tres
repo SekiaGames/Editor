@@ -1,0 +1,25 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "stand 2"
+length = 4.267
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("fx_node0:emitting")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "position_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("fx_node0:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 28.5485, 17.3842, -30.8538, 0.817, 1, 39.31403, 17.3842, -27.70769, 1.2255, 1, 44.0968, 17.3842, -25.81117, 1.634, 1, 46.3727, 17.3842, -23.1446, 1.963125, 1, 44.72046, 17.3842, -17.96855, 2.29225, 1, 39.76941, 17.3842, -8.95475, 2.9505, 1, 24.79977, 17.3842, 12.36035, 3.279625, 1, 17.19562, 17.3842, 20.54873, 3.60875, 1, 11.12153, 17.3842, 24.34904, 3.937875, 1, 7.784718, 17.3842, 21.70486, 4.102437, 1, 7.520042, 17.3842, 17.32343, 4.267, 1, 8.392399, 17.3842, 10.5597)

@@ -1,0 +1,42 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/NightElf/FaerieFire/FaerieFireTarget.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/FaerieFire/FaerieFireTarget.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/FaerieFire/FaerieFireTarget.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/NightElf/FaerieFire/FaerieFireTarget.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/NightElf/FaerieFire/FaerieFireTarget.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/NightElf/FaerieFire/FaerieFireTarget.fx0.tscn" id="fx_0"]
+
+[node name="FaerieFireTarget" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node47|SNDXAFAE|0")
+metadata/war3_billboard_bones = "Plane06,Plane08,Plane01,Plane03,Plane09,Plane10,Plane11,Plane12,Plane13,Plane14,Bone Bat Center09,Bone Bat Center10,Bone Bat Center19,Bone Bat Center20"
+metadata/war3_model_bounds_min = Vector3(-71.2322, -30.9573, -59.4182)
+metadata/war3_model_bounds_max = Vector3(64.2634, 78.0761, 69.6136)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="fx_node46" parent="." instance=ExtResource("fx_0")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

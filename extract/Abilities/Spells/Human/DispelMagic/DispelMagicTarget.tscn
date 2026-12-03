@@ -1,0 +1,56 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Human/DispelMagic/DispelMagicTarget.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Human/DispelMagic/DispelMagicTarget.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Human/DispelMagic/DispelMagicTarget.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Human/DispelMagic/DispelMagicTarget.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Human/DispelMagic/DispelMagicTarget.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Human/DispelMagic/DispelMagicTarget.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Human/DispelMagic/DispelMagicTarget.mat5.tres" id="mat_5"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Human/DispelMagic/DispelMagicTarget.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Human/DispelMagic/DispelMagicTarget.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Human/DispelMagic/DispelMagicTarget.fx0.tscn" id="fx_0"]
+
+[node name="DispelMagicTarget" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node31|SNDXADIS|0")
+metadata/war3_billboard_bones = "fx5,fx3,fx4,fx6,fx7,fx8,fx1,fx2,fx09,fx10,fx11,fx12,fx13,fx14,fx15,fx16,Box02,Box01,Box03,Box04"
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="fx_node30" parent="." instance=ExtResource("fx_0")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "nothing"
+current_animation = "nothing"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

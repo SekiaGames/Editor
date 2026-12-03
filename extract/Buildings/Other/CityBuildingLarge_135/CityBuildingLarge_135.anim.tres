@@ -1,0 +1,14 @@
+[gd_resource type="AnimationLibrary" load_steps=5 format=3]
+
+[ext_resource type="Animation" path="res://extract/Buildings/Other/CityBuildingLarge_135/CityBuildingLarge_135.00_Birth.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/CityBuildingLarge_135/CityBuildingLarge_135.01_Stand.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/CityBuildingLarge_135/CityBuildingLarge_135.02_Death.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/CityBuildingLarge_135/CityBuildingLarge_135.03_Decay.tres" id="anim_3"]
+
+[resource]
+_data = {
+&"Birth": ExtResource("anim_0"),
+&"Stand": ExtResource("anim_1"),
+&"Death": ExtResource("anim_2"),
+&"Decay": ExtResource("anim_3"),
+}

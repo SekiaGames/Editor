@@ -1,0 +1,94 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/SacrificialPit/SacrificialPit.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/SacrificialPit/SacrificialPit.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/SacrificialPit/SacrificialPit.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/SacrificialPit/SacrificialPit.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/SacrificialPit/SacrificialPit.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Undead/SacrificialPit/SacrificialPit.mat4.tres" id="mat_4"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Undead/SacrificialPit/SacrificialPit.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Undead/SacrificialPit/SacrificialPit.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/SacrificialPit/SacrificialPit.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/SacrificialPit/SacrificialPit.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/SacrificialPit/SacrificialPit.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/SacrificialPit/SacrificialPit.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Undead/SacrificialPit/SacrificialPit.fx4.tscn" id="fx_4"]
+
+[node name="SacrificialPit" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node17|SNDxDULB|0", "Death|node18|UBRxDUMB|0", "Death|node19|SPNxDUME|0")
+metadata/war3_model_bounds_min = Vector3(-163.725, -52.7759, -163.656)
+metadata/war3_model_bounds_max = Vector3(140.325, 101.893, 148.78)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="fx_node12" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node13" parent="." instance=ExtResource("fx_1")]
+
+[node name="fx_node14" parent="." instance=ExtResource("fx_2")]
+
+[node name="fx_node15" parent="." instance=ExtResource("fx_3")]
+
+[node name="fx_node16" parent="." instance=ExtResource("fx_4")]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.4499931, 0, -0.893032, -0.1960859, 0.9755961, 0.09880645, 0.8712385, 0.2195732, -0.4390115, 453.964, 183.973, -243.656)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66.633, 86.3562, -48.4824)
+
+[node name="attach_Overhead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.2165, 134.412, -6.91634)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.2144, 14.1532, -6.82385)
+
+[node name="attach_Sprite_First_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.3136, 40.1507, -92.5508)
+
+[node name="attach_Sprite_Second_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.5708, 33.4205, -0.1597)
+
+[node name="attach_BirthLink" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.02398, 0, 5.92341)
+
+[node name="attach_Sprite_RallyPoint_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67.0809, 0, -141.124)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

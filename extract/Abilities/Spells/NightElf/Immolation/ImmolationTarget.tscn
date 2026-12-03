@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/NightElf/Immolation/ImmolationTarget.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/Immolation/ImmolationTarget.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/NightElf/Immolation/ImmolationTarget.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/NightElf/Immolation/ImmolationTarget.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/NightElf/Immolation/ImmolationTarget.fx0.tscn" id="fx_0"]
+
+[node name="ImmolationTarget" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node4|SNDXAEIM|0", "Death|node5|SNDXAEID|0")
+metadata/war3_billboard_bones = "Plane10,Plane06,RootBone"
+metadata/war3_model_bounds_min = Vector3(-96.1707, -19.3262, -96.8236)
+metadata/war3_model_bounds_max = Vector3(98.8682, 175.713, 98.2153)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="fx_node3" parent="." instance=ExtResource("fx_0")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

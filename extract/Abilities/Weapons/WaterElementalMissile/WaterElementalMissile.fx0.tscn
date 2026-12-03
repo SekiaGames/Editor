@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/WaterElementalMissile/WaterElementalMissile.fx0.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+[ext_resource type="Shader" path="res://assets/shaders/war3_particle_process.gdshader" id="process_shader"]
+
+[sub_resource type="ShaderMaterial" id="process"]
+resource_local_to_scene = true
+shader = ExtResource("process_shader")
+shader_parameter/emit_direction = Vector3(0, 1, 0)
+shader_parameter/emit_spread = 18.5
+shader_parameter/speed_min = 99.2
+shader_parameter/speed_max = 99.2
+shader_parameter/gravity_accel = 0.0
+shader_parameter/emit_box = Vector2(17.5, 1.638)
+shader_parameter/emit_local = false
+
+[node name="fx_node0" type="GPUParticles3D"]
+transform = Transform3D(-0.005729079, -0.9956119, 0.09340364, 0.9999195, -0.006761789, -0.01074396, 0.01132837, 0.09333456, 0.9955704, 9.41337, 27.7751, 0.293938)
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 38
+lifetime = 0.41
+local_coords = false
+emitting = true
+visibility_aabb = AABB(-101.008, -101.008, -101.008, 202.016, 202.016, 202.016)
+metadata/war3_filter_mode = 1
+metadata/war3_head_or_tail = 2
+metadata/war3_tail_length = 0.75
+metadata/war3_texture = "Textures/WaterBlobs1.blp"

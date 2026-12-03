@@ -1,0 +1,102 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/Merchant/Merchant.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/Merchant/Merchant.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/Merchant/Merchant.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/Merchant/Merchant.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/Merchant/Merchant.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/Merchant/Merchant.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/Merchant/Merchant.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/Merchant/Merchant.mat6.tres" id="mat_6"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/Merchant/Merchant.mat7.tres" id="mat_7"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/Merchant/Merchant.mat8.tres" id="mat_8"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Other/Merchant/Merchant.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Other/Merchant/Merchant.tree.tres" id="anim_tree"]
+
+[node name="Merchant" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node89|SPNxDNBL|0.033")
+metadata/war3_billboard_bones = "Box08,Box17"
+metadata/war3_model_bounds_min = Vector3(-139.089, 2.03824, -143.311)
+metadata/war3_model_bounds_max = Vector3(129.061, 308.503, 114.81)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="geoset6" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_6")
+
+[node name="geoset7" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_7")
+
+[node name="geoset8" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_8")
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(0.1237038, 0, -0.9923192, 0.08946145, 0.9959278, 0.01115238, 0.9882783, -0.0901539, 0.1232001, 412.534, 81.9509, 61.9836)
+fov = 28.11338
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -166.936, 134.812, -10.2539)
+
+[node name="attach_origin_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.3623, 0.0635355, -0)
+
+[node name="attach_Overhead_ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.3623, 297.405, -0)
+
+[node name="attach_Sprite_first_ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy01"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Sprite_first_ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.258499, 250.1172, -1.601599)
+
+[node name="attach_Sprite_second_ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy01"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Sprite_second_ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.2812, 209.8422, -79.568)
+
+[node name="attach_Sprite_Third_ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy01"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Sprite_Third_ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.2812, 129.6319, 33.8245)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand - 1"
+current_animation = "Stand - 1"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

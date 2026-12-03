@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Human/Flare/FlareTarget.fx1.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+[ext_resource type="Shader" path="res://assets/shaders/war3_particle_process.gdshader" id="process_shader"]
+
+[sub_resource type="ShaderMaterial" id="process"]
+resource_local_to_scene = true
+shader = ExtResource("process_shader")
+shader_parameter/emit_direction = Vector3(0, 1, 0)
+shader_parameter/emit_spread = 180.0
+shader_parameter/speed_min = 400.0
+shader_parameter/speed_max = 400.0
+shader_parameter/gravity_accel = 0.0
+shader_parameter/emit_box = Vector2(0.005, 0.005)
+shader_parameter/emit_local = false
+
+[node name="fx_node4" type="GPUParticles3D"]
+transform = Transform3D(0.5162066, 0.190358, -0.8350418, -0.8502756, 0.2308979, -0.472988, 0.1027724, 0.9541751, 0.2810477, -9.46449, 701.608, 24.0514)
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 74
+lifetime = 0.74
+local_coords = false
+one_shot = true
+emitting = false
+visibility_aabb = AABB(-484, -484, -484, 968, 968, 968)
+metadata/war3_filter_mode = 1
+metadata/war3_head_or_tail = 1
+metadata/war3_tail_length = 0.7
+metadata/war3_texture = "Textures/star2_32.blp"

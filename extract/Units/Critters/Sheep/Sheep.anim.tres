@@ -1,0 +1,28 @@
+[gd_resource type="AnimationLibrary" load_steps=12 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Critters/Sheep/Sheep.00_Stand_1.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/Sheep/Sheep.01_Stand_2.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/Sheep/Sheep.02_Stand_3.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/Sheep/Sheep.03_Walk_1.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/Sheep/Sheep.04_Death.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/Sheep/Sheep.05_Decay_Flesh.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/Sheep/Sheep.06_Decay_Bone.tres" id="anim_6"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/Sheep/Sheep.07_Stand_Swim.tres" id="anim_7"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/Sheep/Sheep.08_Swim_Walk.tres" id="anim_8"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/Sheep/Sheep.09_Death_Swim.tres" id="anim_9"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/Sheep/Sheep.10_Decay_Swim.tres" id="anim_10"]
+
+[resource]
+_data = {
+&"Stand - 1": ExtResource("anim_0"),
+&"Stand - 2": ExtResource("anim_1"),
+&"Stand - 3": ExtResource("anim_2"),
+&"Walk - 1": ExtResource("anim_3"),
+&"Death": ExtResource("anim_4"),
+&"Decay Flesh": ExtResource("anim_5"),
+&"Decay Bone": ExtResource("anim_6"),
+&"Stand Swim": ExtResource("anim_7"),
+&"Swim Walk": ExtResource("anim_8"),
+&"Death Swim": ExtResource("anim_9"),
+&"Decay Swim": ExtResource("anim_10"),
+}

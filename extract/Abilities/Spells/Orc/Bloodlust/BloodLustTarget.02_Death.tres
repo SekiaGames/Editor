@@ -1,0 +1,48 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Death"
+length = 0.667
+tracks/0/type = "scale_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/BlizParticlestand/Skeleton3D:Plane01")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 1.031474, 1.031474, 1.031474, 0.041, 1, 1.065522, 1.065522, 1.065522, 0.083, 1, 0.7853214, 0.7853211, 0.7853211, 0.125, 1, 0.8468581, 0.8468581, 0.8468581, 0.166, 1, 1.097046, 1.097046, 1.097046, 0.208, 1, 1.159939, 1.159939, 1.159939, 0.25, 1, 1.122918, 1.122918, 1.122918, 0.291, 1, 0.9534935, 0.953493, 0.953493, 0.333, 1, 0.7411028, 0.7411028, 0.7411028, 0.375, 1, 0.9523254, 0.9523254, 0.9523254, 0.416, 1, 1.165217, 1.165217, 1.165217, 0.458, 1, 1.051887, 1.051887, 1.051887, 0.5, 1, 1.098738, 1.098738, 1.098738, 0.541, 1, 0.832634, 0.8326337, 0.8326337, 0.583, 1, 0.8039858, 0.8039858, 0.8039858, 0.625, 1, 1.058482, 1.058482, 1.058482, 0.667, 1, 1.177504, 1.177504, 1.177504)
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Skeleton3D/geoset0:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("fx_node1:emitting")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("fx_node2:emitting")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}

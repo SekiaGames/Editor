@@ -1,0 +1,105 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallTarget.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallTarget.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallTarget.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallTarget.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallTarget.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallTarget.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallTarget.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallTarget.mat6.tres" id="mat_6"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallTarget.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallTarget.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallTarget.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallTarget.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallTarget.fx2.tscn" id="fx_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallTarget.rib0.tres" id="rib_mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/Starfall/StarfallTarget.rib1.tres" id="rib_mat_1"]
+
+[node name="StarfallTarget" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node22|SNDXAEST|0")
+metadata/war3_billboard_bones = "Plane26,Plane27,Plane01,Plane14,Plane15,Plane20,Plane22,Plane23,Plane24"
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="geoset6" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_6")
+
+[node name="attach_node15" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy11"
+
+[node name="fx_node17" parent="Model/Skeleton3D/attach_node15" instance=ExtResource("fx_0")]
+
+[node name="attach_node16" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy12"
+
+[node name="fx_node18" parent="Model/Skeleton3D/attach_node16" instance=ExtResource("fx_1")]
+
+[node name="fx_node19" parent="." instance=ExtResource("fx_2")]
+
+[node name="attach_node14" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy08z"
+
+[node name="rib_node20" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node14"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 13
+metadata/war3_ribbon_height_below = 13
+metadata/war3_ribbon_alpha = 0.5
+metadata/war3_ribbon_life_span = 0.4
+metadata/war3_ribbon_emission_rate = 20
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/Blue_Glow2.blp"
+
+[node name="rib_node21" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node14"]
+material_override = ExtResource("rib_mat_1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 13
+metadata/war3_ribbon_height_below = 13
+metadata/war3_ribbon_alpha = 0.5
+metadata/war3_ribbon_life_span = 0.4
+metadata/war3_ribbon_emission_rate = 20
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/Blue_Glow2.blp"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Birth"
+current_animation = "Birth"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

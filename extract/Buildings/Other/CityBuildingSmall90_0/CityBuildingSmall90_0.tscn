@@ -1,0 +1,76 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/CityBuildingSmall90_0/CityBuildingSmall90_0.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/CityBuildingSmall90_0/CityBuildingSmall90_0.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/CityBuildingSmall90_0/CityBuildingSmall90_0.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Other/CityBuildingSmall90_0/CityBuildingSmall90_0.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Other/CityBuildingSmall90_0/CityBuildingSmall90_0.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/CityBuildingSmall90_0/CityBuildingSmall90_0.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/CityBuildingSmall90_0/CityBuildingSmall90_0.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/CityBuildingSmall90_0/CityBuildingSmall90_0.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/CityBuildingSmall90_0/CityBuildingSmall90_0.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/CityBuildingSmall90_0/CityBuildingSmall90_0.fx4.tscn" id="fx_4"]
+
+[node name="CityBuildingSmall90_0" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node21|SNDxDCBL|0.034", "Death|node22|UBRxDNCS|0.034")
+metadata/war3_model_bounds_min = Vector3(-105.701, -1.56064, -177.13)
+metadata/war3_model_bounds_max = Vector3(132.036, 365.482, 159.015)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="fx_node16" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node17" parent="." instance=ExtResource("fx_1")]
+
+[node name="fx_node18" parent="." instance=ExtResource("fx_2")]
+
+[node name="fx_node19" parent="." instance=ExtResource("fx_3")]
+
+[node name="fx_node20" parent="." instance=ExtResource("fx_4")]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.7432815, 0, -0.6689787, 0.00583817, 0.9999619, -0.006486611, 0.6689532, -0.00872699, -0.7432532, 406.365, 187.654, -415.93)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78.0837, 193.974, 122.326)
+
+[node name="attach_Sprite_First_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.8728, 0, 144.029)
+
+[node name="attach_Sprite_Second_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100.491, 207.543, -69.7234)
+
+[node name="attach_Sprite_Third_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.2131, 207.543, 95.9809)
+
+[node name="attach_Sprite_Fourth_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88.9964, 126.947, -108.711)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

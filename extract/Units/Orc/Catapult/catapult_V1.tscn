@@ -1,0 +1,128 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Orc/Catapult/catapult_V1.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Catapult/catapult_V1.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Catapult/catapult_V1.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Catapult/catapult_V1.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Catapult/catapult_V1.mat3.tres" id="mat_3"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Orc/Catapult/catapult_V1.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Orc/Catapult/catapult_V1.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/Orc/Catapult/catapult_V1.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/Orc/Catapult/catapult_V1.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Units/Orc/Catapult/catapult_V1.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Units/Orc/Catapult/catapult_V1.fx3.tscn" id="fx_3"]
+
+[node name="catapult_V1" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("walk|node35|FPTxFWR0|0,0.389,0.778,1.167,1.556,1.945", "walk|node36|FPTxFWL0|0,0.389,0.778,1.167,1.556,1.945", "walk|node37|FPTyFWL0|0.195,0.584,0.972,1.361,1.75,2.139", "walk|node38|FPTyFWR0|0.195,0.584,0.972,1.361,1.75,2.139", "Attack|node40|SNDXKCAT|0", "Death|node39|SNDXDCAT|0")
+metadata/war3_model_bounds_min = Vector3(-93.4539, 0.0172, -91.8146)
+metadata/war3_model_bounds_max = Vector3(132.581, 160.311, 91.5768)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="fx_node31" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node32" parent="." instance=ExtResource("fx_1")]
+
+[node name="attach_node12" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "CarriageDummy02"
+
+[node name="fx_node33" parent="Model/Skeleton3D/attach_node12" instance=ExtResource("fx_2")]
+
+[node name="fx_node34" parent="Model/Skeleton3D/attach_node12" instance=ExtResource("fx_3")]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.7132361, 0, 0.7009238, 0.3450543, 0.870434, 0.3511155, -0.610108, 0.492285, -0.620825, -144.137, 171.207, -135.146)
+fov = 56.93032
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.724, 84.5374, -25.8462)
+[node name="camera0_roll" type="Node3D" parent="."]
+metadata/war3_camera_axis = "roll"
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.166763, 0.00209024)
+
+[node name="attach_OverHead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 155.292, 0.00209024)
+
+[node name="attach_Hand_Right_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.3382, 33.9597, 40.0898)
+
+[node name="attach_Sprite_First_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "CarriageDummy02"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Sprite_First_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.15189, 26.4432, -15.84554)
+
+[node name="attach_Sprite_Second_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "CarriageDummy02"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Sprite_Second_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.42381, 26.4432, 17.33886)
+
+[node name="attach_Sprite_Third_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "CarriageDummy02"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Sprite_Third_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.39619, 26.4432, 40.81626)
+
+[node name="attach_Sprite_Ralypoint_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "CarriageDummy02"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Sprite_Ralypoint_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.15189, 26.4432, 21.83536)
+
+[node name="attach_Weapon_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy01Launch"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Weapon_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.3526, 10.5136, 9.53166)
+
+[node name="attach_Hand_Left_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.865, 25.4347, -29.3034)
+
+[node name="attach_Head_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.4677, 56.5148, -0.485466)
+
+[node name="attach_Foot_Left_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.2257, 25.1812, -52.6583)
+
+[node name="attach_Foot_Right_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.2257, 25.1812, 52.1456)
+
+[node name="attach_Chest_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.7109, 56.4381, -1.48899)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

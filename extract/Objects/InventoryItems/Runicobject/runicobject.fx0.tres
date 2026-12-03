@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/war3_particle_add.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://extract/Textures/star1.png" id="tex"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/particle_texture = ExtResource("tex")
+shader_parameter/color_start = Color(0.298039, 0.0352941, 0.501961, 1)
+shader_parameter/color_middle = Color(0.627451, 0.533333, 0.980392, 1)
+shader_parameter/color_end = Color(1, 1, 1, 1)
+shader_parameter/alpha_start = 0.0
+shader_parameter/alpha_middle = 0.5372549
+shader_parameter/alpha_end = 0.0
+shader_parameter/scale_start = 3.0
+shader_parameter/scale_middle = 7.0
+shader_parameter/scale_end = 15.0
+shader_parameter/time_middle = 0.3
+shader_parameter/atlas_columns_rows = Vector2(1, 1)
+shader_parameter/interval_first = Vector2(0, 0)
+shader_parameter/tail_stretch = 7.857143
+shader_parameter/tail_direction = Vector3(0, 1, 0)
+shader_parameter/custom_velocity = true
+shader_parameter/tail_extent = 55.0
+shader_parameter/interval_middle = Vector2(0, 0)

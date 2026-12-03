@@ -1,0 +1,24 @@
+[gd_resource type="AnimationLibrary" load_steps=10 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Creeps/LavaSpawn/LavaSpawn.00_Stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/LavaSpawn/LavaSpawn.01_Morph.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/LavaSpawn/LavaSpawn.02_Stand_Alternate.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/LavaSpawn/LavaSpawn.03_Morph_Alternate.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/LavaSpawn/LavaSpawn.04_walk.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/LavaSpawn/LavaSpawn.05_Stand_2.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/LavaSpawn/LavaSpawn.06_attack.tres" id="anim_6"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/LavaSpawn/LavaSpawn.07_Birth.tres" id="anim_7"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/LavaSpawn/LavaSpawn.08_Death.tres" id="anim_8"]
+
+[resource]
+_data = {
+&"Stand": ExtResource("anim_0"),
+&"Morph": ExtResource("anim_1"),
+&"Stand Alternate": ExtResource("anim_2"),
+&"Morph Alternate": ExtResource("anim_3"),
+&"walk": ExtResource("anim_4"),
+&"Stand - 2": ExtResource("anim_5"),
+&"attack": ExtResource("anim_6"),
+&"Birth": ExtResource("anim_7"),
+&"Death": ExtResource("anim_8"),
+}

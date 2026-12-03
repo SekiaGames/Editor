@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Critters/EasterChicken/EasterChicken_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Critters/EasterChicken/EasterChicken_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Critters/EasterChicken/EasterChicken_Portrait.anim.tres" id="anim_lib"]
+
+[node name="EasterChicken_Portrait" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.6860082, 0, -0.7275938, 0.00170626, 0.9999973, -0.001608739, 0.7275918, -0.002345072, -0.6860063, 14.2428, 11.269, -9.36873)
+fov = 34.4271
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Portrait"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.67942, 11.2966, -1.29479)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+
+[editable path="Model"]

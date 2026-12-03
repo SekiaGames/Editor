@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/war3_particle.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://extract/Textures/BloodWhiteSmall.png" id="tex"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/particle_texture = ExtResource("tex")
+shader_parameter/color_start = Color(0.321569, 0.145098, 0.278431, 1)
+shader_parameter/color_middle = Color(0.4, 0.105882, 0.32549, 1)
+shader_parameter/color_end = Color(0.270588, 0.0196078, 0.207843, 1)
+shader_parameter/alpha_start = 1.0
+shader_parameter/alpha_middle = 0.7843137
+shader_parameter/alpha_end = 0.0
+shader_parameter/scale_start = 12.0
+shader_parameter/scale_middle = 6.0
+shader_parameter/scale_end = 0.01
+shader_parameter/time_middle = 0.25
+shader_parameter/atlas_columns_rows = Vector2(1, 1)
+shader_parameter/interval_first = Vector2(0, 0)
+shader_parameter/tail_stretch = 2.50285
+shader_parameter/tail_direction = Vector3(-0.9829119, 0.1752855, -0.05620857)
+shader_parameter/custom_velocity = true
+shader_parameter/tail_extent = 15.0171
+shader_parameter/interval_middle = Vector2(0, 0)

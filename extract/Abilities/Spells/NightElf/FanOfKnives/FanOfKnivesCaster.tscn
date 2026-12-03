@@ -1,0 +1,324 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/NightElf/FanOfKnives/FanOfKnivesCaster.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/FanOfKnives/FanOfKnivesCaster.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/FanOfKnives/FanOfKnivesCaster.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/NightElf/FanOfKnives/FanOfKnivesCaster.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/NightElf/FanOfKnives/FanOfKnivesCaster.tree.tres" id="anim_tree"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/FanOfKnives/FanOfKnivesCaster.rib0.tres" id="rib_mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/FanOfKnives/FanOfKnivesCaster.rib1.tres" id="rib_mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/FanOfKnives/FanOfKnivesCaster.rib2.tres" id="rib_mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/FanOfKnives/FanOfKnivesCaster.rib3.tres" id="rib_mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/FanOfKnives/FanOfKnivesCaster.rib4.tres" id="rib_mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/FanOfKnives/FanOfKnivesCaster.rib5.tres" id="rib_mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/FanOfKnives/FanOfKnivesCaster.rib6.tres" id="rib_mat_6"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/FanOfKnives/FanOfKnivesCaster.rib7.tres" id="rib_mat_7"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/FanOfKnives/FanOfKnivesCaster.rib8.tres" id="rib_mat_8"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/FanOfKnives/FanOfKnivesCaster.rib9.tres" id="rib_mat_9"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/FanOfKnives/FanOfKnivesCaster.rib10.tres" id="rib_mat_10"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/FanOfKnives/FanOfKnivesCaster.rib11.tres" id="rib_mat_11"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/FanOfKnives/FanOfKnivesCaster.rib12.tres" id="rib_mat_12"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/FanOfKnives/FanOfKnivesCaster.rib13.tres" id="rib_mat_13"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/FanOfKnives/FanOfKnivesCaster.rib14.tres" id="rib_mat_14"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/FanOfKnives/FanOfKnivesCaster.rib15.tres" id="rib_mat_15"]
+
+[node name="FanOfKnivesCaster" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node52|SNDXMFKH|0")
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="attach_node18" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy11"
+
+[node name="rib_node36" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node18"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.812439, 0.9480286, -7.13068)
+metadata/war3_ribbon_height_above = 6
+metadata/war3_ribbon_height_below = 6
+metadata/war3_ribbon_alpha = 0.3
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/RibbonNE1_blue.blp"
+
+[node name="attach_node19" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy15"
+
+[node name="rib_node37" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node19"]
+material_override = ExtResource("rib_mat_1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3227386, 0.9363556, -7.171082)
+metadata/war3_ribbon_height_above = 6
+metadata/war3_ribbon_height_below = 6
+metadata/war3_ribbon_alpha = 0.3
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/RibbonNE1_blue.blp"
+
+[node name="attach_node20" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy16"
+
+[node name="rib_node38" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node20"]
+material_override = ExtResource("rib_mat_2")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2456093, 0.9451065, -7.172989)
+metadata/war3_ribbon_height_above = 6
+metadata/war3_ribbon_height_below = 6
+metadata/war3_ribbon_alpha = 0.3
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/RibbonNE1_blue.blp"
+
+[node name="attach_node21" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy17"
+
+[node name="rib_node39" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node21"]
+material_override = ExtResource("rib_mat_3")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.80555, 0.9388046, -6.947227)
+metadata/war3_ribbon_height_above = 6
+metadata/war3_ribbon_height_below = 6
+metadata/war3_ribbon_alpha = 0.3
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/RibbonNE1_blue.blp"
+
+[node name="attach_node22" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy18"
+
+[node name="rib_node40" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node22"]
+material_override = ExtResource("rib_mat_4")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.49808, 0.9436646, -7.019302)
+metadata/war3_ribbon_height_above = 6
+metadata/war3_ribbon_height_below = 6
+metadata/war3_ribbon_alpha = 0.3
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/RibbonNE1_blue.blp"
+
+[node name="attach_node24" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy22"
+
+[node name="rib_node41" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node24"]
+material_override = ExtResource("rib_mat_5")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.563381, 0.9474487, 5.539249)
+metadata/war3_ribbon_height_above = 6
+metadata/war3_ribbon_height_below = 6
+metadata/war3_ribbon_alpha = 0.3
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/RibbonNE1_blue.blp"
+
+[node name="attach_node25" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy23"
+
+[node name="rib_node42" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node25"]
+material_override = ExtResource("rib_mat_6")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.338688, 0.9419403, 4.79756)
+metadata/war3_ribbon_height_above = 6
+metadata/war3_ribbon_height_below = 6
+metadata/war3_ribbon_alpha = 0.3
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/RibbonNE1_blue.blp"
+
+[node name="attach_node26" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy24"
+
+[node name="rib_node43" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node26"]
+material_override = ExtResource("rib_mat_7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.545097, 0.9363556, 4.55856)
+metadata/war3_ribbon_height_above = 6
+metadata/war3_ribbon_height_below = 6
+metadata/war3_ribbon_alpha = 0.3
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/RibbonNE1_blue.blp"
+
+[node name="attach_node27" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy25"
+
+[node name="rib_node44" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node27"]
+material_override = ExtResource("rib_mat_8")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.16622, 0.9451065, 4.9822)
+metadata/war3_ribbon_height_above = 6
+metadata/war3_ribbon_height_below = 6
+metadata/war3_ribbon_alpha = 0.3
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/RibbonNE1_blue.blp"
+
+[node name="attach_node28" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy27"
+
+[node name="rib_node45" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node28"]
+material_override = ExtResource("rib_mat_9")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.213943, 0.9436646, 5.810131)
+metadata/war3_ribbon_height_above = 6
+metadata/war3_ribbon_height_below = 6
+metadata/war3_ribbon_alpha = 0.3
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/RibbonNE1_blue.blp"
+
+[node name="attach_node29" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy28"
+
+[node name="rib_node46" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node29"]
+material_override = ExtResource("rib_mat_10")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.74176, 0.9336243, 6.126411)
+metadata/war3_ribbon_height_above = 6
+metadata/war3_ribbon_height_below = 6
+metadata/war3_ribbon_alpha = 0.3
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/RibbonNE1_blue.blp"
+
+[node name="attach_node31" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy04"
+
+[node name="rib_node47" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node31"]
+material_override = ExtResource("rib_mat_11")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.17244, 0.9474487, -0.2526503)
+metadata/war3_ribbon_height_above = 6
+metadata/war3_ribbon_height_below = 6
+metadata/war3_ribbon_alpha = 0.3
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/RibbonNE1_blue.blp"
+
+[node name="attach_node32" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy05"
+
+[node name="rib_node48" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node32"]
+material_override = ExtResource("rib_mat_12")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.13068, 0.9419403, 0.8194885)
+metadata/war3_ribbon_height_above = 6
+metadata/war3_ribbon_height_below = 6
+metadata/war3_ribbon_alpha = 0.3
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/RibbonNE1_blue.blp"
+
+[node name="attach_node33" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy07"
+
+[node name="rib_node49" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node33"]
+material_override = ExtResource("rib_mat_13")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.15469, 0.9451065, 0.5679703)
+metadata/war3_ribbon_height_above = 6
+metadata/war3_ribbon_height_below = 6
+metadata/war3_ribbon_alpha = 0.3
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/RibbonNE1_blue.blp"
+
+[node name="attach_node34" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy08"
+
+[node name="rib_node50" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node34"]
+material_override = ExtResource("rib_mat_14")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.106972, 0.9388046, -1.0075)
+metadata/war3_ribbon_height_above = 6
+metadata/war3_ribbon_height_below = 6
+metadata/war3_ribbon_alpha = 0.3
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/RibbonNE1_blue.blp"
+
+[node name="attach_node35" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy10"
+
+[node name="rib_node51" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node35"]
+material_override = ExtResource("rib_mat_15")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.06778, 0.9336243, -1.257069)
+metadata/war3_ribbon_height_above = 6
+metadata/war3_ribbon_height_below = 6
+metadata/war3_ribbon_alpha = 0.3
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/RibbonNE1_blue.blp"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Birth - 1"
+current_animation = "Birth - 1"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

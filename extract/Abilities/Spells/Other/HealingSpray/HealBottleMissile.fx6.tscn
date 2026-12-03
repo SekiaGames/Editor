@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Other/HealingSpray/HealBottleMissile.fx6.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+
+[sub_resource type="ParticleProcessMaterial" id="process"]
+resource_local_to_scene = true
+direction = Vector3(0, 1, 0)
+spread = 18.5
+initial_velocity_min = 40.0
+initial_velocity_max = 40.0
+gravity = Vector3(0, -0, 0)
+scale_min = 1.0
+scale_max = 1.0
+angle_min = 0.0
+angle_max = 360.0
+emission_shape = 3
+emission_box_extents = Vector3(17.5, 0.01, 1.638)
+
+[node name="fx_node6" type="GPUParticles3D"]
+transform = Transform3D(-0.005729079, -0.9956119, 0.09340364, 0.9999195, -0.006761789, -0.01074396, 0.01132837, 0.09333456, 0.9955704, -2.29093, 8.67475, -1.46449)
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 25
+lifetime = 0.5
+local_coords = false
+emitting = true
+visibility_aabb = AABB(-92.5, -92.5, -92.5, 185, 185, 185)
+metadata/war3_filter_mode = 1
+metadata/war3_head_or_tail = 0
+metadata/war3_tail_length = 0.75
+metadata/war3_texture = "Textures/star5tga.blp"

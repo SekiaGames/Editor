@@ -1,0 +1,476 @@
+[gd_scene load_steps=64 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat6.tres" id="mat_6"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat7.tres" id="mat_7"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat8.tres" id="mat_8"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat9.tres" id="mat_9"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat10.tres" id="mat_10"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat11.tres" id="mat_11"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat12.tres" id="mat_12"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat13.tres" id="mat_13"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat14.tres" id="mat_14"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat15.tres" id="mat_15"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat16.tres" id="mat_16"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat17.tres" id="mat_17"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat18.tres" id="mat_18"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat19.tres" id="mat_19"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat20.tres" id="mat_20"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat21.tres" id="mat_21"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat22.tres" id="mat_22"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat23.tres" id="mat_23"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat24.tres" id="mat_24"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat25.tres" id="mat_25"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat26.tres" id="mat_26"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat27.tres" id="mat_27"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat28.tres" id="mat_28"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat29.tres" id="mat_29"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat30.tres" id="mat_30"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat31.tres" id="mat_31"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat32.tres" id="mat_32"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat33.tres" id="mat_33"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat34.tres" id="mat_34"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat35.tres" id="mat_35"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat36.tres" id="mat_36"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat37.tres" id="mat_37"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat38.tres" id="mat_38"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.mat39.tres" id="mat_39"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.fx4.tscn" id="fx_4"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.fx5.tscn" id="fx_5"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.fx6.tscn" id="fx_6"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.fx7.tscn" id="fx_7"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.rib0.tres" id="rib_mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.rib1.tres" id="rib_mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.rib2.tres" id="rib_mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.rib3.tres" id="rib_mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.rib4.tres" id="rib_mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.rib5.tres" id="rib_mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.rib6.tres" id="rib_mat_6"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.rib7.tres" id="rib_mat_7"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.rib8.tres" id="rib_mat_8"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.rib9.tres" id="rib_mat_9"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.rib10.tres" id="rib_mat_10"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/TowerDefenseTower/TowerDefenseTower.rib11.tres" id="rib_mat_11"]
+
+[node name="TowerDefenseTower" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node107|SNDxDHLS|0.234", "Death|node108|UBRxDHSB|0.234")
+metadata/war3_billboard_bones = "Plane30,Plane31,Plane32,Plane33,Plane34,Plane35,Plane36,Plane37,Plane38,Plane39,Plane40,Plane41"
+metadata/war3_model_bounds_min = Vector3(-60.4267, -60.2666, -63.331)
+metadata/war3_model_bounds_max = Vector3(67.9888, 263.764, 65.1831)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="geoset6" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_6")
+
+[node name="geoset7" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_7")
+
+[node name="geoset8" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_8")
+
+[node name="geoset9" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_9")
+
+[node name="geoset10" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_10")
+
+[node name="geoset11" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_11")
+
+[node name="geoset12" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_12")
+
+[node name="geoset13" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_13")
+
+[node name="geoset14" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_14")
+
+[node name="geoset15" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_15")
+
+[node name="geoset16" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_16")
+
+[node name="geoset17" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_17")
+
+[node name="geoset18" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_18")
+
+[node name="geoset19" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_19")
+
+[node name="geoset20" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_20")
+
+[node name="geoset21" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_21")
+
+[node name="geoset22" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_22")
+
+[node name="geoset23" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_23")
+
+[node name="geoset24" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_24")
+
+[node name="geoset25" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_25")
+
+[node name="geoset26" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_26")
+
+[node name="geoset27" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_27")
+
+[node name="geoset28" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_28")
+
+[node name="geoset29" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_29")
+
+[node name="geoset30" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_30")
+
+[node name="geoset31" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_31")
+
+[node name="geoset32" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_32")
+
+[node name="geoset33" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_33")
+
+[node name="geoset34" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_34")
+
+[node name="geoset35" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_35")
+
+[node name="geoset36" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_36")
+
+[node name="geoset37" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_37")
+
+[node name="geoset38" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_38")
+
+[node name="geoset39" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_39")
+
+[node name="fx_node87" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node88" parent="." instance=ExtResource("fx_1")]
+
+[node name="fx_node89" parent="." instance=ExtResource("fx_2")]
+
+[node name="fx_node90" parent="." instance=ExtResource("fx_3")]
+
+[node name="fx_node91" parent="." instance=ExtResource("fx_4")]
+
+[node name="fx_node92" parent="." instance=ExtResource("fx_5")]
+
+[node name="fx_node93" parent="." instance=ExtResource("fx_6")]
+
+[node name="fx_node94" parent="." instance=ExtResource("fx_7")]
+
+[node name="light_node43" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.76431, 88.3565, 0.62918)
+metadata/war3_light_type = 0
+metadata/war3_light_color = Vector3(1, 1, 1)
+metadata/war3_light_intensity = 18
+metadata/war3_light_ambient_color = Vector3(1, 1, 1)
+metadata/war3_light_ambient_intensity = 0
+metadata/war3_light_attenuation_start = 80
+metadata/war3_light_attenuation_end = 200
+
+[node name="attach_node47" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy06"
+
+[node name="rib_node95" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node47"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 20
+metadata/war3_ribbon_height_below = 20
+metadata/war3_ribbon_alpha = 0.6
+metadata/war3_ribbon_life_span = 0.4
+metadata/war3_ribbon_emission_rate = 35
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "ReplaceableTextures/TeamGlow/TeamGlow00"
+
+[node name="attach_node50" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy01"
+
+[node name="rib_node96" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node50"]
+material_override = ExtResource("rib_mat_1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 20
+metadata/war3_ribbon_height_below = 20
+metadata/war3_ribbon_alpha = 0.6
+metadata/war3_ribbon_life_span = 0.6
+metadata/war3_ribbon_emission_rate = 35
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "ReplaceableTextures/TeamGlow/TeamGlow00"
+
+[node name="attach_node53" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy10"
+
+[node name="rib_node97" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node53"]
+material_override = ExtResource("rib_mat_2")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 20
+metadata/war3_ribbon_height_below = 20
+metadata/war3_ribbon_alpha = 0.6
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 35
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "ReplaceableTextures/TeamGlow/TeamGlow00"
+
+[node name="attach_node56" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy13"
+
+[node name="rib_node98" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node56"]
+material_override = ExtResource("rib_mat_3")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+visible = false
+metadata/war3_ribbon_height_above = 20
+metadata/war3_ribbon_height_below = 20
+metadata/war3_ribbon_alpha = 0.6
+metadata/war3_ribbon_life_span = 0.4
+metadata/war3_ribbon_emission_rate = 35
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "ReplaceableTextures/TeamGlow/TeamGlow00"
+
+[node name="attach_node59" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy16"
+
+[node name="rib_node99" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node59"]
+material_override = ExtResource("rib_mat_4")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+visible = false
+metadata/war3_ribbon_height_above = 20
+metadata/war3_ribbon_height_below = 20
+metadata/war3_ribbon_alpha = 0.6
+metadata/war3_ribbon_life_span = 0.6
+metadata/war3_ribbon_emission_rate = 35
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "ReplaceableTextures/TeamGlow/TeamGlow00"
+
+[node name="attach_node62" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy19"
+
+[node name="rib_node100" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node62"]
+material_override = ExtResource("rib_mat_5")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+visible = false
+metadata/war3_ribbon_height_above = 20
+metadata/war3_ribbon_height_below = 20
+metadata/war3_ribbon_alpha = 0.6
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 35
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "ReplaceableTextures/TeamGlow/TeamGlow00"
+
+[node name="attach_node65" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy22"
+
+[node name="rib_node101" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node65"]
+material_override = ExtResource("rib_mat_6")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+visible = false
+metadata/war3_ribbon_height_above = 20
+metadata/war3_ribbon_height_below = 20
+metadata/war3_ribbon_alpha = 0.6
+metadata/war3_ribbon_life_span = 0.6
+metadata/war3_ribbon_emission_rate = 35
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "ReplaceableTextures/TeamGlow/TeamGlow00"
+
+[node name="attach_node68" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy25"
+
+[node name="rib_node102" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node68"]
+material_override = ExtResource("rib_mat_7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+visible = false
+metadata/war3_ribbon_height_above = 20
+metadata/war3_ribbon_height_below = 20
+metadata/war3_ribbon_alpha = 0.6
+metadata/war3_ribbon_life_span = 0.4
+metadata/war3_ribbon_emission_rate = 35
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "ReplaceableTextures/TeamGlow/TeamGlow00"
+
+[node name="attach_node71" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy28"
+
+[node name="rib_node103" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node71"]
+material_override = ExtResource("rib_mat_8")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+visible = false
+metadata/war3_ribbon_height_above = 20
+metadata/war3_ribbon_height_below = 20
+metadata/war3_ribbon_alpha = 0.6
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 35
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "ReplaceableTextures/TeamGlow/TeamGlow00"
+
+[node name="attach_node74" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy31"
+
+[node name="rib_node104" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node74"]
+material_override = ExtResource("rib_mat_9")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+visible = false
+metadata/war3_ribbon_height_above = 20
+metadata/war3_ribbon_height_below = 20
+metadata/war3_ribbon_alpha = 0.6
+metadata/war3_ribbon_life_span = 0.4
+metadata/war3_ribbon_emission_rate = 35
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "ReplaceableTextures/TeamGlow/TeamGlow00"
+
+[node name="attach_node77" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy34"
+
+[node name="rib_node105" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node77"]
+material_override = ExtResource("rib_mat_10")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+visible = false
+metadata/war3_ribbon_height_above = 20
+metadata/war3_ribbon_height_below = 20
+metadata/war3_ribbon_alpha = 0.6
+metadata/war3_ribbon_life_span = 0.6
+metadata/war3_ribbon_emission_rate = 35
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "ReplaceableTextures/TeamGlow/TeamGlow00"
+
+[node name="attach_node80" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy37"
+
+[node name="rib_node106" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node80"]
+material_override = ExtResource("rib_mat_11")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+visible = false
+metadata/war3_ribbon_height_above = 20
+metadata/war3_ribbon_height_below = 20
+metadata/war3_ribbon_alpha = 0.6
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 35
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "ReplaceableTextures/TeamGlow/TeamGlow00"
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.1752485, 0, -0.9845243, -0.2264152, 0.9731967, 0.04030262, 0.9581358, 0.2299742, -0.1705512, 518.082, 272.836, -101.986)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86.1476, 169.162, -25.1003)
+
+[node name="attach_Overhead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.184375, 281.003, -0.916756)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.184387, 9.7579, -0.916756)
+
+[node name="attach_Sprite_First_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.6434, 0.0180664, -21.3586)
+
+[node name="attach_Sprite_Second_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.2522, 167.723, 9.78619)
+
+[node name="attach_sprite_RallyPoint_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.8349, 0, -42.566)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand First Attack Ready"
+current_animation = "Stand First Attack Ready"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

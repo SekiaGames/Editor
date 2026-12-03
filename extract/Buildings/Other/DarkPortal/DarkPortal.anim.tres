@@ -1,0 +1,14 @@
+[gd_resource type="AnimationLibrary" load_steps=5 format=3]
+
+[ext_resource type="Animation" path="res://extract/Buildings/Other/DarkPortal/DarkPortal.00_stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/DarkPortal/DarkPortal.01_stand_alternate.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/DarkPortal/DarkPortal.02_Stand_Work.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Buildings/Other/DarkPortal/DarkPortal.03_portrait.tres" id="anim_3"]
+
+[resource]
+_data = {
+&"stand": ExtResource("anim_0"),
+&"stand alternate": ExtResource("anim_1"),
+&"Stand Work": ExtResource("anim_2"),
+&"portrait": ExtResource("anim_3"),
+}

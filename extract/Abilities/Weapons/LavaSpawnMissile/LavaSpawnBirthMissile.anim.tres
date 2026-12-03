@@ -1,0 +1,10 @@
+[gd_resource type="AnimationLibrary" load_steps=3 format=3]
+
+[ext_resource type="Animation" path="res://extract/Abilities/Weapons/LavaSpawnMissile/LavaSpawnBirthMissile.00_stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Abilities/Weapons/LavaSpawnMissile/LavaSpawnBirthMissile.01_death.tres" id="anim_1"]
+
+[resource]
+_data = {
+&"stand": ExtResource("anim_0"),
+&"death": ExtResource("anim_1"),
+}

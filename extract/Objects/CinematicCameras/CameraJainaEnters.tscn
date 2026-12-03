@@ -1,0 +1,18 @@
+[gd_scene load_steps=1 format=3]
+
+
+[node name="CameraJainaEnters" type="Node3D"]
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.7330758, 0, -0.6801469, -0.3971169, 0.8118477, 0.4280204, 0.5521757, 0.5838693, -0.5951459, 2837.54, 544.945, -735.98)
+fov = 55.2791
+near = 100.0
+far = 6840.0
+current = false
+metadata/war3_camera_name = "Camera02"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2154.97, -176.803, -0.292398)
+[node name="camera0_roll" type="Node3D" parent="."]
+metadata/war3_camera_axis = "roll"

@@ -1,0 +1,102 @@
+[gd_resource type="AnimationNodeStateMachine" load_steps=27 format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_0"]
+animation = &"Birth"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_1"]
+animation = &"Stand"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_2"]
+animation = &"Death"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_3"]
+animation = &"Birth Medium"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_4"]
+animation = &"Stand Medium"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_5"]
+animation = &"Death medium"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_6"]
+animation = &"Birth Large"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_7"]
+animation = &"Stand Large"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_8"]
+animation = &"Death Large"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_0"]
+xfade_time = 0
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_1"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_2"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_3"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_4"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_5"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_6"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_7"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_8"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_9"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_10"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_11"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_12"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_13"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_14"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_15"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_16"]
+xfade_time = 0.15
+
+
+[resource]
+"states/Birth/node" = SubResource("tree_anim_0")
+"states/Birth/position" = Vector2(320, 60)
+"states/Stand/node" = SubResource("tree_anim_1")
+"states/Stand/position" = Vector2(640, 60)
+"states/Death/node" = SubResource("tree_anim_2")
+"states/Death/position" = Vector2(960, 60)
+"states/Birth Medium/node" = SubResource("tree_anim_3")
+"states/Birth Medium/position" = Vector2(1280, 60)
+"states/Stand Medium/node" = SubResource("tree_anim_4")
+"states/Stand Medium/position" = Vector2(320, 240)
+"states/Death medium/node" = SubResource("tree_anim_5")
+"states/Death medium/position" = Vector2(640, 240)
+"states/Birth Large/node" = SubResource("tree_anim_6")
+"states/Birth Large/position" = Vector2(960, 240)
+"states/Stand Large/node" = SubResource("tree_anim_7")
+"states/Stand Large/position" = Vector2(1280, 240)
+"states/Death Large/node" = SubResource("tree_anim_8")
+"states/Death Large/position" = Vector2(320, 420)
+transitions = ["Start", "Stand", SubResource("tree_trans_0"), "Stand", "Birth", SubResource("tree_trans_1"), "Birth", "Stand", SubResource("tree_trans_2"), "Stand", "Death", SubResource("tree_trans_3"), "Death", "Stand", SubResource("tree_trans_4"), "Stand", "Birth Medium", SubResource("tree_trans_5"), "Birth Medium", "Stand", SubResource("tree_trans_6"), "Stand", "Stand Medium", SubResource("tree_trans_7"), "Stand Medium", "Stand", SubResource("tree_trans_8"), "Stand", "Death medium", SubResource("tree_trans_9"), "Death medium", "Stand", SubResource("tree_trans_10"), "Stand", "Birth Large", SubResource("tree_trans_11"), "Birth Large", "Stand", SubResource("tree_trans_12"), "Stand", "Stand Large", SubResource("tree_trans_13"), "Stand Large", "Stand", SubResource("tree_trans_14"), "Stand", "Death Large", SubResource("tree_trans_15"), "Death Large", "Stand", SubResource("tree_trans_16")]

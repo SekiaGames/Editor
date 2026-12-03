@@ -1,0 +1,65 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Objects/Spawnmodels/Demon/InfernalMeteor/InfernalMeteor.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/Spawnmodels/Demon/InfernalMeteor/InfernalMeteor.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/Spawnmodels/Demon/InfernalMeteor/InfernalMeteor.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/Spawnmodels/Demon/InfernalMeteor/InfernalMeteor.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/Spawnmodels/Demon/InfernalMeteor/InfernalMeteor.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/Spawnmodels/Demon/InfernalMeteor/InfernalMeteor.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/Spawnmodels/Demon/InfernalMeteor/InfernalMeteor.mat5.tres" id="mat_5"]
+[ext_resource type="AnimationLibrary" path="res://extract/Objects/Spawnmodels/Demon/InfernalMeteor/InfernalMeteor.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Objects/Spawnmodels/Demon/InfernalMeteor/InfernalMeteor.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Objects/Spawnmodels/Demon/InfernalMeteor/InfernalMeteor.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Objects/Spawnmodels/Demon/InfernalMeteor/InfernalMeteor.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Objects/Spawnmodels/Demon/InfernalMeteor/InfernalMeteor.fx2.tscn" id="fx_2"]
+
+[node name="InfernalMeteor" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node15|SNDXAGMT|0")
+metadata/war3_billboard_bones = "Plane01,Plane68,Fire34,Fire36,Fire37,Fire38,Fire40,Fire41,Fire35"
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="attach_node10" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy02"
+
+[node name="fx_node12" parent="Model/Skeleton3D/attach_node10" instance=ExtResource("fx_0")]
+
+[node name="fx_node13" parent="Model/Skeleton3D/attach_node10" instance=ExtResource("fx_1")]
+
+[node name="fx_node14" parent="Model/Skeleton3D/attach_node10" instance=ExtResource("fx_2")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Birth"
+current_animation = "Birth"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

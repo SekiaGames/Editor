@@ -1,0 +1,37 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Stand"
+length = 60
+loop_mode = 1
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Skeleton3D:Dummy01")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.7366801, -0.22778, 0.3089161, 0.556767, 0.534, 1, 0.7413176, -0.2252289, 0.3108598, 0.5505327, 9.467, 1, 0.5803601, -0.2942651, 0.243365, 0.7192801, 26.867, 1, 0.01248601, -0.3786139, 0.005235821, 0.9254557, 30, 1, 0, 0.3786491, 0, -0.9255403, 31.834, 1, 0.01145417, -0.3786191, 0.004803181, 0.9254692, 45.167, 1, 0.5803601, -0.2942651, 0.243365, 0.7192801, 60, 1, 0.7366801, -0.22778, 0.3089161, 0.556767)
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Skeleton3D/geoset0:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Skeleton3D/geoset0:surface_material_override/0:shader_parameter/geoset_tint")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.12549, 0.12549, 1)]
+}

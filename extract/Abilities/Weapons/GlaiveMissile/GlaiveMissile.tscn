@@ -1,0 +1,62 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/GlaiveMissile/GlaiveMissile.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/GlaiveMissile/GlaiveMissile.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/GlaiveMissile/GlaiveMissile.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Weapons/GlaiveMissile/GlaiveMissile.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Weapons/GlaiveMissile/GlaiveMissile.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/GlaiveMissile/GlaiveMissile.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/GlaiveMissile/GlaiveMissile.fx1.tscn" id="fx_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/GlaiveMissile/GlaiveMissile.rib0.tres" id="rib_mat_0"]
+
+[node name="GlaiveMissile" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node6|SNDXMBAL|0.033")
+metadata/war3_model_bounds_min = Vector3(-69.0158, -4.97548, -75.66)
+metadata/war3_model_bounds_max = Vector3(62.5792, 7.87723, 63.4846)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="fx_node3" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node4" parent="." instance=ExtResource("fx_1")]
+
+[node name="attach_node1" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy01"
+
+[node name="rib_node5" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node1"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.74453, 0, -0)
+metadata/war3_ribbon_height_above = 46
+metadata/war3_ribbon_height_below = 46
+metadata/war3_ribbon_alpha = 0.3
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 4
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/GlaiveThrower.blp"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

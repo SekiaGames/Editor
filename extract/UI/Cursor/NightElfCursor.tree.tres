@@ -1,0 +1,157 @@
+[gd_resource type="AnimationNodeStateMachine" load_steps=42 format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_0"]
+animation = &"Target"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_1"]
+animation = &"Normal"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_2"]
+animation = &"Select"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_3"]
+animation = &"TargetSelect"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_4"]
+animation = &"InvalidTarget"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_5"]
+animation = &"HoldItem"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_6"]
+animation = &"Scroll Left"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_7"]
+animation = &"Scroll Right"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_8"]
+animation = &"Scroll Up"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_9"]
+animation = &"Scroll Down"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_10"]
+animation = &"Scroll Up Left"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_11"]
+animation = &"Scroll Up Right"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_12"]
+animation = &"Scroll Down Left"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_13"]
+animation = &"Scroll Down Right"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_0"]
+xfade_time = 0
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_1"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_2"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_3"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_4"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_5"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_6"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_7"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_8"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_9"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_10"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_11"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_12"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_13"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_14"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_15"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_16"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_17"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_18"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_19"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_20"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_21"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_22"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_23"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_24"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_25"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_26"]
+xfade_time = 0.15
+
+
+[resource]
+"states/Target/node" = SubResource("tree_anim_0")
+"states/Target/position" = Vector2(320, 60)
+"states/Normal/node" = SubResource("tree_anim_1")
+"states/Normal/position" = Vector2(640, 60)
+"states/Select/node" = SubResource("tree_anim_2")
+"states/Select/position" = Vector2(960, 60)
+"states/TargetSelect/node" = SubResource("tree_anim_3")
+"states/TargetSelect/position" = Vector2(1280, 60)
+"states/InvalidTarget/node" = SubResource("tree_anim_4")
+"states/InvalidTarget/position" = Vector2(320, 240)
+"states/HoldItem/node" = SubResource("tree_anim_5")
+"states/HoldItem/position" = Vector2(640, 240)
+"states/Scroll Left/node" = SubResource("tree_anim_6")
+"states/Scroll Left/position" = Vector2(960, 240)
+"states/Scroll Right/node" = SubResource("tree_anim_7")
+"states/Scroll Right/position" = Vector2(1280, 240)
+"states/Scroll Up/node" = SubResource("tree_anim_8")
+"states/Scroll Up/position" = Vector2(320, 420)
+"states/Scroll Down/node" = SubResource("tree_anim_9")
+"states/Scroll Down/position" = Vector2(640, 420)
+"states/Scroll Up Left/node" = SubResource("tree_anim_10")
+"states/Scroll Up Left/position" = Vector2(960, 420)
+"states/Scroll Up Right/node" = SubResource("tree_anim_11")
+"states/Scroll Up Right/position" = Vector2(1280, 420)
+"states/Scroll Down Left/node" = SubResource("tree_anim_12")
+"states/Scroll Down Left/position" = Vector2(320, 600)
+"states/Scroll Down Right/node" = SubResource("tree_anim_13")
+"states/Scroll Down Right/position" = Vector2(640, 600)
+transitions = ["Start", "Target", SubResource("tree_trans_0"), "Target", "Normal", SubResource("tree_trans_1"), "Normal", "Target", SubResource("tree_trans_2"), "Target", "Select", SubResource("tree_trans_3"), "Select", "Target", SubResource("tree_trans_4"), "Target", "TargetSelect", SubResource("tree_trans_5"), "TargetSelect", "Target", SubResource("tree_trans_6"), "Target", "InvalidTarget", SubResource("tree_trans_7"), "InvalidTarget", "Target", SubResource("tree_trans_8"), "Target", "HoldItem", SubResource("tree_trans_9"), "HoldItem", "Target", SubResource("tree_trans_10"), "Target", "Scroll Left", SubResource("tree_trans_11"), "Scroll Left", "Target", SubResource("tree_trans_12"), "Target", "Scroll Right", SubResource("tree_trans_13"), "Scroll Right", "Target", SubResource("tree_trans_14"), "Target", "Scroll Up", SubResource("tree_trans_15"), "Scroll Up", "Target", SubResource("tree_trans_16"), "Target", "Scroll Down", SubResource("tree_trans_17"), "Scroll Down", "Target", SubResource("tree_trans_18"), "Target", "Scroll Up Left", SubResource("tree_trans_19"), "Scroll Up Left", "Target", SubResource("tree_trans_20"), "Target", "Scroll Up Right", SubResource("tree_trans_21"), "Scroll Up Right", "Target", SubResource("tree_trans_22"), "Target", "Scroll Down Left", SubResource("tree_trans_23"), "Scroll Down Left", "Target", SubResource("tree_trans_24"), "Target", "Scroll Down Right", SubResource("tree_trans_25"), "Scroll Down Right", "Target", SubResource("tree_trans_26")]

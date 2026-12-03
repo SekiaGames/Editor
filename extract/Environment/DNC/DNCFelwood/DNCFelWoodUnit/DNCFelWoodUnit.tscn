@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Environment/DNC/DNCFelwood/DNCFelWoodUnit/DNCFelWoodUnit.glb" id="1_model"]
+
+[node name="DNCFelWoodUnit" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="light_node0" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.4879, 444.411, 24.1937)
+metadata/war3_light_type = 1
+metadata/war3_light_color = Vector3(1, 1, 1)
+metadata/war3_light_intensity = 1.3
+metadata/war3_light_ambient_color = Vector3(1, 1, 1)
+metadata/war3_light_ambient_intensity = 0.4
+metadata/war3_light_attenuation_start = 80
+metadata/war3_light_attenuation_end = 200
+metadata/war3_light_direction = Vector3(-0.6754564, 0.6156616, 0.4058564)
+
+[editable path="Model"]

@@ -1,0 +1,102 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/SharedModels/EntangleWisp.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/SharedModels/EntangleWisp.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/SharedModels/EntangleWisp.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/SharedModels/EntangleWisp.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/SharedModels/EntangleWisp.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/SharedModels/EntangleWisp.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/SharedModels/EntangleWisp.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/SharedModels/EntangleWisp.mat6.tres" id="mat_6"]
+[ext_resource type="AnimationLibrary" path="res://extract/SharedModels/EntangleWisp.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/SharedModels/EntangleWisp.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/SharedModels/EntangleWisp.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/SharedModels/EntangleWisp.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/SharedModels/EntangleWisp.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/SharedModels/EntangleWisp.fx3.tscn" id="fx_3"]
+
+[node name="EntangleWisp" type="Node3D"]
+metadata/war3_billboard_bones = "Plane02,Plane03,Plane04,Plane05,Plane12,Plane24,Plane25,Plane42,Plane06,Plane08,Plane21,Plane07,Plane09,Plane22,Plane16,Plane14,Plane23,Plane26,Plane27,Plane28,Plane29,Plane36,Plane40,Plane41,Plane30,Plane31,Plane32,Plane33,Plane34,Plane35,Plane37,Plane38,Plane39"
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="geoset6" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_6")
+
+[node name="attach_node34" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy01root"
+
+[node name="fx_node57" parent="Model/Skeleton3D/attach_node34" instance=ExtResource("fx_0")]
+
+[node name="fx_node58" parent="." instance=ExtResource("fx_1")]
+
+[node name="attach_node41" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy01root2"
+
+[node name="fx_node59" parent="Model/Skeleton3D/attach_node41" instance=ExtResource("fx_2")]
+
+[node name="fx_node60" parent="Model/Skeleton3D/attach_node41" instance=ExtResource("fx_3")]
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 17.0698, 0.00209024)
+
+[node name="attach_Foot_Left_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.92132, 19.6692, -18.1784)
+
+[node name="attach_Foot_Right_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.64264, 21.1217, 14.7117)
+
+[node name="attach_Hand_Left_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.723771, 60.9589, -17.586)
+
+[node name="attach_Head_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.44265, 121.82, -0.854913)
+
+[node name="attach_Weapon_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.92963, 42.0835, 21.9825)
+
+[node name="attach_Hand_Right_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.481912, 63.0443, 16.0253)
+
+[node name="attach_Chest_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0321, 69.1667, 0.00997874)
+
+[node name="attach_OverHead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95475, 129.208, 0.00209033)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "stand"
+current_animation = "stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

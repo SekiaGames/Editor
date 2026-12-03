@@ -1,0 +1,64 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Human/MassTeleport/MassTeleportTo.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Human/MassTeleport/MassTeleportTo.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Human/MassTeleport/MassTeleportTo.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Human/MassTeleport/MassTeleportTo.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Human/MassTeleport/MassTeleportTo.mat3.tres" id="mat_3"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Human/MassTeleport/MassTeleportTo.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Human/MassTeleport/MassTeleportTo.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Human/MassTeleport/MassTeleportTo.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Human/MassTeleport/MassTeleportTo.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Human/MassTeleport/MassTeleportTo.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Human/MassTeleport/MassTeleportTo.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Human/MassTeleport/MassTeleportTo.fx4.tscn" id="fx_4"]
+
+[node name="MassTeleportTo" type="Node3D"]
+metadata/war3_billboard_bones = "Plane01,Plane16,Plane14,Plane13,Plane12,Plane15,Plane18,Plane19,Plane20,Plane21,Plane22"
+metadata/war3_model_bounds_min = Vector3(-102.049, -16.5952, -102.177)
+metadata/war3_model_bounds_max = Vector3(102.176, 454.036, 100.412)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="fx_node15" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node16" parent="." instance=ExtResource("fx_1")]
+
+[node name="attach_node14" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy07"
+
+[node name="fx_node17" parent="Model/Skeleton3D/attach_node14" instance=ExtResource("fx_2")]
+
+[node name="fx_node18" parent="Model/Skeleton3D/attach_node14" instance=ExtResource("fx_3")]
+
+[node name="fx_node19" parent="Model/Skeleton3D/attach_node14" instance=ExtResource("fx_4")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

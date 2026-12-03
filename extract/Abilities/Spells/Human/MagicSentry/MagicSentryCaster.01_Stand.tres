@@ -1,0 +1,134 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Stand"
+length = 1
+loop_mode = 1
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Skeleton3D:Plane05")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 41.1827, 2.252683)
+tracks/1/type = "scale_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Skeleton3D:Plane05")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0.531915, 0.531915, 0.531915, 0.5, 1, 0.659575, 0.659575, 0.659575, 1, 1, 0.531915, 0.531915, 0.531915)
+tracks/2/type = "position_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Skeleton3D:Plane02")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0, 41.1814, 2.2992)
+tracks/3/type = "scale_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Model/Skeleton3D:Plane02")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0.531915, 0.531915, 0.531915, 0.5, 1, 0.659575, 0.659575, 0.659575, 1, 1, 0.531915, 0.531915, 0.531915)
+tracks/4/type = "position_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Model/Skeleton3D:Plane01")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0, 41.1827, 2.252701)
+tracks/5/type = "scale_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Model/Skeleton3D:Plane01")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 0.531915, 0.531915, 0.531915, 0.5, 1, 0.659575, 0.659575, 0.659575, 1, 1, 0.531915, 0.531915, 0.531915)
+tracks/6/type = "position_3d"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Model/Skeleton3D:Plane06")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, 4.5165, 41.1827, 2.252683)
+tracks/7/type = "scale_3d"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Model/Skeleton3D:Plane06")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = PackedFloat32Array(0, 1, 0.531915, 0.531915, 0.531915, 0.5, 1, 0.659575, 0.659575, 0.659575, 1, 1, 0.531915, 0.531915, 0.531915)
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Model/Skeleton3D/geoset0:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Model/Skeleton3D/geoset1:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Model/Skeleton3D/geoset2:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/10/interp = 0
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Model/Skeleton3D/geoset0:surface_material_override/0:shader_parameter/geoset_tint")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.0625, 0.125, 0.25, 0.3125, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.517647, 0, 1), Color(0.9029548, 0.5788602, 0, 1), Color(0.7861995, 0.6525058, 0, 1), Color(0.5338112, 0.8117045, 0, 1), Color(0.4183047, 0.8845624, 0, 1), Color(0.3233409, 0.9444627, 0, 1), Color(0.2867072, 0.9675701, 0, 1), Color(0.2589829, 0.9850577, 0, 1), Color(0.2414259, 0.9961322, 0, 1), Color(0.235294, 1, 0, 1), Color(0.2472425, 0.9924632, 0, 1), Color(0.2830881, 0.969853, 0, 1), Color(0.3428308, 0.9321692, 0, 1), Color(0.4264705, 0.8794118, 0, 1), Color(0.5340073, 0.811581, 0, 1), Color(0.6654412, 0.7286766, 0, 1), Color(0.8207721, 0.6306986, 0, 1), Color(1, 0.517647, 0, 1)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Model/Skeleton3D/geoset1:surface_material_override/0:shader_parameter/geoset_tint")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.0625, 0.125, 0.25, 0.3125, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.517647, 0, 1), Color(0.9029548, 0.5788602, 0, 1), Color(0.7861995, 0.6525058, 0, 1), Color(0.5338112, 0.8117045, 0, 1), Color(0.4183047, 0.8845624, 0, 1), Color(0.3233409, 0.9444627, 0, 1), Color(0.2867072, 0.9675701, 0, 1), Color(0.2589829, 0.9850577, 0, 1), Color(0.2414259, 0.9961322, 0, 1), Color(0.235294, 1, 0, 1), Color(0.2472425, 0.9924632, 0, 1), Color(0.2830881, 0.969853, 0, 1), Color(0.3428308, 0.9321692, 0, 1), Color(0.4264705, 0.8794118, 0, 1), Color(0.5340073, 0.811581, 0, 1), Color(0.6654412, 0.7286766, 0, 1), Color(0.8207721, 0.6306986, 0, 1), Color(1, 0.517647, 0, 1)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Model/Skeleton3D/geoset2:surface_material_override/0:shader_parameter/geoset_tint")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.0625, 0.125, 0.25, 0.3125, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.517647, 0, 1), Color(0.9029548, 0.5788602, 0, 1), Color(0.7861995, 0.6525058, 0, 1), Color(0.5338112, 0.8117045, 0, 1), Color(0.4183047, 0.8845624, 0, 1), Color(0.3233409, 0.9444627, 0, 1), Color(0.2867072, 0.9675701, 0, 1), Color(0.2589829, 0.9850577, 0, 1), Color(0.2414259, 0.9961322, 0, 1), Color(0.235294, 1, 0, 1), Color(0.2472425, 0.9924632, 0, 1), Color(0.2830881, 0.969853, 0, 1), Color(0.3428308, 0.9321692, 0, 1), Color(0.4264705, 0.8794118, 0, 1), Color(0.5340073, 0.811581, 0, 1), Color(0.6654412, 0.7286766, 0, 1), Color(0.8207721, 0.6306986, 0, 1), Color(1, 0.517647, 0, 1)]
+}

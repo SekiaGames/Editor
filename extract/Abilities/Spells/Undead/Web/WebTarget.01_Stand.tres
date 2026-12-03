@@ -1,0 +1,25 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Stand"
+length = 2
+loop_mode = 1
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Skeleton3D:EnsnareTop")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.281424, -12.6847, -1.52278, 0.4, 1, 0.281424, -12.6847, -9.22285, 0.55, 1, -0.1173941, -12.27772, -6.69393, 0.7, 1, -0.782091, -11.59942, -1.016289, 0.85, 1, -0.9150303, -11.46376, 4.604265, 1, 1, 0.281424, -12.6847, 6.96192, 1.4, 1, 9.734894, -22.33159, -1.753068, 1.55, 1, 9.080769, -21.66406, -2.810978, 1.7, 1, 6.021049, -18.54174, -2.617126, 2, 1, 0.281424, -12.6847, -1.52278)
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("fx_node10:emitting")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}

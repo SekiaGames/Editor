@@ -1,0 +1,72 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Doodads/Terrain/DalaranMagicalPenWall45/DalaranMagicalPenWall45.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Terrain/DalaranMagicalPenWall45/DalaranMagicalPenWall45.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Doodads/Terrain/DalaranMagicalPenWall45/DalaranMagicalPenWall45.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Doodads/Terrain/DalaranMagicalPenWall45/DalaranMagicalPenWall45.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Terrain/DalaranMagicalPenWall45/DalaranMagicalPenWall45.fx0.tscn" id="fx_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Terrain/DalaranMagicalPenWall45/DalaranMagicalPenWall45.rib0.tres" id="rib_mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Terrain/DalaranMagicalPenWall45/DalaranMagicalPenWall45.rib1.tres" id="rib_mat_1"]
+
+[node name="DalaranMagicalPenWall45" type="Node3D"]
+metadata/war3_model_bounds_min = Vector3(-100.64, -0.82238, -101.974)
+metadata/war3_model_bounds_max = Vector3(103.395, 109.97, 102.062)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="fx_node4" parent="." instance=ExtResource("fx_0")]
+
+[node name="attach_node2" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_PenParticleRotator"
+
+[node name="rib_node5" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node2"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(5.960464E-08, 0, 0.9999999, -0, -0.9999999, 0, 0.9999999, -0, 5.960464E-08, 179.9817, 207.768, -179.9817)
+metadata/war3_ribbon_height_above = 20
+metadata/war3_ribbon_height_below = 20
+metadata/war3_ribbon_alpha = 0.4
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 40
+metadata/war3_ribbon_gravity = 20
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/DungeonDoodad0.blp"
+
+[node name="attach_node3" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_PenParticleRotator01"
+
+[node name="rib_node6" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node3"]
+material_override = ExtResource("rib_mat_1")
+transform = Transform3D(0.004159629, 0.0910206, 0.9958405, -0.0910206, -0.9916807, 0.09102061, 0.9958404, -0.0910206, 0.00415963, 173.7192, 223.6461, -173.7192)
+metadata/war3_ribbon_height_above = 20
+metadata/war3_ribbon_height_below = 20
+metadata/war3_ribbon_alpha = 0.4
+metadata/war3_ribbon_life_span = 1
+metadata/war3_ribbon_emission_rate = 50
+metadata/war3_ribbon_gravity = 40
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/DungeonDoodad0.blp"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "stand"
+current_animation = "stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

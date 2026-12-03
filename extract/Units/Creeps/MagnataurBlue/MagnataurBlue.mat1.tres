@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/war3_model_opaque.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://extract/Units/Creeps/MagnataurBlue/MagnataurBlue.png" id="detail"]
+
+[resource]
+shader = ExtResource("shader")
+resource_local_to_scene = true
+shader_parameter/use_base_texture = false
+shader_parameter/use_team_color = true
+shader_parameter/team_color = Color(0.15686275, 0.15686275, 0.15686275, 1)
+shader_parameter/use_detail = true
+shader_parameter/detail_texture = ExtResource("detail")
+shader_parameter/layer_alpha = 1.0
+shader_parameter/war3_unshaded = true
+shader_parameter/color_scale = 1.0
+shader_parameter/geoset_tint = Color(1, 1, 1, 1)
+shader_parameter/geoset_alpha = 1

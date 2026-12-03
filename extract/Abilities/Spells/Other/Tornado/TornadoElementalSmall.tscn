@@ -1,0 +1,145 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Other/Tornado/TornadoElementalSmall.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Other/Tornado/TornadoElementalSmall.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Other/Tornado/TornadoElementalSmall.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Other/Tornado/TornadoElementalSmall.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Other/Tornado/TornadoElementalSmall.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Other/Tornado/TornadoElementalSmall.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Other/Tornado/TornadoElementalSmall.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Other/Tornado/TornadoElementalSmall.fx1.tscn" id="fx_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Other/Tornado/TornadoElementalSmall.rib0.tres" id="rib_mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Other/Tornado/TornadoElementalSmall.rib1.tres" id="rib_mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Other/Tornado/TornadoElementalSmall.rib2.tres" id="rib_mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Other/Tornado/TornadoElementalSmall.rib3.tres" id="rib_mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Other/Tornado/TornadoElementalSmall.rib4.tres" id="rib_mat_4"]
+
+[node name="TornadoElementalSmall" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node30|SNDXACYB |0", "Death|node31|SNDXACYD |0")
+metadata/war3_model_bounds_min = Vector3(-109.018, 4.55897, -138.185)
+metadata/war3_model_bounds_max = Vector3(126.332, 276.849, 118.123)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="fx_node23" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node24" parent="." instance=ExtResource("fx_1")]
+
+[node name="attach_node11" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy21"
+
+[node name="rib_node25" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node11"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 18
+metadata/war3_ribbon_height_below = 18
+metadata/war3_ribbon_alpha = 0.5
+metadata/war3_ribbon_life_span = 1
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 2
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "abilities/Spells/Other/Tornado/ShadowWalk1.blp"
+
+[node name="attach_node13" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy23"
+
+[node name="rib_node26" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node13"]
+material_override = ExtResource("rib_mat_1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 50
+metadata/war3_ribbon_height_below = 50
+metadata/war3_ribbon_alpha = 0.5
+metadata/war3_ribbon_life_span = 2
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 2
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "abilities/Spells/Other/Tornado/ShadowWalk1.blp"
+
+[node name="attach_node15" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy35"
+
+[node name="rib_node27" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node15"]
+material_override = ExtResource("rib_mat_2")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 18
+metadata/war3_ribbon_height_below = 18
+metadata/war3_ribbon_alpha = 0.5
+metadata/war3_ribbon_life_span = 1
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 2
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "abilities/Spells/Other/Tornado/ShadowWalk1.blp"
+
+[node name="attach_node17" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy39"
+
+[node name="rib_node28" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node17"]
+material_override = ExtResource("rib_mat_3")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 18
+metadata/war3_ribbon_height_below = 18
+metadata/war3_ribbon_alpha = 0.5
+metadata/war3_ribbon_life_span = 1
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 2
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "abilities/Spells/Other/Tornado/ShadowWalk1.blp"
+
+[node name="attach_node19" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy41"
+
+[node name="rib_node29" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node19"]
+material_override = ExtResource("rib_mat_4")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 50
+metadata/war3_ribbon_height_below = 50
+metadata/war3_ribbon_alpha = 0.5
+metadata/war3_ribbon_life_span = 2
+metadata/war3_ribbon_emission_rate = 30
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 2
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "abilities/Spells/Other/Tornado/ShadowWalk1.blp"
+
+[node name="attach_Sprite_First_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "dummy move"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Sprite_First_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.303852E-07, -8.297685, 0.000252715)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand Walk"
+current_animation = "Stand Walk"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

@@ -1,0 +1,47 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/RedDragonWelp/RedDragonWelp_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/RedDragonWelp/RedDragonWelp_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/RedDragonWelp/RedDragonWelp_Portrait.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/RedDragonWelp/RedDragonWelp_Portrait.anim.tres" id="anim_lib"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/RedDragonWelp/RedDragonWelp_Portrait.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/RedDragonWelp/RedDragonWelp_Portrait.fx1.tscn" id="fx_1"]
+
+[node name="RedDragonWelp_Portrait" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="attach_node10" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy Clouds"
+
+[node name="fx_node12" parent="Model/Skeleton3D/attach_node10" instance=ExtResource("fx_0")]
+
+[node name="attach_node11" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy Clouds01"
+
+[node name="fx_node13" parent="Model/Skeleton3D/attach_node11" instance=ExtResource("fx_1")]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(0.5612484, 0, -0.8276474, 0.04903345, 0.9982435, 0.03325081, 0.8261936, -0.05924437, 0.5602626, 129.472, -18.2167, -278.086)
+fov = 34.4271
+near = 8.0
+far = 8058.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.7649, -14.4372, -313.828)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+
+[editable path="Model"]

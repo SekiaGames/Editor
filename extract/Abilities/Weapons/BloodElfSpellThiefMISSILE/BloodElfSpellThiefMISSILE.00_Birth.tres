@@ -1,0 +1,86 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "Birth"
+length = 0.5
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Skeleton3D:Bone BladeSpinning02")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, -0.9250054, 0, -0.379954, 0.041, 1, 0, -0.8069293, 0, -0.590648, 0.083, 1, 0, 0.637242, 0, 0.7706639, 0.125, 1, 0, 0.4285558, 0, 0.9035153, 0.166, 1, 0, 0.1994322, 0, 0.9799116, 0.208, 1, 0, -0.04722442, 0, 0.9988843, 0.25, 1, 0, -0.290991, 0, 0.9567258, 0.291, 1, 0, -0.511885, 0, 0.859054, 0.333, 1, 0, 0.7071068, 0, -0.7071068, 0.375, 1, 0, 0.858105, 0, -0.5134742, 0.416, 1, 0, 0.9556551, 0, -0.2944885, 0.458, 1, 0, 0.9986091, 0, -0.05272618, 0.5, 1, 0, -0.9810722, 0, -0.1936422)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Skeleton3D:Bone BladeSpinning01")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, -0.7071068, 0, -0.7071068, 0.041, 1, 0, -0.4612452, 0, -0.8872727, 0.083, 1, 0, -0.1357882, 0, -0.9907379, 0.125, 1, 0, -0.1950903, 0, 0.9807853, 0.166, 1, 0, -0.4954587, 0, 0.8686315, 0.208, 1, 0, -0.7505478, 0, 0.6608162, 0.25, 1, 0, -0.9291556, 0, 0.3696888, 0.291, 1, 0, -0.9980586, 0, 0.06228334, 0.333, 1, 0, 0.9789759, 0, 0.2039759, 0.375, 1, 0, 0.9050211, 0, 0.4253668, 0.416, 1, 0, 0.7802704, 0, 0.6254424, 0.458, 1, 0, -0.5686194, 0, -0.8226007, 0.5, 1, 0, -0.2641936, 0, -0.9644697)
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Skeleton3D/geoset0:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Model/Skeleton3D/geoset1:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("fx_node3:emitting")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("fx_node3:process_material:initial_velocity_min")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("fx_node3:process_material:initial_velocity_max")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0]
+}
+tracks/7/type = "rotation_3d"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("fx_node3:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)

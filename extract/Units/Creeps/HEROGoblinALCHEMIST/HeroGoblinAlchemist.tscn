@@ -1,0 +1,234 @@
+[gd_scene load_steps=36 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.mat6.tres" id="mat_6"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.mat7.tres" id="mat_7"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.mat8.tres" id="mat_8"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.mat9.tres" id="mat_9"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.mat10.tres" id="mat_10"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.mat11.tres" id="mat_11"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.mat12.tres" id="mat_12"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.mat13.tres" id="mat_13"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.mat14.tres" id="mat_14"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.mat15.tres" id="mat_15"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.fx4.tscn" id="fx_4"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.fx5.tscn" id="fx_5"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.fx6.tscn" id="fx_6"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.fx7.tscn" id="fx_7"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.fx8.tscn" id="fx_8"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.fx9.tscn" id="fx_9"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.fx10.tscn" id="fx_10"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.fx11.tscn" id="fx_11"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.fx12.tscn" id="fx_12"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.fx13.tscn" id="fx_13"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.rib0.tres" id="rib_mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HEROGoblinALCHEMIST/HeroGoblinAlchemist.rib1.tres" id="rib_mat_1"]
+
+[node name="HeroGoblinAlchemist" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("attack one -1 NEW|node121|SNDxANAL|0", "Walk 1|node117|FPTxFAR2|0.234", "Walk 1|node118|FPTxFAL2|0.734", "attack one - 2 NEW|node121|SNDxANAL|0", "Death|node119|SNDxDNAL|0", "Morph|node122|SNDxSCRM|0", "alternate Walk|node117|FPTxFAR2|0.2", "alternate Walk|node118|FPTxFAL2|0.7", "attack one alternate|node121|SNDxANAL|0", "Attack One alternate - 2|node121|SNDxANAL|0", "Attack One Alternate - 3|node121|SNDxANAL|0", "Death alternate|node120|SNDxDNAA|0", "Morph Alternate|node123|SNDxSCRA|0")
+metadata/war3_billboard_bones = "hero06,hero07,hero05,hero08,hero13,hero16,Trunk,hero11,hero12,hero09,hero10,hero14,hero15,Box33,Box35,Box34,Box39,Glow,Glow01,Glow02,Box36,Box37,Box38,Dummy01"
+metadata/war3_model_bounds_min = Vector3(-138.663, -4.38427, -131.458)
+metadata/war3_model_bounds_max = Vector3(124.926, 213.077, 132.132)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="geoset6" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_6")
+
+[node name="geoset7" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_7")
+
+[node name="geoset8" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_8")
+
+[node name="geoset9" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_9")
+
+[node name="geoset10" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_10")
+
+[node name="geoset11" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_11")
+
+[node name="geoset12" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_12")
+
+[node name="geoset13" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_13")
+
+[node name="geoset14" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_14")
+
+[node name="geoset15" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_15")
+
+[node name="attach_node21" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Chest"
+
+[node name="fx_node101" parent="Model/Skeleton3D/attach_node21" instance=ExtResource("fx_0")]
+
+[node name="attach_node90" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone Fx Vis"
+
+[node name="fx_node102" parent="Model/Skeleton3D/attach_node90" instance=ExtResource("fx_1")]
+
+[node name="fx_node103" parent="Model/Skeleton3D/attach_node90" instance=ExtResource("fx_2")]
+
+[node name="fx_node104" parent="." instance=ExtResource("fx_3")]
+
+[node name="fx_node105" parent="." instance=ExtResource("fx_4")]
+
+[node name="fx_node106" parent="." instance=ExtResource("fx_5")]
+
+[node name="fx_node107" parent="." instance=ExtResource("fx_6")]
+
+[node name="fx_node108" parent="." instance=ExtResource("fx_7")]
+
+[node name="fx_node109" parent="." instance=ExtResource("fx_8")]
+
+[node name="fx_node110" parent="." instance=ExtResource("fx_9")]
+
+[node name="fx_node111" parent="." instance=ExtResource("fx_10")]
+
+[node name="fx_node112" parent="." instance=ExtResource("fx_11")]
+
+[node name="fx_node113" parent="." instance=ExtResource("fx_12")]
+
+[node name="fx_node114" parent="." instance=ExtResource("fx_13")]
+
+[node name="attach_node25" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Mesh21"
+
+[node name="rib_node115" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node25"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(-0.1559869, 0.6506955, -0.7431445, 0.542008, 0.6853558, 0.4863278, 0.8257698, -0.3269295, -0.4595888, 32.85932, -24.10476, 102.0838)
+metadata/war3_ribbon_height_above = 30
+metadata/war3_ribbon_height_below = 30
+metadata/war3_ribbon_alpha = 0.2
+metadata/war3_ribbon_life_span = 0.2
+metadata/war3_ribbon_emission_rate = 100
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/HeroGoblinAlchemistBLUE.blp"
+
+[node name="attach_node39" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Mesh22"
+
+[node name="rib_node116" type="MeshInstance3D" parent="Model/Skeleton3D/attach_node39"]
+material_override = ExtResource("rib_mat_1")
+transform = Transform3D(5.960464E-08, -0, -0.9999999, 0, 1, -0, 0.9999999, 0, 5.960464E-08, -26.6394, 0, -92.534)
+metadata/war3_ribbon_height_above = 30
+metadata/war3_ribbon_height_below = 30
+metadata/war3_ribbon_alpha = 0.2
+metadata/war3_ribbon_life_span = 0.2
+metadata/war3_ribbon_emission_rate = 100
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 3
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/HeroGoblinAlchemistBLUE.blp"
+
+[node name="attach_Foot_Left_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Foot_L"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Left_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.976754, -10.15198, 0.232399)
+
+[node name="attach_Foot_Right_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Foot_R"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Right_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.487813, -11.29289, -1.219)
+
+[node name="attach_Hand_Right_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_R"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Right_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9598999, -12.3018, -1.2686)
+
+[node name="attach_Weapon_R_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_R"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Weapon_R_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.297201, -7.399002, 0.9013023)
+
+[node name="attach_Hand_Left_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_L"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Left_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.105999, -14.1353, 3.419003)
+
+[node name="attach_Weapon_L_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Hand_L"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Weapon_L_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.880999, -10.4774, 1.773903)
+
+[node name="attach_Head_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Head01"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Head_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4945, 6.950012, 2.50552)
+
+[node name="attach_Chest_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Chest"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Chest_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.81113, 20.04449, -0.1767381)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.775605, 0.00261281)
+
+[node name="attach_OverHead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 214.613, 0.00261281)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

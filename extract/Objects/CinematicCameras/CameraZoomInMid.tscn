@@ -1,0 +1,16 @@
+[gd_scene load_steps=1 format=3]
+
+
+[node name="CameraZoomInMid" type="Node3D"]
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(0, 0, -1, -0.4790379, 0.8777941, 0, 0.8777941, 0.4790379, 0, 1200, 700, -0)
+fov = 28.02138
+near = 100.0
+far = 7000.0
+current = false
+metadata/war3_camera_name = "Camera02"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0242411, 45.1383, -0)

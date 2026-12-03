@@ -1,0 +1,47 @@
+[gd_resource type="AnimationNodeStateMachine" load_steps=12 format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_0"]
+animation = &"medium"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_1"]
+animation = &"small"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_2"]
+animation = &"Large"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_3"]
+animation = &"Larger"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_0"]
+xfade_time = 0
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_1"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_2"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_3"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_4"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_5"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_6"]
+xfade_time = 0.15
+
+
+[resource]
+"states/medium/node" = SubResource("tree_anim_0")
+"states/medium/position" = Vector2(320, 60)
+"states/small/node" = SubResource("tree_anim_1")
+"states/small/position" = Vector2(640, 60)
+"states/Large/node" = SubResource("tree_anim_2")
+"states/Large/position" = Vector2(960, 60)
+"states/Larger/node" = SubResource("tree_anim_3")
+"states/Larger/position" = Vector2(1280, 60)
+transitions = ["Start", "medium", SubResource("tree_trans_0"), "medium", "small", SubResource("tree_trans_1"), "small", "medium", SubResource("tree_trans_2"), "medium", "Large", SubResource("tree_trans_3"), "Large", "medium", SubResource("tree_trans_4"), "medium", "Larger", SubResource("tree_trans_5"), "Larger", "medium", SubResource("tree_trans_6")]

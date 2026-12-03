@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/war3_ribbon_add.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://extract/Abilities/Spells/Undead/OrbOfDeath/Annihil.png" id="tex"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/ribbon_texture = ExtResource("tex")
+shader_parameter/ribbon_color = Color(1, 1, 1, 1)
+shader_parameter/ribbon_alpha = 0.72

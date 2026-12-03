@@ -1,0 +1,76 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/AvengerMissile/AvengerMissile.glb" id="1_model"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Weapons/AvengerMissile/AvengerMissile.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Weapons/AvengerMissile/AvengerMissile.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/AvengerMissile/AvengerMissile.fx0.tscn" id="fx_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/AvengerMissile/AvengerMissile.rib0.tres" id="rib_mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/AvengerMissile/AvengerMissile.rib1.tres" id="rib_mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/AvengerMissile/AvengerMissile.rib2.tres" id="rib_mat_2"]
+
+[node name="AvengerMissile" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node13|SNDXMZGH|0", "Birth|node12|SNDXMDLL|0")
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="fx_node8" parent="." instance=ExtResource("fx_0")]
+
+[node name="rib_node9" type="MeshInstance3D" parent="Model"]
+material_override = ExtResource("rib_mat_0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 15
+metadata/war3_ribbon_height_below = 15
+metadata/war3_ribbon_alpha = 0.7
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 15
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 2
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/GenericGlowFaded.blp"
+
+[node name="rib_node10" type="MeshInstance3D" parent="Model"]
+material_override = ExtResource("rib_mat_1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 15
+metadata/war3_ribbon_height_below = 15
+metadata/war3_ribbon_alpha = 0.7
+metadata/war3_ribbon_life_span = 0.5
+metadata/war3_ribbon_emission_rate = 20
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 2
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/GenericGlowFaded.blp"
+
+[node name="rib_node11" type="MeshInstance3D" parent="Model"]
+material_override = ExtResource("rib_mat_2")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0)
+metadata/war3_ribbon_height_above = 30
+metadata/war3_ribbon_height_below = 30
+metadata/war3_ribbon_alpha = 0.9
+metadata/war3_ribbon_life_span = 0.6
+metadata/war3_ribbon_emission_rate = 15
+metadata/war3_ribbon_gravity = 0
+metadata/war3_ribbon_filter_mode = 2
+metadata/war3_ribbon_rows = 1
+metadata/war3_ribbon_columns = 1
+metadata/war3_ribbon_texture = "Textures/GenericGlowFaded.blp"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

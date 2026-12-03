@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Human/FlameStrike/FlameStrike2.fx3.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+
+[sub_resource type="ParticleProcessMaterial" id="process"]
+resource_local_to_scene = true
+direction = Vector3(0, 1, 0)
+spread = 10.0
+initial_velocity_min = 2.0
+initial_velocity_max = 2.0
+gravity = Vector3(0, -0, 0)
+scale_min = 1.0
+scale_max = 1.0
+angle_min = 0.0
+angle_max = 360.0
+emission_shape = 3
+emission_box_extents = Vector3(75, 0.01, 75)
+
+[node name="fx_node10" type="GPUParticles3D"]
+transform = Transform3D(5.960464E-08, -0.9999999, 0, 0.9999999, 5.960464E-08, 0, 0, 0, 1, -1.411, -0.853393, -0.0333835)
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 14
+lifetime = 0.9
+local_coords = false
+emitting = false
+visibility_aabb = AABB(-265, -265, -265, 530, 530, 530)
+metadata/war3_filter_mode = 1
+metadata/war3_head_or_tail = 0
+metadata/war3_tail_length = 1
+metadata/war3_texture = "Textures/Shockwave1.blp"

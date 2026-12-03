@@ -1,0 +1,111 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/PowerGenerator/PowerGenerator.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/PowerGenerator/PowerGenerator.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/PowerGenerator/PowerGenerator.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/PowerGenerator/PowerGenerator.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/PowerGenerator/PowerGenerator.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/PowerGenerator/PowerGenerator.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/PowerGenerator/PowerGenerator.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/PowerGenerator/PowerGenerator.mat6.tres" id="mat_6"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Other/PowerGenerator/PowerGenerator.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Other/PowerGenerator/PowerGenerator.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/PowerGenerator/PowerGenerator.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/PowerGenerator/PowerGenerator.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/PowerGenerator/PowerGenerator.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/PowerGenerator/PowerGenerator.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/PowerGenerator/PowerGenerator.fx4.tscn" id="fx_4"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/PowerGenerator/PowerGenerator.fx5.tscn" id="fx_5"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/PowerGenerator/PowerGenerator.fx6.tscn" id="fx_6"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/PowerGenerator/PowerGenerator.fx7.tscn" id="fx_7"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/PowerGenerator/PowerGenerator.fx8.tscn" id="fx_8"]
+
+[node name="PowerGenerator" type="Node3D"]
+metadata/war3_billboard_bones = "Box02,Box12,Box09,Box04,Box11,Box08,Box06,Box10,Box07,Box13"
+metadata/war3_model_bounds_min = Vector3(-238.659, -231.018, -243.873)
+metadata/war3_model_bounds_max = Vector3(259.675, 279.87, 254.46)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="geoset6" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_6")
+
+[node name="attach_node34" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "BlastDummy"
+
+[node name="fx_node35" parent="Model/Skeleton3D/attach_node34" instance=ExtResource("fx_0")]
+
+[node name="fx_node36" parent="Model/Skeleton3D/attach_node34" instance=ExtResource("fx_1")]
+
+[node name="fx_node37" parent="Model/Skeleton3D/attach_node34" instance=ExtResource("fx_2")]
+
+[node name="fx_node38" parent="Model/Skeleton3D/attach_node34" instance=ExtResource("fx_3")]
+
+[node name="fx_node39" parent="Model/Skeleton3D/attach_node34" instance=ExtResource("fx_4")]
+
+[node name="attach_node0" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Mesh09"
+
+[node name="fx_node40" parent="Model/Skeleton3D/attach_node0" instance=ExtResource("fx_5")]
+
+[node name="fx_node41" parent="." instance=ExtResource("fx_6")]
+
+[node name="fx_node42" parent="." instance=ExtResource("fx_7")]
+
+[node name="fx_node43" parent="." instance=ExtResource("fx_8")]
+
+[node name="light_node33" type="Node3D" parent="Model/Skeleton3D/attach_node0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 76.2689, 7.07435)
+metadata/war3_light_type = 0
+metadata/war3_light_color = Vector3(0.988235, 0.909804, 1)
+metadata/war3_light_intensity = 12
+metadata/war3_light_ambient_color = Vector3(1, 1, 1)
+metadata/war3_light_ambient_intensity = 0
+metadata/war3_light_attenuation_start = 80
+metadata/war3_light_attenuation_end = 200
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.1181402, 0, -0.9929969, -0.1979716, 0.9799247, 0.02355335, 0.9730622, 0.1993678, -0.1157685, 428.89, 181.328, -43.3649)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -73.8965, 78.3136, 16.4533)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

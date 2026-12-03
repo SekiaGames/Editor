@@ -1,0 +1,25 @@
+[gd_resource type="AnimationNodeStateMachine" load_steps=6 format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_0"]
+animation = &"Scorescreen-5Button"
+
+[sub_resource type="AnimationNodeAnimation" id="tree_anim_1"]
+animation = &"Scorescreen-4Button"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_0"]
+xfade_time = 0
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_1"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="tree_trans_2"]
+xfade_time = 0.15
+
+
+[resource]
+"states/Scorescreen-5Button/node" = SubResource("tree_anim_0")
+"states/Scorescreen-5Button/position" = Vector2(320, 60)
+"states/Scorescreen-4Button/node" = SubResource("tree_anim_1")
+"states/Scorescreen-4Button/position" = Vector2(640, 60)
+transitions = ["Start", "Scorescreen-5Button", SubResource("tree_trans_0"), "Scorescreen-5Button", "Scorescreen-4Button", SubResource("tree_trans_1"), "Scorescreen-4Button", "Scorescreen-5Button", SubResource("tree_trans_2")]

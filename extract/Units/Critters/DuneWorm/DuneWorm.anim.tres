@@ -1,0 +1,20 @@
+[gd_resource type="AnimationLibrary" load_steps=8 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Critters/DuneWorm/DuneWorm.00_Stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/DuneWorm/DuneWorm.01_Stand_2.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/DuneWorm/DuneWorm.02_Stand_3.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/DuneWorm/DuneWorm.03_walk.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/DuneWorm/DuneWorm.04_Death.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/DuneWorm/DuneWorm.05_decay_flesh.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://extract/Units/Critters/DuneWorm/DuneWorm.06_decay_bone.tres" id="anim_6"]
+
+[resource]
+_data = {
+&"Stand": ExtResource("anim_0"),
+&"Stand 2": ExtResource("anim_1"),
+&"Stand 3": ExtResource("anim_2"),
+&"walk": ExtResource("anim_3"),
+&"Death": ExtResource("anim_4"),
+&"decay flesh": ExtResource("anim_5"),
+&"decay bone": ExtResource("anim_6"),
+}

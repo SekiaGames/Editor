@@ -1,0 +1,34 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Orc/Beastiary/Beastiary.fx5.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+
+[sub_resource type="ParticleProcessMaterial" id="process"]
+resource_local_to_scene = true
+direction = Vector3(0, 1, 0)
+spread = 35.5
+initial_velocity_min = 0.0
+initial_velocity_max = 0.0
+gravity = Vector3(0, -749, 0)
+scale_min = 1.0
+scale_max = 1.0
+angle_min = 0.0
+angle_max = 360.0
+emission_shape = 3
+emission_box_extents = Vector3(8, 0.01, 8)
+
+[node name="fx_node63" type="GPUParticles3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.437721, 107.792, 0.305937)
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 40
+lifetime = 1.245
+local_coords = false
+one_shot = true
+emitting = false
+visibility_aabb = AABB(-64, -64, -64, 128, 128, 128)
+metadata/war3_filter_mode = 1
+metadata/war3_head_or_tail = 1
+metadata/war3_tail_length = 0.15
+metadata/war3_texture = "Textures/CartoonCloud.blp"

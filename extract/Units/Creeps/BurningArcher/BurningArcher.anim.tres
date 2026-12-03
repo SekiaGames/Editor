@@ -1,0 +1,22 @@
+[gd_resource type="AnimationLibrary" load_steps=9 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Creeps/BurningArcher/BurningArcher.00_Stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/BurningArcher/BurningArcher.01_Stand_2.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/BurningArcher/BurningArcher.02_Stand_Victory.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/BurningArcher/BurningArcher.03_Attack_1.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/BurningArcher/BurningArcher.04_Walk.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/BurningArcher/BurningArcher.05_Death.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/BurningArcher/BurningArcher.06_Stand_Ready.tres" id="anim_6"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/BurningArcher/BurningArcher.07_Birth.tres" id="anim_7"]
+
+[resource]
+_data = {
+&"Stand": ExtResource("anim_0"),
+&"Stand - 2": ExtResource("anim_1"),
+&"Stand Victory": ExtResource("anim_2"),
+&"Attack - 1": ExtResource("anim_3"),
+&"Walk": ExtResource("anim_4"),
+&"Death": ExtResource("anim_5"),
+&"Stand Ready": ExtResource("anim_6"),
+&"Birth": ExtResource("anim_7"),
+}

@@ -1,0 +1,14 @@
+[gd_resource type="AnimationLibrary" load_steps=5 format=3]
+
+[ext_resource type="Animation" path="res://extract/Buildings/Naga/CoralBed/CoralBed.00_Birth.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Buildings/Naga/CoralBed/CoralBed.01_stand.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Buildings/Naga/CoralBed/CoralBed.02_portrait.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Buildings/Naga/CoralBed/CoralBed.03_Death.tres" id="anim_3"]
+
+[resource]
+_data = {
+&"Birth": ExtResource("anim_0"),
+&"stand": ExtResource("anim_1"),
+&"portrait": ExtResource("anim_2"),
+&"Death": ExtResource("anim_3"),
+}

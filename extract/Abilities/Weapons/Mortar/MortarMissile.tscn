@@ -1,0 +1,89 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/Mortar/MortarMissile.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/Mortar/MortarMissile.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/Mortar/MortarMissile.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/Mortar/MortarMissile.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/Mortar/MortarMissile.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/Mortar/MortarMissile.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/Mortar/MortarMissile.mat5.tres" id="mat_5"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Weapons/Mortar/MortarMissile.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Weapons/Mortar/MortarMissile.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/Mortar/MortarMissile.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/Mortar/MortarMissile.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/Mortar/MortarMissile.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/Mortar/MortarMissile.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/Mortar/MortarMissile.fx4.tscn" id="fx_4"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Weapons/Mortar/MortarMissile.fx5.tscn" id="fx_5"]
+
+[node name="MortarMissile" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node18|SNDXMMTI|0", "Death|node19|UBRxHCRT|0.467", "Death - 2|node18|SNDXMMTI|0", "Death - 2|node20|UBR2HCRT|0.367", "Death - 3|node18|SNDXMMTI|0", "Death - 3|node21|UBR3HCRT|0.467")
+metadata/war3_billboard_bones = "Plane01"
+metadata/war3_model_bounds_min = Vector3(-17.6563, -1.25988, -5.25207)
+metadata/war3_model_bounds_max = Vector3(24.6627, 13.7429, 9.33571)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="geoset4" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_4")
+
+[node name="geoset5" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="fx_node12" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node13" parent="." instance=ExtResource("fx_1")]
+
+[node name="fx_node14" parent="." instance=ExtResource("fx_2")]
+
+[node name="attach_node10" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy03"
+
+[node name="fx_node15" parent="Model/Skeleton3D/attach_node10" instance=ExtResource("fx_3")]
+
+[node name="attach_node11" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Dummy05"
+
+[node name="fx_node16" parent="Model/Skeleton3D/attach_node11" instance=ExtResource("fx_4")]
+
+[node name="fx_node17" parent="." instance=ExtResource("fx_5")]
+
+[node name="light_node9" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.76431, 73.6254, 0.62918)
+metadata/war3_light_type = 0
+metadata/war3_light_color = Vector3(1, 0.933333, 0.572549)
+metadata/war3_light_intensity = 8.5
+metadata/war3_light_ambient_color = Vector3(1, 1, 1)
+metadata/war3_light_ambient_intensity = 0
+metadata/war3_light_attenuation_start = 80
+metadata/war3_light_attenuation_end = 200
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

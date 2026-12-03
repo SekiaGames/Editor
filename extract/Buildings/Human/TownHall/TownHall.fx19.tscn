@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Human/TownHall/TownHall.fx19.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+
+[sub_resource type="ParticleProcessMaterial" id="process"]
+resource_local_to_scene = true
+direction = Vector3(0, 1, 0)
+spread = 20.0
+initial_velocity_min = 60.0
+initial_velocity_max = 60.0
+gravity = Vector3(0, -0, 0)
+scale_min = 1.0
+scale_max = 1.0
+angle_min = 0.0
+angle_max = 360.0
+emission_shape = 3
+emission_box_extents = Vector3(2.5, 0.01, 15)
+
+[node name="fx_node75" type="GPUParticles3D"]
+transform = Transform3D(0.828515, 0.01605859, -0.5597365, 0.009403063, 0.9990488, 0.04258055, 0.5598879, -0.04054186, 0.8275759, 65.6239, 156.053, -54.7)
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 30
+lifetime = 1
+local_coords = false
+emitting = false
+visibility_aabb = AABB(-130, -130, -130, 260, 260, 260)
+metadata/war3_filter_mode = 1
+metadata/war3_head_or_tail = 0
+metadata/war3_tail_length = 1
+metadata/war3_texture = "Textures/CloudSingle.blp"

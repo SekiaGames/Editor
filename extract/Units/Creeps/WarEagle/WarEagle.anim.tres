@@ -1,0 +1,22 @@
+[gd_resource type="AnimationLibrary" load_steps=9 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/Creeps/WarEagle/WarEagle.00_Stand_1.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/WarEagle/WarEagle.01_Walk_2.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/WarEagle/WarEagle.02_Walk_3.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/WarEagle/WarEagle.03_Stand.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/WarEagle/WarEagle.04_Stand_2.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/WarEagle/WarEagle.05_Death.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/WarEagle/WarEagle.06_Walk.tres" id="anim_6"]
+[ext_resource type="Animation" path="res://extract/Units/Creeps/WarEagle/WarEagle.07_Attack.tres" id="anim_7"]
+
+[resource]
+_data = {
+&"Stand -1": ExtResource("anim_0"),
+&"Walk -2": ExtResource("anim_1"),
+&"Walk -3": ExtResource("anim_2"),
+&"Stand ": ExtResource("anim_3"),
+&"Stand - 2": ExtResource("anim_4"),
+&"Death ": ExtResource("anim_5"),
+&"Walk": ExtResource("anim_6"),
+&"Attack": ExtResource("anim_7"),
+}

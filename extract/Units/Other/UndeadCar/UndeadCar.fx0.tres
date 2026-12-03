@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/war3_particle.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://extract/Textures/Dust3x.png" id="tex"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/particle_texture = ExtResource("tex")
+shader_parameter/color_start = Color(0.929412, 0.823529, 0.592157, 1)
+shader_parameter/color_middle = Color(1, 1, 1, 1)
+shader_parameter/color_end = Color(1, 1, 1, 1)
+shader_parameter/alpha_start = 0.9254902
+shader_parameter/alpha_middle = 0.5882353
+shader_parameter/alpha_end = 0.0
+shader_parameter/scale_start = 4.4
+shader_parameter/scale_middle = 8.0
+shader_parameter/scale_end = 10.5
+shader_parameter/time_middle = 0.5
+shader_parameter/atlas_columns_rows = Vector2(1, 1)
+shader_parameter/interval_first = Vector2(0, 0)
+shader_parameter/tail_stretch = 1.0
+shader_parameter/interval_middle = Vector2(0, 0)

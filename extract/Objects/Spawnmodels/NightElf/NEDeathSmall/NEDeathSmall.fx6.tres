@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/war3_particle_add.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://extract/Textures/GenericGlowFaded.png" id="tex"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/particle_texture = ExtResource("tex")
+shader_parameter/color_start = Color(0, 1, 0.729412, 1)
+shader_parameter/color_middle = Color(0, 0.682353, 1, 1)
+shader_parameter/color_end = Color(0.329412, 0.407843, 0.992157, 1)
+shader_parameter/alpha_start = 1.0
+shader_parameter/alpha_middle = 0.8117647
+shader_parameter/alpha_end = 0.0
+shader_parameter/scale_start = 18.6
+shader_parameter/scale_middle = 14.5
+shader_parameter/scale_end = 7.5
+shader_parameter/time_middle = 0.5
+shader_parameter/atlas_columns_rows = Vector2(1, 1)
+shader_parameter/interval_first = Vector2(0, 0)
+shader_parameter/tail_stretch = 5.517241
+shader_parameter/tail_direction = Vector3(-1, 5.960465E-08, 0)
+shader_parameter/custom_velocity = true
+shader_parameter/tail_extent = 80.0
+shader_parameter/interval_middle = Vector2(0, 0)

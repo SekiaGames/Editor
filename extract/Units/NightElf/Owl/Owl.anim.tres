@@ -1,0 +1,16 @@
+[gd_resource type="AnimationLibrary" load_steps=6 format=3]
+
+[ext_resource type="Animation" path="res://extract/Units/NightElf/Owl/Owl.00_Walk.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/Owl/Owl.01_Stand_2.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/Owl/Owl.02_Stand_3.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/Owl/Owl.03_Birth.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Units/NightElf/Owl/Owl.04_Death.tres" id="anim_4"]
+
+[resource]
+_data = {
+&"Walk": ExtResource("anim_0"),
+&"Stand 2": ExtResource("anim_1"),
+&"Stand 3": ExtResource("anim_2"),
+&"Birth": ExtResource("anim_3"),
+&"Death": ExtResource("anim_4"),
+}

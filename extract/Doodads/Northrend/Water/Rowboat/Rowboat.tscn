@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Doodads/Northrend/Water/Rowboat/Rowboat.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Northrend/Water/Rowboat/Rowboat.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Doodads/Northrend/Water/Rowboat/Rowboat.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Doodads/Northrend/Water/Rowboat/Rowboat.tree.tres" id="anim_tree"]
+
+[node name="Rowboat" type="Node3D"]
+metadata/war3_model_bounds_min = Vector3(-83.9617, -37.9551, -94.5745)
+metadata/war3_model_bounds_max = Vector3(113.62, 41.2965, 104.502)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand - 1"
+current_animation = "Stand - 1"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

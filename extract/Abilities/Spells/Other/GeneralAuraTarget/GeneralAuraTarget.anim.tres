@@ -1,0 +1,18 @@
+[gd_resource type="AnimationLibrary" load_steps=7 format=3]
+
+[ext_resource type="Animation" path="res://extract/Abilities/Spells/Other/GeneralAuraTarget/GeneralAuraTarget.00_Stand.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Abilities/Spells/Other/GeneralAuraTarget/GeneralAuraTarget.01_Death.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Abilities/Spells/Other/GeneralAuraTarget/GeneralAuraTarget.02_Stand_Medium.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Abilities/Spells/Other/GeneralAuraTarget/GeneralAuraTarget.03_Death_Medium.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Abilities/Spells/Other/GeneralAuraTarget/GeneralAuraTarget.04_Stand_Large.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Abilities/Spells/Other/GeneralAuraTarget/GeneralAuraTarget.05_Death_Large.tres" id="anim_5"]
+
+[resource]
+_data = {
+&"Stand": ExtResource("anim_0"),
+&"Death": ExtResource("anim_1"),
+&"Stand Medium": ExtResource("anim_2"),
+&"Death Medium": ExtResource("anim_3"),
+&"Stand Large": ExtResource("anim_4"),
+&"Death Large": ExtResource("anim_5"),
+}

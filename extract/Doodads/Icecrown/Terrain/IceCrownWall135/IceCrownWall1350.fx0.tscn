@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Icecrown/Terrain/IceCrownWall135/IceCrownWall1350.fx0.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+
+[sub_resource type="ParticleProcessMaterial" id="process"]
+resource_local_to_scene = true
+direction = Vector3(0, 1, 0)
+spread = 20.0
+initial_velocity_min = 59.5
+initial_velocity_max = 60.5
+gravity = Vector3(0, -0, 0)
+scale_min = 1.0
+scale_max = 1.0
+angle_min = 0.0
+angle_max = 360.0
+emission_shape = 3
+emission_box_extents = Vector3(100, 0.01, 100)
+
+[node name="fx_node2" type="GPUParticles3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.723485, 16.5867, -0.72641)
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 100
+lifetime = 2
+local_coords = false
+emitting = false
+visibility_aabb = AABB(-340, -340, -340, 680, 680, 680)
+metadata/war3_filter_mode = 0
+metadata/war3_head_or_tail = 0
+metadata/war3_tail_length = 1
+metadata/war3_texture = "Textures/Clouds8x8.blp"

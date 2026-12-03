@@ -1,0 +1,37 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "stand"
+length = 0.967
+loop_mode = 1
+tracks/0/type = "scale_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Skeleton3D:Plane10")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 1.007748, 1.007748, 1.007748, 0.04, 1, 1.004272, 1.004272, 1.004272, 0.08, 1, 0.99615, 0.9961504, 0.99615, 0.12, 1, 0.9857079, 0.9857083, 0.9857079, 0.161, 1, 0.9750302, 0.9750306, 0.9750302, 0.201, 1, 0.9673198, 0.9673198, 0.9673198, 0.241, 1, 0.9754706, 0.975471, 0.9754706, 0.282, 1, 0.9861543, 0.9861547, 0.9861543, 0.322, 1, 0.996506, 0.9965063, 0.996506, 0.362, 1, 1.004472, 1.004472, 1.004472, 0.402, 1, 1.007756, 1.007756, 1.007756, 0.443, 1, 1.006637, 1.006637, 1.006637, 0.483, 1, 1.007064, 1.007064, 1.007064, 0.523, 1, 1.001451, 1.001451, 1.001451, 0.564, 1, 0.9918607, 0.9918612, 0.9918607, 0.604, 1, 0.9811366, 0.981137, 0.9811366, 0.644, 1, 0.9714062, 0.9714064, 0.9714062, 0.684, 1, 0.9701616, 0.9701617, 0.9701616, 0.725, 1, 0.9797534, 0.9797539, 0.9797534, 0.765, 1, 0.9904343, 0.9904346, 0.9904343, 0.805, 1, 1.000107, 1.000108, 1.000107, 0.846, 1, 1.006573, 1.006573, 1.006573, 0.886, 1, 1.007172, 1.007172, 1.007172, 0.926, 1, 1.007681, 1.007681, 1.007681, 0.967, 1, 1.005282, 1.005282, 1.005282)
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Skeleton3D/geoset2:surface_material_override/0:shader_parameter/geoset_alpha")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Skeleton3D/geoset2:surface_material_override/0:shader_parameter/geoset_tint")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.964706, 1, 0, 1)]
+}

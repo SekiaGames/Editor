@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Weapons/ProcMissile/ProcMissile.fx2.tres" id="material"]
+[ext_resource type="QuadMesh" path="res://assets/mesh/particle_quad.tres" id="quad"]
+[ext_resource type="Shader" path="res://assets/shaders/war3_particle_process.gdshader" id="process_shader"]
+
+[sub_resource type="ShaderMaterial" id="process"]
+resource_local_to_scene = true
+shader = ExtResource("process_shader")
+shader_parameter/emit_direction = Vector3(0, 1, 0)
+shader_parameter/emit_spread = 180.0
+shader_parameter/speed_min = 160.0
+shader_parameter/speed_max = 160.0
+shader_parameter/gravity_accel = 0.0
+shader_parameter/emit_box = Vector2(0.1, 0.1)
+shader_parameter/emit_local = false
+
+[node name="fx_node6" type="GPUParticles3D"]
+transform = Transform3D(0.9759877, -0.18537, 0.1143937, 0.1943078, 0.5035386, -0.8418393, 0.09845012, 0.8438524, 0.5274664, -0.0666329, 15.19, -0.432257)
+process_material = SubResource("process")
+material_override = ExtResource("material")
+draw_pass_1 = ExtResource("quad")
+amount = 29
+lifetime = 0.36
+local_coords = false
+emitting = false
+visibility_aabb = AABB(-126.4, -126.4, -126.4, 252.8, 252.8, 252.8)
+metadata/war3_filter_mode = 1
+metadata/war3_head_or_tail = 2
+metadata/war3_tail_length = 0.6
+metadata/war3_texture = "Textures/LightningBall.blp"

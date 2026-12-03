@@ -1,0 +1,61 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Undead/FreezingBreath/FreezingBreathTargetArt.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Undead/FreezingBreath/FreezingBreathTargetArt.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Undead/FreezingBreath/FreezingBreathTargetArt.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Undead/FreezingBreath/FreezingBreathTargetArt.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Undead/FreezingBreath/FreezingBreathTargetArt.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Undead/FreezingBreath/FreezingBreathTargetArt.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Undead/FreezingBreath/FreezingBreathTargetArt.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Undead/FreezingBreath/FreezingBreathTargetArt.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Undead/FreezingBreath/FreezingBreathTargetArt.fx4.tscn" id="fx_4"]
+
+[node name="FreezingBreathTargetArt" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node14|SNDXAFRZ|0.667", "Birth Medium|node14|SNDXAFRZ|0.634", "Birth Large|node14|SNDXAFRZ|0.666")
+metadata/war3_model_bounds_min = Vector3(-103.76, -19.2185, -127.381)
+metadata/war3_model_bounds_max = Vector3(108.475, 170.612, 95.2931)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="attach_node5" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "MedVisDummy02"
+
+[node name="fx_node9" parent="Model/Skeleton3D/attach_node5" instance=ExtResource("fx_0")]
+
+[node name="attach_node6" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "VisDummy"
+
+[node name="fx_node10" parent="Model/Skeleton3D/attach_node6" instance=ExtResource("fx_1")]
+
+[node name="attach_node7" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "LargeMedVisDummy03"
+
+[node name="fx_node11" parent="Model/Skeleton3D/attach_node7" instance=ExtResource("fx_2")]
+
+[node name="fx_node12" parent="." instance=ExtResource("fx_3")]
+
+[node name="attach_node12" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "BlizParticle02"
+
+[node name="fx_node13" parent="Model/Skeleton3D/attach_node12" instance=ExtResource("fx_4")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

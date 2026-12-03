@@ -1,0 +1,114 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/ThunderLizardVizier/ThunderLizardVizier.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/ThunderLizardVizier/ThunderLizardVizier.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/ThunderLizardVizier/ThunderLizardVizier.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/ThunderLizardVizier/ThunderLizardVizier.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/ThunderLizardVizier/ThunderLizardVizier.mat3.tres" id="mat_3"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/ThunderLizardVizier/ThunderLizardVizier.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Creeps/ThunderLizardVizier/ThunderLizardVizier.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/ThunderLizardVizier/ThunderLizardVizier.fx0.tscn" id="fx_0"]
+
+[node name="ThunderLizardVizier" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Death|node75|SPLxOBL3|0.667", "Death|node76|SPLxOBL0|1.2", "Death|node78|SPLxOBL1|0.667", "Death|node79|SPLyOBS2|0.733", "Death|node80|SPLyOBL3|2.2", "Death|node81|SNDXDKOD|0", "Spell Slam|node77|SNDXADEV|0.034", "Walk|node82|FPTxFCL1|1.267", "Walk|node83|FPTxFCR1|0.2", "Walk|node84|FPTyFCL1|0.633", "Walk|node85|FPTyFCR1|0.633", "Walk|node90|SNDXFDFL|1.267", "Walk|node91|SNDXFDFR|0.2", "Walk|node92|SNDyFDFL|0.633", "Walk|node93|SNDyFDFR|0.633", "Walk Fast|node86|FPTzFCR1|0.033", "Walk Fast|node87|FPTwFCL1|0.3", "Walk Fast|node88|FPTwFCR1|0.133", "Walk Fast|node89|FPTzFCL1|0.533", "Walk Fast|node90|SNDXFDFL|0.533", "Walk Fast|node91|SNDXFDFR|0.666", "Walk Fast|node92|SNDyFDFL|0.266", "Walk Fast|node93|SNDyFDFR|0.166")
+metadata/war3_billboard_bones = "hero04,hero08,hero05,hero09,hero03,hero10,hero02,hero11,hero06,hero12,hero,hero13,hero01,hero14,hero07,hero15"
+metadata/war3_model_bounds_min = Vector3(-168.303, -4.01873, -77.1492)
+metadata/war3_model_bounds_max = Vector3(123.752, 184.885, 77.1726)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="attach_node55" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Head"
+
+[node name="fx_node74" parent="Model/Skeleton3D/attach_node55" instance=ExtResource("fx_0")]
+
+[node name="attach_Foot_Right_Rear_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone Object68"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Right_Rear_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.469696, -22.88539, 0.8966007)
+
+[node name="attach_Foot_Left_Rear_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone Back R Toe01"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Left_Rear_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.646004, -23.07236, -4.281898)
+
+[node name="attach_Weapon_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Head"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Weapon_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.2958, -10.4166, -1.637654)
+
+[node name="attach_Head_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone_Head"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Head_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.1057, 9.0098, -1.319268)
+
+[node name="attach_Foot_Right_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone FrontL Toe01"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Right_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5773, -24.13872, 2.100903)
+
+[node name="attach_Hand_Right_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone FrontL Toe01"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Right_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2023, -24.13872, 2.100903)
+
+[node name="attach_Foot_Left_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone Front R Toe01"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Foot_Left_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7016, -25.5804, 3.272499)
+
+[node name="attach_Hand_Left_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone Front R Toe01"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Hand_Left_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.9742, -25.5804, 3.272499)
+
+[node name="attach_Chest_Ref" type="BoneAttachment3D" parent="Model/Skeleton3D"]
+bone_name = "Bone Center01"
+
+[node name="Point" type="Node3D" parent="Model/Skeleton3D/attach_Chest_Ref"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.437, -0.6324997, -2.5293)
+
+[node name="attach_Origin_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.11355, -2.63208, 0.00225751)
+
+[node name="attach_OverHead_Ref" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.180946, 195.876, 0.00225747)
+
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

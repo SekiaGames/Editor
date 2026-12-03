@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Objects/InventoryItems/ThunderLizardEgg/ThunderLizardEgg.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/ThunderLizardEgg/ThunderLizardEgg.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Objects/InventoryItems/ThunderLizardEgg/ThunderLizardEgg.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Objects/InventoryItems/ThunderLizardEgg/ThunderLizardEgg.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Objects/InventoryItems/ThunderLizardEgg/ThunderLizardEgg.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Objects/InventoryItems/ThunderLizardEgg/ThunderLizardEgg.fx1.tscn" id="fx_1"]
+
+[node name="ThunderLizardEgg" type="Node3D"]
+metadata/war3_model_bounds_min = Vector3(-12.565, -2.53005, -16.0589)
+metadata/war3_model_bounds_max = Vector3(11.015, 28.5092, 15.8306)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="fx_node2" parent="." instance=ExtResource("fx_0")]
+
+[node name="fx_node3" parent="." instance=ExtResource("fx_1")]
+
+[node name="camera0" type="Camera3D" parent="."]
+transform = Transform3D(-0.4751901, 0, -0.8798832, -0.2128624, 0.9702959, 0.1149586, 0.853747, 0.2419212, -0.461075, 64.4009, 36.0413, -34.7091)
+fov = 28.02138
+near = 8.0
+far = 1000.0
+current = false
+metadata/war3_camera_name = "Camera01"
+[node name="camera0_target" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.58106, 19.9406, -4.02295)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

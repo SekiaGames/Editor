@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/Purge/PurgeBuffTarget.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Orc/Purge/PurgeBuffTarget.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Orc/Purge/PurgeBuffTarget.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Orc/Purge/PurgeBuffTarget.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Orc/Purge/PurgeBuffTarget.mat3.tres" id="mat_3"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Orc/Purge/PurgeBuffTarget.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Orc/Purge/PurgeBuffTarget.tree.tres" id="anim_tree"]
+
+[node name="PurgeBuffTarget" type="Node3D"]
+metadata/war3_model_events = PackedStringArray("Birth|node11|SNDxAPRG|0.033", "Birth Medium|node11|SNDxAPRG|0.033", "Birth Large|node11|SNDxAPRG|0.033")
+metadata/war3_billboard_bones = "Plane03"
+metadata/war3_model_bounds_min = Vector3(-176.643, -151.238, -176.102)
+metadata/war3_model_bounds_max = Vector3(174.057, 201.423, 174.597)
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="geoset0" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_0")
+
+[node name="geoset1" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_1")
+
+[node name="geoset2" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="geoset3" parent="Model/Skeleton3D"]
+surface_material_override/0 = ExtResource("mat_3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries = {
+"": ExtResource("anim_lib")
+}
+callback_mode_discrete = 0
+autoplay = "Stand"
+current_animation = "Stand"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = true
+root_node = NodePath("..")
+tree_root = ExtResource("anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+callback_mode_discrete = 0
+
+[editable path="Model"]

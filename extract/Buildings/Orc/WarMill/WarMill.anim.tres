@@ -1,0 +1,18 @@
+[gd_resource type="AnimationLibrary" load_steps=7 format=3]
+
+[ext_resource type="Animation" path="res://extract/Buildings/Orc/WarMill/WarMill.00_Birth.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://extract/Buildings/Orc/WarMill/WarMill.01_Stand.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://extract/Buildings/Orc/WarMill/WarMill.02_Stand_Work.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://extract/Buildings/Orc/WarMill/WarMill.03_Death.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://extract/Buildings/Orc/WarMill/WarMill.04_Decay.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://extract/Buildings/Orc/WarMill/WarMill.05_Portrait_1.tres" id="anim_5"]
+
+[resource]
+_data = {
+&"Birth": ExtResource("anim_0"),
+&"Stand": ExtResource("anim_1"),
+&"Stand Work": ExtResource("anim_2"),
+&"Death": ExtResource("anim_3"),
+&"Decay": ExtResource("anim_4"),
+&"Portrait -1": ExtResource("anim_5"),
+}
