@@ -14,7 +14,7 @@
 
   <ItemGroup Condition="'$(Configuration)' == 'ExportRelease'">
     <TrimmerRootAssembly Include="GodotSharp" />
-    <TrimmerRootAssembly Include="WorldEdit" />
+    <TrimmerRootAssembly Include="Editor" />
   </ItemGroup>
 
   <Target Name="DropAotSymbols" AfterTargets="_CopyAotSymbols" Condition="'$(Configuration)' == 'ExportRelease'">
