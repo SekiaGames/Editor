@@ -43,7 +43,7 @@ godot --headless --path . --export-release "macOS" ../Editor.app
 导出流程自己跑 `dotnet publish -c ExportRelease -r osx-arm64`，不用手动发布；要单独验证 AOT 编译：
 
 ```sh
-dotnet publish WorldEdit.csproj -c ExportRelease -r osx-arm64
+dotnet publish Editor.csproj -c ExportRelease -r osx-arm64
 ```
 
 构建限制（两个工程一致）：禁止从 `.sln` 编译、禁用 `ExportDebug` 配置，只用 `Debug` / `ExportRelease`，且一律按 csproj 编译。
