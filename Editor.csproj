@@ -1,6 +1,6 @@
-<Project Sdk="Godot.NET.Sdk/4.7.2">
+<Project Sdk="Godot.NET.Sdk/4.8.0-rc.2">
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <RootNamespace>Editor</RootNamespace>
     <Nullable>disable</Nullable>
@@ -17,7 +17,7 @@
     <TrimmerRootAssembly Include="Editor" />
   </ItemGroup>
 
-  <Target Name="DropAotSymbols" AfterTargets="_CopyAotSymbols" Condition="'$(Configuration)' == 'ExportRelease'">
+  <Target Name="DropAotSymbols" AfterTargets="Publish" Condition="'$(Configuration)' == 'ExportRelease'">
     <RemoveDir Directories="$(PublishDir)$(TargetName)$(NativeBinaryExt)$(NativeSymbolExt)" />
   </Target>
 
