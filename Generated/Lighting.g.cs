@@ -1,8 +1,7 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Godot;
 
-//重构情况：Extract导出配置
 
 namespace WorldEditor.Game.Generated;
 

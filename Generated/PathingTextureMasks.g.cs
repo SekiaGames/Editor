@@ -1,5 +1,4 @@
-//重构情况：Extract导出配置
-
+﻿
 namespace WorldEditor.Game.Generated.Tables;
 
 internal static class PathingTextureMasks

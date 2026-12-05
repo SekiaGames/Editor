@@ -1,6 +1,5 @@
-using Godot;
+﻿using Godot;
 
-//重构情况：Extract导出配置
 
 namespace WorldEditor.Game.Generated.Lighting;
 
