@@ -32,17 +32,14 @@ public static class ExternalAssets
         }
         Core.Tools.CliPath.Workspace = WorkspaceDir;
 
-        ExtractPack = string.IsNullOrEmpty(ProjectDir)
-            ? Path.Combine(WorkspaceDir ?? "", PackName)
-            : Path.Combine(ProjectDir, ".godot", PackName);
-        ExtractPack = ExtractPack.Replace('\\', '/');
+        ExtractPack = Path.Combine(GmapDir, PackName).Replace('\\', '/');
 
         if (DirAccess.DirExistsAbsolute("res://extract"))
         {
             ExtractMounted = true;
             string source = File.Exists(ExtractPack) ? "已就绪" : "未生成";
             GD.Print($"[ASSET] 工程 {ProjectDir}，工作区 {WorkspaceDir}");
-            GD.Print($"[ASSET] res://extract 直接读取，打包缓存 {source}: {ExtractPack}");
+            GD.Print($"[ASSET] res://extract 直接读取，资源包 {source}: {ExtractPack}");
             GD.Print($"[ASSET] 地图目录 {(DirAccess.DirExistsAbsolute(GmapDir) ? "已找到" : "未找到")}: {GmapDir}");
             return;
         }

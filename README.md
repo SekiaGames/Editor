@@ -10,18 +10,19 @@
 启动时 `ExternalAssets.Mount()` 按顺序：
 
 1. `res://extract` 存在 → 直接用（开发态，资源由 `extract.command` 生成）
-2. 否则读 `.godot/extract.pck`（打包缓存）或 exe 同级同名文件
+2. 否则读 `test/map_gmap/extract.pck`（`extract.command` 用 `--export-pack "extract"` 生成）
 
-保存 gmap 时嵌入 `.godot/extract.pck`（`extract.command` 用 `--export-pack "extract"` 生成）。
+保存 gmap 时只写地图数据，不再嵌入资源包；`extract.pck` 与 gmap 一起放在 `test/map_gmap/` 交给 Launcher。
 二进制表在 `assets/tables/`（`tables.bin` + 单表 `.w3tbl`），不进口 extract.pck，保存 gmap 时写成 `war3map.tables.bin`。
 预设 `extract` 的平台填 `macOS`：`--export-pack` 会顺带跑一次 `dotnet publish`，平台决定 `-r` 目标；填 Windows 会去交叉编译 win-x64 的 AOT，本机没有运行时包，必然失败。
 `.godot/exported/` 是导出缓存：资源内容没变就复用，依赖缺失时生成的残缺 `.res` 不会被重写，重新导出前必须清掉（脚本已内置）。
-缓存缺失会直接报错，避免产出没有资源的 gmap。
+缓存缺失时 `extract.command` 会直接报错。
 
 | 场合 | 做法 |
 |---|---|
 | 直接跑 `godot --path Editor` | 先跑 `extract.command` 生成 `Editor/extract` |
-| 保存 gmap | 需要 `Editor/.godot/extract.pck` |
+| 保存 gmap | 只写地图数据，不需要资源包 |
+| Launcher 运行 gmap | 需要同目录或 `test/map_gmap/` 下的 `extract.pck` |
 
 ## 命令
 
@@ -48,7 +49,7 @@ dotnet publish Editor.csproj -c ExportRelease -r osx-arm64
 
 构建限制（两个工程一致）：禁止从 `.sln` 编译、禁用 `ExportDebug` 配置，只用 `Debug` / `ExportRelease`，且一律按 csproj 编译。
 
-生成的 `Editor.app` 按可执行文件位置反推工作区（`.app` 的上一级），运行时从那里读 `extract.pck` 与 `test/map_gmap`，相对路径有效。命令行传入的相对路径同样以工作区为基准。
+生成的 `Editor.app` 按可执行文件位置反推工作区（`.app` 的上一级），运行时从那里读 `test/map_gmap/extract.pck` 与 `test/map_gmap`，相对路径有效。命令行传入的相对路径同样以工作区为基准。
 
 Windows：
 

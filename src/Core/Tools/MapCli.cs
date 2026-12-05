@@ -169,7 +169,7 @@ public static class MapCli
         {
             document.SetMapName(newName);
         }
-        document.Save(targetPath, WorldEdit.Assets.ExternalAssets.ExtractPack);
+        document.Save(targetPath);
         document.Release();
         Console.WriteLine($"[MAP] 已写入 {targetPath} ({new FileInfo(targetPath).Length} bytes)");
 

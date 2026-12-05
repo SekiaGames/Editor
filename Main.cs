@@ -1322,7 +1322,7 @@ public partial class Main : Control
             System.Collections.Generic.List<string> cliffs = Assets.NewMapDefaults.Cliffs(tileset, grounds);
             MapDocument document = MapDocument.CreateNew(name, widthTiles, heightTiles, tileset, grounds, cliffs);
             document.Replace("war3mapMap.png", MinimapPanel.BuildMapPreviewPng(document.Terrain));
-            document.Save(path, Assets.ExternalAssets.ExtractPack);
+            document.Save(path);
             document.Release();
             GD.Print($"[MAP] 新建 {path} {widthTiles}x{heightTiles} 地形集={tileset} "
                 + $"地表={grounds.Count} 悬崖={cliffs.Count}");
@@ -1435,7 +1435,7 @@ public partial class Main : Control
         try
         {
             RefreshMapPreview();
-            _currentMap.Save(path, Assets.ExternalAssets.ExtractPack);
+            _currentMap.Save(path);
             ShowToast($"已保存到 {Path.GetFileName(path)}");
             GD.Print($"[MAP] 保存 {path}");
             return true;

@@ -542,9 +542,7 @@ public sealed class MapDocument
         Info.ReplaceForces(forces);
     }
 
-    public void Save(string path) => Save(path, null);
-
-    public void Save(string path, string embedPack)
+    public void Save(string path)
     {
         SyncEntriesFromMemory();
 
@@ -573,7 +571,7 @@ public sealed class MapDocument
             }
         }
 
-        GmapArchive.Write(target, manifest, payload, embedPack);
+        GmapArchive.Write(target, manifest, payload);
         SourcePath = target;
     }
 

@@ -141,7 +141,7 @@ public static class GmapArchive
     }
 
     public static long Write(string outputPath, GmapManifest manifest,
-        IReadOnlyList<(string Name, byte[] Data)> entries, string embedPack = null)
+        IReadOnlyList<(string Name, byte[] Data)> entries)
     {
         if (string.IsNullOrWhiteSpace(outputPath))
         {
@@ -199,16 +199,6 @@ public static class GmapArchive
             AddPayload(MapPrefix + entry.Name, entry.Data);
         }
 
-        if (!string.IsNullOrWhiteSpace(embedPack))
-        {
-            if (!File.Exists(embedPack))
-            {
-                throw new FileNotFoundException(
-                    $"缺少 extract 打包缓存：{embedPack}（先跑 extract.command 生成 Editor/.godot/extract.pck）");
-            }
-            return WriteEmbedded(outputPath, packed, embedPack);
-        }
-
         long dirOffset = (long)FilesBaseOffset + currentOffset;
 
         using var memory = new MemoryStream();
@@ -261,120 +251,6 @@ public static class GmapArchive
         byte[] outputBytes = memory.ToArray();
         File.WriteAllBytes(full, outputBytes);
         return outputBytes.LongLength;
-    }
-
-    private sealed record PackItem(string ArchivePath, byte[] Data, string SourcePath, long SourceOffset, long Size);
-
-    private static long WriteEmbedded(string outputPath,
-        List<(string ArchivePath, byte[] Data, long RelOffset, byte[] Md5)> packed, string embedPack)
-    {
-        var items = new List<PackItem>(packed.Count);
-        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        foreach (var entry in packed)
-        {
-            seen.Add(entry.ArchivePath);
-            items.Add(new PackItem(entry.ArchivePath, entry.Data, null, 0, entry.Data.Length));
-        }
-        foreach (ExtractPack.Entry entry in ExtractPack.Read(embedPack))
-        {
-            if (string.IsNullOrEmpty(entry.Path) || !seen.Add(entry.Path))
-            {
-                continue;
-            }
-            items.Add(new PackItem(entry.Path, null, embedPack, entry.Offset, entry.Size));
-        }
-
-        string full = Path.GetFullPath(outputPath);
-        string directory = Path.GetDirectoryName(full);
-        if (!string.IsNullOrEmpty(directory))
-        {
-            Directory.CreateDirectory(directory);
-        }
-        string temp = full + ".tmp";
-
-        var dirEntries = new List<(string Path, long Offset, long Size, byte[] Md5)>(items.Count);
-        long relative = 0;
-        using (var output = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.None, 1 << 20))
-        using (var writer = new BinaryWriter(output, Encoding.UTF8, leaveOpen: true))
-        using (var embed = new FileStream(embedPack, FileMode.Open, FileAccess.Read, FileShare.Read, 1 << 20))
-        {
-            output.Write(new byte[(int)FilesBaseOffset]);
-            foreach (PackItem item in items)
-            {
-                byte[] md5 = item.Data != null
-                    ? WriteMemory(output, item.Data)
-                    : CopyRange(embed, output, item.SourceOffset, item.Size);
-                int pad = (int)(AlignUp(item.Size, Alignment) - item.Size);
-                if (pad > 0)
-                {
-                    output.Write(new byte[pad]);
-                }
-                dirEntries.Add((item.ArchivePath, relative, item.Size, md5));
-                relative += AlignUp(item.Size, Alignment);
-            }
-
-            long dirOffset = (long)FilesBaseOffset + relative;
-            writer.Write((uint)dirEntries.Count);
-            foreach (var entry in dirEntries)
-            {
-                byte[] rawPath = Encoding.UTF8.GetBytes(entry.Path);
-                int paddedLength = (rawPath.Length + 3) & ~3;
-                writer.Write(paddedLength);
-                writer.Write(rawPath);
-                if (paddedLength > rawPath.Length)
-                {
-                    writer.Write(new byte[paddedLength - rawPath.Length]);
-                }
-                writer.Write((ulong)entry.Offset);
-                writer.Write((ulong)entry.Size);
-                writer.Write(entry.Md5);
-                writer.Write(0u);
-            }
-
-            writer.Flush();
-            output.Flush();
-            output.Position = 0;
-            writer.Write(MagicGdpc);
-            writer.Write(FormatVersion);
-            writer.Write(GodotMajor);
-            writer.Write(GodotMinor);
-            writer.Write(GodotPatch);
-            writer.Write(PackRelFileBaseFlag);
-            writer.Write(FilesBaseOffset);
-            writer.Write((ulong)dirOffset);
-            writer.Write(new byte[(int)FilesBaseOffset - 40]);
-            writer.Flush();
-        }
-
-        File.Move(temp, full, true);
-        return new FileInfo(full).Length;
-    }
-
-    private static byte[] WriteMemory(FileStream output, byte[] data)
-    {
-        output.Write(data);
-        return MD5.HashData(data);
-    }
-
-    private static byte[] CopyRange(FileStream source, FileStream output, long offset, long size)
-    {
-        source.Position = offset;
-        using var hash = IncrementalHash.CreateHash(HashAlgorithmName.MD5);
-        byte[] buffer = new byte[1 << 20];
-        long remaining = size;
-        while (remaining > 0)
-        {
-            int want = (int)Math.Min(buffer.Length, remaining);
-            int read = source.Read(buffer, 0, want);
-            if (read <= 0)
-            {
-                throw new EndOfStreamException($"extract.pck 数据不足: {source.Name}");
-            }
-            output.Write(buffer, 0, read);
-            hash.AppendData(buffer, 0, read);
-            remaining -= read;
-        }
-        return hash.GetHashAndReset();
     }
 
     private static GmapManifest ParseManifest(byte[] data)
