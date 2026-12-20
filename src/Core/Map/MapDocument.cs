@@ -545,6 +545,7 @@ public sealed class MapDocument
     public void Save(string path)
     {
         SyncEntriesFromMemory();
+        EmbedUiFdf();
 
         string target = Path.GetFullPath(path);
         var manifest = Manifest ?? new GmapManifest();
@@ -573,6 +574,16 @@ public sealed class MapDocument
 
         GmapArchive.Write(target, manifest, payload);
         SourcePath = target;
+    }
+
+    private void EmbedUiFdf()
+    {
+        Entries.RemoveAll(entry => entry != null && entry.Name != null
+            && entry.Name.StartsWith(GmapUiFdf.EntryPrefix, StringComparison.OrdinalIgnoreCase));
+        foreach ((string name, byte[] data) in GmapUiFdf.LoadAll())
+        {
+            Entries.Add(new Entry { Name = GmapUiFdf.EntryPrefix + name, Data = data });
+        }
     }
 
     private void SyncEntriesFromMemory()

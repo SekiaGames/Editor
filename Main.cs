@@ -1499,10 +1499,12 @@ public partial class Main : Control
         run.ArgumentList.Add("--path");
         run.ArgumentList.Add(".");
         run.ArgumentList.Add("--");
-        run.ArgumentList.Add("--play=" + mapPath);
+        string mapName = Path.GetFileNameWithoutExtension(mapPath);
+        run.ArgumentList.Add("--StartMode=1");
+        run.ArgumentList.Add("--Map=" + mapName);
         Process.Start(run);
         ShowToast($"已保存 {Path.GetFileName(mapPath)}，正在启动 Launcher");
-        GD.Print($"[TEST] 启动 Launcher: {godot} --path {launcherDir} -- --play={mapPath}");
+        GD.Print($"[TEST] 启动 Launcher: {godot} --path {launcherDir} -- --StartMode=1 --Map={mapName}");
     }
 
     private static bool BuildLauncher(string launcherDir)
