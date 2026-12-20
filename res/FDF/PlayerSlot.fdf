@@ -12,34 +12,34 @@ Frame "POPUPMENU" "PlayerSlotPopupMenu" {
     ControlBackdrop "PlayerSlotPopupMenuBackdrop",
     Frame "BACKDROP" "PlayerSlotPopupMenuBackdrop" {
         BackdropTileBackground,
-        BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBackground.blp",
+        BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBackground.png",
         BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
         BackdropCornerSize  0.016,
         BackdropBackgroundSize  0.032,
         BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button1-BorderedBackdropBorder.blp",
+        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BorderedBackdropBorder.png",
     }
 
     ControlDisabledBackdrop "PlayerSlotPopupMenuDisabledBackdrop",
     Frame "BACKDROP" "PlayerSlotPopupMenuDisabledBackdrop" {
         BackdropTileBackground,
-        BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBackground-Disabled.blp",
+        BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBackground-Disabled.png",
         BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
         BackdropCornerSize  0.016,
         BackdropBackgroundSize  0.032,
         BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button1-BorderedBackdropBorder-Disabled.blp",
+        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BorderedBackdropBorder-Disabled.png",
     }
 
     ControlPushedBackdrop "PlayerSlotPopupMenuPushedBackdrop",
     Frame "BACKDROP" "PlayerSlotPopupMenuPushedBackdrop" {
         BackdropTileBackground,
-        BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBackground.blp",
+        BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBackground.png",
         BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
         BackdropCornerSize  0.016,
         BackdropBackgroundSize  0.032,
         BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button1-BorderedBackdropBorder-Down.blp",
+        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BorderedBackdropBorder-Down.png",
     }
 
     PopupTitleFrame "PlayerSlotPopupMenuTitle",
@@ -100,24 +100,24 @@ Frame "FRAME" "PlayerSlot" {
         Frame "BACKDROP" "TeamButtonBackdrop" {
             UseActiveContext,
             BackdropTileBackground,
-            BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBackground.blp",
+            BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBackground.png",
             BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
             BackdropCornerSize  0.016,
             BackdropBackgroundSize  0.032,
             BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-            BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button1-BorderedBackdropBorder.blp",
+            BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BorderedBackdropBorder.png",
         }
 
         ControlDisabledBackdrop "TeamButtonDisabledBackdrop",
         Frame "BACKDROP" "TeamButtonDisabledBackdrop" {
             UseActiveContext,
             BackdropTileBackground,
-            BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBackground-Disabled.blp",
+            BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBackground-Disabled.png",
             BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
             BackdropCornerSize  0.016,
             BackdropBackgroundSize  0.032,
             BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-            BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button1-BorderedBackdropBorder-Disabled.blp",
+            BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BorderedBackdropBorder-Disabled.png",
         }
 
         Frame "TEXT" "TeamButtonTitle" {
@@ -134,7 +134,7 @@ Frame "FRAME" "PlayerSlot" {
             Width 0.011,
             SetPoint RIGHT, "TeamButton", RIGHT, -0.008, 0.0,
             BackdropBlendAll,
-            BackdropBackground "UI\Widgets\Glues\GlueScreen-Pulldown-Arrow.blp",
+            BackdropBackground "res://extract/UI/Widgets/Glues/GlueScreen-Pulldown-Arrow.png",
         }
 
     }
@@ -149,24 +149,24 @@ Frame "FRAME" "PlayerSlot" {
         Frame "BACKDROP" "ColorButtonBackdrop" {
             UseActiveContext,
             BackdropTileBackground,
-            BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBackground.blp",
+            BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBackground.png",
             BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
             BackdropCornerSize  0.016,
             BackdropBackgroundSize  0.032,
             BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-            BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button1-BorderedBackdropBorder.blp",
+            BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BorderedBackdropBorder.png",
         }
 
         ControlDisabledBackdrop "ColorButtonDisabledBackdrop",
         Frame "BACKDROP" "ColorButtonDisabledBackdrop" {
             UseActiveContext,
             BackdropTileBackground,
-            BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBackground-Disabled.blp",
+            BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBackground-Disabled.png",
             BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
             BackdropCornerSize  0.016,
             BackdropBackgroundSize  0.032,
             BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-            BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button1-BorderedBackdropBorder-Disabled.blp",
+            BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BorderedBackdropBorder-Disabled.png",
         }
 
         Frame "BACKDROP" "ColorButtonValue" {
@@ -182,7 +182,7 @@ Frame "FRAME" "PlayerSlot" {
             Width 0.011,
             SetPoint RIGHT, "ColorButton", RIGHT, -0.008, 0.0,
             BackdropBlendAll,
-            BackdropBackground "UI\Widgets\Glues\GlueScreen-Pulldown-Arrow.blp",
+            BackdropBackground "res://extract/UI/Widgets/Glues/GlueScreen-Pulldown-Arrow.png",
         }
 
     }

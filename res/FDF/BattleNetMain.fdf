@@ -24,7 +24,7 @@ Frame "FRAME" "BattleNetMainFrame" INHERITS "BattleNetFrameTemplate" {
     SetAllPoints,
 
     Frame "SPRITE" "BattleNetMainBackground" {
-    	BackgroundArt "UI\Glues\BattleNet\BattlenetLoginGlue\BattlenetLoginGlue.mdl",
+    	BackgroundArt "res://extract/UI/Glues/BattleNet/BattlenetLoginGlue/BattlenetLoginGlue.tscn",
         SetAllPoints,
     }
 
@@ -505,7 +505,7 @@ Frame "FRAME" "BattleNetMainFrame" INHERITS "BattleNetFrameTemplate" {
             Height 0.055,
             BackdropBlendAll,
             BackdropMirrored,
-            BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-TinyBorder.blp",
+            BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-TinyBorder.png",
 			SetPoint LEFT,"Password",RIGHT, 0.0, 0.0,
 		
 		    Frame "GLUEBUTTON" "PasswordRecoveryButton" INHERITS WITHCHILDREN "IconButtonTemplate" {	
@@ -517,32 +517,32 @@ Frame "FRAME" "BattleNetMainFrame" INHERITS "BattleNetFrameTemplate" {
 
 				ControlBackdrop "PasswordRecoveryButtonBackdropTemplate",
 				Frame "BACKDROP" "PasswordRecoveryButtonBackdropTemplate" {
-				    BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-options-up.blp",
+				    BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-options-up.png",
 				    BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 				    BackdropCornerSize  0.013,
 				    BackdropBackgroundSize  0.026,
 				    BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-				    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder.blp",
+				    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder.png",
 				}
 			
 				ControlPushedBackdrop "PasswordRecoveryButtonPushedBackdropTemplate",
 				Frame "BACKDROP" "PasswordRecoveryButtonPushedBackdropTemplate" {
-				    BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-options-down.blp",
+				    BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-options-down.png",
 				    BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 				    BackdropCornerSize  0.013,
 				    BackdropBackgroundSize  0.026,
 				    BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-				    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder-Down.blp",
+				    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder-Down.png",
 				}
 			
 				ControlDisabledBackdrop "PasswordRecoveryButtonDisabledBackdropTemplate",
 				Frame "BACKDROP" "PasswordRecoveryButtonDisabledBackdropTemplate" {
-				    BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-options-disabled.blp",
+				    BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-options-disabled.png",
 				    BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 				    BackdropCornerSize  0.013,
 				    BackdropBackgroundSize  0.026,
 				    BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-				    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder-Disabled.blp",
+				    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder-Disabled.png",
 				}
             }
         }

@@ -13,12 +13,12 @@ Frame "DIALOG" "BattleNetScheduledGame" {
     DialogBackdrop "ScheduledGameDialogBackdrop",
     Frame "BACKDROP" "ScheduledGameDialogBackdrop" {
         BackdropTileBackground,
-        BackdropBackground  "UI\Widgets\BattleNet\bnet-dialoguebox-background.blp",
+        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-dialoguebox-background.png",
         BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
         BackdropCornerSize  0.064,
         BackdropBackgroundSize  0.128,
         BackdropBackgroundInsets 0.01 0.01 0.01 0.01,
-        BackdropEdgeFile  "UI\Widgets\BattleNet\bnet-dialoguebox-border.blp",
+        BackdropEdgeFile  "res://extract/UI/Widgets/BattleNet/bnet-dialoguebox-border.png",
 	    BackdropBlendAll,
     }
 

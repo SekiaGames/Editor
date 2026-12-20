@@ -60,57 +60,57 @@ Frame "TEXT" "TeamLadderRankValueTextTemplate" {
 
 Frame "BACKDROP" "LadderButtonBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-ladder-up.blp",
+    BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-ladder-up.png",
     BackdropCornerFlags "UL|UR|BL|BR",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.007 0.007 0.007 0.007,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBorder.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBorder.png",
     BackdropBlendAll,
 }
 
 Frame "BACKDROP" "LadderButtonPushedBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-ladder-down.blp",
+    BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-ladder-down.png",
     BackdropCornerFlags "UL|UR|BL|BR",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.007 0.007 0.007 0.007,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBorder-Down.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBorder-Down.png",
     BackdropBlendAll,
 }
 
 Frame "BACKDROP" "LadderButtonDisabledBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-ladder-disabled.blp",
+    BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-ladder-disabled.png",
     BackdropCornerFlags "UL|UR|BL|BR",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBorder-Disabled.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBorder-Disabled.png",
     BackdropBlendAll,
 }
 
 Frame "BACKDROP" "LadderButtonDisabledPushedBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-ladder-disabled.blp",
+    BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-ladder-disabled.png",
     BackdropCornerFlags "UL|UR|BL|BR",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBorder-DisabledDown.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBorder-DisabledDown.png",
     BackdropBlendAll,
 }
 
 Frame "HIGHLIGHT" "LadderButtonFocusHighlightBackdropTemplate" {
     HighlightType "FILETEXTURE",
-    HighlightAlphaFile "UI\Widgets\Glues\GlueScreen-CampaignButton-KeyboardHighlight.blp",    
+    HighlightAlphaFile "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-KeyboardHighlight.png",    
     HighlightAlphaMode "ADD",
 }
 
 Frame "HIGHLIGHT" "LadderButtonMouseOverHighlightBackdropTemplate" {
     HighlightType "FILETEXTURE",
-    HighlightAlphaFile "UI\Widgets\BattleNet\bnet-button01-highlight-mouse.blp",    
+    HighlightAlphaFile "res://extract/UI/Widgets/BattleNet/bnet-button01-highlight-mouse.png",    
     HighlightAlphaMode "ADD",
 }
 
@@ -145,57 +145,57 @@ Frame "TEXTBUTTON" "LadderButtonTemplate" {
 
 Frame "BACKDROP" "ClanButtonBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-clans-up.blp",
+    BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-clans-up.png",
     BackdropCornerFlags "UL|UR|BL|BR",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.007 0.007 0.007 0.007,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBorder.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBorder.png",
     BackdropBlendAll,
 }
 
 Frame "BACKDROP" "ClanButtonPushedBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-clans-down.blp",
+    BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-clans-down.png",
     BackdropCornerFlags "UL|UR|BL|BR",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.007 0.007 0.007 0.007,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBorder-Down.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBorder-Down.png",
     BackdropBlendAll,
 }
 
 Frame "BACKDROP" "ClanButtonDisabledBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-clans-disabled.blp",
+    BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-clans-disabled.png",
     BackdropCornerFlags "UL|UR|BL|BR",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBorder-Disabled.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBorder-Disabled.png",
     BackdropBlendAll,
 }
 
 Frame "BACKDROP" "ClanButtonDisabledPushedBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-clans-disabled.blp",
+    BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-clans-disabled.png",
     BackdropCornerFlags "UL|UR|BL|BR",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBorder-DisabledDown.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBorder-DisabledDown.png",
     BackdropBlendAll,
 }
 
 Frame "HIGHLIGHT" "ClanButtonFocusHighlightBackdropTemplate" {
     HighlightType "FILETEXTURE",
-    HighlightAlphaFile "UI\Widgets\Glues\GlueScreen-CampaignButton-KeyboardHighlight.blp",    
+    HighlightAlphaFile "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-KeyboardHighlight.png",    
     HighlightAlphaMode "ADD",
 }
 
 Frame "HIGHLIGHT" "ClanButtonMouseOverHighlightBackdropTemplate" {
     HighlightType "FILETEXTURE",
-    HighlightAlphaFile "UI\Widgets\BattleNet\bnet-button01-highlight-mouse.blp",    
+    HighlightAlphaFile "res://extract/UI/Widgets/BattleNet/bnet-button01-highlight-mouse.png",    
     HighlightAlphaMode "ADD",
 }
 
@@ -239,7 +239,7 @@ Frame "FRAME" "BattleNetProfilePanel" {
         Frame "BACKDROP" "ProfilePortraitHighlight" {
             SetAllPoints,
             BackdropBlendAll,
-            BackdropBackground  "UI\Widgets\BattleNet\bnet-profileportrait-cover.blp",
+            BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-profileportrait-cover.png",
         }
     }
 
@@ -301,7 +301,7 @@ Frame "FRAME" "BattleNetProfilePanel" {
         Frame "BACKDROP" "ProfileClanRankImage" {
             BackdropBlendAll,
             BackdropBackgroundSize  0.032,
-            BackdropBackground  "UI\Widgets\BattleNet\ChatIcons\clan-orc-officer.blp",
+            BackdropBackground  "res://extract/UI/Widgets/BattleNet/Chaticons/clan-orc-officer.png",
             SetPoint TOPLEFT, "ProfileClanRankLabel", BOTTOMLEFT, 0.005, 0.0065,
             Height 0.032,
             Width 0.032,
@@ -378,7 +378,7 @@ Frame "FRAME" "BattleNetProfilePanel" {
     Frame "BACKDROP" "PersonalLadderTabBackdrop" {
         Height 0.02,
         Width 0.09083,
-        BackdropBackground "UI\Widgets\BattleNet\bnet-tab-up.blp",
+        BackdropBackground "res://extract/UI/Widgets/BattleNet/bnet-tab-up.png",
         BackdropBlendAll,
         SetPoint TOPLEFT, "BattleNetProfilePanel", TOPRIGHT, -0.35375, -0.049375,
         
@@ -396,7 +396,7 @@ Frame "FRAME" "BattleNetProfilePanel" {
     Frame "BACKDROP" "TeamLadderTabBackdrop" {
         Height 0.02,
         Width 0.09083,
-        BackdropBackground "UI\Widgets\BattleNet\bnet-tab-down.blp",
+        BackdropBackground "res://extract/UI/Widgets/BattleNet/bnet-tab-down.png",
         BackdropBlendAll,
         SetPoint LEFT, "PersonalLadderTabBackdrop", RIGHT, 0.0, 0.0,
 
@@ -414,7 +414,7 @@ Frame "FRAME" "BattleNetProfilePanel" {
     Frame "BACKDROP" "ClanLadderTabBackdrop" {
         Height 0.02,
         Width 0.09083,
-        BackdropBackground "UI\Widgets\BattleNet\bnet-tab-down.blp",
+        BackdropBackground "res://extract/UI/Widgets/BattleNet/bnet-tab-down.png",
         BackdropBlendAll,
         SetPoint LEFT, "TeamLadderTabBackdrop", RIGHT, 0.0, 0.0,
 
@@ -432,7 +432,7 @@ Frame "FRAME" "BattleNetProfilePanel" {
     Frame "BACKDROP" "EmptyLadderTabBackdrop" {
         Height 0.02,
         Width 0.063125,
-        BackdropBackground "UI\Widgets\BattleNet\bnet-tab-empty.blp",
+        BackdropBackground "res://extract/UI/Widgets/BattleNet/bnet-tab-empty.png",
         BackdropBlendAll,
         SetPoint BOTTOMLEFT, "ClanLadderTabBackdrop", BOTTOMRIGHT, 0.0, 0.0,
     }
@@ -454,7 +454,7 @@ Frame "FRAME" "BattleNetProfilePanel" {
     Frame "BACKDROP" "PersonalHistoryTabBackdrop" {
         Height 0.02,
         Width 0.09083,
-        BackdropBackground "UI\Widgets\BattleNet\bnet-tab-up.blp",
+        BackdropBackground "res://extract/UI/Widgets/BattleNet/bnet-tab-up.png",
         BackdropBlendAll,
         SetPoint TOPLEFT, "BattleNetProfilePanel", BOTTOMLEFT, 0.0125, 0.175,
         
@@ -472,7 +472,7 @@ Frame "FRAME" "BattleNetProfilePanel" {
     Frame "BACKDROP" "ClanHistoryTabBackdrop" {
         Height 0.02,
         Width 0.09083,
-        BackdropBackground "UI\Widgets\BattleNet\bnet-tab-down.blp",
+        BackdropBackground "res://extract/UI/Widgets/BattleNet/bnet-tab-down.png",
         BackdropBlendAll,
         SetPoint LEFT, "PersonalHistoryTabBackdrop", RIGHT, 0.0, 0.0,
 
@@ -490,7 +490,7 @@ Frame "FRAME" "BattleNetProfilePanel" {
     Frame "BACKDROP" "EmptyTabBackdrop" {
         Height 0.02,
         Width 0.212705,
-        BackdropBackground "UI\Widgets\BattleNet\bnet-tab-empty.blp",
+        BackdropBackground "res://extract/UI/Widgets/BattleNet/bnet-tab-empty.png",
         BackdropBlendAll,
         SetPoint BOTTOMLEFT, "ClanHistoryTabBackdrop", BOTTOMRIGHT, 0.0, 0.0,
     }
@@ -732,7 +732,7 @@ Frame "FRAME" "BattleNetProfileListItem" {
 	        UseActiveContext,
             LayerStyle "IGNORETRACKEVENTS",
 	        SetPoint LEFT, "ProfileLadderButton", RIGHT, 0.06, 0.0,
-	        BackgroundArt "UI\Glues\BattleNet\BattleNetTeamLevelBar\BattleNetTeamLevelBar.mdl",
+	        BackgroundArt "res://extract/UI/Glues/BattleNet/BattleNetTeamLevelBar/BattleNetTeamLevelBar.tscn",
 
 	        Frame "TEXT" "LadderLevelLabel" INHERITS "TeamValueTextTemplate" {
 	            UseActiveContext,
@@ -819,7 +819,7 @@ Frame "FRAME" "BattleNetProfileListItem" {
 	        UseActiveContext,
 	        SetPoint LEFT, "ProfileTeamLadderButton", RIGHT, -0.012, 0.0,
             LayerStyle "IGNORETRACKEVENTS",
-	        BackgroundArt "UI\Glues\BattleNet\BattleNetTeamLevelBar\BattleNetTeamLevelBar.mdl",
+	        BackgroundArt "res://extract/UI/Glues/BattleNet/BattleNetTeamLevelBar/BattleNetTeamLevelBar.tscn",
 
 	        Frame "TEXT" "TeamLadderLevelLabel" INHERITS "TeamValueTextTemplate" {
 	            UseActiveContext,
@@ -899,12 +899,12 @@ Frame "DIALOG" "BattleNetIconSelectDialog" {
     DialogBackdrop "IconSelectDialogBackdrop",
     Frame "BACKDROP" "IconSelectDialogBackdrop" {
         BackdropTileBackground,
-        BackdropBackground  "UI\Widgets\BattleNet\bnet-dialoguebox-background.blp",
+        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-dialoguebox-background.png",
         BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
         BackdropCornerSize  0.064,
         BackdropBackgroundSize  0.128,
         BackdropBackgroundInsets 0.01 0.01 0.01 0.01,
-        BackdropEdgeFile  "UI\Widgets\BattleNet\bnet-dialoguebox-border.blp",
+        BackdropEdgeFile  "res://extract/UI/Widgets/BattleNet/bnet-dialoguebox-border.png",
 	    BackdropBlendAll,
     }
 
@@ -934,7 +934,7 @@ Frame "DIALOG" "BattleNetIconSelectDialog" {
         Height 0.04,
         Width 0.04,
         SetPoint LEFT, "IconSelectCurrentIconLabel", RIGHT, 0.006, 0.0,
-        BackdropBackground  "UI\Widgets\BattleNet\chaticons\iconselection-border-active.blp",
+        BackdropBackground  "res://extract/UI/Widgets/BattleNet/Chaticons/iconselection-border-active.png",
 	    BackdropBlendAll,
 
         Frame "BACKDROP" "IconSelectCurrentIcon" {
@@ -963,7 +963,7 @@ Frame "DIALOG" "BattleNetIconSelectDialog" {
         Frame "BACKDROP" "IconSelectPortraitHighlight" {
             SetAllPoints,
             BackdropBlendAll,
-            BackdropBackground  "UI\Widgets\BattleNet\bnet-profileportrait-cover.blp",
+            BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-profileportrait-cover.png",
         }
     }
 

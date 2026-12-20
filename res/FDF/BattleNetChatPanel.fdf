@@ -71,32 +71,32 @@ Frame "FRAME" "BattleNetChatPanel" {
 
 		    ControlBackdrop "QuickStandardGameButtonBackdropTemplate",
 		    Frame "BACKDROP" "QuickStandardGameButtonBackdropTemplate" {
-		        BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-quickgame-up.blp",
+		        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-quickgame-up.png",
 		        BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 		        BackdropCornerSize  0.016,
 		        BackdropBackgroundSize  0.032,
 		        BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-		        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder.blp",
+		        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder.png",
 		    }
 	
 		    ControlPushedBackdrop "QuickStandardGameButtonPushedBackdropTemplate",
 		    Frame "BACKDROP" "QuickStandardGameButtonPushedBackdropTemplate" {
-		        BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-quickgame-down.blp",
+		        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-quickgame-down.png",
 		        BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 		        BackdropCornerSize  0.016,
 		        BackdropBackgroundSize  0.032,
 		        BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-		        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder-Down.blp",
+		        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder-Down.png",
 		    }
 	
 		    ControlDisabledBackdrop "QuickStandardGameButtonDisabledBackdropTemplate",
 		    Frame "BACKDROP" "QuickStandardGameButtonDisabledBackdropTemplate" {
-		        BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-quickgame-disabled.blp",
+		        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-quickgame-disabled.png",
 		        BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 		        BackdropCornerSize  0.016,
 		        BackdropBackgroundSize  0.032,
 		        BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-		        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder-Disabled.blp",
+		        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder-Disabled.png",
 		    }
         }
 
@@ -109,32 +109,32 @@ Frame "FRAME" "BattleNetChatPanel" {
 
 		    ControlBackdrop "CustomTeamButtonBackdropTemplate",
 		    Frame "BACKDROP" "CustomTeamButtonBackdropTemplate" {
-		        BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-customteam-up.blp",
+		        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-customteam-up.png",
 		        BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 		        BackdropCornerSize  0.016,
 		        BackdropBackgroundSize  0.032,
 		        BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-		        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder.blp",
+		        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder.png",
 		    }
 	
 		    ControlPushedBackdrop "CustomTeamButtonPushedBackdropTemplate",
 		    Frame "BACKDROP" "CustomTeamButtonPushedBackdropTemplate" {
-		        BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-customteam-down.blp",
+		        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-customteam-down.png",
 		        BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 		        BackdropCornerSize  0.016,
 		        BackdropBackgroundSize  0.032,
 		        BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-		        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder-Down.blp",
+		        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder-Down.png",
 		    }
 	
 		    ControlDisabledBackdrop "CustomTeamButtonDisabledBackdropTemplate",
 		    Frame "BACKDROP" "CustomTeamButtonDisabledBackdropTemplate" {
-		        BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-customteam-disabled.blp",
+		        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-customteam-disabled.png",
 		        BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 		        BackdropCornerSize  0.016,
 		        BackdropBackgroundSize  0.032,
 		        BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-		        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder-Disabled.blp",
+		        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder-Disabled.png",
 		    }
         }
         Frame "GLUEBUTTON" "CustomGameButton" INHERITS WITHCHILDREN "IconicButtonTemplate" {
@@ -144,32 +144,32 @@ Frame "FRAME" "BattleNetChatPanel" {
 
 		    ControlBackdrop "UserGameButtonBackdropTemplate",
 		    Frame "BACKDROP" "UserGameButtonBackdropTemplate" {
-		        BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-usermadegame-up.blp",
+		        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-usermadegame-up.png",
 		        BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 		        BackdropCornerSize  0.016,
 		        BackdropBackgroundSize  0.032,
 		        BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-		        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder.blp",
+		        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder.png",
 		    }
 	
 		    ControlPushedBackdrop "UserGameButtonPushedBackdropTemplate",
 		    Frame "BACKDROP" "UserGameButtonPushedBackdropTemplate" {
-		        BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-usermadegame-down.blp",
+		        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-usermadegame-down.png",
 		        BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 		        BackdropCornerSize  0.016,
 		        BackdropBackgroundSize  0.032,
 		        BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-		        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder-Down.blp",
+		        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder-Down.png",
 		    }
 	
 		    ControlDisabledBackdrop "UserGameButtonDisabledBackdropTemplate",
 		    Frame "BACKDROP" "UserGameButtonDisabledBackdropTemplate" {
-		        BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-usermadegame-disabled.blp",
+		        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-usermadegame-disabled.png",
 		        BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 		        BackdropCornerSize  0.016,
 		        BackdropBackgroundSize  0.032,
 		        BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-		        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder-Disabled.blp",
+		        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder-Disabled.png",
 		    }
         }
 
@@ -180,32 +180,32 @@ Frame "FRAME" "BattleNetChatPanel" {
 
 		    ControlBackdrop "TournamentButtonBackdropTemplate",
 		    Frame "BACKDROP" "TournamentButtonBackdropTemplate" {
-		        BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-tournament-up.blp",
+		        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-tournament-up.png",
 		        BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 		        BackdropCornerSize  0.016,
 		        BackdropBackgroundSize  0.032,
 		        BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-		        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder.blp",
+		        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder.png",
 		    }
 	
 		    ControlPushedBackdrop "TournamentButtonPushedBackdropTemplate",
 		    Frame "BACKDROP" "TournamentButtonPushedBackdropTemplate" {
-		        BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-tournament-down.blp",
+		        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-tournament-down.png",
 		        BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 		        BackdropCornerSize  0.016,
 		        BackdropBackgroundSize  0.032,
 		        BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-		        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder-Down.blp",
+		        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder-Down.png",
 		    }
 	
 		    ControlDisabledBackdrop "TournamentButtonDisabledBackdropTemplate",
 		    Frame "BACKDROP" "TournamentButtonDisabledBackdropTemplate" {
-		        BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-tournament-disabled.blp",
+		        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-tournament-disabled.png",
 		        BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 		        BackdropCornerSize  0.016,
 		        BackdropBackgroundSize  0.032,
 		        BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-		        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder-Disabled.blp",
+		        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder-Disabled.png",
 		    }
         }
 
@@ -216,32 +216,32 @@ Frame "FRAME" "BattleNetChatPanel" {
 
 		    ControlBackdrop "LadderButtonBackdropTemplate",
 		    Frame "BACKDROP" "LadderButtonBackdropTemplate" {
-		        BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-ladder-up.blp",
+		        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-ladder-up.png",
 		        BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 		        BackdropCornerSize  0.016,
 		        BackdropBackgroundSize  0.032,
 		        BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-		        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder.blp",
+		        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder.png",
 		    }
 	
 		    ControlPushedBackdrop "LadderButtonPushedBackdropTemplate",
 		    Frame "BACKDROP" "LadderButtonPushedBackdropTemplate" {
-		        BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-ladder-down.blp",
+		        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-ladder-down.png",
 		        BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 		        BackdropCornerSize  0.016,
 		        BackdropBackgroundSize  0.032,
 		        BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-		        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder-Down.blp",
+		        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder-Down.png",
 		    }
 	
 		    ControlDisabledBackdrop "LadderButtonDisabledBackdropTemplate",
 		    Frame "BACKDROP" "LadderButtonDisabledBackdropTemplate" {
-		        BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-ladder-disabled.blp",
+		        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-ladder-disabled.png",
 		        BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 		        BackdropCornerSize  0.016,
 		        BackdropBackgroundSize  0.032,
 		        BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-		        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder-Disabled.blp",
+		        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder-Disabled.png",
 		    }
         }
 
@@ -252,32 +252,32 @@ Frame "FRAME" "BattleNetChatPanel" {
 
 		    ControlBackdrop "ProfileButtonBackdropTemplate",
 		    Frame "BACKDROP" "ProfileButtonBackdropTemplate" {
-		        BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-profile-up.blp",
+		        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-profile-up.png",
 		        BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 		        BackdropCornerSize  0.016,
 		        BackdropBackgroundSize  0.032,
 		        BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-		        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder.blp",
+		        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder.png",
 		    }
 	
 		    ControlPushedBackdrop "ProfileButtonPushedBackdropTemplate",
 		    Frame "BACKDROP" "ProfileButtonPushedBackdropTemplate" {
-		        BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-profile-down.blp",
+		        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-profile-down.png",
 		        BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 		        BackdropCornerSize  0.016,
 		        BackdropBackgroundSize  0.032,
 		        BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-		        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder-Down.blp",
+		        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder-Down.png",
 		    }
 	
 		    ControlDisabledBackdrop "ProfileButtonDisabledBackdropTemplate",
 		    Frame "BACKDROP" "ProfileButtonDisabledBackdropTemplate" {
-		        BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-profile-disabled.blp",
+		        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-profile-disabled.png",
 		        BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 		        BackdropCornerSize  0.016,
 		        BackdropBackgroundSize  0.032,
 		        BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-		        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder-Disabled.blp",
+		        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder-Disabled.png",
 		    }
         }
 
@@ -346,7 +346,7 @@ Frame "FRAME" "BattleNetChatPanel" {
                 Frame "BACKDROP" "UserlistTabBackdrop" {
                     Height 0.02,
                     Width 0.09083,
-                    BackdropBackground "UI\Widgets\BattleNet\bnet-tab-up.blp",
+                    BackdropBackground "res://extract/UI/Widgets/BattleNet/bnet-tab-up.png",
                     BackdropBlendAll,
                     SetPoint TOPLEFT, "TabbedPanel", TOPLEFT, 0.0, 0.0,
                     
@@ -365,7 +365,7 @@ Frame "FRAME" "BattleNetChatPanel" {
                 Frame "BACKDROP" "FriendsTabBackdrop" {
                     Height 0.02,
                     Width 0.09083,
-                    BackdropBackground "UI\Widgets\BattleNet\bnet-tab-down.blp",
+                    BackdropBackground "res://extract/UI/Widgets/BattleNet/bnet-tab-down.png",
                     BackdropBlendAll,
                     SetPoint LEFT, "UserlistTabBackdrop", RIGHT, 0.0, 0.0,
 
@@ -384,7 +384,7 @@ Frame "FRAME" "BattleNetChatPanel" {
                 Frame "BACKDROP" "ClanTabBackdrop" {
                     Height 0.02,
                     Width 0.09083,
-                    BackdropBackground "UI\Widgets\BattleNet\bnet-tab-down.blp",
+                    BackdropBackground "res://extract/UI/Widgets/BattleNet/bnet-tab-down.png",
                     BackdropBlendAll,
                     SetPoint LEFT, "FriendsTabBackdrop", RIGHT, 0.0, 0.0,
 
@@ -585,7 +585,7 @@ Frame "FRAME" "BattleNetChatPanel" {
                     Height 0.064,
                     Width 0.256,
                     SetPoint TOPLEFT, "UpcomingTournamentSponsorLabel", BOTTOMLEFT, 0.0, 0.0,
-                    BackdropBackground  "UI\Widgets\BattleNet\chaticons\bnet-war3.blp",
+                    BackdropBackground  "res://extract/UI/Widgets/BattleNet/Chaticons/bnet-war3.png",
                     BackdropBlendAll,
                 }
 
@@ -654,12 +654,12 @@ Frame "DIALOG" "BattleNetHelpDialog" {
     DialogBackdrop "HelpDialogBackdrop",
     Frame "BACKDROP" "HelpDialogBackdrop" {
         BackdropTileBackground,
-        BackdropBackground  "UI\Widgets\BattleNet\bnet-dialoguebox-background.blp",
+        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-dialoguebox-background.png",
         BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
         BackdropCornerSize  0.064,
         BackdropBackgroundSize  0.128,
         BackdropBackgroundInsets 0.01 0.01 0.01 0.01,
-        BackdropEdgeFile  "UI\Widgets\BattleNet\bnet-dialoguebox-border.blp",
+        BackdropEdgeFile  "res://extract/UI/Widgets/BattleNet/bnet-dialoguebox-border.png",
 	    BackdropBlendAll,
     }
 

@@ -101,7 +101,7 @@ Frame "FRAME" "LoadingPlayerSlot" {
     Frame "BACKDROP" "LoadingPlayerSlotBackdrop" {
         UseActiveContext,
         SetAllPoints,
-        BackdropBackground  "UI\Widgets\Glues\Loading-NameBackground.blp",
+        BackdropBackground  "res://extract/UI/Widgets/Glues/Loading-NameBackground.png",
         BackdropBlendAll,
 
         Frame "TEXT" "LoadingPlayerSlotLevel" INHERITS "StandardSmallTextTemplate" {

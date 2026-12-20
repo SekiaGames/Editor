@@ -94,7 +94,7 @@ Frame "FRAME" "CustomCampaignMenu" INHERITS "StandardFrameTemplate" {
             Width 0.01875,
             Height 0.01875,
             BackdropBlendAll,
-            BackdropBackground  "ui\widgets\battlenet\chaticons\bnet-blizzard.blp",
+            BackdropBackground  "res://extract/UI/Widgets/BattleNet/Chaticons/bnet-blizzard.png",
         }
 
         Frame "SPRITE" "MinimapImage" {
@@ -108,7 +108,7 @@ Frame "FRAME" "CustomCampaignMenu" INHERITS "StandardFrameTemplate" {
             Width 0.183125,
             Height 0.183125,
             BackdropBlendAll,
-            BackdropBackground  "UI\Widgets\Glues\SinglePlayerSkirmish-MinimapCover3.blp",
+            BackdropBackground  "res://extract/UI/Widgets/Glues/SinglePlayerSkirmish-MinimapCover3.png",
         }
 
         Frame "TEXT" "AuthorLabel" INHERITS "StandardLabelTextTemplate" {

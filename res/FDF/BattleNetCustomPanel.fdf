@@ -62,7 +62,7 @@ Frame "FRAME" "BattleNetCustomPanel" {
             Height 0.036875,
 
             BackdropBlendAll,
-            BackdropBackground  "UI\Widgets\BattleNet\bnet-tab-up.blp",
+            BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-tab-up.png",
         }
 
         Frame "BACKDROP" "JoinGameDownTabBackdrop" {
@@ -71,7 +71,7 @@ Frame "FRAME" "BattleNetCustomPanel" {
             Height 0.036875,
 
             BackdropBlendAll,
-            BackdropBackground  "UI\Widgets\BattleNet\bnet-tab-down.blp",
+            BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-tab-down.png",
         }
 
 
@@ -93,7 +93,7 @@ Frame "FRAME" "BattleNetCustomPanel" {
             Height 0.036875,
 
             BackdropBlendAll,
-            BackdropBackground  "UI\Widgets\BattleNet\bnet-tab-up.blp",
+            BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-tab-up.png",
         }
 
         Frame "BACKDROP" "CreateGameDownTabBackdrop" {
@@ -102,7 +102,7 @@ Frame "FRAME" "BattleNetCustomPanel" {
             Height 0.036875,
 
             BackdropBlendAll,
-            BackdropBackground  "UI\Widgets\BattleNet\bnet-tab-down.blp",
+            BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-tab-down.png",
         }
 
         Frame "TEXTBUTTON" "CreateGameTabButton" {
@@ -225,7 +225,7 @@ Frame "FRAME" "BattleNetCustomPanel" {
             Width 0.38625,
             SetPoint TOPLEFT, "CreateGameSpeedLabel", BOTTOMLEFT, 0.021875, -0.0015,
             BackdropBlendAll,
-            BackdropBackground  "UI\Widgets\BattleNet\bnet-slider-bar.blp",
+            BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-slider-bar.png",
 
             Frame "SLIDER" "CreateGameSpeedSlider" {
                 Height 0.032,
@@ -246,13 +246,13 @@ Frame "FRAME" "BattleNetCustomPanel" {
                     ControlBackdrop "CreateGameSpeedThumbButtonBackdrop",
                     Frame "BACKDROP" "CreateGameSpeedThumbButtonBackdrop" {
                         BackdropBlendAll,
-                        BackdropBackground  "UI\Widgets\Glues\SinglePlayerSkirmish-ScrollBarKnob.blp",
+                        BackdropBackground  "res://extract/UI/Widgets/Glues/SinglePlayerSkirmish-ScrollBarKnob.png",
                     }
 
                     ControlDisabledBackdrop "CreateGameSpeedThumbButtonDisabledBackdrop",
                     Frame "BACKDROP" "CreateGameSpeedThumbButtonDisabledBackdrop" {
                         BackdropBlendAll,
-                        BackdropBackground  "UI\Widgets\Glues\SinglePlayerSkirmish-ScrollBarKnobDisabled.blp",
+                        BackdropBackground  "res://extract/UI/Widgets/Glues/SinglePlayerSkirmish-ScrollBarKnobDisabled.png",
                     }
                 }
             }

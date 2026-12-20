@@ -13,7 +13,7 @@ Frame "BUTTON" "ScoreScreenTabButtonTemplate" {
 	ControlMouseOverHighlight "ScoreScreenTabButtonBackdrop",
 	Frame "HIGHLIGHT" "ScoreScreenTabButtonBackdrop" {
 		HighlightType "FILETEXTURE",
-		HighlightAlphaFile "UI\Glues\ScoreScreen\scorescreen-tab-hilight.blp",
+		HighlightAlphaFile "res://extract/UI/Glues/ScoreScreen/scorescreen-tab-hilight.png",
 		HighlightAlphaMode "ADD",
 	}
 }
@@ -26,14 +26,14 @@ Frame "GLUECHECKBOX" "ScoreScreen5ColumnButtonTemplate" {
 	CheckBoxCheckHighlight "ScoreScreen5ColumnButtonTemplateCheckHighlight",
 	Frame "HIGHLIGHT" "ScoreScreen5ColumnButtonTemplateCheckHighlight" {
 		HighlightType "FILETEXTURE",
-		HighlightAlphaFile "UI\Glues\ScoreScreen\scorescreen-tab-hilight.blp",
+		HighlightAlphaFile "res://extract/UI/Glues/ScoreScreen/scorescreen-tab-hilight.png",
 		HighlightAlphaMode "ADD",
 	}
 	
 	ControlMouseOverHighlight "ScoreScreen5ColumnButtonTemplateMouseHighlight",
 	Frame "HIGHLIGHT" "ScoreScreen5ColumnButtonTemplateMouseHighlight" {
 		HighlightType "FILETEXTURE",
-		HighlightAlphaFile "UI\Glues\ScoreScreen\scorescreen-tab-hilight.blp",
+		HighlightAlphaFile "res://extract/UI/Glues/ScoreScreen/scorescreen-tab-hilight.png",
 		HighlightAlphaMode "ADD",
 	}
 }
@@ -46,26 +46,26 @@ Frame "GLUECHECKBOX" "ScoreScreen4ColumnButtonTemplate" {
 	CheckBoxCheckHighlight "ScoreScreen4ColumnButtonTemplateCheckHighlight",
 	Frame "HIGHLIGHT" "ScoreScreen4ColumnButtonTemplateCheckHighlight" {
 		HighlightType "FILETEXTURE",
-		HighlightAlphaFile "UI\Glues\ScoreScreen\scorescreen-tab-hilight.blp",
+		HighlightAlphaFile "res://extract/UI/Glues/ScoreScreen/scorescreen-tab-hilight.png",
 		HighlightAlphaMode "ADD",
 	}
 	
 	ControlMouseOverHighlight "ScoreScreen4ColumnButtonTemplateHighlight",
 	Frame "HIGHLIGHT" "ScoreScreen4ColumnButtonTemplateHighlight" {
 		HighlightType "FILETEXTURE",
-		HighlightAlphaFile "UI\Glues\ScoreScreen\scorescreen-tab-hilight.blp",
+		HighlightAlphaFile "res://extract/UI/Glues/ScoreScreen/scorescreen-tab-hilight.png",
 		HighlightAlphaMode "ADD",
 	}
 }
 
 Frame "BACKDROP" "ScoreScreenButtonBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\EscMenu\Human\blank-background.blp",
+    BackdropBackground  "res://extract/UI/Widgets/EscMenu/Human/blank-background.png",
     BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-    BackdropEdgeFile  "UI\Glues\ScoreScreen\scorescreen-buttonbackground.blp",
+    BackdropEdgeFile  "res://extract/UI/Glues/ScoreScreen/scorescreen-buttonbackground.png",
 }
 
 Frame "GLUETEXTBUTTON" "ScoreScreenBottomButtonTemplate" {
@@ -81,7 +81,7 @@ Frame "GLUETEXTBUTTON" "ScoreScreenBottomButtonTemplate" {
 	ControlMouseOverHighlight "ScoreScreenBottomButtonTemplateHighlight",
 	Frame "HIGHLIGHT" "ScoreScreenBottomButtonTemplateHighlight" {
 		HighlightType "FILETEXTURE",
-		HighlightAlphaFile "UI\Glues\ScoreScreen\scorescreen-tab-hilight.blp",
+		HighlightAlphaFile "res://extract/UI/Glues/ScoreScreen/scorescreen-tab-hilight.png",
 		HighlightAlphaMode "ADD",
 	}
 }
@@ -94,14 +94,14 @@ Frame "GLUECHECKBOX" "ScoreScreenBottomCheckButtonTemplate" {
 	CheckBoxCheckHighlight "ScoreScreenBottomButtonTemplateCheckHighlight",
 	Frame "HIGHLIGHT" "ScoreScreenBottomButtonTemplateCheckHighlight" {
 		HighlightType "FILETEXTURE",
-		HighlightAlphaFile "UI\Glues\ScoreScreen\scorescreen-tab-hilight.blp",
+		HighlightAlphaFile "res://extract/UI/Glues/ScoreScreen/scorescreen-tab-hilight.png",
 		HighlightAlphaMode "ADD",
 	}
 	
 	ControlMouseOverHighlight "ScoreScreenBottomButtonTemplateMouseHighlight",
 	Frame "HIGHLIGHT" "ScoreScreenBottomButtonTemplateMouseHighlight" {
 		HighlightType "FILETEXTURE",
-		HighlightAlphaFile "UI\Glues\ScoreScreen\scorescreen-tab-hilight.blp",
+		HighlightAlphaFile "res://extract/UI/Glues/ScoreScreen/scorescreen-tab-hilight.png",
 		HighlightAlphaMode "ADD",
 	}
 }
@@ -151,13 +151,13 @@ Frame "FRAME" "ScoreScreenFrame" {
 		SetAllPoints,
 		
 		Frame "MODEL" "ScoreScreenBackground" {
-			BackgroundArt "UI\Glues\ScoreScreen\ScoreScreen-Background\ScoreScreen-Background.mdl",
+			BackgroundArt "res://extract/UI/Glues/ScoreScreen/ScoreScreen-Background/ScoreScreen-Background.tscn",
 			SetAllPoints,
 			LayerStyle "NOSHADING",
 		}
 
 		Frame "MODEL" "ScoreScreenPageTab" {
-			BackgroundArt "UI\Glues\ScoreScreen\ScoreScreen-Tabs\ScoreScreen-Tabs.mdl",
+			BackgroundArt "res://extract/UI/Glues/ScoreScreen/ScoreScreen-Tabs/ScoreScreen-Tabs.tscn",
 			SetAllPoints,
 			LayerStyle "NOSHADING",
 		}
@@ -250,7 +250,7 @@ Frame "FRAME" "ScoreScreenFrame" {
 		}
 
 		Frame "MODEL" "ScoreScreenBarTop" {
-			BackgroundArt "UI\Glues\ScoreScreen\ScoreScreen-TopBar\ScoreScreen-TopBar.mdl",
+			BackgroundArt "res://extract/UI/Glues/ScoreScreen/ScoreScreen-TopBar/ScoreScreen-TopBar.tscn",
 			SetPoint TOPLEFT,"ScoreScreenFrame",TOPLEFT,0,-0.11,
 			LayerStyle "NOSHADING",
 		}

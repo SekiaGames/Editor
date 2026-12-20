@@ -8,48 +8,48 @@
 
 Frame "BACKDROP" "StandardHeavyBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\HeavyBorderBackGround.blp",
+    BackdropBackground  "res://extract/UI/Widgets/HeavyBorderBackGround.png",
     BackdropCornerFlags "UL|UR|BL|BR",
-    BackdropCornerFile  "UI\Widgets\HeavyBorderCorners.blp",
-    BackdropLeftFile    "UI\Widgets\HeavyBorderLeft.blp",
-    BackdropRightFile   "UI\Widgets\HeavyBorderRight.blp",
-    BackdropTopFile     "UI\Widgets\HeavyBorderTop.blp",
-    BackdropBottomFile  "UI\Widgets\HeavyBorderBottom.blp",
+    BackdropCornerFile  "res://extract/UI/Widgets/HeavyBorderCorners.png",
+    BackdropLeftFile    "res://extract/UI/Widgets/HeavyBorderLeft.png",
+    BackdropRightFile   "res://extract/UI/Widgets/HeavyBorderRight.png",
+    BackdropTopFile     "res://extract/UI/Widgets/HeavyBorderTop.png",
+    BackdropBottomFile  "res://extract/UI/Widgets/HeavyBorderBottom.png",
 }
 
 Frame "BACKDROP" "StandardMediumBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\LightBorderBackGround.blp",
+    BackdropBackground  "res://extract/UI/Widgets/LightBorderBackGround.png",
     BackdropCornerFlags "UL|UR|BL|BR",
-    BackdropCornerFile  "UI\Widgets\LightBorderCorners.blp",
-    BackdropLeftFile    "UI\Widgets\LightBorderLeft.blp",
-    BackdropRightFile   "UI\Widgets\LightBorderRight.blp",
-    BackdropTopFile     "UI\Widgets\LightBorderTop.blp",
-    BackdropBottomFile  "UI\Widgets\LightBorderBottom.blp",
+    BackdropCornerFile  "res://extract/UI/Widgets/LightBorderCorners.png",
+    BackdropLeftFile    "res://extract/UI/Widgets/LightBorderLeft.png",
+    BackdropRightFile   "res://extract/UI/Widgets/LightBorderRight.png",
+    BackdropTopFile     "res://extract/UI/Widgets/LightBorderTop.png",
+    BackdropBottomFile  "res://extract/UI/Widgets/LightBorderBottom.png",
 }
 
 Frame "BACKDROP" "StandardLightBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\LightBorderBackGround.blp",
+    BackdropBackground  "res://extract/UI/Widgets/LightBorderBackGround.png",
     BackdropCornerFlags "UL|UR|BL|BR",
-    BackdropCornerFile  "UI\Widgets\LightBorderCorners.blp",
-    BackdropLeftFile    "UI\Widgets\LightBorderLeft.blp",
-    BackdropRightFile   "UI\Widgets\LightBorderRight.blp",
-    BackdropTopFile     "UI\Widgets\LightBorderTop.blp",
-    BackdropBottomFile  "UI\Widgets\LightBorderBottom.blp",
+    BackdropCornerFile  "res://extract/UI/Widgets/LightBorderCorners.png",
+    BackdropLeftFile    "res://extract/UI/Widgets/LightBorderLeft.png",
+    BackdropRightFile   "res://extract/UI/Widgets/LightBorderRight.png",
+    BackdropTopFile     "res://extract/UI/Widgets/LightBorderTop.png",
+    BackdropBottomFile  "res://extract/UI/Widgets/LightBorderBottom.png",
 }
 
 Frame "BACKDROP" "StandardControlBackdropTemplate" {
     BackdropTileBackground,
     BackdropHalfSides,
-    BackdropBackground  "UI\Widgets\ButtonBackGround.blp",
+    BackdropBackground  "res://extract/UI/Widgets/ButtonBackGround.png",
     BackdropCornerFlags "UL|UR|BL|BR",    
     BackdropCornerSize  0.015,
-    BackdropCornerFile  "UI\Widgets\ButtonCorners.blp",
-    BackdropLeftFile    "UI\Widgets\ButtonLeft.blp",
-    BackdropRightFile   "UI\Widgets\ButtonRight.blp",
-    BackdropTopFile     "UI\Widgets\ButtonTop.blp",
-    BackdropBottomFile  "UI\Widgets\ButtonBottom.blp",        
+    BackdropCornerFile  "res://extract/UI/Widgets/ButtonCorners.png",
+    BackdropLeftFile    "res://extract/UI/Widgets/ButtonLeft.png",
+    BackdropRightFile   "res://extract/UI/Widgets/ButtonRight.png",
+    BackdropTopFile     "res://extract/UI/Widgets/ButtonTop.png",
+    BackdropBottomFile  "res://extract/UI/Widgets/ButtonBottom.png",        
 }
 
 // --- TINY BUTTON BASE --------------------------------------------------------------------
@@ -58,7 +58,7 @@ Frame "BACKDROP" "StandardMenuTinyButtonBaseBackdrop" {
     Width 0.11,
     Height 0.055,
     BackdropBlendAll,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-TinyBorder.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-TinyBorder.png",
 }
 
 
@@ -68,7 +68,7 @@ Frame "BACKDROP" "StandardMenuSmallButtonBaseBackdrop" {
     Width 0.256,
     Height 0.064,
     BackdropBlendAll,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-SmallBorder.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-SmallBorder.png",
 }
 
 
@@ -78,7 +78,7 @@ Frame "BACKDROP" "StandardMenuLargeButtonBaseBackdrop" {
     Width 0.256,
     Height 0.064,
     BackdropBlendAll,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-LargeBorder.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-LargeBorder.png",
 }
 
 
@@ -88,7 +88,7 @@ Frame "BACKDROP" "StandardMenuSingleButtonBaseBackdrop" {
     Width 0.256,
     Height 0.064,
     BackdropBlendAll,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-BorderSingle.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BorderSingle.png",
 }
 
 
@@ -98,7 +98,7 @@ Frame "BACKDROP" "StandardMenuSingleSmallButtonBaseBackdrop" {
     Width 0.256,
     Height 0.064,
     BackdropBlendAll,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-SmallBorderSingle.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-SmallBorderSingle.png",
 }
 
 
@@ -108,7 +108,7 @@ Frame "BACKDROP" "StandardMenuSingleLargeButtonBaseBackdrop" {
     Width 0.256,
     Height 0.064,
     BackdropBlendAll,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-LargeBorderSingle.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-LargeBorderSingle.png",
 }
 
 
@@ -118,58 +118,58 @@ Frame "BACKDROP" "StandardMenuButtonBaseBackdrop" {
     Width 0.256,
     Height 0.064,
     BackdropBlendAll,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-Border.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-Border.png",
 }
 
 Frame "BACKDROP" "StandardButtonBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBackground.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBackground.png",
     BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBorder.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBorder.png",
 }
 
 Frame "BACKDROP" "StandardButtonPushedBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBackground.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBackground.png",
     BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBorder-Down.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBorder-Down.png",
 }
 
 Frame "BACKDROP" "StandardButtonDisabledBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBackground-Disabled.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBackground-Disabled.png",
     BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBorder-Disabled.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBorder-Disabled.png",
 }
 
 Frame "BACKDROP" "StandardButtonDisabledPushedBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBackground-Disabled.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBackground-Disabled.png",
     BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBorder-DisabledDown.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBorder-DisabledDown.png",
 }
 
 Frame "HIGHLIGHT" "StandardButtonFocusHighlightTemplate" {
     HighlightType "FILETEXTURE",
-    HighlightAlphaFile "UI\Widgets\Glues\GlueScreen-Button-KeyboardHighlight.blp",    
+    HighlightAlphaFile "res://extract/UI/Widgets/Glues/GlueScreen-Button-KeyboardHighlight.png",    
     HighlightAlphaMode "ADD",
 }
 
 Frame "HIGHLIGHT" "StandardButtonMouseOverHighlightTemplate" {
     HighlightType "FILETEXTURE",
-    HighlightAlphaFile "UI\Widgets\BattleNet\bnet-button01-highlight-mouse.blp",    
+    HighlightAlphaFile "res://extract/UI/Widgets/BattleNet/bnet-button01-highlight-mouse.png",    
     HighlightAlphaMode "ADD",
 }
 
@@ -204,53 +204,53 @@ Frame "TEXTBUTTON" "StandardButtonTemplate" {
 
 Frame "BACKDROP" "StandardBorderedButtonBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBackground.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBackground.png",
     BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button1-BorderedBackdropBorder.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BorderedBackdropBorder.png",
 }
 
 Frame "BACKDROP" "StandardBorderedButtonPushedBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBackground.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBackground.png",
     BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button1-BorderedBackdropBorder-Down.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BorderedBackdropBorder-Down.png",
 }
 
 Frame "BACKDROP" "StandardBorderedButtonDisabledBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBackground-Disabled.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBackground-Disabled.png",
     BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button1-BorderedBackdropBorder-Disabled.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BorderedBackdropBorder-Disabled.png",
 }
 
 Frame "BACKDROP" "StandardBorderedButtonDisabledPushedBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBackground-Disabled.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBackground-Disabled.png",
     BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button1-BorderedBackdropBorder-DisabledDown.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BorderedBackdropBorder-DisabledDown.png",
 }
 
 Frame "HIGHLIGHT" "StandardBorderedButtonFocusHighlightTemplate" {
     HighlightType "FILETEXTURE",
-    HighlightAlphaFile "UI\Widgets\Glues\GlueScreen-Button-KeyboardHighlight.blp",    
+    HighlightAlphaFile "res://extract/UI/Widgets/Glues/GlueScreen-Button-KeyboardHighlight.png",    
     HighlightAlphaMode "ADD",
 }
 
 Frame "HIGHLIGHT" "StandardBorderedButtonMouseOverHighlightTemplate" {
     HighlightType "FILETEXTURE",
-    HighlightAlphaFile "UI\Widgets\BattleNet\bnet-button01-highlight-mouse.blp",    
+    HighlightAlphaFile "res://extract/UI/Widgets/BattleNet/bnet-button01-highlight-mouse.png",    
     HighlightAlphaMode "ADD",
 }
 
@@ -285,53 +285,53 @@ Frame "TEXTBUTTON" "StandardBorderedButtonTemplate" {
 
 Frame "BACKDROP" "StandardSmallButtonBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBackground.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBackground.png",
     BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
     BackdropCornerSize  0.012,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.003 0.003 0.003 0.003,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBorder.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBorder.png",
 }
 
 Frame "BACKDROP" "StandardSmallButtonPushedBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBackground.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBackground.png",
     BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
     BackdropCornerSize  0.012,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.003 0.003 0.003 0.003,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBorder-Down.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBorder-Down.png",
 }
 
 Frame "BACKDROP" "StandardSmallButtonDisabledBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBackground-Disabled.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBackground-Disabled.png",
     BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
     BackdropCornerSize  0.012,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.003 0.003 0.003 0.003,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBorder-Disabled.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBorder-Disabled.png",
 }
 
 Frame "BACKDROP" "StandardSmallButtonDisabledPushedBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBackground-Disabled.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBackground-Disabled.png",
     BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
     BackdropCornerSize  0.012,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.003 0.003 0.003 0.003,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBorder-DisabledDown.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBorder-DisabledDown.png",
 }
 
 Frame "HIGHLIGHT" "StandardSmallButtonFocusHighlightTemplate" {
     HighlightType "FILETEXTURE",
-    HighlightAlphaFile "UI\Widgets\Glues\GlueScreen-Button-KeyboardHighlight.blp",    
+    HighlightAlphaFile "res://extract/UI/Widgets/Glues/GlueScreen-Button-KeyboardHighlight.png",    
     HighlightAlphaMode "ADD",
 }
 
 Frame "HIGHLIGHT" "StandardSmallButtonMouseOverHighlightTemplate" {
     HighlightType "FILETEXTURE",
-    HighlightAlphaFile "UI\Widgets\BattleNet\bnet-button01-highlight-mouse.blp",    
+    HighlightAlphaFile "res://extract/UI/Widgets/BattleNet/bnet-button01-highlight-mouse.png",    
     HighlightAlphaMode "ADD",
 }
 
@@ -366,57 +366,57 @@ Frame "TEXTBUTTON" "StandardSmallButtonTemplate" {
 
 Frame "BACKDROP" "StandardCampaignButtonBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBackground.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBackground.png",
     BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.036,
     BackdropBackgroundInsets 0.007 0.007 0.007 0.007,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBorder.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBorder.png",
     BackdropBlendAll,
 }
 
 Frame "BACKDROP" "StandardCampaignButtonPushedBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBackground-Down.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBackground-Down.png",
     BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.036,
     BackdropBackgroundInsets 0.007 0.007 0.007 0.007,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBorder-Down.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBorder-Down.png",
     BackdropBlendAll,
 }
 
 Frame "BACKDROP" "StandardCampaignButtonDisabledBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBackground-Disabled.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBackground-Disabled.png",
     BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBorder-Disabled.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBorder-Disabled.png",
     BackdropBlendAll,
 }
 
 Frame "BACKDROP" "StandardCampaignButtonDisabledPushedBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBackground-Disabled.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBackground-Disabled.png",
     BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBorder-DisabledDown.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBorder-DisabledDown.png",
     BackdropBlendAll,
 }
 
 Frame "HIGHLIGHT" "StandardCampaignButtonFocusHighlightTemplate" {
     HighlightType "FILETEXTURE",
-    HighlightAlphaFile "UI\Widgets\Glues\GlueScreen-Button-KeyboardHighlight.blp",    
+    HighlightAlphaFile "res://extract/UI/Widgets/Glues/GlueScreen-Button-KeyboardHighlight.png",    
     HighlightAlphaMode "ADD",
 }
 
 Frame "HIGHLIGHT" "StandardCampaignButtonMouseOverHighlightTemplate" {
     HighlightType "FILETEXTURE",
-    HighlightAlphaFile "UI\Widgets\BattleNet\bnet-button01-highlight-mouse.blp",    
+    HighlightAlphaFile "res://extract/UI/Widgets/BattleNet/bnet-button01-highlight-mouse.png",    
     HighlightAlphaMode "ADD",
 }
 
@@ -452,57 +452,57 @@ Frame "TEXTBUTTON" "CampaignButtonTemplate" {
 
 Frame "BACKDROP" "StandardCampaignArrowButtonBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBackgroundArrow.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBackgroundArrow.png",
     BackdropCornerFlags "UL|UR|BL|BR",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.007 0.007 0.007 0.007,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBorder.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBorder.png",
     BackdropBlendAll,
 }
 
 Frame "BACKDROP" "StandardCampaignArrowButtonPushedBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBackgroundArrow-Down.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBackgroundArrow-Down.png",
     BackdropCornerFlags "UL|UR|BL|BR",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.007 0.007 0.007 0.007,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBorder-Down.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBorder-Down.png",
     BackdropBlendAll,
 }
 
 Frame "BACKDROP" "StandardCampaignArrowButtonDisabledBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBackgroundArrow-Disabled.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBackgroundArrow-Disabled.png",
     BackdropCornerFlags "UL|UR|BL|BR",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBorder-Disabled.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBorder-Disabled.png",
     BackdropBlendAll,
 }
 
 Frame "BACKDROP" "StandardCampaignArrowButtonDisabledPushedBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBackgroundArrow-Disabled.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBackgroundArrow-Disabled.png",
     BackdropCornerFlags "UL|UR|BL|BR",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBorder-DisabledDown.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBorder-DisabledDown.png",
     BackdropBlendAll,
 }
 
 Frame "HIGHLIGHT" "StandardCampaignArrowButtonFocusHighlightTemplate" {
     HighlightType "FILETEXTURE",
-    HighlightAlphaFile "UI\Widgets\Glues\GlueScreen-CampaignButton-KeyboardHighlight.blp",    
+    HighlightAlphaFile "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-KeyboardHighlight.png",    
     HighlightAlphaMode "ADD",
 }
 
 Frame "HIGHLIGHT" "StandardCampaignArrowButtonMouseOverHighlightTemplate" {
     HighlightType "FILETEXTURE",
-    HighlightAlphaFile "UI\Widgets\BattleNet\bnet-button01-highlight-mouse.blp",    
+    HighlightAlphaFile "res://extract/UI/Widgets/BattleNet/bnet-button01-highlight-mouse.png",    
     HighlightAlphaMode "ADD",
 }
 
@@ -538,57 +538,57 @@ Frame "TEXTBUTTON" "CampaignArrowButtonTemplate" {
 
 Frame "BACKDROP" "StandardCampaignCameraButtonBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBackgroundCamera.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBackgroundCamera.png",
     BackdropCornerFlags "UL|UR|BL|BR",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.007 0.007 0.007 0.007,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBorder.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBorder.png",
     BackdropBlendAll,
 }
 
 Frame "BACKDROP" "StandardCampaignCameraButtonPushedBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBackgroundCamera-Down.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBackgroundCamera-Down.png",
     BackdropCornerFlags "UL|UR|BL|BR",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.007 0.007 0.007 0.007,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBorder-Down.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBorder-Down.png",
     BackdropBlendAll,
 }
 
 Frame "BACKDROP" "StandardCampaignCameraButtonDisabledBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBackgroundCamera-Disabled.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBackgroundCamera-Disabled.png",
     BackdropCornerFlags "UL|UR|BL|BR",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBorder-Disabled.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBorder-Disabled.png",
     BackdropBlendAll,
 }
 
 Frame "BACKDROP" "StandardCampaignCameraButtonDisabledPushedBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBackgroundCamera-Disabled.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBackgroundCamera-Disabled.png",
     BackdropCornerFlags "UL|UR|BL|BR",
     BackdropCornerSize  0.016,
     BackdropBackgroundSize  0.032,
     BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-CampaignButton-BackdropBorder-DisabledDown.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-BackdropBorder-DisabledDown.png",
     BackdropBlendAll,
 }
 
 Frame "HIGHLIGHT" "StandardCampaignCameraButtonFocusHighlightTemplate" {
     HighlightType "FILETEXTURE",
-    HighlightAlphaFile "UI\Widgets\Glues\GlueScreen-CampaignButton-KeyboardHighlight.blp",    
+    HighlightAlphaFile "res://extract/UI/Widgets/Glues/GlueScreen-CampaignButton-KeyboardHighlight.png",    
     HighlightAlphaMode "ADD",
 }
 
 Frame "HIGHLIGHT" "StandardCampaignCameraButtonMouseOverHighlightTemplate" {
     HighlightType "FILETEXTURE",
-    HighlightAlphaFile "UI\Widgets\BattleNet\bnet-button01-highlight-mouse.blp",    
+    HighlightAlphaFile "res://extract/UI/Widgets/BattleNet/bnet-button01-highlight-mouse.png",    
     HighlightAlphaMode "ADD",
 }
 
@@ -739,11 +739,11 @@ Frame "SLIDER" "StandardSliderTemplate" {
     ControlBackdrop "StandardScrollBarBackdropTemplate",
     Frame "BACKDROP" "StandardScrollBarBackdropTemplate" {
         BackdropTileBackground,
-        BackdropBackground  "UI\Widgets\Glues\GlueScreen-Slider-BackdropBackground.blp",
+        BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Slider-BackdropBackground.png",
         BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
         BackdropCornerSize  0.008,
         BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Slider-BackdropBorder.blp",
+        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Slider-BackdropBorder.png",
         BackdropBlendAll,
     }
 
@@ -755,13 +755,13 @@ Frame "SLIDER" "StandardSliderTemplate" {
         ControlBackdrop "StandardThumbButtonBackdropTemplate",
         Frame "BACKDROP" "StandardThumbButtonBackdropTemplate" {
             BackdropBlendAll,
-            BackdropBackground  "UI\Widgets\Glues\SinglePlayerSkirmish-ScrollBarKnob.blp",
+            BackdropBackground  "res://extract/UI/Widgets/Glues/SinglePlayerSkirmish-ScrollBarKnob.png",
         }
 
         ControlDisabledBackdrop "StandardThumbButtonDisabledBackdrop",
         Frame "BACKDROP" "StandardThumbButtonDisabledBackdrop" {
             BackdropBlendAll,
-            BackdropBackground  "UI\Widgets\Glues\SinglePlayerSkirmish-ScrollBarKnobDisabled.blp",
+            BackdropBackground  "res://extract/UI/Widgets/Glues/SinglePlayerSkirmish-ScrollBarKnobDisabled.png",
         }
     }
 }
@@ -775,11 +775,11 @@ Frame "SCROLLBAR" "StandardScrollBarTemplate" {
     ControlBackdrop "StandardScrollBarBackdrop",
     Frame "BACKDROP" "StandardScrollBarBackdrop" {
         BackdropTileBackground,
-        BackdropBackground  "UI\Widgets\Glues\GlueScreen-Scrollbar-BackdropBackground.blp",
+        BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Scrollbar-BackdropBackground.png",
         BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
         BackdropCornerSize  0.008,
         BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Scrollbar-BackdropBorder.blp",
+        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Scrollbar-BackdropBorder.png",
         BackdropBlendAll,
     }
 
@@ -789,7 +789,7 @@ Frame "SCROLLBAR" "StandardScrollBarTemplate" {
         Height 0.015,
         ControlBackdrop "StandardScrollBarIncButtonBackdrop",
         Frame "BACKDROP" "StandardScrollBarIncButtonBackdrop" {                    
-            BackdropBackground  "UI\Widgets\Glues\GlueScreen-Scrollbar-UpArrow.blp",
+            BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Scrollbar-UpArrow.png",
             BackdropBlendAll,
         }
     }
@@ -800,7 +800,7 @@ Frame "SCROLLBAR" "StandardScrollBarTemplate" {
         Height 0.015,
         ControlBackdrop "StandardScrollBarDecButtonBackdrop",
         Frame "BACKDROP" "StandardScrollBarDecButtonBackdrop" {
-            BackdropBackground  "UI\Widgets\Glues\GlueScreen-Scrollbar-DownArrow.blp",
+            BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Scrollbar-DownArrow.png",
             BackdropBlendAll,
         }
     }
@@ -811,7 +811,7 @@ Frame "SCROLLBAR" "StandardScrollBarTemplate" {
         Height 0.01,
         ControlBackdrop "StandardThumbButtonBackdrop",
         Frame "BACKDROP" "StandardThumbButtonBackdrop" {
-            BackdropBackground  "UI\Widgets\Glues\SinglePlayerSkirmish-ScrollBarKnob.blp",
+            BackdropBackground  "res://extract/UI/Widgets/Glues/SinglePlayerSkirmish-ScrollBarKnob.png",
             BackdropBlendAll,
         }
     }
@@ -835,11 +835,11 @@ Frame "LISTBOX" "StandardListBoxTemplate" {
 
 Frame "BACKDROP" "StandardEditBoxBackdropTemplate" {
     BackdropTileBackground,
-    BackdropBackground  "UI\Widgets\BattleNet\bnet-inputbox-back.blp",
+    BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-inputbox-back.png",
     BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
     BackdropCornerSize  0.032,
     BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-    BackdropEdgeFile  "UI\Widgets\BattleNet\bnet-inputbox-border.blp",
+    BackdropEdgeFile  "res://extract/UI/Widgets/BattleNet/bnet-inputbox-border.png",
     BackdropBlendAll,
 }
 
@@ -897,7 +897,7 @@ Frame "BACKDROP" "StandardPopupMenuBaseBackdrop" {
     Width 0.256,
     Height 0.064,
     BackdropBlendAll,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-PlayerButton-BorderRight.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-PlayerButton-BorderRight.png",
 }
 
 Frame "MENU" "StandardPopupMenuMenuTemplate" {
@@ -929,7 +929,7 @@ Frame "BUTTON" "StandardPopupMenuArrowTemplate" {
     ControlBackdrop "StandardPopupMenuArrowBackdropTemplate",
     Frame "BACKDROP" "StandardPopupMenuArrowBackdropTemplate" {
         BackdropBlendAll,
-        BackdropBackground "UI\Widgets\Glues\GlueScreen-Pulldown-Arrow.blp",
+        BackdropBackground "res://extract/UI/Widgets/Glues/GlueScreen-Pulldown-Arrow.png",
     }
 }
 
@@ -967,7 +967,7 @@ Frame "BACKDROP" "CampaignPopupMenuBaseBackdrop" {
     Width 0.256,
     Height 0.064,
     BackdropBlendAll,
-    BackdropBackground  "UI\Widgets\Glues\GlueScreen-PlayerButton-BorderRight.blp",
+    BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-PlayerButton-BorderRight.png",
 }
 
 Frame "MENU" "CampaignPopupMenuMenuTemplate" {
@@ -999,7 +999,7 @@ Frame "BUTTON" "CampaignPopupMenuArrowTemplate" {
     ControlBackdrop "CampaignPopupMenuArrowBackdropTemplate",
     Frame "BACKDROP" "CampaignPopupMenuArrowBackdropTemplate" {
         BackdropBlendAll,
-        BackdropBackground "UI\Widgets\Glues\GlueScreen-Pulldown-Arrow.blp",
+        BackdropBackground "res://extract/UI/Widgets/Glues/GlueScreen-Pulldown-Arrow.png",
     }
 }
 
@@ -1040,32 +1040,32 @@ Frame "CHECKBOX" "StandardCheckBoxTemplate" {
     ControlBackdrop "StandardCheckBoxBackdrop",
     Frame "BACKDROP" "StandardCheckBoxBackdrop" {
         BackdropBlendAll,
-        BackdropBackground  "UI\Widgets\Glues\GlueScreen-Checkbox-Background.blp",
+        BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Checkbox-Background.png",
     }
 
     ControlPushedBackdrop "StandardCheckBoxPushedBackdrop",
     Frame "BACKDROP" "StandardCheckBoxPushedBackdrop" {
         BackdropBlendAll,
-        BackdropBackground  "UI\Widgets\Glues\GlueScreen-Checkbox-BackgroundPressed.blp",
+        BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Checkbox-BackgroundPressed.png",
     }
 
     ControlDisabledBackdrop "StandardCheckBoxDisabledBackdrop",
     Frame "BACKDROP" "StandardCheckBoxDisabledBackdrop" {
         BackdropBlendAll,
-        BackdropBackground  "UI\Widgets\Glues\GlueScreen-Checkbox-BackgroundDisabled.blp",
+        BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Checkbox-BackgroundDisabled.png",
     }
 
     CheckBoxCheckHighlight "StandardCheckHighlightTemplate",
     Frame "HIGHLIGHT" "StandardCheckHighlightTemplate" {
         HighlightType "FILETEXTURE",
-        HighlightAlphaFile "UI\Widgets\Glues\GlueScreen-Checkbox-Check.blp",    
+        HighlightAlphaFile "res://extract/UI/Widgets/Glues/GlueScreen-Checkbox-Check.png",    
         HighlightAlphaMode "BLEND",
     }
 
     CheckBoxDisabledCheckHighlight "StandardDisabledCheckHighlightTemplate",
     Frame "HIGHLIGHT" "StandardDisabledCheckHighlightTemplate" {
         HighlightType "FILETEXTURE",
-        HighlightAlphaFile "UI\Widgets\Glues\GlueScreen-Checkbox-CheckDisabled.blp",    
+        HighlightAlphaFile "res://extract/UI/Widgets/Glues/GlueScreen-Checkbox-CheckDisabled.png",    
         HighlightAlphaMode "BLEND",
     }
 }

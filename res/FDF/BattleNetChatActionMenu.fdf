@@ -14,11 +14,11 @@ Frame "CONTROL" "BattleNetChatActionMenu" {
     Frame "BACKDROP" "ActionMenuBackdrop" {
         UseActiveContext,
         BackdropTileBackground,
-        BackdropBackground  "UI\widgets\BattleNet\bnet-tooltip-background.blp",
+        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-tooltip-background.png",
         BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
         BackdropCornerSize  0.016,
         BackdropBackgroundInsets 0.005f 0.005f 0.005f 0.005f,
-        BackdropEdgeFile  "UI\widgets\BattleNet\bnet-tooltip-border.blp",
+        BackdropEdgeFile  "res://extract/UI/Widgets/BattleNet/bnet-tooltip-border.png",
     }
 
     Frame "SCROLLBAR" "ActionMenuScrollBar" INHERITS WITHCHILDREN "BattleNetScrollBarTemplate" {

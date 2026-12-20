@@ -241,32 +241,32 @@ Frame "FRAME" "SinglePlayerMenu" INHERITS "StandardFrameTemplate" {
 
 				ControlBackdrop "RealmButtonBackdropTemplate",
 				Frame "BACKDROP" "RealmButtonBackdropTemplate" {
-				    BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-options-up.blp",
+				    BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-options-up.png",
 				    BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 				    BackdropCornerSize  0.013,
 				    BackdropBackgroundSize  0.026,
 				    BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-				    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder.blp",
+				    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder.png",
 				}
 			
 				ControlPushedBackdrop "RealmButtonPushedBackdropTemplate",
 				Frame "BACKDROP" "RealmButtonPushedBackdropTemplate" {
-				    BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-options-down.blp",
+				    BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-options-down.png",
 				    BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 				    BackdropCornerSize  0.013,
 				    BackdropBackgroundSize  0.026,
 				    BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-				    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder-Down.blp",
+				    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder-Down.png",
 				}
 			
 				ControlDisabledBackdrop "RealmButtonDisabledBackdropTemplate",
 				Frame "BACKDROP" "RealmButtonDisabledBackdropTemplate" {
-				    BackdropBackground  "UI\Widgets\BattleNet\bnet-mainmenu-options-disabled.blp",
+				    BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-mainmenu-options-disabled.png",
 				    BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 				    BackdropCornerSize  0.013,
 				    BackdropBackgroundSize  0.026,
 				    BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-				    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder-Disabled.blp",
+				    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder-Disabled.png",
 				}
             }
         }

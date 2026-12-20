@@ -11,23 +11,23 @@ Frame "POPUPMENU" "AdvancedPopupMenuTemplate" INHERITS "StandardPopupMenuTemplat
     ControlBackdrop "AdvancedPopupMenuBackdrop",
     Frame "BACKDROP" "AdvancedPopupMenuBackdrop" {
         BackdropTileBackground,
-        BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBackground.blp",
+        BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBackground.png",
         BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
         BackdropCornerSize  0.016,
         BackdropBackgroundSize  0.032,
         BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button1-BorderedBackdropBorder.blp",
+        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BorderedBackdropBorder.png",
     }
 
     ControlDisabledBackdrop "AdvancedPopupMenuDisabledBackdrop",
     Frame "BACKDROP" "AdvancedPopupMenuDisabledBackdrop" {
         BackdropTileBackground,
-        BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBackground-Disabled.blp",
+        BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBackground-Disabled.png",
         BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
         BackdropCornerSize  0.016,
         BackdropBackgroundSize  0.032,
         BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button1-BorderedBackdropBorder-Disabled.blp",
+        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BorderedBackdropBorder-Disabled.png",
     }
 
     PopupTitleFrame "AdvancedPopupMenuTitle",

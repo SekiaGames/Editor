@@ -300,7 +300,7 @@ Frame "FRAME" "OptionsMenu" INHERITS "StandardFrameTemplate" {
                 SetPoint BOTTOMLEFT, "GammaSlider", TOPLEFT, 0.06, 0.005,
                 Width   0.007,
                 Height  0.007,
-                BackdropBackground  "UI\Widgets\Glues\GlueScreen-PullDown-Arrow.blp",
+                BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Pulldown-Arrow.png",
 	            BackdropBlendAll,
 
                 Frame "TEXT" "GammaNotchLabel" INHERITS "StandardLabelTextTemplate" {
@@ -696,12 +696,12 @@ Frame "DIALOG" "OptionsConfirmDialog" {
     DialogBackdrop "OptionsConfirmDialogBackdrop",
     Frame "BACKDROP" "OptionsConfirmDialogBackdrop" {
         BackdropTileBackground,
-        BackdropBackground  "UI\Widgets\BattleNet\bnet-dialoguebox-background.blp",
+        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-dialoguebox-background.png",
         BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
         BackdropCornerSize  0.064,
         BackdropBackgroundSize  0.128,
         BackdropBackgroundInsets 0.01 0.01 0.01 0.01,
-        BackdropEdgeFile  "UI\Widgets\BattleNet\bnet-dialoguebox-border.blp",
+        BackdropEdgeFile  "res://extract/UI/Widgets/BattleNet/bnet-dialoguebox-border.png",
 	    BackdropBlendAll,
     }
 

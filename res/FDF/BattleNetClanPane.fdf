@@ -240,12 +240,12 @@ Frame "DIALOG" "BattleNetClanInviteDialog" {
     DialogBackdrop "InviteDialogBackdrop",
     Frame "BACKDROP" "InviteDialogBackdrop" {
         BackdropTileBackground,
-        BackdropBackground  "UI\Widgets\BattleNet\bnet-dialoguebox-background.blp",
+        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-dialoguebox-background.png",
         BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
         BackdropCornerSize  0.064,
         BackdropBackgroundSize  0.128,
         BackdropBackgroundInsets 0.01 0.01 0.01 0.01,
-        BackdropEdgeFile  "UI\Widgets\BattleNet\bnet-dialoguebox-border.blp",
+        BackdropEdgeFile  "res://extract/UI/Widgets/BattleNet/bnet-dialoguebox-border.png",
 	    BackdropBlendAll,
     }
 
@@ -294,34 +294,34 @@ Frame "DIALOG" "BattleNetClanInviteDialog" {
 
 		ControlBackdrop "InviteRefreshButtonBackdropTemplate",
 		Frame "BACKDROP" "InviteRefreshButtonBackdropTemplate" {
-		    BackdropBackground  "UI\Widgets\BattleNet\bnet-refresh-up.blp",
+		    BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-refresh-up.png",
 		    BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 		    BackdropCornerSize  0.014,
 		    BackdropBackgroundSize  0.026,
 		    BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-		    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder.blp",
+		    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder.png",
             BackdropBlendAll,
 		}
 
 		ControlPushedBackdrop "InviteRefreshButtonPushedBackdropTemplate",
 		Frame "BACKDROP" "InviteRefreshButtonPushedBackdropTemplate" {
-		    BackdropBackground  "UI\Widgets\BattleNet\bnet-refresh-down.blp",
+		    BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-refresh-down.png",
 		    BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 		    BackdropCornerSize  0.014,
 		    BackdropBackgroundSize  0.026,
 		    BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-		    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder-Down.blp",
+		    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder-Down.png",
             BackdropBlendAll,
 		}
 
 		ControlDisabledBackdrop "InviteRefreshButtonDisabledBackdropTemplate",
 		Frame "BACKDROP" "InviteRefreshButtonDisabledBackdropTemplate" {
-		    BackdropBackground  "UI\Widgets\BattleNet\bnet-refresh-disabled.blp",
+		    BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-refresh-disabled.png",
 		    BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 		    BackdropCornerSize  0.014,
 		    BackdropBackgroundSize  0.026,
 		    BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-		    BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder-Disabled.blp",
+		    BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder-Disabled.png",
             BackdropBlendAll,
 		}
 

@@ -15,7 +15,7 @@ Frame "FRAME" "BattleNetUserListBoxItem" {
         UseActiveContext,
         SetAllPoints,
         BackdropBlendAll,
-        BackdropBackground  "UI\Widgets\BattleNet\bnet-userlist-back.blp",
+        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-userlist-back.png",
 
         Frame "BACKDROP" "UserListItemIcon" {
             UseActiveContext,
@@ -23,7 +23,7 @@ Frame "FRAME" "BattleNetUserListBoxItem" {
             Height 0.0175,
             Width 0.0325,
             SetPoint LEFT, "UserListItemBackdrop", LEFT, 0.016625, 0.0,
-            BackdropBackground  "UI\Widgets\BattleNet\chaticons\default2.blp",
+            BackdropBackground  "res://extract/UI/Widgets/BattleNet/chaticons/default2.png",
         }
 
         Frame "TEXT" "UserNameText" INHERITS "BattleNetListBoxTextTemplate" {

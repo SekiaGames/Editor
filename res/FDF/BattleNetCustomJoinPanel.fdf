@@ -11,23 +11,23 @@ Frame "POPUPMENU" "FilterPopupMenuTemplate" INHERITS "StandardPopupMenuTemplate"
     ControlBackdrop "FilterPopupMenuBackdrop",
     Frame "BACKDROP" "FilterPopupMenuBackdrop" {
         BackdropTileBackground,
-        BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBackground.blp",
+        BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBackground.png",
         BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
         BackdropCornerSize  0.016,
         BackdropBackgroundSize  0.032,
         BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button1-BorderedBackdropBorder.blp",
+        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BorderedBackdropBorder.png",
     }
 
     ControlDisabledBackdrop "FilterPopupMenuDisabledBackdrop",
     Frame "BACKDROP" "FilterPopupMenuDisabledBackdrop" {
         BackdropTileBackground,
-        BackdropBackground  "UI\Widgets\Glues\GlueScreen-Button1-BackdropBackground-Disabled.blp",
+        BackdropBackground  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BackdropBackground-Disabled.png",
         BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
         BackdropCornerSize  0.016,
         BackdropBackgroundSize  0.032,
         BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button1-BorderedBackdropBorder-Disabled.blp",
+        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button1-BorderedBackdropBorder-Disabled.png",
     }
 
     PopupTitleFrame "FilterPopupMenuTitle",
@@ -120,34 +120,34 @@ Frame "FRAME" "BattleNetCustomJoinPanel" {
 
 		    ControlBackdrop "GameRefreshButtonBackdropTemplate",
 		    Frame "BACKDROP" "GameRefreshButtonBackdropTemplate" {
-		        BackdropBackground  "UI\Widgets\BattleNet\bnet-refresh-up.blp",
+		        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-refresh-up.png",
 		        BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 		        BackdropCornerSize  0.014,
 		        BackdropBackgroundSize  0.026,
 		        BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-		        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder.blp",
+		        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder.png",
                 BackdropBlendAll,
 		    }
 
 		    ControlPushedBackdrop "GameRefreshButtonPushedBackdropTemplate",
 		    Frame "BACKDROP" "GameRefreshButtonPushedBackdropTemplate" {
-		        BackdropBackground  "UI\Widgets\BattleNet\bnet-refresh-down.blp",
+		        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-refresh-down.png",
 		        BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 		        BackdropCornerSize  0.014,
 		        BackdropBackgroundSize  0.026,
 		        BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-		        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder-Down.blp",
+		        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder-Down.png",
                 BackdropBlendAll,
 		    }
 
 		    ControlDisabledBackdrop "GameRefreshButtonDisabledBackdropTemplate",
 		    Frame "BACKDROP" "GameRefreshButtonDisabledBackdropTemplate" {
-		        BackdropBackground  "UI\Widgets\BattleNet\bnet-refresh-disabled.blp",
+		        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-refresh-disabled.png",
 		        BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
 		        BackdropCornerSize  0.014,
 		        BackdropBackgroundSize  0.026,
 		        BackdropBackgroundInsets 0.004 0.004 0.004 0.004,
-		        BackdropEdgeFile  "UI\Widgets\Glues\GlueScreen-Button2-BackdropBorder-Disabled.blp",
+		        BackdropEdgeFile  "res://extract/UI/Widgets/Glues/GlueScreen-Button2-BackdropBorder-Disabled.png",
                 BackdropBlendAll,
 		    }
 
@@ -287,12 +287,12 @@ Frame "DIALOG" "BattleNetCustomFilterDialog" {
     DialogBackdrop "CustomFilterDialogBackdrop",
     Frame "BACKDROP" "CustomFilterDialogBackdrop" {
         BackdropTileBackground,
-        BackdropBackground  "UI\Widgets\BattleNet\bnet-dialoguebox-background.blp",
+        BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-dialoguebox-background.png",
         BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
         BackdropCornerSize  0.064,
         BackdropBackgroundSize  0.128,
         BackdropBackgroundInsets 0.01 0.01 0.01 0.01,
-        BackdropEdgeFile  "UI\Widgets\BattleNet\bnet-dialoguebox-border.blp",
+        BackdropEdgeFile  "res://extract/UI/Widgets/BattleNet/bnet-dialoguebox-border.png",
 	    BackdropBlendAll,
     }
 

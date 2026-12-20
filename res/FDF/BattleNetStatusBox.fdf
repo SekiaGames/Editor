@@ -12,7 +12,7 @@ Frame "FRAME" "BattleNetStatusBox" {
         Frame "BACKDROP" "LogoBackdrop" {
             SetPoint TOPLEFT, "BattleNetStatusBox", TOPLEFT, 0.01, -0.01,
             SetPoint BOTTOMRIGHT, "BattleNetStatusBox", BOTTOMRIGHT, -0.01, 0.01,
-            BackdropBackground "UI\Glues\BattleNet\PlaceholderAd\bnet-logo-placeholder.blp",
+            BackdropBackground "res://extract/UI/Glues/BattleNet/PlaceholderAd/bnet-logo-placeholder.png",
             BackdropBlendAll,
         }
     }
@@ -77,7 +77,7 @@ Frame "FRAME" "BattleNetStatusBox" {
             Height 0.02,
             Width 0.02,
             SetPoint BOTTOMLEFT, "BattleNetStatusBox", BOTTOMLEFT, 0.015, 0.012,
-            BackdropBackground "UI\Widgets\BattleNet\bnet-tournament-clock.blp",
+            BackdropBackground "res://extract/UI/Widgets/BattleNet/bnet-tournament-clock.png",
             BackdropBlendAll,
         }
     }

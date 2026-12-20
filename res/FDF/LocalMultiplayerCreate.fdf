@@ -32,7 +32,7 @@ Frame "FRAME" "LocalMultiplayerCreate" INHERITS "StandardFrameTemplate" {
             Width 0.256,
             SetPoint TOPLEFT, "GameSpeedLabel", BOTTOMLEFT, 0.0, -0.001,
             BackdropBlendAll,
-            BackdropBackground  "UI\Widgets\BattleNet\bnet-slider-bar3.blp",
+            BackdropBackground  "res://extract/UI/Widgets/BattleNet/bnet-slider-bar3.png",
 
             Frame "SLIDER" "GameSpeedSlider" {
                 Height 0.032,
@@ -53,13 +53,13 @@ Frame "FRAME" "LocalMultiplayerCreate" INHERITS "StandardFrameTemplate" {
                     ControlBackdrop "GameSpeedThumbButtonBackdrop",
                     Frame "BACKDROP" "GameSpeedThumbButtonBackdrop" {
                         BackdropBlendAll,
-                        BackdropBackground  "UI\Widgets\Glues\SinglePlayerSkirmish-ScrollBarKnob.blp",
+                        BackdropBackground  "res://extract/UI/Widgets/Glues/SinglePlayerSkirmish-ScrollBarKnob.png",
                     }
 
                     ControlDisabledBackdrop "GameSpeedThumbButtonDisabledBackdrop",
                     Frame "BACKDROP" "GameSpeedThumbButtonDisabledBackdrop" {
                         BackdropBlendAll,
-                        BackdropBackground  "UI\Widgets\Glues\SinglePlayerSkirmish-ScrollBarKnobDisabled.blp",
+                        BackdropBackground  "res://extract/UI/Widgets/Glues/SinglePlayerSkirmish-ScrollBarKnobDisabled.png",
                     }
                 }
             }
