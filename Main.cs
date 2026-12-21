@@ -2182,7 +2182,7 @@ public partial class Main : Control
             return;
         }
         FileDialog dialog = NewFileDialog("导入高度图", FileDialog.FileModeEnum.OpenFile,
-            "*.png, *.jpg, *.jpeg, *.bmp, *.tga, *.webp", "图片 (*.png, *.jpg, *.bmp, *.tga)");
+            "*.png, *.jpg, *.jpeg, *.bmp, *.webp", "图片 (*.png, *.jpg, *.bmp, *.webp)");
         dialog.FileSelected += path =>
         {
             CloseFileDialog();

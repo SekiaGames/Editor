@@ -314,10 +314,6 @@ public sealed class TerrainShadowMap
         {
             path = "ReplaceableTextures/Shadows/" + path;
         }
-        if (path.EndsWith(".blp", StringComparison.OrdinalIgnoreCase))
-        {
-            path = path[..^4] + ".png";
-        }
         return System.IO.Path.HasExtension(path) ? path : path + ".png";
     }
 

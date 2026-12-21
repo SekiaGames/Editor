@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Text;
 using WorldEdit.Core.Edit;
 using WorldEdit.Core.Formats.W3x;
+using WorldEdit.Core.Tools;
 using WorldEdit.Edit;
 
 namespace WorldEdit.Core.Map;
@@ -546,6 +548,8 @@ public sealed class MapDocument
     {
         SyncEntriesFromMemory();
         EmbedUiFdf();
+        MapPathNormalizer.Configure(ResolveExtractRoot());
+        NormalizeEmbeddedPaths();
 
         string target = Path.GetFullPath(path);
         var manifest = Manifest ?? new GmapManifest();
@@ -574,6 +578,94 @@ public sealed class MapDocument
 
         GmapArchive.Write(target, manifest, payload);
         SourcePath = target;
+    }
+
+    private static string ResolveExtractRoot()
+    {
+        string workspace = WorldEdit.Assets.ExternalAssets.WorkspaceDir;
+        if (!string.IsNullOrEmpty(workspace))
+        {
+            string workspaceRoot = Path.Combine(workspace, "Editor", "extract");
+            if (Directory.Exists(workspaceRoot))
+            {
+                return workspaceRoot;
+            }
+        }
+        string projectRoot = Godot.ProjectSettings.GlobalizePath("res://extract");
+        return !string.IsNullOrEmpty(projectRoot) && Directory.Exists(projectRoot)
+            ? projectRoot.TrimEnd('/', '\\')
+            : null;
+    }
+
+    private void NormalizeEmbeddedPaths()
+    {
+        if (Info != null && !Info.Missing && !string.IsNullOrWhiteSpace(Info.LoadingScreenModel))
+        {
+            string model = MapPathNormalizer.NormalizePath(Info.LoadingScreenModel);
+            if (!string.Equals(model, Info.LoadingScreenModel, StringComparison.Ordinal))
+            {
+                Info.SetLoadingScreen(model, Info.LoadingScreenText, Info.LoadingScreenTitle, Info.LoadingScreenSubtitle);
+                Replace("war3map.w3i", Info.ToBytes());
+            }
+        }
+
+        byte[] skin = Find("war3mapSkin.txt");
+        if (skin != null)
+        {
+            byte[] normalizedSkin = MapPathNormalizer.NormalizeTextBytes(skin);
+            if (!ReferenceEquals(normalizedSkin, skin))
+            {
+                Replace("war3mapSkin.txt", normalizedSkin);
+            }
+        }
+
+        byte[] script = Find("war3map.j");
+        if (script != null)
+        {
+            byte[] normalizedScript = MapPathNormalizer.NormalizeJassBytes(script);
+            if (!ReferenceEquals(normalizedScript, script))
+            {
+                Replace("war3map.j", normalizedScript);
+            }
+        }
+
+        foreach (var pair in ObjectData)
+        {
+            bool changed = false;
+            foreach (W3xObjectDefinition definition in pair.Value.OriginalObjects)
+            {
+                changed |= NormalizeObjectDefinition(definition);
+            }
+            foreach (W3xObjectDefinition definition in pair.Value.CustomObjects)
+            {
+                changed |= NormalizeObjectDefinition(definition);
+            }
+            if (changed)
+            {
+                Replace(pair.Key, pair.Value.ToBytes());
+            }
+        }
+    }
+
+    private static bool NormalizeObjectDefinition(W3xObjectDefinition definition)
+    {
+        bool changed = false;
+        foreach (W3xObjectModification modification in definition.Modifications)
+        {
+            if (modification.Type != 3)
+            {
+                continue;
+            }
+            string value = modification.TextValue;
+            string normalized = MapPathNormalizer.NormalizeText(value);
+            if (string.Equals(value, normalized, StringComparison.Ordinal))
+            {
+                continue;
+            }
+            modification.ValueBytes = Encoding.UTF8.GetBytes(normalized);
+            changed = true;
+        }
+        return changed;
     }
 
     private void EmbedUiFdf()

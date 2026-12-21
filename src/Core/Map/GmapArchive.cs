@@ -157,11 +157,6 @@ public static class GmapArchive
             {
                 continue;
             }
-            string ext = Path.GetExtension(normalized).ToLowerInvariant();
-            if (ext is ".blp" or ".tga" or ".mdx" or ".mdl")
-            {
-                throw new InvalidDataException($"gmap 不能包含未转换的暴雪资源: {normalized}");
-            }
             if (!seen.Add(normalized))
             {
                 continue;

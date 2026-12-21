@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <Compile Include="../Launcher/Packages/Core/Tables/**/*.cs" Link="Shared/Tables/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../Extract/src/Core/Tools/MapPathNormalizer.cs" Link="Core/Tools/MapPathNormalizer.cs" />
   </ItemGroup>
 
   <PropertyGroup Condition="'$(Configuration)' == 'ExportRelease'">

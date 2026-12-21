@@ -27,7 +27,7 @@ public static class ModelLibrary
         string key = Normalize(name);
         string result = string.IsNullOrEmpty(key)
             ? null
-            : ResourceFile(key, ".tscn") ?? ResourceFile(key, ".glb");
+            : ResourceFile(key, ".tscn");
         SceneCache[name] = result;
         return result;
     }

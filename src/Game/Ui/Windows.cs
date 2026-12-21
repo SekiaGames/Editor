@@ -1521,7 +1521,7 @@ public static class Windows
     {
         var col = W.Col(8);
         col.CustomMinimumSize = new Vector2(820, 560);
-        col.AddChild(Banner("模型预览尚未实现。后续要解析 MDX 的 GEOS / MTLS / BONE / SEQS，直接在 Godot 里搭骨骼与材质。"));
+        col.AddChild(Banner("模型预览尚未实现。后续要解析模型文件的 GEOS / MTLS / BONE / SEQS，直接在 Godot 里搭骨骼与材质。"));
         var preview = new PanelContainer { CustomMinimumSize = new Vector2(0, 360), SizeFlagsVertical = Control.SizeFlags.ExpandFill };
         var sb = UiTheme.Box(Color.FromHtml("1b2026"), Color.FromHtml("3a3a3a"), 4);
         preview.AddThemeStyleboxOverride("panel", sb);

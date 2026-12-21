@@ -267,9 +267,7 @@ public sealed class W3iInfo
         }
         int probe = reader.Position;
         string path = reader.NullString(Encoding.UTF8);
-        if (!string.IsNullOrEmpty(path)
-            && path.EndsWith(".tga", StringComparison.OrdinalIgnoreCase)
-            && reader.Remaining >= 8)
+        if (IsMinimapPath(path) && reader.Remaining >= 8)
         {
             info._hasMinimapTga = true;
             info.MinimapTgaPath = path;
@@ -278,6 +276,22 @@ public sealed class W3iInfo
             return;
         }
         reader.Position = probe;
+    }
+
+    private static bool IsMinimapPath(string path)
+    {
+        if (string.IsNullOrEmpty(path) || path.Length > 260 || path.IndexOf('.') < 0)
+        {
+            return false;
+        }
+        foreach (char c in path)
+        {
+            if (c < 32 || c > 126)
+            {
+                return false;
+            }
+        }
+        return true;
     }
 
     private static void ReadPlayers(W3xBinaryReader reader, W3iInfo info)
