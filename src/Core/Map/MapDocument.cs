@@ -593,7 +593,7 @@ public sealed class MapDocument
         }
         string projectRoot = Godot.ProjectSettings.GlobalizePath("res://extract");
         return !string.IsNullOrEmpty(projectRoot) && Directory.Exists(projectRoot)
-            ? projectRoot.TrimEnd('/', '\\')
+            ? projectRoot.TrimEnd('/')
             : null;
     }
 

@@ -266,7 +266,7 @@ public static class ImportManagerView
             {
                 entryByName.TryGetValue(normalized, out MapDocument.Entry entry);
                 long size = entry?.Data?.Length ?? 0;
-                rows.Add(new ImportRow(import.FullPath.Replace('\\', '/'), normalized, size,
+                rows.Add(new ImportRow(import.FullPath, normalized, size,
                     entry == null ? "声明缺失" : $"导入({import.Flags})", true));
             }
             foreach (MapDocument.Entry entry in doc.Entries)
@@ -284,7 +284,7 @@ public static class ImportManagerView
                 {
                     continue;
                 }
-                rows.Add(new ImportRow(entry.Name.Replace('\\', '/'), normalized, entry.Data.Length, "未声明", false));
+                rows.Add(new ImportRow(entry.Name, normalized, entry.Data.Length, "未声明", false));
             }
             rows.Sort((left, right) => string.Compare(left.DisplayPath, right.DisplayPath, StringComparison.OrdinalIgnoreCase));
         }
@@ -400,7 +400,7 @@ public static class ImportManagerView
 
     private static bool ExistsInExtract(string displayPath)
     {
-        string path = displayPath.Replace('\\', '/').Trim('/');
+        string path = displayPath.Trim('/');
         if (ResourceLoader.Exists($"res://extract/{path}"))
         {
             return true;
@@ -412,7 +412,7 @@ public static class ImportManagerView
         => StandardFiles.Contains(normalized) || normalized.StartsWith("_locales/", StringComparison.Ordinal);
 
     private static string Normalize(string path)
-        => (path ?? "").Replace('\\', '/').Trim('/').ToLowerInvariant();
+        => (path ?? "").Trim('/').ToLowerInvariant();
 
     private static string FormatSize(long bytes)
     {

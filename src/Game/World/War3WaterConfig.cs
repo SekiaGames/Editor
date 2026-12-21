@@ -147,7 +147,7 @@ public sealed class War3WaterConfig
             return null;
         }
 
-        string prefix = texFile.Replace('\\', '/');
+        string prefix = texFile;
         var images = new Godot.Collections.Array<Image>();
         for (int i = 0; i < frameCount; i++)
         {

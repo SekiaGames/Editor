@@ -86,7 +86,7 @@ public static class GmapArchive
                 throw new InvalidDataException($"gmap 路径长度异常: {pathLength}");
             }
             byte[] pathBytes = reader.ReadBytes(pathLength);
-            string archivePath = Encoding.UTF8.GetString(pathBytes).TrimEnd('\0').Replace('\\', '/');
+            string archivePath = Encoding.UTF8.GetString(pathBytes).TrimEnd('\0');
             if (archivePath.StartsWith("res://", StringComparison.OrdinalIgnoreCase))
             {
                 archivePath = archivePath["res://".Length..];
@@ -152,7 +152,7 @@ public static class GmapArchive
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var entry in entries)
         {
-            string normalized = entry.Name.Replace('\\', '/').TrimStart('/');
+            string normalized = entry.Name.TrimStart('/');
             if (string.IsNullOrEmpty(normalized))
             {
                 continue;

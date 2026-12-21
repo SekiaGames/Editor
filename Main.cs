@@ -1486,7 +1486,7 @@ public partial class Main : Control
             ShowToast("找不到 Godot_mono，请设置 GODOT_BIN");
             return;
         }
-        string mapPath = Path.GetFullPath(_currentMap.SourcePath).Replace('\\', '/');
+        string mapPath = Path.GetFullPath(_currentMap.SourcePath);
         if (!BuildLauncher(launcherDir))
         {
             return;

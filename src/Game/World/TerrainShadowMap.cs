@@ -309,7 +309,7 @@ public sealed class TerrainShadowMap
 
     private static string ShadowTexturePath(string name)
     {
-        string path = name.Replace('\\', '/');
+        string path = name;
         if (!path.StartsWith("ReplaceableTextures", StringComparison.OrdinalIgnoreCase))
         {
             path = "ReplaceableTextures/Shadows/" + path;

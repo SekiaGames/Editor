@@ -44,7 +44,7 @@ public static class ModelLibrary
         {
             return null;
         }
-        return ResourceFile(key, ".png") ?? ResourceFile(name.Replace('\\', '/').Trim('/'), ".png");
+        return ResourceFile(key, ".png") ?? ResourceFile(name.Trim('/'), ".png");
     }
 
     public static int ApplyMissingMaterials(Node root, string scenePath)
@@ -122,7 +122,7 @@ public static class ModelLibrary
             return null;
         }
 
-        string[] segments = relative.Replace('\\', '/').Trim('/').Split('/', StringSplitOptions.RemoveEmptyEntries);
+        string[] segments = relative.Trim('/').Split('/', StringSplitOptions.RemoveEmptyEntries);
         if (segments.Length == 0)
         {
             return null;
@@ -194,7 +194,7 @@ public static class ModelLibrary
 
     private static string Normalize(string name)
     {
-        string key = name.Replace('\\', '/').Trim('/');
+        string key = name.Trim('/');
         int slash = key.LastIndexOf('/');
         int dot = key.LastIndexOf('.');
         return dot > slash && dot > 0 ? key[..dot] : key;

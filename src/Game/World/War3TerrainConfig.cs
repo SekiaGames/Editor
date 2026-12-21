@@ -96,7 +96,7 @@ public sealed class War3TerrainConfig
             out string line)) return DefaultBlightPath;
         string[] parts = line.Split(',');
         if (parts.Length < 2) return DefaultBlightPath;
-        string path = parts[1].Trim().Replace('\\', '/');
+        string path = parts[1].Trim();
         if (path.Length == 0) return DefaultBlightPath;
         return path.EndsWith(".png", StringComparison.OrdinalIgnoreCase) ? path : path + ".png";
     }
@@ -104,7 +104,7 @@ public sealed class War3TerrainConfig
     private static string PngPath(string directory, string file)
     {
         if (string.IsNullOrWhiteSpace(directory) || string.IsNullOrWhiteSpace(file)) return null;
-        return directory.Replace('\\', '/').TrimEnd('/') + "/" + file + ".png";
+        return directory.TrimEnd('/') + "/" + file + ".png";
     }
 
     private static string Trim(string value)

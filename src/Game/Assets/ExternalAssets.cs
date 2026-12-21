@@ -10,7 +10,7 @@ public static class ExternalAssets
 
     public static string ProjectDir { get; private set; }
     public static string WorkspaceDir { get; private set; }
-    public static string GmapDir => Path.Combine(WorkspaceDir ?? "", "test", "map_gmap").Replace('\\', '/');
+    public static string GmapDir => Path.Combine(WorkspaceDir ?? "", "test", "map_gmap");
     public static string ExtractPack { get; private set; }
     public static bool ExtractMounted { get; private set; }
 
@@ -32,7 +32,7 @@ public static class ExternalAssets
         }
         Core.Tools.CliPath.Workspace = WorkspaceDir;
 
-        ExtractPack = Path.Combine(GmapDir, PackName).Replace('\\', '/');
+        ExtractPack = Path.Combine(GmapDir, PackName);
 
         if (DirAccess.DirExistsAbsolute("res://extract"))
         {

@@ -109,7 +109,7 @@ public sealed class CliffTextureSet
         {
             return null;
         }
-        return dir.Replace('\\', '/').TrimEnd('/') + "/" + file + ".png";
+        return dir.TrimEnd('/') + "/" + file + ".png";
     }
 
     private static string SlkGroundTileFor(string cliffId)

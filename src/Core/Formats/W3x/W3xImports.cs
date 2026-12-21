@@ -12,7 +12,7 @@ public sealed class W3xImport
 
     public bool IsCustomPath => Flags is 10 or 13;
 
-    public string FullPath => IsCustomPath ? Path : "war3mapImported\\" + Path;
+    public string FullPath => IsCustomPath ? Path : "war3mapImported/" + Path;
 }
 
 public sealed class W3xImports

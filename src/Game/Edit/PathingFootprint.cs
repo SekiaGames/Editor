@@ -198,7 +198,7 @@ public static class PathingFootprint
         {
             return "";
         }
-        string value = raw.Trim().Replace('\\', '/');
+        string value = raw.Trim();
         if (value is "_" or "none" || value == "-")
         {
             return "";
