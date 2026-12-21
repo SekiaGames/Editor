@@ -7,8 +7,8 @@ public static class TeamColorStyle
 {
     public const int SlotCount = 28;
 
-    public const string TeamColorPathFormat = @"ReplaceableTextures\TeamColor\TeamColor{0:00}.png";
-    public const string TeamGlowPathFormat = @"ReplaceableTextures\TeamGlow\TeamGlow{0:00}.png";
+    public const string TeamColorPathFormat = "ReplaceableTextures/TeamColor/TeamColor{0:00}.png";
+    public const string TeamGlowPathFormat = "ReplaceableTextures/TeamGlow/TeamGlow{0:00}.png";
     public const string TeamColorDirectory = "TeamColor/";
     public const string TeamGlowDirectory = "TeamGlow/";
 

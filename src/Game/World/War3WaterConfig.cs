@@ -151,7 +151,7 @@ public sealed class War3WaterConfig
         var images = new Godot.Collections.Array<Image>();
         for (int i = 0; i < frameCount; i++)
         {
-            string path = $"{prefix}{(i < 10 ? "0" : "")}{i}.blp";
+            string path = $"{prefix}{(i < 10 ? "0" : "")}{i}.png";
             if (!War3Assets.Exists(path))
             {
                 GD.PushWarning($"[WATER] 缺少波纹贴图 {path}");

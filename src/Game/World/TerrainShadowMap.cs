@@ -309,12 +309,16 @@ public sealed class TerrainShadowMap
 
     private static string ShadowTexturePath(string name)
     {
-        string path = name.Replace('/', '\\');
+        string path = name.Replace('\\', '/');
         if (!path.StartsWith("ReplaceableTextures", StringComparison.OrdinalIgnoreCase))
         {
-            path = "ReplaceableTextures\\Shadows\\" + path;
+            path = "ReplaceableTextures/Shadows/" + path;
         }
-        return System.IO.Path.HasExtension(path) ? path : path + ".blp";
+        if (path.EndsWith(".blp", StringComparison.OrdinalIgnoreCase))
+        {
+            path = path[..^4] + ".png";
+        }
+        return System.IO.Path.HasExtension(path) ? path : path + ".png";
     }
 
     private Rect2I StampBounds(ShadowStamp stamp)

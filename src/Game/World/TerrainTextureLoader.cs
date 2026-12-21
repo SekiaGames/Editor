@@ -39,7 +39,7 @@ public sealed class TerrainTextureLoader
         string dir = Table.Get(row, "dir");
         string file = Table.Get(row, "file");
         if (string.IsNullOrEmpty(dir) || string.IsNullOrEmpty(file)) return null;
-        return dir.Replace('\\', '/') + "/" + file + ".blp";
+        return dir.Replace('\\', '/').TrimEnd('/') + "/" + file + ".png";
     }
 
     private static string SlkNameFor(string tileId)

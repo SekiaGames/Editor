@@ -5,8 +5,8 @@ namespace WorldEditor.Game;
 
 public static class SelectionCircleMesh
 {
-    public const string TextureName = @"ReplaceableTextures\Selection\SelectionCircleMed";
-    public const string TextureExtension = ".blp";
+    public const string TextureName = "ReplaceableTextures/Selection/SelectionCircleMed";
+    public const string TextureExtension = ".png";
     public const string ShaderPath = "res://assets/shaders/shadow_map.gdshader";
     public const int Steps = 8;
     public const float SplatOffset = 1f;

@@ -15,7 +15,7 @@ public sealed class War3TerrainConfig
     public sealed record CliffType(string TexturePath, string CliffModelDirectory,
         string RampModelDirectory, string GroundTile, string UpperTile);
 
-    public const string DefaultBlightPath = "TerrainArt/Blight/Ashen_Blight.blp";
+    public const string DefaultBlightPath = "TerrainArt/Blight/Ashen_Blight.png";
 
     private readonly Dictionary<string, GroundType> _ground = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, CliffType> _cliffs = new(StringComparer.OrdinalIgnoreCase);
@@ -53,7 +53,7 @@ public sealed class War3TerrainConfig
         {
             string id = table.Get(row, "tileID");
             if (string.IsNullOrWhiteSpace(id) || _ground.ContainsKey(id)) continue;
-            _ground[id] = new GroundType(BlpPath(table.Get(row, "dir"), table.Get(row, "file")),
+            _ground[id] = new GroundType(PngPath(table.Get(row, "dir"), table.Get(row, "file")),
                 table.Get(row, "comment") ?? id);
         }
     }
@@ -67,7 +67,7 @@ public sealed class War3TerrainConfig
             string ground = table.Get(row, "groundTile");
             string upper = table.Get(row, "upperTile");
             _cliffs[id] = new CliffType(
-                BlpPath(table.Get(row, "texDir"), table.Get(row, "texFile")),
+                PngPath(table.Get(row, "texDir"), table.Get(row, "texFile")),
                 Trim(table.Get(row, "cliffModelDir")),
                 Trim(table.Get(row, "rampModelDir")),
                 string.IsNullOrWhiteSpace(ground) ? null : ground,
@@ -98,13 +98,13 @@ public sealed class War3TerrainConfig
         if (parts.Length < 2) return DefaultBlightPath;
         string path = parts[1].Trim().Replace('\\', '/');
         if (path.Length == 0) return DefaultBlightPath;
-        return path.EndsWith(".blp", StringComparison.OrdinalIgnoreCase) ? path : path + ".blp";
+        return path.EndsWith(".png", StringComparison.OrdinalIgnoreCase) ? path : path + ".png";
     }
 
-    private static string BlpPath(string directory, string file)
+    private static string PngPath(string directory, string file)
     {
         if (string.IsNullOrWhiteSpace(directory) || string.IsNullOrWhiteSpace(file)) return null;
-        return directory.Replace('\\', '/').TrimEnd('/') + "/" + file + ".blp";
+        return directory.Replace('\\', '/').TrimEnd('/') + "/" + file + ".png";
     }
 
     private static string Trim(string value)
