@@ -15,6 +15,6 @@ public static class GmapTables
                 tables.Add(table);
             }
         }
-        return MapTables.Pack(tables);
+        return MapTables.Pack(tables, WorldEdit.Assets.TableRegistry.Instance);
     }
 }
