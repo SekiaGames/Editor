@@ -1,13 +1,13 @@
 [gd_scene load_steps=7 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/Creeps/IronGolem/IronGolem_portrait.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/IronGolem/IronGolem_portrait.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/IronGolem/IronGolem_portrait.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/IronGolem/IronGolem_portrait.mat2.tres" id="mat_2"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/IronGolem/IronGolem_portrait.anim.tres" id="anim_lib"]
-[ext_resource type="PackedScene" path="res://extract/Units/Creeps/IronGolem/IronGolem_portrait.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/IronGolem/IronGolem_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/IronGolem/IronGolem_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/IronGolem/IronGolem_Portrait.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/IronGolem/IronGolem_Portrait.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/IronGolem/IronGolem_Portrait.anim.tres" id="anim_lib"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/IronGolem/IronGolem_Portrait.fx0.tscn" id="fx_0"]
 
-[node name="IronGolem_portrait" type="Node3D"]
+[node name="IronGolem_Portrait" type="Node3D"]
 metadata/war3_billboard_bones = "Plane12,Plane17,Plane13,Plane20,Plane11,Plane14,Plane18,Plane19,Plane15,Plane16"
 
 [node name="Model" parent="." instance=ExtResource("1_model")]

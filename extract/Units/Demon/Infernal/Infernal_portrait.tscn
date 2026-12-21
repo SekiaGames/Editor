@@ -1,17 +1,17 @@
 [gd_scene load_steps=11 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/Demon/Infernal/Infernal_portrait.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/Infernal_portrait.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/Infernal_portrait.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/Infernal_portrait.mat2.tres" id="mat_2"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/Infernal_portrait.mat3.tres" id="mat_3"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/Infernal_portrait.mat4.tres" id="mat_4"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/Infernal_portrait.mat5.tres" id="mat_5"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/Infernal_portrait.mat6.tres" id="mat_6"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/Demon/Infernal/Infernal_portrait.anim.tres" id="anim_lib"]
-[ext_resource type="PackedScene" path="res://extract/Units/Demon/Infernal/Infernal_portrait.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/Demon/Infernal/Infernal_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/Infernal_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/Infernal_Portrait.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/Infernal_Portrait.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/Infernal_Portrait.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/Infernal_Portrait.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/Infernal_Portrait.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Infernal/Infernal_Portrait.mat6.tres" id="mat_6"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Demon/Infernal/Infernal_Portrait.anim.tres" id="anim_lib"]
+[ext_resource type="PackedScene" path="res://extract/Units/Demon/Infernal/Infernal_Portrait.fx0.tscn" id="fx_0"]
 
-[node name="Infernal_portrait" type="Node3D"]
+[node name="Infernal_Portrait" type="Node3D"]
 metadata/war3_billboard_bones = "Fire27,Fire26,Fire11,Plane31X,Plane27,Plane16,Plane14,Fire08,Plane26,Plane21,Plane03,Plane04,Fire05,Plane01,Plane08,Fire10,Plane28"
 
 [node name="Model" parent="." instance=ExtResource("1_model")]

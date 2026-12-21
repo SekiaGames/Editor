@@ -1,15 +1,15 @@
 [gd_scene load_steps=9 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/Human/GyroCopter/GyroCopter_portrait.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/GyroCopter/GyroCopter_portrait.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/GyroCopter/GyroCopter_portrait.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/GyroCopter/GyroCopter_portrait.mat2.tres" id="mat_2"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/GyroCopter/GyroCopter_portrait.mat3.tres" id="mat_3"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/Human/GyroCopter/GyroCopter_portrait.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Human/GyroCopter/GyroCopter_portrait.tree.tres" id="anim_tree"]
-[ext_resource type="PackedScene" path="res://extract/Units/Human/GyroCopter/GyroCopter_portrait.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/Human/GyroCopter/GyroCopter_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/GyroCopter/GyroCopter_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/GyroCopter/GyroCopter_Portrait.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/GyroCopter/GyroCopter_Portrait.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/GyroCopter/GyroCopter_Portrait.mat3.tres" id="mat_3"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Human/GyroCopter/GyroCopter_Portrait.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Human/GyroCopter/GyroCopter_Portrait.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/Human/GyroCopter/GyroCopter_Portrait.fx0.tscn" id="fx_0"]
 
-[node name="GyroCopter_portrait" type="Node3D"]
+[node name="GyroCopter_Portrait" type="Node3D"]
 metadata/war3_billboard_bones = "Object04"
 
 [node name="Model" parent="." instance=ExtResource("1_model")]

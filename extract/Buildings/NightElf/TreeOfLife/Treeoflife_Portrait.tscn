@@ -1,13 +1,13 @@
 [gd_scene load_steps=7 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Buildings/NightElf/TreeOfLife/Treeoflife_Portrait.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Buildings/NightElf/TreeOfLife/Treeoflife_Portrait.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Buildings/NightElf/TreeOfLife/Treeoflife_Portrait.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Buildings/NightElf/TreeOfLife/Treeoflife_Portrait.mat2.tres" id="mat_2"]
-[ext_resource type="AnimationLibrary" path="res://extract/Buildings/NightElf/TreeOfLife/Treeoflife_Portrait.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/NightElf/TreeOfLife/Treeoflife_Portrait.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/NightElf/TreeOfLife/TreeOfLife_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/NightElf/TreeOfLife/TreeOfLife_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/NightElf/TreeOfLife/TreeOfLife_Portrait.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/NightElf/TreeOfLife/TreeOfLife_Portrait.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/NightElf/TreeOfLife/TreeOfLife_Portrait.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/NightElf/TreeOfLife/TreeOfLife_Portrait.tree.tres" id="anim_tree"]
 
-[node name="Treeoflife_Portrait" type="Node3D"]
+[node name="TreeOfLife_Portrait" type="Node3D"]
 metadata/war3_model_events = PackedStringArray("Morph|node49|SNDxAROO|0", "Morph Alternate|node50|SNDxAUPR|0")
 metadata/war3_billboard_bones = "Portrait Glow"
 metadata/war3_model_bounds_min = Vector3(-110.492, 17.2924, -111.167)

@@ -1,16 +1,16 @@
 [gd_scene load_steps=10 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain_portrait.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain_portrait.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain_portrait.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain_portrait.mat2.tres" id="mat_2"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain_portrait.mat3.tres" id="mat_3"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain_portrait.mat4.tres" id="mat_4"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain_portrait.mat5.tres" id="mat_5"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain_portrait.mat6.tres" id="mat_6"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain_portrait.anim.tres" id="anim_lib"]
+[ext_resource type="PackedScene" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain_Portrait.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain_Portrait.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain_Portrait.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain_Portrait.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain_Portrait.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain_Portrait.mat6.tres" id="mat_6"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Orc/HeroTaurenChieftain/HeroTaurenChieftain_Portrait.anim.tres" id="anim_lib"]
 
-[node name="HeroTaurenChieftain_portrait" type="Node3D"]
+[node name="HeroTaurenChieftain_Portrait" type="Node3D"]
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 

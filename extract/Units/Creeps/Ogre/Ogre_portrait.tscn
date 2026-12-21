@@ -1,12 +1,12 @@
 [gd_scene load_steps=6 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/Creeps/Ogre/Ogre_portrait.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/Ogre/Ogre_portrait.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/Ogre/Ogre_portrait.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/Ogre/Ogre_portrait.mat2.tres" id="mat_2"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/Ogre/Ogre_portrait.anim.tres" id="anim_lib"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/Ogre/Ogre_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/Ogre/Ogre_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/Ogre/Ogre_Portrait.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/Ogre/Ogre_Portrait.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/Ogre/Ogre_Portrait.anim.tres" id="anim_lib"]
 
-[node name="Ogre_portrait" type="Node3D"]
+[node name="Ogre_Portrait" type="Node3D"]
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 

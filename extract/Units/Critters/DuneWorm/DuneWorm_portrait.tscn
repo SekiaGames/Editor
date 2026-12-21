@@ -1,11 +1,11 @@
 [gd_scene load_steps=5 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/Critters/DuneWorm/DuneWorm_portrait.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Critters/DuneWorm/DuneWorm_portrait.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Critters/DuneWorm/DuneWorm_portrait.mat1.tres" id="mat_1"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/Critters/DuneWorm/DuneWorm_portrait.anim.tres" id="anim_lib"]
+[ext_resource type="PackedScene" path="res://extract/Units/Critters/DuneWorm/DuneWorm_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Critters/DuneWorm/DuneWorm_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Critters/DuneWorm/DuneWorm_Portrait.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Critters/DuneWorm/DuneWorm_Portrait.anim.tres" id="anim_lib"]
 
-[node name="DuneWorm_portrait" type="Node3D"]
+[node name="DuneWorm_Portrait" type="Node3D"]
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 

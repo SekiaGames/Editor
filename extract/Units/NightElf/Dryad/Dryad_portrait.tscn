@@ -1,12 +1,12 @@
 [gd_scene load_steps=6 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/NightElf/Dryad/Dryad_portrait.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/Dryad/Dryad_portrait.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/Dryad/Dryad_portrait.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/Dryad/Dryad_portrait.mat2.tres" id="mat_2"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/NightElf/Dryad/Dryad_portrait.anim.tres" id="anim_lib"]
+[ext_resource type="PackedScene" path="res://extract/Units/NightElf/Dryad/Dryad_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/Dryad/Dryad_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/Dryad/Dryad_Portrait.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/Dryad/Dryad_Portrait.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/NightElf/Dryad/Dryad_Portrait.anim.tres" id="anim_lib"]
 
-[node name="Dryad_portrait" type="Node3D"]
+[node name="Dryad_Portrait" type="Node3D"]
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 

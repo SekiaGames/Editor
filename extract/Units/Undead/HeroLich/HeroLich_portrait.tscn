@@ -1,14 +1,14 @@
 [gd_scene load_steps=8 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/Undead/HeroLich/HeroLich_portrait.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/HeroLich/HeroLich_portrait.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/HeroLich/HeroLich_portrait.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/HeroLich/HeroLich_portrait.mat2.tres" id="mat_2"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/Undead/HeroLich/HeroLich_portrait.anim.tres" id="anim_lib"]
-[ext_resource type="PackedScene" path="res://extract/Units/Undead/HeroLich/HeroLich_portrait.fx0.tscn" id="fx_0"]
-[ext_resource type="PackedScene" path="res://extract/Units/Undead/HeroLich/HeroLich_portrait.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/HeroLich/HeroLich_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/HeroLich/HeroLich_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/HeroLich/HeroLich_Portrait.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/HeroLich/HeroLich_Portrait.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Undead/HeroLich/HeroLich_Portrait.anim.tres" id="anim_lib"]
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/HeroLich/HeroLich_Portrait.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/HeroLich/HeroLich_Portrait.fx1.tscn" id="fx_1"]
 
-[node name="HeroLich_portrait" type="Node3D"]
+[node name="HeroLich_Portrait" type="Node3D"]
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 

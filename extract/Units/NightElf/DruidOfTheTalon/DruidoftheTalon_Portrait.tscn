@@ -1,14 +1,14 @@
 [gd_scene load_steps=8 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/NightElf/DruidOfTheTalon/DruidoftheTalon_Portrait.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/DruidOfTheTalon/DruidoftheTalon_Portrait.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/DruidOfTheTalon/DruidoftheTalon_Portrait.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/DruidOfTheTalon/DruidoftheTalon_Portrait.mat2.tres" id="mat_2"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/DruidOfTheTalon/DruidoftheTalon_Portrait.mat3.tres" id="mat_3"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/DruidOfTheTalon/DruidoftheTalon_Portrait.mat4.tres" id="mat_4"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/NightElf/DruidOfTheTalon/DruidoftheTalon_Portrait.anim.tres" id="anim_lib"]
+[ext_resource type="PackedScene" path="res://extract/Units/NightElf/DruidOfTheTalon/DruidOfTheTalon_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/DruidOfTheTalon/DruidOfTheTalon_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/DruidOfTheTalon/DruidOfTheTalon_Portrait.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/DruidOfTheTalon/DruidOfTheTalon_Portrait.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/DruidOfTheTalon/DruidOfTheTalon_Portrait.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/NightElf/DruidOfTheTalon/DruidOfTheTalon_Portrait.mat4.tres" id="mat_4"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/NightElf/DruidOfTheTalon/DruidOfTheTalon_Portrait.anim.tres" id="anim_lib"]
 
-[node name="DruidoftheTalon_Portrait" type="Node3D"]
+[node name="DruidOfTheTalon_Portrait" type="Node3D"]
 metadata/war3_billboard_bones = "Plane01ArchDruid06"
 
 [node name="Model" parent="." instance=ExtResource("1_model")]

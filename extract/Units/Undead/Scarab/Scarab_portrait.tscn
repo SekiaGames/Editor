@@ -1,10 +1,10 @@
 [gd_scene load_steps=4 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/Undead/Scarab/Scarab_portrait.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/Scarab/Scarab_portrait.mat0.tres" id="mat_0"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/Undead/Scarab/Scarab_portrait.anim.tres" id="anim_lib"]
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/Scarab/Scarab_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/Scarab/Scarab_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Undead/Scarab/Scarab_Portrait.anim.tres" id="anim_lib"]
 
-[node name="Scarab_portrait" type="Node3D"]
+[node name="Scarab_Portrait" type="Node3D"]
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 

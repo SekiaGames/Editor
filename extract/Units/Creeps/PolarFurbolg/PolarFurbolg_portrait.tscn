@@ -1,11 +1,11 @@
 [gd_scene load_steps=5 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/Creeps/PolarFurbolg/PolarFurbolg_portrait.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/PolarFurbolg/PolarFurbolg_portrait.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/PolarFurbolg/PolarFurbolg_portrait.mat1.tres" id="mat_1"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/PolarFurbolg/PolarFurbolg_portrait.anim.tres" id="anim_lib"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/PolarFurbolg/PolarFurbolg_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/PolarFurbolg/PolarFurbolg_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/PolarFurbolg/PolarFurbolg_Portrait.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/PolarFurbolg/PolarFurbolg_Portrait.anim.tres" id="anim_lib"]
 
-[node name="PolarFurbolg_portrait" type="Node3D"]
+[node name="PolarFurbolg_Portrait" type="Node3D"]
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 

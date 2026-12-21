@@ -1,12 +1,12 @@
 [gd_scene load_steps=6 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/Orc/SerpentWard/SerpentWard_portrait.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/SerpentWard/SerpentWard_portrait.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/SerpentWard/SerpentWard_portrait.mat1.tres" id="mat_1"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/Orc/SerpentWard/SerpentWard_portrait.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Orc/SerpentWard/SerpentWard_portrait.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/Orc/SerpentWard/SerpentWard_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/SerpentWard/SerpentWard_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/SerpentWard/SerpentWard_Portrait.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Orc/SerpentWard/SerpentWard_Portrait.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Orc/SerpentWard/SerpentWard_Portrait.tree.tres" id="anim_tree"]
 
-[node name="SerpentWard_portrait" type="Node3D"]
+[node name="SerpentWard_Portrait" type="Node3D"]
 metadata/war3_billboard_bones = "Plane17,Plane18,Plane22"
 
 [node name="Model" parent="." instance=ExtResource("1_model")]

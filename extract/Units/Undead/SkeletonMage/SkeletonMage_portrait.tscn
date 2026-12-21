@@ -1,15 +1,15 @@
 [gd_scene load_steps=9 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/Undead/SkeletonMage/SkeletonMage_portrait.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/SkeletonMage/SkeletonMage_portrait.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/SkeletonMage/SkeletonMage_portrait.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/SkeletonMage/SkeletonMage_portrait.mat2.tres" id="mat_2"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/SkeletonMage/SkeletonMage_portrait.mat3.tres" id="mat_3"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/SkeletonMage/SkeletonMage_portrait.mat4.tres" id="mat_4"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/Undead/SkeletonMage/SkeletonMage_portrait.anim.tres" id="anim_lib"]
-[ext_resource type="PackedScene" path="res://extract/Units/Undead/SkeletonMage/SkeletonMage_portrait.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/SkeletonMage/SkeletonMage_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/SkeletonMage/SkeletonMage_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/SkeletonMage/SkeletonMage_Portrait.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/SkeletonMage/SkeletonMage_Portrait.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/SkeletonMage/SkeletonMage_Portrait.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/SkeletonMage/SkeletonMage_Portrait.mat4.tres" id="mat_4"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Undead/SkeletonMage/SkeletonMage_Portrait.anim.tres" id="anim_lib"]
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/SkeletonMage/SkeletonMage_Portrait.fx0.tscn" id="fx_0"]
 
-[node name="SkeletonMage_portrait" type="Node3D"]
+[node name="SkeletonMage_Portrait" type="Node3D"]
 metadata/war3_billboard_bones = "Plane01,EyeL02,EyeR02"
 
 [node name="Model" parent="." instance=ExtResource("1_model")]

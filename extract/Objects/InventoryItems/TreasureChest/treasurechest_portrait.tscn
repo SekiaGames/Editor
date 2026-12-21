@@ -1,15 +1,15 @@
 [gd_scene load_steps=9 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Objects/InventoryItems/TreasureChest/treasurechest_portrait.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/TreasureChest/treasurechest_portrait.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/TreasureChest/treasurechest_portrait.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/TreasureChest/treasurechest_portrait.mat2.tres" id="mat_2"]
-[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/TreasureChest/treasurechest_portrait.mat3.tres" id="mat_3"]
-[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/TreasureChest/treasurechest_portrait.mat4.tres" id="mat_4"]
-[ext_resource type="AnimationLibrary" path="res://extract/Objects/InventoryItems/TreasureChest/treasurechest_portrait.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Objects/InventoryItems/TreasureChest/treasurechest_portrait.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Objects/InventoryItems/TreasureChest/TreasureChest_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/TreasureChest/TreasureChest_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/TreasureChest/TreasureChest_Portrait.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/TreasureChest/TreasureChest_Portrait.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/TreasureChest/TreasureChest_Portrait.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/TreasureChest/TreasureChest_Portrait.mat4.tres" id="mat_4"]
+[ext_resource type="AnimationLibrary" path="res://extract/Objects/InventoryItems/TreasureChest/TreasureChest_Portrait.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Objects/InventoryItems/TreasureChest/TreasureChest_Portrait.tree.tres" id="anim_tree"]
 
-[node name="treasurechest_portrait" type="Node3D"]
+[node name="TreasureChest_Portrait" type="Node3D"]
 metadata/war3_billboard_bones = "Plane05,Plane07,Plane08,Plane09"
 
 [node name="Model" parent="." instance=ExtResource("1_model")]

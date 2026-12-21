@@ -1,16 +1,16 @@
 [gd_scene load_steps=10 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/Undead/FrostWyrm/FrostWyrm_portrait.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/FrostWyrm/FrostWyrm_portrait.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/FrostWyrm/FrostWyrm_portrait.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/FrostWyrm/FrostWyrm_portrait.mat2.tres" id="mat_2"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/FrostWyrm/FrostWyrm_portrait.mat3.tres" id="mat_3"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/FrostWyrm/FrostWyrm_portrait.mat4.tres" id="mat_4"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/Undead/FrostWyrm/FrostWyrm_portrait.anim.tres" id="anim_lib"]
-[ext_resource type="PackedScene" path="res://extract/Units/Undead/FrostWyrm/FrostWyrm_portrait.fx0.tscn" id="fx_0"]
-[ext_resource type="PackedScene" path="res://extract/Units/Undead/FrostWyrm/FrostWyrm_portrait.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/FrostWyrm/FrostWyrm_Portrait.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/FrostWyrm/FrostWyrm_Portrait.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/FrostWyrm/FrostWyrm_Portrait.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/FrostWyrm/FrostWyrm_Portrait.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/FrostWyrm/FrostWyrm_Portrait.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/FrostWyrm/FrostWyrm_Portrait.mat4.tres" id="mat_4"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Undead/FrostWyrm/FrostWyrm_Portrait.anim.tres" id="anim_lib"]
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/FrostWyrm/FrostWyrm_Portrait.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/FrostWyrm/FrostWyrm_Portrait.fx1.tscn" id="fx_1"]
 
-[node name="FrostWyrm_portrait" type="Node3D"]
+[node name="FrostWyrm_Portrait" type="Node3D"]
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 
