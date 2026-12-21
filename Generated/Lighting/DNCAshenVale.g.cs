@@ -1,5 +1,4 @@
-﻿using Godot;
-
+using Godot;
 
 namespace WorldEditor.Game.Generated.Lighting;
 

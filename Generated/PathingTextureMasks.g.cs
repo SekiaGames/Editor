@@ -1,4 +1,3 @@
-﻿
 namespace WorldEditor.Game.Generated.Tables;
 
 internal static class PathingTextureMasks

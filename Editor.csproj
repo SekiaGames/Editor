@@ -7,6 +7,10 @@
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Include="../Launcher/Packages/Core/Tables/**/*.cs" Link="Shared/Tables/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
   <PropertyGroup Condition="'$(Configuration)' == 'ExportRelease'">
     <PublishAot>true</PublishAot>
     <NoWarn>$(NoWarn);IL2026;IL2067;IL2070;IL2072;IL2075;IL2077;IL2104;IL3050;IL3053</NoWarn>
