@@ -1,17 +1,17 @@
 [gd_scene load_steps=11 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/Undead/Meatwagon/Meatwagon.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/Meatwagon/Meatwagon.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/Meatwagon/Meatwagon.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/Meatwagon/Meatwagon.mat2.tres" id="mat_2"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/Meatwagon/Meatwagon.mat3.tres" id="mat_3"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/Meatwagon/Meatwagon.mat4.tres" id="mat_4"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/Undead/Meatwagon/Meatwagon.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Undead/Meatwagon/Meatwagon.tree.tres" id="anim_tree"]
-[ext_resource type="PackedScene" path="res://extract/Units/Undead/Meatwagon/Meatwagon.fx0.tscn" id="fx_0"]
-[ext_resource type="PackedScene" path="res://extract/Units/Undead/Meatwagon/Meatwagon.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/MeatWagon/MeatWagon.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/MeatWagon/MeatWagon.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/MeatWagon/MeatWagon.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/MeatWagon/MeatWagon.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/MeatWagon/MeatWagon.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/MeatWagon/MeatWagon.mat4.tres" id="mat_4"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Undead/MeatWagon/MeatWagon.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Undead/MeatWagon/MeatWagon.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/MeatWagon/MeatWagon.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/MeatWagon/MeatWagon.fx1.tscn" id="fx_1"]
 
-[node name="Meatwagon" type="Node3D"]
+[node name="MeatWagon" type="Node3D"]
 metadata/war3_model_events = PackedStringArray("walk|node101|FPTxFWR0|0,0.389,0.778,1.167,1.556,1.945", "walk|node102|FPTxFWL0|0,0.389,0.778,1.167,1.556,1.945", "walk|node103|FPTyFWL0|0.195,0.584,0.972,1.361,1.75,2.139", "walk|node104|FPTyFWR0|0.195,0.584,0.972,1.361,1.75,2.139", "Attack|node105|SNDXKMTW|0.7", "Death|node100|SNDXDMTW|0.067")
 metadata/war3_model_bounds_min = Vector3(-132.215, -1.56354, -100.808)
 metadata/war3_model_bounds_max = Vector3(87.5207, 156.28, 99.2114)

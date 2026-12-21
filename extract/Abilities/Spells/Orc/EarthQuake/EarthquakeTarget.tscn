@@ -1,14 +1,14 @@
 [gd_scene load_steps=8 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/EarthQuake/EarthquakeTarget.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Orc/EarthQuake/EarthquakeTarget.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Orc/EarthQuake/EarthquakeTarget.mat1.tres" id="mat_1"]
-[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Orc/EarthQuake/EarthquakeTarget.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Orc/EarthQuake/EarthquakeTarget.tree.tres" id="anim_tree"]
-[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/EarthQuake/EarthquakeTarget.fx0.tscn" id="fx_0"]
-[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/EarthQuake/EarthquakeTarget.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/EarthQuake/EarthQuakeTarget.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Orc/EarthQuake/EarthQuakeTarget.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Orc/EarthQuake/EarthQuakeTarget.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Orc/EarthQuake/EarthQuakeTarget.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Orc/EarthQuake/EarthQuakeTarget.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/EarthQuake/EarthQuakeTarget.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/EarthQuake/EarthQuakeTarget.fx1.tscn" id="fx_1"]
 
-[node name="EarthquakeTarget" type="Node3D"]
+[node name="EarthQuakeTarget" type="Node3D"]
 metadata/war3_model_events = PackedStringArray("Birth|node16|UBRATHND|0.866", "Birth|node17|SNDXAEQK|0", "Stand|node18|UBRbTHND|0.067", "Stand|node19|UBRdTHND|1.568", "Stand|node20|UBReTHND|3.326", "Stand|node21|UBRfTHND|4.689", "Stand|node22|UBRgTHND|6.746", "Stand|node23|UBRcTHND|8.554")
 metadata/war3_billboard_bones = "Plane60,Plane61"
 metadata/war3_model_bounds_min = Vector3(-188.054, -18.4748, -236.737)

@@ -1,17 +1,17 @@
 [gd_scene load_steps=11 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Objects/InventoryItems/Tome/tome.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/Tome/tome.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/Tome/tome.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/Tome/tome.mat2.tres" id="mat_2"]
-[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/Tome/tome.mat3.tres" id="mat_3"]
-[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/Tome/tome.mat4.tres" id="mat_4"]
-[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/Tome/tome.mat5.tres" id="mat_5"]
-[ext_resource type="AnimationLibrary" path="res://extract/Objects/InventoryItems/Tome/tome.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Objects/InventoryItems/Tome/tome.tree.tres" id="anim_tree"]
-[ext_resource type="PackedScene" path="res://extract/Objects/InventoryItems/Tome/tome.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Objects/InventoryItems/Tome/Tome.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/Tome/Tome.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/Tome/Tome.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/Tome/Tome.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/Tome/Tome.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/Tome/Tome.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Objects/InventoryItems/Tome/Tome.mat5.tres" id="mat_5"]
+[ext_resource type="AnimationLibrary" path="res://extract/Objects/InventoryItems/Tome/Tome.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Objects/InventoryItems/Tome/Tome.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Objects/InventoryItems/Tome/Tome.fx0.tscn" id="fx_0"]
 
-[node name="tome" type="Node3D"]
+[node name="Tome" type="Node3D"]
 metadata/war3_model_events = PackedStringArray("Death|node12|SPNxTOBO|0")
 metadata/war3_billboard_bones = "Plane07,Plane08,Dummy01"
 metadata/war3_model_bounds_min = Vector3(-38.5855, 18.113, -43.2509)

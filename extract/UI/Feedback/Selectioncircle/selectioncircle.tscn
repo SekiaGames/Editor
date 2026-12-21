@@ -1,12 +1,12 @@
 [gd_scene load_steps=6 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/UI/Feedback/Selectioncircle/selectioncircle.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/UI/Feedback/Selectioncircle/selectioncircle.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/UI/Feedback/Selectioncircle/selectioncircle.mat1.tres" id="mat_1"]
-[ext_resource type="AnimationLibrary" path="res://extract/UI/Feedback/Selectioncircle/selectioncircle.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/UI/Feedback/Selectioncircle/selectioncircle.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/UI/Feedback/SelectionCircle/SelectionCircle.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Feedback/SelectionCircle/SelectionCircle.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Feedback/SelectionCircle/SelectionCircle.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/UI/Feedback/SelectionCircle/SelectionCircle.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/UI/Feedback/SelectionCircle/SelectionCircle.tree.tres" id="anim_tree"]
 
-[node name="selectioncircle" type="Node3D"]
+[node name="SelectionCircle" type="Node3D"]
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 

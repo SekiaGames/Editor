@@ -1,9 +1,9 @@
 [gd_scene load_steps=3 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Doodads/LordaeronSummer/Plants/Wheat/wheat.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Doodads/LordaeronSummer/Plants/Wheat/wheat.mat0.tres" id="mat_0"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/LordaeronSummer/Plants/Wheat/Wheat.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/LordaeronSummer/Plants/Wheat/Wheat.mat0.tres" id="mat_0"]
 
-[node name="wheat" type="Node3D"]
+[node name="Wheat" type="Node3D"]
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 

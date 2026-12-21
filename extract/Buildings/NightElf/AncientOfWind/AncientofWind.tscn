@@ -1,17 +1,17 @@
 [gd_scene load_steps=11 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Buildings/NightElf/AncientOfWind/AncientofWind.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Buildings/NightElf/AncientOfWind/AncientofWind.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Buildings/NightElf/AncientOfWind/AncientofWind.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Buildings/NightElf/AncientOfWind/AncientofWind.mat2.tres" id="mat_2"]
-[ext_resource type="ShaderMaterial" path="res://extract/Buildings/NightElf/AncientOfWind/AncientofWind.mat3.tres" id="mat_3"]
-[ext_resource type="ShaderMaterial" path="res://extract/Buildings/NightElf/AncientOfWind/AncientofWind.mat4.tres" id="mat_4"]
-[ext_resource type="ShaderMaterial" path="res://extract/Buildings/NightElf/AncientOfWind/AncientofWind.mat5.tres" id="mat_5"]
-[ext_resource type="ShaderMaterial" path="res://extract/Buildings/NightElf/AncientOfWind/AncientofWind.mat6.tres" id="mat_6"]
-[ext_resource type="AnimationLibrary" path="res://extract/Buildings/NightElf/AncientOfWind/AncientofWind.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/NightElf/AncientOfWind/AncientofWind.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/NightElf/AncientOfWind/AncientOfWind.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/NightElf/AncientOfWind/AncientOfWind.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/NightElf/AncientOfWind/AncientOfWind.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/NightElf/AncientOfWind/AncientOfWind.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/NightElf/AncientOfWind/AncientOfWind.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/NightElf/AncientOfWind/AncientOfWind.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/NightElf/AncientOfWind/AncientOfWind.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/NightElf/AncientOfWind/AncientOfWind.mat6.tres" id="mat_6"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/NightElf/AncientOfWind/AncientOfWind.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/NightElf/AncientOfWind/AncientOfWind.tree.tres" id="anim_tree"]
 
-[node name="AncientofWind" type="Node3D"]
+[node name="AncientOfWind" type="Node3D"]
 metadata/war3_model_events = PackedStringArray("Walk|node153|FPTxFRR0|1.234", "Walk|node154|FPTxFRL0|0.367", "Walk|node155|SNDxFDFL|1.767", "Walk|node156|SNDxFDFR|0.867", "Attack|node145|SNDXKAOM|0.033", "Morph|node146|SNDxAROO|0", "Death|node148|SPNxDNAM|0.333", "Death|node150|SNDXDEBA|0", "morph alternate|node147|SNDxAUPR|0", "Attack 2|node145|SNDXKAOM|0.034", "Death Alternate|node148|SPNxDNAM|0.333", "Death Alternate|node149|SNDXDELB |0", "Death Alternate|node151|UBRxDNMA|0.033", "Spell EatTree|node152|SNDxAEAT|1.4")
 metadata/war3_billboard_bones = "Plane05q,Plane05q01,Plane06,Plane07"
 metadata/war3_model_bounds_min = Vector3(-96.6124, -13.4476, -118.018)

@@ -1,18 +1,18 @@
 [gd_scene load_steps=12 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/Orc/Grunt/grunt.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Grunt/grunt.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Grunt/grunt.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Grunt/grunt.mat2.tres" id="mat_2"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Grunt/grunt.mat3.tres" id="mat_3"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Grunt/grunt.mat4.tres" id="mat_4"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Grunt/grunt.mat5.tres" id="mat_5"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Grunt/grunt.mat6.tres" id="mat_6"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Grunt/grunt.mat7.tres" id="mat_7"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/Orc/Grunt/grunt.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Orc/Grunt/grunt.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/Orc/Grunt/Grunt.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Grunt/Grunt.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Grunt/Grunt.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Grunt/Grunt.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Grunt/Grunt.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Grunt/Grunt.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Grunt/Grunt.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Grunt/Grunt.mat6.tres" id="mat_6"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Grunt/Grunt.mat7.tres" id="mat_7"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Orc/Grunt/Grunt.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Orc/Grunt/Grunt.tree.tres" id="anim_tree"]
 
-[node name="grunt" type="Node3D"]
+[node name="Grunt" type="Node3D"]
 metadata/war3_model_events = PackedStringArray("walk|node49|FPTxFBR1|0.1", "walk|node50|FPTxFBL1|0.433", "Death|node48|SNDXDGRU|0", "Death|node51|SPLxOBL1|0.934", "Death|node52|SPLxOBS2|0.934", "Death|node53|SPLxOBL2|1.134", "Death|node54|SPLxOBS0|1.4", "Death|node55|SPLxOBL3|1.167", "Death|node56|SPNxOBG0|0", "Spell|node47|SNDXABSK|0")
 metadata/war3_billboard_bones = "Plane01,Plane36"
 metadata/war3_model_bounds_min = Vector3(-18.9216, -0.400819, -41.5241)

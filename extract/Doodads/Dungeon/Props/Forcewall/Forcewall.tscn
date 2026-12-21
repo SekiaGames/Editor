@@ -1,13 +1,13 @@
 [gd_scene load_steps=7 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Doodads/Dungeon/Props/Forcewall/Forcewall.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Dungeon/Props/Forcewall/Forcewall.mat0.tres" id="mat_0"]
-[ext_resource type="AnimationLibrary" path="res://extract/Doodads/Dungeon/Props/Forcewall/Forcewall.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Doodads/Dungeon/Props/Forcewall/Forcewall.tree.tres" id="anim_tree"]
-[ext_resource type="PackedScene" path="res://extract/Doodads/Dungeon/Props/Forcewall/Forcewall.fx0.tscn" id="fx_0"]
-[ext_resource type="PackedScene" path="res://extract/Doodads/Dungeon/Props/Forcewall/Forcewall.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Dungeon/Props/ForceWall/ForceWall.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/Dungeon/Props/ForceWall/ForceWall.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Doodads/Dungeon/Props/ForceWall/ForceWall.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Doodads/Dungeon/Props/ForceWall/ForceWall.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Dungeon/Props/ForceWall/ForceWall.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/Dungeon/Props/ForceWall/ForceWall.fx1.tscn" id="fx_1"]
 
-[node name="Forcewall" type="Node3D"]
+[node name="ForceWall" type="Node3D"]
 metadata/war3_billboard_bones = "Plane01,Plane02"
 metadata/war3_model_bounds_min = Vector3(-36.2308, -11.1513, -391.057)
 metadata/war3_model_bounds_max = Vector3(21.9864, 449.865, 401.275)

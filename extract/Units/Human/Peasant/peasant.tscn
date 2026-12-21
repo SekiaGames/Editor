@@ -1,16 +1,16 @@
 [gd_scene load_steps=10 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/Human/Peasant/peasant.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/Peasant/peasant.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/Peasant/peasant.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/Peasant/peasant.mat2.tres" id="mat_2"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/Peasant/peasant.mat3.tres" id="mat_3"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/Peasant/peasant.mat4.tres" id="mat_4"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/Peasant/peasant.mat5.tres" id="mat_5"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/Human/Peasant/peasant.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Human/Peasant/peasant.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/Human/Peasant/Peasant.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/Peasant/Peasant.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/Peasant/Peasant.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/Peasant/Peasant.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/Peasant/Peasant.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/Peasant/Peasant.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Human/Peasant/Peasant.mat5.tres" id="mat_5"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Human/Peasant/Peasant.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Human/Peasant/Peasant.tree.tres" id="anim_tree"]
 
-[node name="peasant" type="Node3D"]
+[node name="Peasant" type="Node3D"]
 metadata/war3_model_events = PackedStringArray("Walk|node33|FPTxFBL1|0.733", "Walk|node34|FPTxFBR1|0.3", "Walk Gold|node33|FPTxFBL1|0.733", "Walk Gold|node34|FPTxFBR1|0.3", "Walk Lumber|node33|FPTxFBL1|0.734", "Walk Lumber|node34|FPTxFBR1|0.3", "Death|node32|SNDXDPES|0.034", "Death|node35|SPLxHBL1|0.067", "Death|node36|SPLxHBS2|0.667", "Death|node37|SPLxHBS0|1.8", "Death|node39|SPNxHBP0|0.034", "Stand Work|node38|SNDXAREP|0.234", "Stand Work Gold|node38|SNDXAREP|0.234", "Stand Work Lumber|node38|SNDXAREP|0.234")
 metadata/war3_model_bounds_min = Vector3(-28.5623, -0.0504422, -26.5544)
 metadata/war3_model_bounds_max = Vector3(20.6361, 92.6605, 29.8084)

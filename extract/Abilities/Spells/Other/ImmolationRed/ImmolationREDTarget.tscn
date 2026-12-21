@@ -1,12 +1,12 @@
 [gd_scene load_steps=6 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Other/ImmolationRed/ImmolationREDTarget.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Other/ImmolationRed/ImmolationREDTarget.mat0.tres" id="mat_0"]
-[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Other/ImmolationRed/ImmolationREDTarget.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Other/ImmolationRed/ImmolationREDTarget.tree.tres" id="anim_tree"]
-[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Other/ImmolationRed/ImmolationREDTarget.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Other/ImmolationRed/ImmolationRedTarget.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Other/ImmolationRed/ImmolationRedTarget.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Other/ImmolationRed/ImmolationRedTarget.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Other/ImmolationRed/ImmolationRedTarget.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Other/ImmolationRed/ImmolationRedTarget.fx0.tscn" id="fx_0"]
 
-[node name="ImmolationREDTarget" type="Node3D"]
+[node name="ImmolationRedTarget" type="Node3D"]
 metadata/war3_model_events = PackedStringArray("Birth|node4|SNDXAEIM|0", "Death|node5|SNDXAEID|0")
 metadata/war3_billboard_bones = "Plane10,Plane06,Bone Root"
 metadata/war3_model_bounds_min = Vector3(-116.881, -134.645, -126.967)

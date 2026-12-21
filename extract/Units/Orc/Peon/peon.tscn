@@ -1,15 +1,15 @@
 [gd_scene load_steps=9 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/Orc/Peon/peon.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Peon/peon.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Peon/peon.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Peon/peon.mat2.tres" id="mat_2"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Peon/peon.mat3.tres" id="mat_3"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Peon/peon.mat4.tres" id="mat_4"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/Orc/Peon/peon.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Orc/Peon/peon.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/Orc/Peon/Peon.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Peon/Peon.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Peon/Peon.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Peon/Peon.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Peon/Peon.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Peon/Peon.mat4.tres" id="mat_4"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Orc/Peon/Peon.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Orc/Peon/Peon.tree.tres" id="anim_tree"]
 
-[node name="peon" type="Node3D"]
+[node name="Peon" type="Node3D"]
 metadata/war3_model_events = PackedStringArray("Walk|node46|FPTxFBL2|0.034", "Walk|node47|FPTxFBR2|0.334", "Stand Work|node48|SNDXAREP|0.3", "stand work gold|node48|SNDXAREP|0.267", "Stand Work Lumber|node48|SNDXAREP|0.334", "Death|node45|SNDXDPEO|0", "Death|node49|SPNxOBP0|0", "Death|node50|SPLxOBL1|1.233", "Death|node51|SPLyOBS2|1.3", "Death|node52|SPLyOBL3|2.767", "Walk Lumber|node46|FPTxFBL2|0.066", "Walk Lumber|node47|FPTxFBR2|0.366", "Walk Gold|node46|FPTxFBL2|0.067", "Walk Gold|node47|FPTxFBR2|0.367")
 metadata/war3_model_bounds_min = Vector3(-17.3174, -1.66715, -34.2799)
 metadata/war3_model_bounds_max = Vector3(50.3449, 87.607, 33.5146)

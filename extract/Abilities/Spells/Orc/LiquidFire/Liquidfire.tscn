@@ -1,16 +1,16 @@
 [gd_scene load_steps=10 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/LiquidFire/Liquidfire.glb" id="1_model"]
-[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Orc/LiquidFire/Liquidfire.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Orc/LiquidFire/Liquidfire.tree.tres" id="anim_tree"]
-[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/LiquidFire/Liquidfire.fx0.tscn" id="fx_0"]
-[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/LiquidFire/Liquidfire.fx1.tscn" id="fx_1"]
-[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/LiquidFire/Liquidfire.fx2.tscn" id="fx_2"]
-[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/LiquidFire/Liquidfire.fx3.tscn" id="fx_3"]
-[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/LiquidFire/Liquidfire.fx4.tscn" id="fx_4"]
-[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/LiquidFire/Liquidfire.fx5.tscn" id="fx_5"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/LiquidFire/LiquidFire.glb" id="1_model"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Orc/LiquidFire/LiquidFire.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Orc/LiquidFire/LiquidFire.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/LiquidFire/LiquidFire.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/LiquidFire/LiquidFire.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/LiquidFire/LiquidFire.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/LiquidFire/LiquidFire.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/LiquidFire/LiquidFire.fx4.tscn" id="fx_4"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/LiquidFire/LiquidFire.fx5.tscn" id="fx_5"]
 
-[node name="Liquidfire" type="Node3D"]
+[node name="LiquidFire" type="Node3D"]
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 

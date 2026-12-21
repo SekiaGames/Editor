@@ -1,18 +1,18 @@
 [gd_scene load_steps=12 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/Creeps/PandarenBrewmaster/PandarenBrewmaster.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/PandarenBrewmaster/PandarenBrewmaster.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/PandarenBrewmaster/PandarenBrewmaster.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/PandarenBrewmaster/PandarenBrewmaster.mat2.tres" id="mat_2"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/PandarenBrewmaster/PandarenBrewmaster.mat3.tres" id="mat_3"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/PandarenBrewmaster/PandarenBrewmaster.mat4.tres" id="mat_4"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/PandarenBrewmaster/PandarenBrewmaster.mat5.tres" id="mat_5"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/PandarenBrewmaster/PandarenBrewmaster.mat6.tres" id="mat_6"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/PandarenBrewmaster/PandarenBrewmaster.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Creeps/PandarenBrewmaster/PandarenBrewmaster.tree.tres" id="anim_tree"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/PandarenBrewmaster/PandarenBrewmaster.rib0.tres" id="rib_mat_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/PandarenBrewMaster/PandarenBrewMaster.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/PandarenBrewMaster/PandarenBrewMaster.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/PandarenBrewMaster/PandarenBrewMaster.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/PandarenBrewMaster/PandarenBrewMaster.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/PandarenBrewMaster/PandarenBrewMaster.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/PandarenBrewMaster/PandarenBrewMaster.mat4.tres" id="mat_4"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/PandarenBrewMaster/PandarenBrewMaster.mat5.tres" id="mat_5"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/PandarenBrewMaster/PandarenBrewMaster.mat6.tres" id="mat_6"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/PandarenBrewMaster/PandarenBrewMaster.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Creeps/PandarenBrewMaster/PandarenBrewMaster.tree.tres" id="anim_tree"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/PandarenBrewMaster/PandarenBrewMaster.rib0.tres" id="rib_mat_0"]
 
-[node name="PandarenBrewmaster" type="Node3D"]
+[node name="PandarenBrewMaster" type="Node3D"]
 metadata/war3_model_events = PackedStringArray("walk|node85|FPTxFPL2|0.566", "walk|node86|FPTxFPR2|0.233", "Attack|node91|SNDXKPB1|0", "Attack -2|node92|SNDXKPB2|0", "Death|node84|SNDXDPMB|0", "Death|node87|SPLxEBS0|1.067", "Death|node88|SPLyEBL2|1.6", "Death|node89|SPLyEBS2|0.467", "Dissipate|node93|SNDXDDSH|0", "Spell Throw|node90|SPNxPBSX|0")
 metadata/war3_billboard_bones = "hero06,hero07,hero08"
 metadata/war3_model_bounds_min = Vector3(-171.171, -73.7988, -166.693)

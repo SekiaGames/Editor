@@ -1,13 +1,13 @@
 [gd_scene load_steps=7 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/Demon/Felhound/felhound.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Felhound/felhound.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Felhound/felhound.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/Felhound/felhound.mat2.tres" id="mat_2"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/Demon/Felhound/felhound.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Demon/Felhound/felhound.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/Demon/FelHound/FelHound.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/FelHound/FelHound.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/FelHound/FelHound.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Demon/FelHound/FelHound.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Demon/FelHound/FelHound.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Demon/FelHound/FelHound.tree.tres" id="anim_tree"]
 
-[node name="felhound" type="Node3D"]
+[node name="FelHound" type="Node3D"]
 metadata/war3_model_events = PackedStringArray("Walk|node86|FPTxFPL0|0.034", "Walk|node87|FPTxFPR0|0.034", "Walk|node88|FPTyFPL0|0.267", "Walk|node89|FPTyFPR0|0.367", "Death|node90|SPLxHBL1|0.9", "Death|node91|SPLxOBL2|1.566", "Death|node92|SPLxOBL1|1.133", "Death|node93|SPLyOBS2|1.2", "Death|node94|SPLyOBL3|2.233", "Death|node95|SNDXDFEL|0.033")
 metadata/war3_model_bounds_min = Vector3(-116.381, -4.73506, -52.4819)
 metadata/war3_model_bounds_max = Vector3(84.1593, 95.0698, 53.665)

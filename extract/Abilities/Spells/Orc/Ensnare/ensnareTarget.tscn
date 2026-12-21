@@ -1,15 +1,15 @@
 [gd_scene load_steps=9 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/Ensnare/ensnareTarget.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Orc/Ensnare/ensnareTarget.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Orc/Ensnare/ensnareTarget.mat1.tres" id="mat_1"]
-[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Orc/Ensnare/ensnareTarget.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Orc/Ensnare/ensnareTarget.tree.tres" id="anim_tree"]
-[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Orc/Ensnare/ensnareTarget.rib0.tres" id="rib_mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Orc/Ensnare/ensnareTarget.rib1.tres" id="rib_mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Orc/Ensnare/ensnareTarget.rib2.tres" id="rib_mat_2"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Orc/Ensnare/EnsnareTarget.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Orc/Ensnare/EnsnareTarget.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Orc/Ensnare/EnsnareTarget.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Orc/Ensnare/EnsnareTarget.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Orc/Ensnare/EnsnareTarget.tree.tres" id="anim_tree"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Orc/Ensnare/EnsnareTarget.rib0.tres" id="rib_mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Orc/Ensnare/EnsnareTarget.rib1.tres" id="rib_mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Orc/Ensnare/EnsnareTarget.rib2.tres" id="rib_mat_2"]
 
-[node name="ensnareTarget" type="Node3D"]
+[node name="EnsnareTarget" type="Node3D"]
 metadata/war3_model_events = PackedStringArray("Birth|node15|SNDXAENS|0", "Birth Medium|node15|SNDXAENS|0", "Birth Large|node15|SNDXAENS|0")
 metadata/war3_model_bounds_min = Vector3(-66.3628, -0.77284, -86.3737)
 metadata/war3_model_bounds_max = Vector3(60.3933, 79.6016, 75.0808)

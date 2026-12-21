@@ -1,14 +1,14 @@
 [gd_scene load_steps=8 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/Creeps/Satyrhellcaller/satyrhellcaller.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/Satyrhellcaller/satyrhellcaller.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/Satyrhellcaller/satyrhellcaller.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/Satyrhellcaller/satyrhellcaller.mat2.tres" id="mat_2"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/Satyrhellcaller/satyrhellcaller.mat3.tres" id="mat_3"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/Satyrhellcaller/satyrhellcaller.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Creeps/Satyrhellcaller/satyrhellcaller.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/Satyrhellcaller/Satyrhellcaller.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/Satyrhellcaller/Satyrhellcaller.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/Satyrhellcaller/Satyrhellcaller.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/Satyrhellcaller/Satyrhellcaller.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/Satyrhellcaller/Satyrhellcaller.mat3.tres" id="mat_3"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/Satyrhellcaller/Satyrhellcaller.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Creeps/Satyrhellcaller/Satyrhellcaller.tree.tres" id="anim_tree"]
 
-[node name="satyrhellcaller" type="Node3D"]
+[node name="Satyrhellcaller" type="Node3D"]
 metadata/war3_model_events = PackedStringArray("Death|node62|SPLTOBL0|3.1", "Death|node63|SPLTOBL3|3.267", "Death|node65|SNDxDSAT|0", "Decay Flesh|node64|SPLTOBL1|0.033", "Walk|node66|FPTxFCR0|0.267", "Walk|node67|FPTxFCL0|0.667")
 metadata/war3_model_bounds_min = Vector3(-126.58, 1.74632, -105.082)
 metadata/war3_model_bounds_max = Vector3(96.4958, 217.119, 62.4545)

@@ -1,12 +1,12 @@
 [gd_scene load_steps=6 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/Critters/Felboar/Felboar.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Critters/Felboar/Felboar.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Critters/Felboar/Felboar.mat1.tres" id="mat_1"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/Critters/Felboar/Felboar.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Critters/Felboar/Felboar.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/Critters/FelBoar/FelBoar.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Critters/FelBoar/FelBoar.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Critters/FelBoar/FelBoar.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Critters/FelBoar/FelBoar.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Critters/FelBoar/FelBoar.tree.tres" id="anim_tree"]
 
-[node name="Felboar" type="Node3D"]
+[node name="FelBoar" type="Node3D"]
 metadata/war3_model_events = PackedStringArray("Walk|node24|FPTxFCR2|0.166", "Walk|node25|FPTxFCL2|0.166", "Walk|node26|FPTyFCL2|0.466", "Walk|node27|FPTyFCR2|0.466", "Death|node18|SNDxDPIG|0.067", "Death|node19|SPLxHBS0|0.1", "Death|node20|SPLxHBS1|0.267", "Death|node21|SPLxHBS2|0.234", "Death|node22|SPLxHBS3|0.434", "Death|node23|SPLxHBL2|0.5")
 metadata/war3_model_bounds_min = Vector3(-27.0778, -0.801121, -17.5215)
 metadata/war3_model_bounds_max = Vector3(37.5964, 45.4954, 14.5941)

@@ -1,15 +1,15 @@
 [gd_scene load_steps=9 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/Creeps/NightElfBattleship/NightElfBattleship.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/NightElfBattleship/NightElfBattleship.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/NightElfBattleship/NightElfBattleship.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/NightElfBattleship/NightElfBattleship.mat2.tres" id="mat_2"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/NightElfBattleship/NightElfBattleship.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Creeps/NightElfBattleship/NightElfBattleship.tree.tres" id="anim_tree"]
-[ext_resource type="PackedScene" path="res://extract/Units/Creeps/NightElfBattleship/NightElfBattleship.fx0.tscn" id="fx_0"]
-[ext_resource type="PackedScene" path="res://extract/Units/Creeps/NightElfBattleship/NightElfBattleship.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/NightElfBattleShip/NightElfBattleShip.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/NightElfBattleShip/NightElfBattleShip.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/NightElfBattleShip/NightElfBattleShip.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/NightElfBattleShip/NightElfBattleShip.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/NightElfBattleShip/NightElfBattleShip.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Creeps/NightElfBattleShip/NightElfBattleShip.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/NightElfBattleShip/NightElfBattleShip.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/NightElfBattleShip/NightElfBattleShip.fx1.tscn" id="fx_1"]
 
-[node name="NightElfBattleship" type="Node3D"]
+[node name="NightElfBattleShip" type="Node3D"]
 metadata/war3_model_events = PackedStringArray("Death|node16|SNDXDBSP|0.033")
 metadata/war3_model_bounds_min = Vector3(-147.222, -25.1263, -113.786)
 metadata/war3_model_bounds_max = Vector3(198.236, 278.443, 121.198)

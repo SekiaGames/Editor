@@ -1,15 +1,15 @@
 [gd_scene load_steps=9 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/Undead/Locust/locust.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/Locust/locust.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/Locust/locust.mat1.tres" id="mat_1"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/Undead/Locust/locust.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Undead/Locust/locust.tree.tres" id="anim_tree"]
-[ext_resource type="PackedScene" path="res://extract/Units/Undead/Locust/locust.fx0.tscn" id="fx_0"]
-[ext_resource type="PackedScene" path="res://extract/Units/Undead/Locust/locust.fx1.tscn" id="fx_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/Locust/locust.rib0.tres" id="rib_mat_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/Locust/Locust.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/Locust/Locust.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/Locust/Locust.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Undead/Locust/Locust.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Undead/Locust/Locust.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/Locust/Locust.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/Undead/Locust/Locust.fx1.tscn" id="fx_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Undead/Locust/Locust.rib0.tres" id="rib_mat_0"]
 
-[node name="locust" type="Node3D"]
+[node name="Locust" type="Node3D"]
 metadata/war3_model_events = PackedStringArray("Death|node10|SNDxDLOC|0.033")
 
 [node name="Model" parent="." instance=ExtResource("1_model")]

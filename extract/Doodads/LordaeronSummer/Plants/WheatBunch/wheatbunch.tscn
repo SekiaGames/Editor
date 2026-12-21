@@ -1,9 +1,9 @@
 [gd_scene load_steps=3 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Doodads/LordaeronSummer/Plants/WheatBunch/wheatbunch.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Doodads/LordaeronSummer/Plants/WheatBunch/wheatbunch.mat0.tres" id="mat_0"]
+[ext_resource type="PackedScene" path="res://extract/Doodads/LordaeronSummer/Plants/WheatBunch/WheatBunch.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Doodads/LordaeronSummer/Plants/WheatBunch/WheatBunch.mat0.tres" id="mat_0"]
 
-[node name="wheatbunch" type="Node3D"]
+[node name="WheatBunch" type="Node3D"]
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 

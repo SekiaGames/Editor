@@ -1,19 +1,19 @@
 [gd_scene load_steps=13 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Buildings/Other/GoldMine/Goldmine.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/GoldMine/Goldmine.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/GoldMine/Goldmine.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/GoldMine/Goldmine.mat2.tres" id="mat_2"]
-[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/GoldMine/Goldmine.mat3.tres" id="mat_3"]
-[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/GoldMine/Goldmine.mat4.tres" id="mat_4"]
-[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Other/GoldMine/Goldmine.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Other/GoldMine/Goldmine.tree.tres" id="anim_tree"]
-[ext_resource type="PackedScene" path="res://extract/Buildings/Other/GoldMine/Goldmine.fx0.tscn" id="fx_0"]
-[ext_resource type="PackedScene" path="res://extract/Buildings/Other/GoldMine/Goldmine.fx1.tscn" id="fx_1"]
-[ext_resource type="PackedScene" path="res://extract/Buildings/Other/GoldMine/Goldmine.fx2.tscn" id="fx_2"]
-[ext_resource type="PackedScene" path="res://extract/Buildings/Other/GoldMine/Goldmine.fx3.tscn" id="fx_3"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/GoldMine/GoldMine.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/GoldMine/GoldMine.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/GoldMine/GoldMine.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/GoldMine/GoldMine.mat2.tres" id="mat_2"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/GoldMine/GoldMine.mat3.tres" id="mat_3"]
+[ext_resource type="ShaderMaterial" path="res://extract/Buildings/Other/GoldMine/GoldMine.mat4.tres" id="mat_4"]
+[ext_resource type="AnimationLibrary" path="res://extract/Buildings/Other/GoldMine/GoldMine.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Buildings/Other/GoldMine/GoldMine.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/GoldMine/GoldMine.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/GoldMine/GoldMine.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/GoldMine/GoldMine.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Buildings/Other/GoldMine/GoldMine.fx3.tscn" id="fx_3"]
 
-[node name="Goldmine" type="Node3D"]
+[node name="GoldMine" type="Node3D"]
 metadata/war3_model_events = PackedStringArray("Death|node10|SNDXDGLD|0.033")
 metadata/war3_model_bounds_min = Vector3(-172.916, -112.959, -121.026)
 metadata/war3_model_bounds_max = Vector3(145.783, 152.904, 153.073)

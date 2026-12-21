@@ -1,13 +1,13 @@
 [gd_scene load_steps=7 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/Creeps/MurgulTidewarrior/MurgulTidewarrior.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/MurgulTidewarrior/MurgulTidewarrior.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/MurgulTidewarrior/MurgulTidewarrior.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/MurgulTidewarrior/MurgulTidewarrior.mat2.tres" id="mat_2"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/MurgulTidewarrior/MurgulTidewarrior.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Creeps/MurgulTidewarrior/MurgulTidewarrior.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/MurgulTideWarrior/MurgulTideWarrior.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/MurgulTideWarrior/MurgulTideWarrior.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/MurgulTideWarrior/MurgulTideWarrior.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/MurgulTideWarrior/MurgulTideWarrior.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/MurgulTideWarrior/MurgulTideWarrior.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Creeps/MurgulTideWarrior/MurgulTideWarrior.tree.tres" id="anim_tree"]
 
-[node name="MurgulTidewarrior" type="Node3D"]
+[node name="MurgulTideWarrior" type="Node3D"]
 metadata/war3_model_events = PackedStringArray("Walk|node50|FPTxFML0|0.6", "Walk|node51|FPTxFMR0|0.267", "Attack Swim Spell - 1|node50|FPTxFML0|0.166,1.4", "Attack Swim Spell - 1|node51|FPTxFMR0|0.6,1.4", "Walk Swim|node50|FPTxFML0|0.367,0.967", "Walk Swim|node51|FPTxFMR0|0.067,0.734", "Walk Swim - 2|node50|FPTxFML0|0.2,1.467,1.7", "Walk Swim - 2|node51|FPTxFMR0|0.567,1.1,1.8", "Stand Swim|node50|FPTxFML0|0.733", "Stand Swim|node51|FPTxFMR0|0.333", "Attack - 1|node50|FPTxFML0|0.267,1.267", "Attack - 1|node51|FPTxFMR0|0.867", "Death|node46|SPLTDBL0|0.733", "Death|node47|SPLTDBS2|1", "Death|node48|SPLTDBL1|1.3", "Death|node49|SNDXDMUR|0", "Death Swim|node52|SNDXDMGS|0")
 metadata/war3_model_bounds_min = Vector3(-49.1558, -13.1851, -43.4049)
 metadata/war3_model_bounds_max = Vector3(54.1241, 92.2607, 44.08)

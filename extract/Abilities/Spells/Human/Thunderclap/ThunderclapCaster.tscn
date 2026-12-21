@@ -1,13 +1,13 @@
 [gd_scene load_steps=7 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Human/Thunderclap/ThunderclapCaster.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Human/Thunderclap/ThunderclapCaster.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Human/Thunderclap/ThunderclapCaster.mat1.tres" id="mat_1"]
-[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Human/Thunderclap/ThunderclapCaster.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Human/Thunderclap/ThunderclapCaster.tree.tres" id="anim_tree"]
-[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Human/Thunderclap/ThunderclapCaster.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Human/ThunderClap/ThunderClapCaster.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Human/ThunderClap/ThunderClapCaster.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Human/ThunderClap/ThunderClapCaster.mat1.tres" id="mat_1"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Human/ThunderClap/ThunderClapCaster.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Human/ThunderClap/ThunderClapCaster.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Human/ThunderClap/ThunderClapCaster.fx0.tscn" id="fx_0"]
 
-[node name="ThunderclapCaster" type="Node3D"]
+[node name="ThunderClapCaster" type="Node3D"]
 metadata/war3_model_events = PackedStringArray("stand|node45|SNDXAHTC|0.033", "stand|node46|UBRxTHND|0.133")
 metadata/war3_model_bounds_min = Vector3(-235.538, -32.3623, -233.772)
 metadata/war3_model_bounds_max = Vector3(234.157, 184.024, 317.234)

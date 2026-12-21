@@ -1,14 +1,14 @@
 [gd_scene load_steps=8 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/Orc/Wolfrider/Wolfrider.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Wolfrider/Wolfrider.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Wolfrider/Wolfrider.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/Wolfrider/Wolfrider.mat2.tres" id="mat_2"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/Orc/Wolfrider/Wolfrider.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Orc/Wolfrider/Wolfrider.tree.tres" id="anim_tree"]
-[ext_resource type="PackedScene" path="res://extract/Units/Orc/Wolfrider/Wolfrider.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/Orc/WolfRider/WolfRider.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/WolfRider/WolfRider.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/WolfRider/WolfRider.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Orc/WolfRider/WolfRider.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Orc/WolfRider/WolfRider.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Orc/WolfRider/WolfRider.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/Orc/WolfRider/WolfRider.fx0.tscn" id="fx_0"]
 
-[node name="Wolfrider" type="Node3D"]
+[node name="WolfRider" type="Node3D"]
 metadata/war3_model_events = PackedStringArray("Walk|node88|FPTxFPL0|0.033", "Walk|node89|FPTxFPR0|0.1", "Walk|node90|FPTyFPL0|0.267", "Walk|node91|FPTyFPR0|0.267", "Death|node87|SNDXDRAI|0", "Death|node92|SPLxHBL1|0.166", "Death|node93|SPLxOBL2|1.266", "Death|node94|SPLxOBL1|0.4", "Death|node95|SPLyOBS2|0.466", "Death|node96|SPLyOBL3|1.5", "Death|node97|SPNxOBWR|0")
 metadata/war3_model_bounds_min = Vector3(-88.7641, 1.96088, -40.2771)
 metadata/war3_model_bounds_max = Vector3(80.4159, 172.174, 46.4362)

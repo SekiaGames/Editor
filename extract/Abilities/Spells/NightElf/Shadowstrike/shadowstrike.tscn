@@ -1,15 +1,15 @@
 [gd_scene load_steps=9 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/NightElf/Shadowstrike/shadowstrike.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/Shadowstrike/shadowstrike.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/Shadowstrike/shadowstrike.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/Shadowstrike/shadowstrike.mat2.tres" id="mat_2"]
-[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/NightElf/Shadowstrike/shadowstrike.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/NightElf/Shadowstrike/shadowstrike.tree.tres" id="anim_tree"]
-[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/NightElf/Shadowstrike/shadowstrike.fx0.tscn" id="fx_0"]
-[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/NightElf/Shadowstrike/shadowstrike.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/NightElf/Shadowstrike/Shadowstrike.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/Shadowstrike/Shadowstrike.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/Shadowstrike/Shadowstrike.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/NightElf/Shadowstrike/Shadowstrike.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/NightElf/Shadowstrike/Shadowstrike.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/NightElf/Shadowstrike/Shadowstrike.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/NightElf/Shadowstrike/Shadowstrike.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/NightElf/Shadowstrike/Shadowstrike.fx1.tscn" id="fx_1"]
 
-[node name="shadowstrike" type="Node3D"]
+[node name="Shadowstrike" type="Node3D"]
 metadata/war3_model_events = PackedStringArray("Birth|node11|SNDXAESH|0")
 metadata/war3_model_bounds_min = Vector3(-26.47, -11.255, -27.5513)
 metadata/war3_model_bounds_max = Vector3(14.89, 65.3755, 23.9566)

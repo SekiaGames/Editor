@@ -1,9 +1,9 @@
 [gd_scene load_steps=3 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/UI/Feedback/SelectionCircleUnit/selectioncircleUnit.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/UI/Feedback/SelectionCircleUnit/selectioncircleUnit.mat0.tres" id="mat_0"]
+[ext_resource type="PackedScene" path="res://extract/UI/Feedback/SelectionCircleUnit/SelectionCircleUnit.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Feedback/SelectionCircleUnit/SelectionCircleUnit.mat0.tres" id="mat_0"]
 
-[node name="selectioncircleUnit" type="Node3D"]
+[node name="SelectionCircleUnit" type="Node3D"]
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 

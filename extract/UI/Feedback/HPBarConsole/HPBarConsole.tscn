@@ -1,11 +1,11 @@
 [gd_scene load_steps=5 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/UI/Feedback/HPBarConsole/HPBarConsole.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/UI/Feedback/HPBarConsole/HPBarConsole.mat0.tres" id="mat_0"]
-[ext_resource type="AnimationLibrary" path="res://extract/UI/Feedback/HPBarConsole/HPBarConsole.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/UI/Feedback/HPBarConsole/HPBarConsole.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/UI/Feedback/HpBarConsole/HpBarConsole.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Feedback/HpBarConsole/HpBarConsole.mat0.tres" id="mat_0"]
+[ext_resource type="AnimationLibrary" path="res://extract/UI/Feedback/HpBarConsole/HpBarConsole.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/UI/Feedback/HpBarConsole/HpBarConsole.tree.tres" id="anim_tree"]
 
-[node name="HPBarConsole" type="Node3D"]
+[node name="HpBarConsole" type="Node3D"]
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 

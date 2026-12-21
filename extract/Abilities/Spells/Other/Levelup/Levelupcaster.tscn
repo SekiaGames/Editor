@@ -1,16 +1,16 @@
 [gd_scene load_steps=10 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Other/Levelup/Levelupcaster.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Other/Levelup/Levelupcaster.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Other/Levelup/Levelupcaster.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Other/Levelup/Levelupcaster.mat2.tres" id="mat_2"]
-[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Other/Levelup/Levelupcaster.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Other/Levelup/Levelupcaster.tree.tres" id="anim_tree"]
-[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Other/Levelup/Levelupcaster.fx0.tscn" id="fx_0"]
-[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Other/Levelup/Levelupcaster.fx1.tscn" id="fx_1"]
-[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Other/Levelup/Levelupcaster.fx2.tscn" id="fx_2"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Other/Levelup/LevelupCaster.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Other/Levelup/LevelupCaster.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Other/Levelup/LevelupCaster.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Abilities/Spells/Other/Levelup/LevelupCaster.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Abilities/Spells/Other/Levelup/LevelupCaster.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Abilities/Spells/Other/Levelup/LevelupCaster.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Other/Levelup/LevelupCaster.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Other/Levelup/LevelupCaster.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Abilities/Spells/Other/Levelup/LevelupCaster.fx2.tscn" id="fx_2"]
 
-[node name="Levelupcaster" type="Node3D"]
+[node name="LevelupCaster" type="Node3D"]
 metadata/war3_model_events = PackedStringArray("Stand|node13|SNDXAHER|0.033")
 
 [node name="Model" parent="." instance=ExtResource("1_model")]

@@ -1,13 +1,13 @@
 [gd_scene load_steps=7 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/Creeps/Tuskar/tuskar.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/Tuskar/tuskar.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/Tuskar/tuskar.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/Tuskar/tuskar.mat2.tres" id="mat_2"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/Tuskar/tuskar.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Creeps/Tuskar/tuskar.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/Tuskar/Tuskar.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/Tuskar/Tuskar.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/Tuskar/Tuskar.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/Tuskar/Tuskar.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/Tuskar/Tuskar.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Creeps/Tuskar/Tuskar.tree.tres" id="anim_tree"]
 
-[node name="tuskar" type="Node3D"]
+[node name="Tuskar" type="Node3D"]
 metadata/war3_model_events = PackedStringArray("Death|node46|SPLTOBL3|0.766", "Death|node47|SPLTOBL1|0.2", "Death|node48|SPLTOBL2|1.333", "Death|node49|SPLTDBS0|0.7", "Death|node50|SPLTDBS2|0.266", "Death|node53|SNDXDTUS|0", "Walk|node51|FPTxFAR2|0.2", "Walk|node52|FPTxFAL2|0.7")
 metadata/war3_model_bounds_min = Vector3(-48.8442, -7.04418, -78.3138)
 metadata/war3_model_bounds_max = Vector3(97.8652, 139.33, 62.4005)

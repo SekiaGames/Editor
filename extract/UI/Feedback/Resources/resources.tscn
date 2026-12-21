@@ -1,9 +1,9 @@
 [gd_scene load_steps=3 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/UI/Feedback/Resources/resources.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/UI/Feedback/Resources/resources.mat0.tres" id="mat_0"]
+[ext_resource type="PackedScene" path="res://extract/UI/Feedback/Resources/Resources.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/UI/Feedback/Resources/Resources.mat0.tres" id="mat_0"]
 
-[node name="resources" type="Node3D"]
+[node name="Resources" type="Node3D"]
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 

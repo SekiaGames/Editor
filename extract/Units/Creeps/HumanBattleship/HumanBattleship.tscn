@@ -1,15 +1,15 @@
 [gd_scene load_steps=9 format=3]
 
-[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HumanBattleship/HumanBattleship.glb" id="1_model"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HumanBattleship/HumanBattleship.mat0.tres" id="mat_0"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HumanBattleship/HumanBattleship.mat1.tres" id="mat_1"]
-[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HumanBattleship/HumanBattleship.mat2.tres" id="mat_2"]
-[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/HumanBattleship/HumanBattleship.anim.tres" id="anim_lib"]
-[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Creeps/HumanBattleship/HumanBattleship.tree.tres" id="anim_tree"]
-[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HumanBattleship/HumanBattleship.fx0.tscn" id="fx_0"]
-[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HumanBattleship/HumanBattleship.fx1.tscn" id="fx_1"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HumanBattleShip/HumanBattleShip.glb" id="1_model"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HumanBattleShip/HumanBattleShip.mat0.tres" id="mat_0"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HumanBattleShip/HumanBattleShip.mat1.tres" id="mat_1"]
+[ext_resource type="ShaderMaterial" path="res://extract/Units/Creeps/HumanBattleShip/HumanBattleShip.mat2.tres" id="mat_2"]
+[ext_resource type="AnimationLibrary" path="res://extract/Units/Creeps/HumanBattleShip/HumanBattleShip.anim.tres" id="anim_lib"]
+[ext_resource type="AnimationNodeStateMachine" path="res://extract/Units/Creeps/HumanBattleShip/HumanBattleShip.tree.tres" id="anim_tree"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HumanBattleShip/HumanBattleShip.fx0.tscn" id="fx_0"]
+[ext_resource type="PackedScene" path="res://extract/Units/Creeps/HumanBattleShip/HumanBattleShip.fx1.tscn" id="fx_1"]
 
-[node name="HumanBattleship" type="Node3D"]
+[node name="HumanBattleShip" type="Node3D"]
 metadata/war3_model_events = PackedStringArray("Death|node15|SNDXDBSP|0.033")
 metadata/war3_model_bounds_min = Vector3(-151.848, -25.1263, -89.774)
 metadata/war3_model_bounds_max = Vector3(200.69, 278.443, 89.7751)
