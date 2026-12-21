@@ -314,7 +314,8 @@ public sealed class TerrainShadowMap
         {
             path = "ReplaceableTextures/Shadows/" + path;
         }
-        return System.IO.Path.HasExtension(path) ? path : path + ".png";
+        int dot = path.LastIndexOf('.');
+        return dot > path.LastIndexOf('/') ? path : path + ".png";
     }
 
     private Rect2I StampBounds(ShadowStamp stamp)
