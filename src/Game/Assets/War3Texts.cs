@@ -25,12 +25,11 @@ public static class War3Texts
     public static bool TryGet(string table, string key, out string value)
     {
         value = null;
-        Table source = Resolve(table);
-        if (source == null)
+        if (Resolve(table) == null)
         {
             return false;
         }
-        return TableRegistry.TryGetTail(source, key, out value);
+        return Get(table).TryGetValue(key, out value);
     }
 
     public static IReadOnlyList<string> Names() => TableRegistry.Names;

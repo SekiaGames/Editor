@@ -53,16 +53,13 @@ public static class GeneratedTexts
     public static bool TryGet(string table, string key, out string value)
     {
         value = null;
-        string name = Normalize(table);
-        if (!TableRegistry.TryGet(name, out Table source))
+        Godot.Collections.Dictionary keys = Get(table)["keys"].AsGodotDictionary();
+        if (!keys.TryGetValue(key, out Variant found))
         {
-            if (TableRegistry.IsLoaded && Missing.Add(name))
-            {
-                GD.PushError($"[TEXT] 二进制文本表里找不到 {name}");
-            }
             return false;
         }
-        return TableRegistry.TryGetTail(source, key, out value);
+        value = found.AsString();
+        return true;
     }
 
     static string Normalize(string pathOrName)

@@ -1,7 +1,6 @@
 using Godot;
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using ET;
 using WorldEdit.Core.Tools;
 
@@ -14,7 +13,6 @@ internal static class TableRegistry
     private static Dictionary<string, Table> _byName;
     private static string[] _names = Array.Empty<string>();
     private static bool _loaded;
-    private static readonly ConditionalWeakTable<Table, TableIndex> Indexes = new();
 
     public static bool IsLoaded
     {
@@ -88,87 +86,9 @@ internal static class TableRegistry
             && string.Equals(table.ColumnHeaders[0], "Value", StringComparison.Ordinal);
     }
 
-    internal static bool TryGetTail(Table table, string tailKey, out string value)
-    {
-        value = null;
-        if (table == null || string.IsNullOrEmpty(tailKey))
-        {
-            return false;
-        }
-        if (IsFlatValueTable(table))
-        {
-            if (IndexOf(table).RowIndex.TryGetValue(tailKey, out int rowIdx))
-            {
-                value = GetCell(table, rowIdx, 0) ?? "";
-                return true;
-            }
-            return IndexOf(table).EnsureTailIndex(table).TryGetValue(tailKey, out value);
-        }
-        int dot = tailKey.IndexOf('.');
-        if (dot > 0 && dot < tailKey.Length - 1)
-        {
-            if (TryGet2D(table, tailKey[..dot], tailKey[(dot + 1)..], out value))
-            {
-                return true;
-            }
-        }
-        return IndexOf(table).EnsureTailIndex(table).TryGetValue(tailKey, out value);
-    }
-
-    private static bool TryGet2D(Table table, string rowKey, string colName, out string value)
-    {
-        value = null;
-        int colIdx = ColumnIndex(table, colName);
-        if (colIdx < 0)
-        {
-            return false;
-        }
-        TableIndex index = IndexOf(table);
-        if (!index.RowIndex.TryGetValue(rowKey ?? "", out int rowIdx))
-        {
-            return false;
-        }
-        int poolIdx = table.Rows.TryGetValue(rowIdx, out int[] cells) ? cells[colIdx] : -1;
-        if (poolIdx < 0)
-        {
-            return false;
-        }
-        value = table.StringPool[poolIdx];
-        return true;
-    }
-
-    private static int ColumnIndex(Table table, string columnName)
-    {
-        if (table == null || string.IsNullOrEmpty(columnName))
-        {
-            return -1;
-        }
-        return IndexOf(table).ColIndex.TryGetValue(columnName, out int idx) ? idx : -1;
-    }
-
-    private static string RowKey(Table table, int rowIndex)
-    {
-        return table.Rows.ContainsKey(rowIndex) ? PoolString(table, rowIndex) ?? "" : "";
-    }
-
-    private static string GetCell(Table table, int rowIndex, int colIndex)
-    {
-        if (table == null || colIndex < 0 || colIndex >= table.ColumnCount || !table.Rows.TryGetValue(rowIndex, out int[] cells))
-        {
-            return null;
-        }
-        int poolIdx = cells[colIndex];
-        return poolIdx < 0 ? "" : PoolString(table, poolIdx);
-    }
-
     private static string PoolString(Table table, int index)
     {
         return table != null && index >= 0 && index < table.StringPool.Count ? table.StringPool[index] : null;
-    }
-
-    private static TableIndex IndexOf(Table table)
-    {
-        return Indexes.GetValue(table, static t => new TableIndex(t));
     }
 
     private static void EnsureLoaded()
@@ -254,72 +174,5 @@ internal static class TableRegistry
         byte[] bytes = file.GetBuffer((long)file.GetLength());
         file.Close();
         return bytes;
-    }
-
-    private sealed class TableIndex
-    {
-        public readonly Dictionary<string, int> ColIndex;
-        public readonly Dictionary<string, int> RowIndex;
-        private Dictionary<string, string> _tailIndex;
-
-        public TableIndex(Table table)
-        {
-            ColIndex = new Dictionary<string, int>(table.ColumnCount, StringComparer.Ordinal);
-            for (int i = 0; i < table.ColumnCount; i++)
-            {
-                string header = table.ColumnHeaders[i];
-                if (!string.IsNullOrEmpty(header))
-                {
-                    ColIndex.TryAdd(header, i);
-                }
-            }
-
-            RowIndex = new Dictionary<string, int>(table.RowCount, StringComparer.Ordinal);
-            foreach (int rowKeyIndex in table.Rows.Keys)
-            {
-                string key = PoolString(table, rowKeyIndex);
-                if (key == null)
-                {
-                    continue;
-                }
-                RowIndex.TryAdd(key, rowKeyIndex);
-            }
-        }
-
-        public Dictionary<string, string> EnsureTailIndex(Table table)
-        {
-            if (_tailIndex != null)
-            {
-                return _tailIndex;
-            }
-            var map = new Dictionary<string, string>(StringComparer.Ordinal);
-            if (IsFlatValueTable(table))
-            {
-                foreach (KeyValuePair<int, int[]> row in table.Rows)
-                {
-                    string key = PoolString(table, row.Key) ?? "";
-                    int dot = key.LastIndexOf('.');
-                    string tail = dot >= 0 ? key[(dot + 1)..] : key;
-                    map[tail] = PoolString(table, row.Value[0]) ?? "";
-                }
-            }
-            else
-            {
-                foreach (int[] cells in table.Rows.Values)
-                {
-                    for (int c = 0; c < table.ColumnCount; c++)
-                    {
-                        int poolIdx = cells[c];
-                        if (poolIdx < 0)
-                        {
-                            continue;
-                        }
-                        map[table.ColumnHeaders[c]] = table.StringPool[poolIdx];
-                    }
-                }
-            }
-            _tailIndex = map;
-            return map;
-        }
     }
 }

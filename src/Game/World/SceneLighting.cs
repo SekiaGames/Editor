@@ -87,81 +87,56 @@ public sealed class SceneLighting
         {
             return null;
         }
+        SlkTable table = War3Tables.Get(DncTable);
         string rowKey = family + (unit ? "Unit" : "Terrain");
-        if (!TryReadFloat(rowKey, "Start", out float start) || !TryReadFloat(rowKey, "End", out float end))
+        int row = table.FindRow("Key", rowKey);
+        if (row < 0 || string.IsNullOrEmpty(table.Get(row, "Start")) || string.IsNullOrEmpty(table.Get(row, "End")))
         {
             return null;
         }
         return new DayNightLight
         {
-            Start = start,
-            End = end,
-            Color = ReadColor(rowKey, "Color", Vector3.One),
-            Intensity = ReadFloatOr(rowKey, "Intensity", 1f),
-            AmbientColor = ReadColor(rowKey, "AmbientColor", Vector3.One),
-            AmbientIntensity = ReadFloatOr(rowKey, "AmbientIntensity", 0f),
-            Rotation = ReadTrack(rowKey, "Rotation"),
-            ColorTrack = ReadTrack(rowKey, "ColorTrack"),
-            IntensityTrack = ReadTrack(rowKey, "IntensityTrack"),
-            AmbientColorTrack = ReadTrack(rowKey, "AmbientColorTrack"),
-            AmbientIntensityTrack = ReadTrack(rowKey, "AmbientIntensityTrack"),
-            VisibilityTrack = ReadTrack(rowKey, "VisibilityTrack"),
+            Start = table.GetFloat(row, "Start"),
+            End = table.GetFloat(row, "End"),
+            Color = ReadColor(table, row, "Color", Vector3.One),
+            Intensity = table.GetFloat(row, "Intensity", 1f),
+            AmbientColor = ReadColor(table, row, "AmbientColor", Vector3.One),
+            AmbientIntensity = table.GetFloat(row, "AmbientIntensity", 0f),
+            Rotation = ReadTrack(table, row, "Rotation"),
+            ColorTrack = ReadTrack(table, row, "ColorTrack"),
+            IntensityTrack = ReadTrack(table, row, "IntensityTrack"),
+            AmbientColorTrack = ReadTrack(table, row, "AmbientColorTrack"),
+            AmbientIntensityTrack = ReadTrack(table, row, "AmbientIntensityTrack"),
+            VisibilityTrack = ReadTrack(table, row, "VisibilityTrack"),
         };
     }
 
-    static bool TryRead(string rowKey, string column, out string value)
-    {
-        value = null;
-        if (!TableRegistry.IsLoaded || !TableRegistry.TryGet(DncTable, out var table))
-        {
-            return false;
-        }
-        return TableRegistry.TryGetTail(table, rowKey + "." + column, out value) && !string.IsNullOrEmpty(value);
-    }
-
-    static float ReadFloatOr(string rowKey, string column, float fallback)
-    {
-        return TryReadFloat(rowKey, column, out float value) ? value : fallback;
-    }
-
-    static bool TryReadFloat(string rowKey, string column, out float value)
-    {
-        value = 0f;
-        return TryRead(rowKey, column, out string text)
-            && float.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out value);
-    }
-
-    static Vector3 ReadColor(string rowKey, string columnPrefix, Vector3 fallback)
+    static Vector3 ReadColor(SlkTable table, int row, string columnPrefix, Vector3 fallback)
     {
         return new Vector3(
-            ReadFloatOr(rowKey, columnPrefix + "R", fallback.X),
-            ReadFloatOr(rowKey, columnPrefix + "G", fallback.Y),
-            ReadFloatOr(rowKey, columnPrefix + "B", fallback.Z));
+            table.GetFloat(row, columnPrefix + "R", fallback.X),
+            table.GetFloat(row, columnPrefix + "G", fallback.Y),
+            table.GetFloat(row, columnPrefix + "B", fallback.Z));
     }
 
-    static DayNightTrack ReadTrack(string rowKey, string prefix)
+    static DayNightTrack ReadTrack(SlkTable table, int row, string prefix)
     {
-        if (!TryRead(rowKey, prefix + "Frames", out string frames))
+        string frames = table.Get(row, prefix + "Frames");
+        if (string.IsNullOrEmpty(frames))
         {
             return null;
         }
-        int interpolation = TryRead(rowKey, prefix + "Interpolation", out string interpolationText)
-            && int.TryParse(interpolationText, NumberStyles.Integer, CultureInfo.InvariantCulture, out int parsed)
-            ? parsed
-            : 0;
         return new DayNightTrack
         {
-            Interpolation = interpolation,
+            Interpolation = int.TryParse(table.Get(row, prefix + "Interpolation"),
+                NumberStyles.Integer, CultureInfo.InvariantCulture, out int parsed)
+                ? parsed
+                : 0,
             Frames = ParseFloats(frames),
-            Values = ParseFloats(ReadOrEmpty(rowKey, prefix + "Values")),
-            InTans = ParseFloats(ReadOrEmpty(rowKey, prefix + "InTans")),
-            OutTans = ParseFloats(ReadOrEmpty(rowKey, prefix + "OutTans")),
+            Values = ParseFloats(table.Get(row, prefix + "Values")),
+            InTans = ParseFloats(table.Get(row, prefix + "InTans")),
+            OutTans = ParseFloats(table.Get(row, prefix + "OutTans")),
         };
-    }
-
-    static string ReadOrEmpty(string rowKey, string column)
-    {
-        return TryRead(rowKey, column, out string value) ? value : "";
     }
 
     static float[] ParseFloats(string text)
