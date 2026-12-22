@@ -8,7 +8,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="../Launcher/Packages/Core/Tables/**/*.cs" Link="Shared/Tables/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../Launcher/Packages/Core/Singleton/TableLoader/Table.cs" Link="Shared/Tables/Table.cs" />
+    <Compile Include="../Extract/src/Core/Tools/TableSaver.cs" Link="Core/Tools/TableSaver.cs" />
     <Compile Include="../Extract/src/Core/Tools/MapPathNormalizer.cs" Link="Core/Tools/MapPathNormalizer.cs" />
   </ItemGroup>
 

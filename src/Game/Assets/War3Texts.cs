@@ -1,7 +1,7 @@
 using Godot;
 using System;
 using System.Collections.Generic;
-using ET.Tables;
+using ET;
 
 namespace WorldEdit.Assets.Generated;
 
@@ -25,19 +25,19 @@ public static class War3Texts
     public static bool TryGet(string table, string key, out string value)
     {
         value = null;
-        BinaryTable source = Resolve(table);
+        Table source = Resolve(table);
         if (source == null)
         {
             return false;
         }
-        return source.TryGetTail(key, out value);
+        return TableRegistry.TryGetTail(source, key, out value);
     }
 
-    public static IReadOnlyList<string> Names() => TableRegistry.Instance.Names;
+    public static IReadOnlyList<string> Names() => TableRegistry.Names;
 
     private static IReadOnlyDictionary<string, string> Load(string name)
     {
-        BinaryTable source = Resolve(name);
+        Table source = Resolve(name);
         if (source == null)
         {
             GD.PushError($"[TEXT] 二进制文本表里找不到 {name}");
@@ -45,15 +45,15 @@ public static class War3Texts
         }
 
         var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        foreach (KeyValuePair<string, string> pair in source.EnumerateFlatPairs())
+        foreach (KeyValuePair<string, string> pair in TableRegistry.EnumerateFlatPairs(source))
         {
             map[pair.Key] = pair.Value;
         }
         return map;
     }
 
-    private static BinaryTable Resolve(string name)
+    private static Table Resolve(string name)
     {
-        return TableRegistry.TryGet(name, out BinaryTable table) ? table : null;
+        return TableRegistry.TryGet(name, out Table table) ? table : null;
     }
 }

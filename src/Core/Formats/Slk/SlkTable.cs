@@ -81,7 +81,7 @@ public sealed class SlkTable
         return table;
     }
 
-    public static SlkTable FromBinary(ET.Tables.BinaryTable source)
+    internal static SlkTable FromBinary(ET.Table source)
     {
         var table = new SlkTable();
         for (int column = 0; column < source.ColumnCount; column++)
@@ -97,7 +97,7 @@ public sealed class SlkTable
                 {
                     continue;
                 }
-                string value = source.PoolString(cells[column]);
+                string value = source.StringPool[cells[column]];
                 if (!string.IsNullOrEmpty(value))
                 {
                     table.Set(row + 2, column + 1, value);

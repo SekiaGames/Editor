@@ -1,5 +1,6 @@
 using Godot;
-using ET.Tables;
+using ET;
+using WorldEdit.Assets;
 using System;
 using System.Collections.Generic;
 
@@ -33,16 +34,16 @@ public static class GeneratedTexts
         var keys = new Godot.Collections.Dictionary();
         var root = new Godot.Collections.Dictionary { ["keys"] = keys };
 
-        if (!BinaryTableRegistry.Default.TryGet(name, out BinaryTable table))
+        if (!TableRegistry.TryGet(name, out Table table))
         {
-            if (BinaryTableRegistry.Default.IsLoaded && Missing.Add(name))
+            if (TableRegistry.IsLoaded && Missing.Add(name))
             {
                 GD.PushError($"[TEXT] 二进制文本表里找不到 {name}");
             }
             return root;
         }
 
-        foreach (KeyValuePair<string, string> pair in table.EnumerateFlatPairs())
+        foreach (KeyValuePair<string, string> pair in TableRegistry.EnumerateFlatPairs(table))
         {
             keys[pair.Key] = pair.Value;
         }
@@ -53,15 +54,15 @@ public static class GeneratedTexts
     {
         value = null;
         string name = Normalize(table);
-        if (!BinaryTableRegistry.Default.TryGet(name, out BinaryTable source))
+        if (!TableRegistry.TryGet(name, out Table source))
         {
-            if (BinaryTableRegistry.Default.IsLoaded && Missing.Add(name))
+            if (TableRegistry.IsLoaded && Missing.Add(name))
             {
                 GD.PushError($"[TEXT] 二进制文本表里找不到 {name}");
             }
             return false;
         }
-        return source.TryGetTail(key, out value);
+        return TableRegistry.TryGetTail(source, key, out value);
     }
 
     static string Normalize(string pathOrName)

@@ -1,7 +1,7 @@
 using Godot;
 using System;
 using System.Collections.Generic;
-using ET.Tables;
+using ET;
 using WorldEdit.Core.Formats.Slk;
 
 namespace WorldEdit.Assets.Generated;
@@ -24,11 +24,11 @@ public static class War3Tables
 
     public static bool Has(string name) => TableRegistry.TryGet(name, out _);
 
-    public static IReadOnlyList<string> Names() => TableRegistry.Instance.Names;
+    public static IReadOnlyList<string> Names() => TableRegistry.Names;
 
     private static SlkTable Load(string name)
     {
-        if (!TableRegistry.TryGet(name, out BinaryTable source))
+        if (!TableRegistry.TryGet(name, out Table source))
         {
             GD.PushError($"[TABLE] 二进制表里找不到 {name}");
             return SlkTable.FromRows(Array.Empty<string>(), Array.Empty<string[]>());
