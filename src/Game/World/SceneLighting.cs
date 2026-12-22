@@ -1,6 +1,7 @@
 using Godot;
 using WorldEditor.Game.Generated;
 using System;
+using System.Globalization;
 using WorldEdit.Core.Formats.W3x;
 using WorldEdit.Core.Formats.Slk;
 using WorldEdit.Assets;
@@ -78,13 +79,107 @@ public sealed class SceneLighting
         return light ?? Lookup("DNCLordaeron", unit);
     }
 
+    const string DncTable = "EnvironmentDNC";
+
     static DayNightLight Lookup(string family, bool unit)
     {
-        if (!DayNight.Environments.TryGetValue(family, out (DayNightLight Terrain, DayNightLight Unit) entry))
+        if (string.IsNullOrEmpty(family))
         {
             return null;
         }
-        return unit ? entry.Unit : entry.Terrain;
+        string rowKey = family + (unit ? "Unit" : "Terrain");
+        if (!TryReadFloat(rowKey, "Start", out float start) || !TryReadFloat(rowKey, "End", out float end))
+        {
+            return null;
+        }
+        return new DayNightLight
+        {
+            Start = start,
+            End = end,
+            Color = ReadColor(rowKey, "Color", Vector3.One),
+            Intensity = ReadFloatOr(rowKey, "Intensity", 1f),
+            AmbientColor = ReadColor(rowKey, "AmbientColor", Vector3.One),
+            AmbientIntensity = ReadFloatOr(rowKey, "AmbientIntensity", 0f),
+            Rotation = ReadTrack(rowKey, "Rotation"),
+            ColorTrack = ReadTrack(rowKey, "ColorTrack"),
+            IntensityTrack = ReadTrack(rowKey, "IntensityTrack"),
+            AmbientColorTrack = ReadTrack(rowKey, "AmbientColorTrack"),
+            AmbientIntensityTrack = ReadTrack(rowKey, "AmbientIntensityTrack"),
+            VisibilityTrack = ReadTrack(rowKey, "VisibilityTrack"),
+        };
+    }
+
+    static bool TryRead(string rowKey, string column, out string value)
+    {
+        value = null;
+        if (!TableRegistry.IsLoaded || !TableRegistry.TryGet(DncTable, out var table))
+        {
+            return false;
+        }
+        return TableRegistry.TryGetTail(table, rowKey + "." + column, out value) && !string.IsNullOrEmpty(value);
+    }
+
+    static float ReadFloatOr(string rowKey, string column, float fallback)
+    {
+        return TryReadFloat(rowKey, column, out float value) ? value : fallback;
+    }
+
+    static bool TryReadFloat(string rowKey, string column, out float value)
+    {
+        value = 0f;
+        return TryRead(rowKey, column, out string text)
+            && float.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out value);
+    }
+
+    static Vector3 ReadColor(string rowKey, string columnPrefix, Vector3 fallback)
+    {
+        return new Vector3(
+            ReadFloatOr(rowKey, columnPrefix + "R", fallback.X),
+            ReadFloatOr(rowKey, columnPrefix + "G", fallback.Y),
+            ReadFloatOr(rowKey, columnPrefix + "B", fallback.Z));
+    }
+
+    static DayNightTrack ReadTrack(string rowKey, string prefix)
+    {
+        if (!TryRead(rowKey, prefix + "Frames", out string frames))
+        {
+            return null;
+        }
+        int interpolation = TryRead(rowKey, prefix + "Interpolation", out string interpolationText)
+            && int.TryParse(interpolationText, NumberStyles.Integer, CultureInfo.InvariantCulture, out int parsed)
+            ? parsed
+            : 0;
+        return new DayNightTrack
+        {
+            Interpolation = interpolation,
+            Frames = ParseFloats(frames),
+            Values = ParseFloats(ReadOrEmpty(rowKey, prefix + "Values")),
+            InTans = ParseFloats(ReadOrEmpty(rowKey, prefix + "InTans")),
+            OutTans = ParseFloats(ReadOrEmpty(rowKey, prefix + "OutTans")),
+        };
+    }
+
+    static string ReadOrEmpty(string rowKey, string column)
+    {
+        return TryRead(rowKey, column, out string value) ? value : "";
+    }
+
+    static float[] ParseFloats(string text)
+    {
+        if (string.IsNullOrEmpty(text))
+        {
+            return Array.Empty<float>();
+        }
+        string[] parts = text.Split(',', StringSplitOptions.RemoveEmptyEntries);
+        var values = new float[parts.Length];
+        for (int i = 0; i < parts.Length; i++)
+        {
+            if (!float.TryParse(parts[i], NumberStyles.Float, CultureInfo.InvariantCulture, out values[i]))
+            {
+                values[i] = 0f;
+            }
+        }
+        return values;
     }
 
     public static string Describe(SceneLight light) =>

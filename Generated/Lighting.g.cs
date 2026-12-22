@@ -29,16 +29,3 @@ internal sealed class DayNightLight
     internal DayNightTrack AmbientIntensityTrack;
     internal DayNightTrack VisibilityTrack;
 }
-
-internal static class DayNight
-{
-    internal static readonly Dictionary<string, (DayNightLight Terrain, DayNightLight Unit)> Environments = new(StringComparer.OrdinalIgnoreCase)
-    {
-        ["DNCAshenVale"] = (Lighting.DNCAshenVale.Terrain, Lighting.DNCAshenVale.Unit),
-        ["DNCDalaran"] = (Lighting.DNCDalaran.Terrain, Lighting.DNCDalaran.Unit),
-        ["DNCDungeon"] = (Lighting.DNCDungeon.Terrain, Lighting.DNCDungeon.Unit),
-        ["DNCFelWood"] = (Lighting.DNCFelWood.Terrain, Lighting.DNCFelWood.Unit),
-        ["DNCLordaeron"] = (Lighting.DNCLordaeron.Terrain, Lighting.DNCLordaeron.Unit),
-        ["DNCUnderground"] = (Lighting.DNCUnderground.Terrain, Lighting.DNCUnderground.Unit),
-    };
-}

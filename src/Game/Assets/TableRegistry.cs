@@ -9,7 +9,7 @@ namespace WorldEdit.Assets;
 
 internal static class TableRegistry
 {
-    public const string PackEntry = "res://assets/tables/tables.bin";
+    public const string TableDir = "res://assets/tables";
 
     private static Dictionary<string, Table> _byName;
     private static string[] _names = Array.Empty<string>();
@@ -178,19 +178,30 @@ internal static class TableRegistry
             return;
         }
         _loaded = true;
-        byte[] bytes = ReadPackBytes();
-        if (bytes == null || bytes.Length == 0)
+        var byName = new Dictionary<string, Table>(StringComparer.Ordinal);
+        using DirAccess dir = DirAccess.Open(TableDir);
+        if (dir == null)
         {
-            GD.PushError($"[TABLE] 找不到二进制表 {PackEntry}");
-            _byName = new Dictionary<string, Table>(StringComparer.Ordinal);
+            GD.PushError($"[TABLE] 找不到表格目录 {TableDir}");
+            _byName = byName;
             _names = Array.Empty<string>();
             return;
         }
-        List<Table> tables = TableSaver.LoadPack(bytes);
-        var byName = new Dictionary<string, Table>(StringComparer.Ordinal);
+        string[] files = dir.GetFiles();
+        Array.Sort(files, StringComparer.OrdinalIgnoreCase);
         var names = new List<string>();
-        foreach (Table table in tables)
+        foreach (string file in files)
         {
+            if (!file.EndsWith(".table", StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+            byte[] bytes = ReadBytes(TableDir + "/" + file);
+            if (bytes == null || bytes.Length == 0)
+            {
+                continue;
+            }
+            Table table = TableSaver.LoadTable(bytes);
             string name = table?.TableName;
             if (string.IsNullOrEmpty(name))
             {
@@ -229,13 +240,13 @@ internal static class TableRegistry
         return builder.ToString();
     }
 
-    private static byte[] ReadPackBytes()
+    private static byte[] ReadBytes(string path)
     {
-        if (!Godot.FileAccess.FileExists(PackEntry))
+        if (!Godot.FileAccess.FileExists(path))
         {
             return null;
         }
-        Godot.FileAccess file = Godot.FileAccess.Open(PackEntry, Godot.FileAccess.ModeFlags.Read);
+        Godot.FileAccess file = Godot.FileAccess.Open(path, Godot.FileAccess.ModeFlags.Read);
         if (file == null)
         {
             return null;
