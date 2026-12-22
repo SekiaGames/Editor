@@ -88,21 +88,23 @@ public sealed class SlkTable
         {
             table._columns[source.ColumnHeaders[column]] = column + 1;
         }
-        for (int row = 0; row < source.RowCount; row++)
+        int rowOffset = 0;
+        foreach (int[] cells in source.Rows.Values)
         {
-            int[] cells = source.Rows[row].CellIndices;
-            for (int column = 0; column < cells.Length; column++)
+            for (int column = 0; column < source.ColumnCount; column++)
             {
-                if (cells[column] < 0)
+                int poolIdx = cells[column];
+                if (poolIdx < 0)
                 {
                     continue;
                 }
-                string value = source.StringPool[cells[column]];
+                string value = source.StringPool[poolIdx];
                 if (!string.IsNullOrEmpty(value))
                 {
-                    table.Set(row + 2, column + 1, value);
+                    table.Set(rowOffset + 2, column + 1, value);
                 }
             }
+            rowOffset++;
         }
         return table;
     }

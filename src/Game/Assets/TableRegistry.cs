@@ -51,33 +51,7 @@ internal static class TableRegistry
         {
             return false;
         }
-        if (_byName.TryGetValue(key, out table))
-        {
-            return true;
-        }
-
-        string fallback = null;
-        foreach (string candidate in _names)
-        {
-            if (!candidate.EndsWith(key, StringComparison.OrdinalIgnoreCase))
-            {
-                continue;
-            }
-            if (!candidate.StartsWith("CustomV", StringComparison.OrdinalIgnoreCase)
-                && !candidate.StartsWith("MeleeV", StringComparison.OrdinalIgnoreCase))
-            {
-                table = _byName[candidate];
-                return true;
-            }
-            fallback ??= candidate;
-        }
-        if (fallback != null)
-        {
-            table = _byName[fallback];
-            return true;
-        }
-        table = null;
-        return false;
+        return _byName.TryGetValue(key, out table);
     }
 
     internal static IEnumerable<KeyValuePair<string, string>> EnumerateFlatPairs(Table table)
@@ -86,30 +60,32 @@ internal static class TableRegistry
         {
             yield break;
         }
-        if (table.DimensionCount == 1)
+        bool flat = IsFlatValueTable(table);
+        foreach (KeyValuePair<int, int[]> row in table.Rows)
         {
-            for (int r = 0; r < table.RowCount; r++)
+            string rowKey = PoolString(table, row.Key) ?? "";
+            int[] cells = row.Value;
+            if (flat)
             {
-                yield return new KeyValuePair<string, string>(RowKey0(table, r), GetCell(table, r, 0) ?? "");
+                yield return new KeyValuePair<string, string>(rowKey, PoolString(table, cells[0]) ?? "");
+                continue;
             }
-            yield break;
-        }
-        if (table.DimensionCount == 2)
-        {
-            for (int r = 0; r < table.RowCount; r++)
+            for (int c = 0; c < table.ColumnCount; c++)
             {
-                string rowKey = RowKey0(table, r);
-                int[] cells = table.Rows[r].CellIndices;
-                for (int c = 0; c < table.ColumnCount; c++)
+                int poolIdx = cells[c];
+                if (poolIdx < 0)
                 {
-                    if (cells[c] < 0)
-                    {
-                        continue;
-                    }
-                    yield return new KeyValuePair<string, string>(rowKey + "." + table.ColumnHeaders[c], table.StringPool[cells[c]]);
+                    continue;
                 }
+                yield return new KeyValuePair<string, string>(rowKey + "." + table.ColumnHeaders[c], table.StringPool[poolIdx]);
             }
         }
+    }
+
+    private static bool IsFlatValueTable(Table table)
+    {
+        return table.ColumnCount == 1
+            && string.Equals(table.ColumnHeaders[0], "Value", StringComparison.Ordinal);
     }
 
     internal static bool TryGetTail(Table table, string tailKey, out string value)
@@ -119,43 +95,27 @@ internal static class TableRegistry
         {
             return false;
         }
-        if (TryGet1D(table, tailKey, out value, true))
+        if (IsFlatValueTable(table))
         {
-            return true;
-        }
-        return IndexOf(table).EnsureTailIndex(table).TryGetValue(tailKey, out value);
-    }
-
-    private static bool TryGet1D(Table table, string key, out string value, bool ignoreCase)
-    {
-        value = null;
-        if (string.IsNullOrEmpty(key))
-        {
-            return false;
-        }
-        if (table.DimensionCount == 1)
-        {
-            TableIndex index = IndexOf(table);
-            var map = ignoreCase ? index.RowIndexIgnoreCase : index.RowIndexExact;
-            if (map.TryGetValue(key, out int rowIdx))
+            if (IndexOf(table).RowIndex.TryGetValue(tailKey, out int rowIdx))
             {
                 value = GetCell(table, rowIdx, 0) ?? "";
                 return true;
             }
-            return false;
+            return IndexOf(table).EnsureTailIndex(table).TryGetValue(tailKey, out value);
         }
-        if (table.DimensionCount == 2)
+        int dot = tailKey.IndexOf('.');
+        if (dot > 0 && dot < tailKey.Length - 1)
         {
-            int dot = key.IndexOf('.');
-            if (dot > 0 && dot < key.Length - 1)
+            if (TryGet2D(table, tailKey[..dot], tailKey[(dot + 1)..], out value))
             {
-                return TryGet2D(table, key[..dot], key[(dot + 1)..], out value, ignoreCase);
+                return true;
             }
         }
-        return false;
+        return IndexOf(table).EnsureTailIndex(table).TryGetValue(tailKey, out value);
     }
 
-    private static bool TryGet2D(Table table, string rowKey, string colName, out string value, bool ignoreCaseKey)
+    private static bool TryGet2D(Table table, string rowKey, string colName, out string value)
     {
         value = null;
         int colIdx = ColumnIndex(table, colName);
@@ -164,12 +124,11 @@ internal static class TableRegistry
             return false;
         }
         TableIndex index = IndexOf(table);
-        var map = ignoreCaseKey ? index.RowIndexIgnoreCase : index.RowIndexExact;
-        if (!map.TryGetValue(rowKey ?? "", out int rowIdx))
+        if (!index.RowIndex.TryGetValue(rowKey ?? "", out int rowIdx))
         {
             return false;
         }
-        int poolIdx = table.Rows[rowIdx].CellIndices[colIdx];
+        int poolIdx = table.Rows.TryGetValue(rowIdx, out int[] cells) ? cells[colIdx] : -1;
         if (poolIdx < 0)
         {
             return false;
@@ -187,18 +146,18 @@ internal static class TableRegistry
         return IndexOf(table).ColIndex.TryGetValue(columnName, out int idx) ? idx : -1;
     }
 
-    private static string RowKey0(Table table, int rowIndex)
+    private static string RowKey(Table table, int rowIndex)
     {
-        return rowIndex >= 0 && rowIndex < table.RowCount ? PoolString(table, table.Rows[rowIndex].Key0Index) ?? "" : "";
+        return table.Rows.ContainsKey(rowIndex) ? PoolString(table, rowIndex) ?? "" : "";
     }
 
     private static string GetCell(Table table, int rowIndex, int colIndex)
     {
-        if (table == null || rowIndex < 0 || rowIndex >= table.RowCount || colIndex < 0 || colIndex >= table.ColumnCount)
+        if (table == null || colIndex < 0 || colIndex >= table.ColumnCount || !table.Rows.TryGetValue(rowIndex, out int[] cells))
         {
             return null;
         }
-        int poolIdx = table.Rows[rowIndex].CellIndices[colIndex];
+        int poolIdx = cells[colIndex];
         return poolIdx < 0 ? "" : PoolString(table, poolIdx);
     }
 
@@ -223,12 +182,12 @@ internal static class TableRegistry
         if (bytes == null || bytes.Length == 0)
         {
             GD.PushError($"[TABLE] 找不到二进制表 {PackEntry}");
-            _byName = new Dictionary<string, Table>(StringComparer.OrdinalIgnoreCase);
+            _byName = new Dictionary<string, Table>(StringComparer.Ordinal);
             _names = Array.Empty<string>();
             return;
         }
         List<Table> tables = TableSaver.LoadPack(bytes);
-        var byName = new Dictionary<string, Table>(StringComparer.OrdinalIgnoreCase);
+        var byName = new Dictionary<string, Table>(StringComparer.Ordinal);
         var names = new List<string>();
         foreach (Table table in tables)
         {
@@ -289,13 +248,12 @@ internal static class TableRegistry
     private sealed class TableIndex
     {
         public readonly Dictionary<string, int> ColIndex;
-        public readonly Dictionary<string, int> RowIndexExact;
-        public readonly Dictionary<string, int> RowIndexIgnoreCase;
-        private Dictionary<string, string> _tailIndexIgnoreCase;
+        public readonly Dictionary<string, int> RowIndex;
+        private Dictionary<string, string> _tailIndex;
 
         public TableIndex(Table table)
         {
-            ColIndex = new Dictionary<string, int>(table.ColumnCount, StringComparer.OrdinalIgnoreCase);
+            ColIndex = new Dictionary<string, int>(table.ColumnCount, StringComparer.Ordinal);
             for (int i = 0; i < table.ColumnCount; i++)
             {
                 string header = table.ColumnHeaders[i];
@@ -305,53 +263,51 @@ internal static class TableRegistry
                 }
             }
 
-            RowIndexExact = new Dictionary<string, int>(table.RowCount, StringComparer.Ordinal);
-            RowIndexIgnoreCase = new Dictionary<string, int>(table.RowCount, StringComparer.OrdinalIgnoreCase);
-            for (int i = 0; i < table.RowCount; i++)
+            RowIndex = new Dictionary<string, int>(table.RowCount, StringComparer.Ordinal);
+            foreach (int rowKeyIndex in table.Rows.Keys)
             {
-                string key0 = PoolString(table, table.Rows[i].Key0Index);
-                if (key0 == null)
+                string key = PoolString(table, rowKeyIndex);
+                if (key == null)
                 {
                     continue;
                 }
-                RowIndexExact.TryAdd(key0, i);
-                RowIndexIgnoreCase.TryAdd(key0, i);
+                RowIndex.TryAdd(key, rowKeyIndex);
             }
         }
 
         public Dictionary<string, string> EnsureTailIndex(Table table)
         {
-            if (_tailIndexIgnoreCase != null)
+            if (_tailIndex != null)
             {
-                return _tailIndexIgnoreCase;
+                return _tailIndex;
             }
-            var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            if (table.DimensionCount == 1)
+            var map = new Dictionary<string, string>(StringComparer.Ordinal);
+            if (IsFlatValueTable(table))
             {
-                for (int r = 0; r < table.RowCount; r++)
+                foreach (KeyValuePair<int, int[]> row in table.Rows)
                 {
-                    string key = RowKey0(table, r);
+                    string key = PoolString(table, row.Key) ?? "";
                     int dot = key.LastIndexOf('.');
                     string tail = dot >= 0 ? key[(dot + 1)..] : key;
-                    map[tail] = GetCell(table, r, 0) ?? "";
+                    map[tail] = PoolString(table, row.Value[0]) ?? "";
                 }
             }
-            else if (table.DimensionCount == 2)
+            else
             {
-                for (int r = 0; r < table.RowCount; r++)
+                foreach (int[] cells in table.Rows.Values)
                 {
-                    int[] cells = table.Rows[r].CellIndices;
                     for (int c = 0; c < table.ColumnCount; c++)
                     {
-                        if (cells[c] < 0)
+                        int poolIdx = cells[c];
+                        if (poolIdx < 0)
                         {
                             continue;
                         }
-                        map[table.ColumnHeaders[c]] = table.StringPool[cells[c]];
+                        map[table.ColumnHeaders[c]] = table.StringPool[poolIdx];
                     }
                 }
             }
-            _tailIndexIgnoreCase = map;
+            _tailIndex = map;
             return map;
         }
     }

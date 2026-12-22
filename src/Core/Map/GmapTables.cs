@@ -6,7 +6,7 @@ namespace WorldEdit.Core.Map;
 
 public static class GmapTables
 {
-    public const string EntryPath = "war3map.tables.bin";
+    public const string EntryPath = "tables";
 
     public static byte[] Build()
     {
