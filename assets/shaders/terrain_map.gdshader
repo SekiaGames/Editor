@@ -15,6 +15,7 @@ uniform int war3_light_count = 0;
 
 uniform sampler2D shadow_map : filter_linear, repeat_disable;
 uniform vec2 shadow_scale = vec2(0.0);
+uniform vec2 shadow_offset = vec2(0.0);
 uniform float shadow_strength = 0.5;
 uniform bool shadow_enabled = false;
 
@@ -108,7 +109,7 @@ void fragment() {
 
 	float baked = 0.0;
 	if (shadow_enabled) {
-		vec2 shadow_uv = vec2(world.x, world.z) * shadow_scale;
+		vec2 shadow_uv = vec2(world.x, world.z) * shadow_scale + shadow_offset;
 		if (shadow_uv.x >= 0.0 && shadow_uv.y >= 0.0 && shadow_uv.x < 1.0 && shadow_uv.y < 1.0) {
 			baked = texture(shadow_map, shadow_uv).r;
 		}

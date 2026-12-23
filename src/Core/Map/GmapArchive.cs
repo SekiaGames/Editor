@@ -16,6 +16,7 @@ public sealed class GmapManifest
     public string Name { get; set; } = "unknown";
     public string Source { get; set; } = "";
     public string Tileset { get; set; } = "L";
+    public string CoordinateSpace { get; set; } = "map";
     public int Width { get; set; }
     public int Height { get; set; }
     public float OffsetX { get; set; }
@@ -259,6 +260,7 @@ public static class GmapArchive
             Name = root.TryGetProperty("name", out JsonElement n) ? n.GetString() ?? "unknown" : "unknown",
             Source = root.TryGetProperty("source", out JsonElement s) ? s.GetString() ?? "" : "",
             Tileset = root.TryGetProperty("tileset", out JsonElement t) ? t.GetString() ?? "L" : "L",
+            CoordinateSpace = root.TryGetProperty("coordinate_space", out JsonElement cs) ? cs.GetString() ?? "map" : "map",
             Width = root.TryGetProperty("width", out JsonElement w) ? w.GetInt32() : 0,
             Height = root.TryGetProperty("height", out JsonElement h) ? h.GetInt32() : 0,
             OffsetX = root.TryGetProperty("offset_x", out JsonElement ox) ? ox.GetSingle() : 0f,
@@ -286,6 +288,7 @@ public static class GmapArchive
         {
             writer.WriteStartObject();
             writer.WriteString("built_at", manifest.BuiltAt);
+            writer.WriteString("coordinate_space", string.IsNullOrEmpty(manifest.CoordinateSpace) ? "map" : manifest.CoordinateSpace);
             writer.WriteStartArray("files");
             foreach (string file in manifest.Files)
             {

@@ -107,6 +107,7 @@ public sealed class MapDocument
             });
         }
 
+        GmapCoordinateTransform.ToLegacy(document.Entries, package.Manifest);
         document.Build();
         return document;
     }
@@ -562,19 +563,23 @@ public sealed class MapDocument
             manifest.Tileset = Terrain.Tileset.ToString();
             manifest.Width = Terrain.Width;
             manifest.Height = Terrain.Height;
-            manifest.OffsetX = Terrain.OffsetX;
-            manifest.OffsetY = Terrain.OffsetY;
         }
-        Manifest = manifest;
 
-        var payload = new List<(string Name, byte[] Data)>(Entries.Count);
+        var entries = new List<(string Name, byte[] Data)>(Entries.Count);
         foreach (var entry in Entries)
         {
             if (!string.IsNullOrEmpty(entry.Name) && entry.Data != null)
             {
-                payload.Add((entry.Name, entry.Data));
+                entries.Add((entry.Name, entry.Data));
             }
         }
+
+        List<(string Name, byte[] Data)> payload = GmapCoordinateTransform.ToGodot(entries,
+            out float godotOffsetX, out float godotOffsetY);
+        manifest.OffsetX = godotOffsetX;
+        manifest.OffsetY = godotOffsetY;
+        manifest.CoordinateSpace = GmapCoordinateTransform.GodotCoordinateSpace;
+        Manifest = manifest;
 
         GmapArchive.Write(target, manifest, payload);
         SourcePath = target;
