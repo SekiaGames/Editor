@@ -1,0 +1,106 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="FontFile" path="res://extract/Fonts/FRIZQT__.TTF" id="1_font"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[node name="CinematicPanelView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CinematicPanel" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1024
+offset_bottom = 768
+
+[node name="CinematicBottomBorder" type="Panel" parent="CinematicPanel"]
+layout_mode = 0
+offset_left = 0
+offset_top = 588.8
+offset_right = 1024
+offset_bottom = 768
+metadata/fdf_backdrop = "EscMenuBackground"
+
+[node name="CinematicScenePanel" type="Control" parent="CinematicPanel"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+
+[node name="CinematicPortraitBackground" type="Panel" parent="CinematicPanel/CinematicScenePanel"]
+layout_mode = 0
+offset_left = 17.92
+offset_top = 601.6
+offset_right = 166.4
+offset_bottom = 750.08
+metadata/fdf_backdrop = "EscMenuBlankBackground"
+
+[node name="CinematicPortrait" type="TextureRect" parent="CinematicPanel/CinematicScenePanel"]
+layout_mode = 0
+offset_left = 17.92
+offset_top = 601.6
+offset_right = 166.4
+offset_bottom = 750.08
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="CinematicPortraitCover" type="Panel" parent="CinematicPanel/CinematicScenePanel"]
+layout_mode = 0
+offset_left = 0
+offset_top = 583.68
+offset_right = 184.32
+offset_bottom = 768
+metadata/fdf_backdrop = "EscMenuBlankBackground"
+
+[node name="CinematicSpeakerText" type="Label" parent="CinematicPanel/CinematicScenePanel"]
+layout_mode = 0
+offset_left = 203.52
+offset_top = 628.48
+offset_right = 280.32
+offset_bottom = 655.36
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 19
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="CinematicDialogueText" type="Label" parent="CinematicPanel/CinematicScenePanel"]
+layout_mode = 0
+offset_left = 203.52
+offset_top = 660.48
+offset_right = 907.52
+offset_bottom = 687.36
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 19
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="CinematicTopBorder" type="Panel" parent="CinematicPanel"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1024
+offset_bottom = 35.2
+metadata/fdf_backdrop = "EscMenuBackground"

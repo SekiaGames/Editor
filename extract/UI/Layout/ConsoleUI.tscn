@@ -1,0 +1,120 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="FontFile" path="res://extract/Fonts/FRIZQT__.TTF" id="1_font"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[node name="ConsoleUIView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ConsoleUI" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+
+[node name="TextureRect" type="TextureRect" parent="ConsoleUI"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 327.68
+offset_bottom = 40.96
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+metadata/fdf_texture = "ConsoleTexture01"
+
+[node name="TextureRect2" type="TextureRect" parent="ConsoleUI"]
+layout_mode = 0
+offset_left = 327.68
+offset_top = 0
+offset_right = 439.04
+offset_bottom = 40.96
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+metadata/fdf_texture = "ConsoleTexture02"
+
+[node name="TextureRect3" type="TextureRect" parent="ConsoleUI"]
+layout_mode = 0
+offset_left = -436.48
+offset_top = 0
+offset_right = -368.64
+offset_bottom = 40.96
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+metadata/fdf_texture = "ConsoleTexture02"
+
+[node name="TextureRect4" type="TextureRect" parent="ConsoleUI"]
+layout_mode = 0
+offset_left = -368.64
+offset_top = 0
+offset_right = -40.96
+offset_bottom = 40.96
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+metadata/fdf_texture = "ConsoleTexture03"
+
+[node name="TextureRect5" type="TextureRect" parent="ConsoleUI"]
+layout_mode = 0
+offset_left = -40.96
+offset_top = 0
+offset_right = 0
+offset_bottom = 40.96
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+metadata/fdf_texture = "ConsoleTexture04"
+
+[node name="TextureRect6" type="TextureRect" parent="ConsoleUI"]
+layout_mode = 0
+offset_left = 0
+offset_top = -225.28
+offset_right = 327.68
+offset_bottom = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+metadata/fdf_texture = "ConsoleTexture01"
+
+[node name="TextureRect7" type="TextureRect" parent="ConsoleUI"]
+layout_mode = 0
+offset_left = 327.68
+offset_top = -192
+offset_right = 655.36
+offset_bottom = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+metadata/fdf_texture = "ConsoleTexture02"
+
+[node name="TextureRect8" type="TextureRect" parent="ConsoleUI"]
+layout_mode = 0
+offset_left = -368.64
+offset_top = -225.28
+offset_right = -40.96
+offset_bottom = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+metadata/fdf_texture = "ConsoleTexture03"
+
+[node name="TextureRect9" type="TextureRect" parent="ConsoleUI"]
+layout_mode = 0
+offset_left = -40.96
+offset_top = -225.28
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+metadata/fdf_texture = "ConsoleTexture04"

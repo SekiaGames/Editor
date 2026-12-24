@@ -28,12 +28,12 @@ public static class GmapUiFdf
         string workspace = WorldEdit.Assets.ExternalAssets.WorkspaceDir;
         if (!string.IsNullOrEmpty(workspace))
         {
-            string workspaceDirectory = Path.Combine(workspace, "Editor", "res", "FDF");
+            string workspaceDirectory = Path.Combine(workspace, "Editor", "extract", "UI", "Layout");
             if (Directory.Exists(workspaceDirectory)) return workspaceDirectory;
         }
         string projectDir = Godot.ProjectSettings.GlobalizePath("res://").TrimEnd('/');
         if (string.IsNullOrEmpty(projectDir)) return null;
-        string directory = Path.Combine(projectDir, "res", "FDF");
+        string directory = Path.Combine(projectDir, "extract", "UI", "Layout");
         return Directory.Exists(directory) ? directory : null;
     }
 }

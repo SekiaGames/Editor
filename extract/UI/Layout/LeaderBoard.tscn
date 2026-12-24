@@ -1,0 +1,54 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="FontFile" path="res://extract/Fonts/FRIZQT__.TTF" id="1_font"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[node name="LeaderBoardView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Leaderboard" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 217.6
+offset_bottom = 256
+
+[node name="LeaderboardBackdrop" type="Panel" parent="Leaderboard"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 217.6
+offset_bottom = 256
+metadata/fdf_backdrop = "EscMenuEditBoxBackground"
+
+[node name="LeaderboardTitle" type="Label" parent="Leaderboard"]
+layout_mode = 0
+offset_left = 25.6
+offset_top = 19.2
+offset_right = 81.92
+offset_bottom = 38.912
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="LeaderboardListContainer" type="Control" parent="Leaderboard"]
+layout_mode = 0
+offset_left = 217.6
+offset_top = 254.72
+offset_right = 217.6
+offset_bottom = 254.72

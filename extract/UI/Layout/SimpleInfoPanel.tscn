@@ -1,0 +1,938 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="FontFile" path="res://extract/Fonts/FRIZQT__.TTF" id="1_font"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[node name="SimpleInfoPanelView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SimpleInfoPanelUnitDetail" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1024
+offset_bottom = 768
+
+[node name="SimpleNameValue" type="Label" parent="SimpleInfoPanelUnitDetail"]
+layout_mode = 0
+offset_left = 478.72
+offset_top = 0
+offset_right = 545.28
+offset_bottom = 23.296
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="SimpleHeroLevelBar" type="ColorRect" parent="SimpleInfoPanelUnitDetail"]
+layout_mode = 0
+offset_left = 512
+offset_top = 25.216
+offset_right = 512
+offset_bottom = 45.216
+color = Color(0.2, 1, 0.2, 1)
+
+[node name="SimpleProgressIndicator" type="ColorRect" parent="SimpleInfoPanelUnitDetail"]
+layout_mode = 0
+offset_left = 512
+offset_top = 25.216
+offset_right = 512
+offset_bottom = 45.216
+color = Color(0.2, 1, 0.2, 1)
+
+[node name="SimpleBuildTimeIndicator" type="ColorRect" parent="SimpleInfoPanelUnitDetail"]
+layout_mode = 0
+offset_left = 78.4
+offset_top = 48.8
+offset_right = 78.4
+offset_bottom = 48.8
+color = Color(0.2, 1, 0.2, 1)
+
+[node name="SimpleBuildingActionLabel" type="Label" parent="SimpleInfoPanelUnitDetail"]
+layout_mode = 0
+offset_left = 99.84
+offset_top = 29.28
+offset_right = 191.36
+offset_bottom = 47.2
+mouse_filter = 2
+text = "Retarded text"
+theme_override_font_sizes/font_size = 13
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="SimpleUnitStatsPanel" type="Control" parent="SimpleInfoPanelUnitDetail"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1024
+offset_bottom = 768
+
+[node name="SimpleClassValue" type="Label" parent="SimpleInfoPanelUnitDetail/SimpleUnitStatsPanel"]
+layout_mode = 0
+offset_left = 490.24
+offset_top = 30.336
+offset_right = 533.76
+offset_bottom = 45.568
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 11
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 1
+vertical_alignment = 0
+clip_text = true
+
+[node name="SimpleInfoPanelCargoDetail" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1024
+offset_bottom = 768
+visible = false
+
+[node name="SimpleHoldNameValue" type="Label" parent="SimpleInfoPanelCargoDetail"]
+layout_mode = 0
+offset_left = 478.72
+offset_top = 0
+offset_right = 545.28
+offset_bottom = 23.296
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="SimpleHoldDescriptionValue" type="Label" parent="SimpleInfoPanelCargoDetail"]
+layout_mode = 0
+offset_left = 391.68
+offset_top = 32.256
+offset_right = 632.32
+offset_bottom = 50.176
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 13
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="SimpleInfoPanelBuildingDetail" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1024
+offset_bottom = 768
+visible = false
+
+[node name="SimpleBuildingNameValue" type="Label" parent="SimpleInfoPanelBuildingDetail"]
+layout_mode = 0
+offset_left = 478.72
+offset_top = 0
+offset_right = 545.28
+offset_bottom = 23.296
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="SimpleBuildingDescriptionValue" type="Label" parent="SimpleInfoPanelBuildingDetail"]
+layout_mode = 0
+offset_left = 391.68
+offset_top = 32.256
+offset_right = 632.32
+offset_bottom = 50.176
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 13
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="SimpleBuildTimeIndicator" type="ColorRect" parent="SimpleInfoPanelBuildingDetail"]
+layout_mode = 0
+offset_left = 78.4
+offset_top = 48.8
+offset_right = 78.4
+offset_bottom = 48.8
+color = Color(0.2, 1, 0.2, 1)
+
+[node name="SimpleBuildingActionLabel" type="Label" parent="SimpleInfoPanelBuildingDetail"]
+layout_mode = 0
+offset_left = 99.84
+offset_top = 29.28
+offset_right = 191.36
+offset_bottom = 47.2
+mouse_filter = 2
+text = "Retarded text"
+theme_override_font_sizes/font_size = 13
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="ARTWORK" type="Control" parent="SimpleInfoPanelBuildingDetail"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+
+[node name="SimpleBuildQueueBackdrop" type="TextureRect" parent="SimpleInfoPanelBuildingDetail/ARTWORK"]
+layout_mode = 0
+offset_left = 1024
+offset_top = 640
+offset_right = 1024
+offset_bottom = 768
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+metadata/fdf_texture = "BuildQueueBackdrop"
+
+[node name="SimpleInfoPanelItemDetail" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1024
+offset_bottom = 768
+visible = false
+
+[node name="SimpleItemNameValue" type="Label" parent="SimpleInfoPanelItemDetail"]
+layout_mode = 0
+offset_left = 478.72
+offset_top = 0
+offset_right = 545.28
+offset_bottom = 23.296
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="SimpleItemDescriptionValue" type="Label" parent="SimpleInfoPanelItemDetail"]
+layout_mode = 0
+offset_left = 391.68
+offset_top = 33.536
+offset_right = 632.32
+offset_bottom = 51.456
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 13
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="SimpleInfoPanelDestructableDetail" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1024
+offset_bottom = 768
+visible = false
+
+[node name="SimpleDestructableNameValue" type="Label" parent="SimpleInfoPanelDestructableDetail"]
+layout_mode = 0
+offset_left = 478.72
+offset_top = 0
+offset_right = 545.28
+offset_bottom = 23.296
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="SimpleInfoPanelIconDamage" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1024
+offset_bottom = 768
+visible = false
+
+[node name="InfoPanelIconBackdrop" type="TextureRect" parent="SimpleInfoPanelIconDamage"]
+layout_mode = 0
+offset_left = 5.12
+offset_top = 1.28
+offset_right = 46.08
+offset_bottom = 42.24
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+metadata/fdf_texture = "HeroStrengthIcon"
+
+[node name="InfoPanelIconLevel" type="Label" parent="SimpleInfoPanelIconDamage"]
+layout_mode = 0
+offset_left = 13.28
+offset_top = 25.376
+offset_right = 59.36
+offset_bottom = 41.504
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="InfoPanelIconLabel" type="Label" parent="SimpleInfoPanelIconDamage"]
+layout_mode = 0
+offset_left = 46.08
+offset_top = 5.12
+offset_right = 117.888
+offset_bottom = 20.352
+mouse_filter = 2
+text = "攻击力："
+theme_override_font_sizes/font_size = 11
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="InfoPanelIconValue" type="Label" parent="SimpleInfoPanelIconDamage"]
+layout_mode = 0
+offset_left = 52.48
+offset_top = 24.192
+offset_right = 96
+offset_bottom = 39.424
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 11
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="SimpleInfoPanelIconArmor" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1024
+offset_bottom = 768
+visible = false
+
+[node name="InfoPanelIconBackdrop" type="TextureRect" parent="SimpleInfoPanelIconArmor"]
+layout_mode = 0
+offset_left = 5.12
+offset_top = 1.28
+offset_right = 46.08
+offset_bottom = 42.24
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+metadata/fdf_texture = "HeroStrengthIcon"
+
+[node name="InfoPanelIconLevel" type="Label" parent="SimpleInfoPanelIconArmor"]
+layout_mode = 0
+offset_left = 13.28
+offset_top = 25.376
+offset_right = 59.36
+offset_bottom = 41.504
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="InfoPanelIconLabel" type="Label" parent="SimpleInfoPanelIconArmor"]
+layout_mode = 0
+offset_left = 46.08
+offset_top = 5.12
+offset_right = 111.904
+offset_bottom = 20.352
+mouse_filter = 2
+text = "护甲："
+theme_override_font_sizes/font_size = 11
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="InfoPanelIconValue" type="Label" parent="SimpleInfoPanelIconArmor"]
+layout_mode = 0
+offset_left = 52.48
+offset_top = 24.192
+offset_right = 96
+offset_bottom = 39.424
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 11
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="SimpleInfoPanelIconRank" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1024
+offset_bottom = 768
+visible = false
+
+[node name="InfoPanelIconBackdrop" type="TextureRect" parent="SimpleInfoPanelIconRank"]
+layout_mode = 0
+offset_left = 5.12
+offset_top = 1.28
+offset_right = 46.08
+offset_bottom = 42.24
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+metadata/fdf_texture = "HeroStrengthIcon"
+
+[node name="InfoPanelIconLevel" type="Label" parent="SimpleInfoPanelIconRank"]
+layout_mode = 0
+offset_left = 13.28
+offset_top = 25.376
+offset_right = 59.36
+offset_bottom = 41.504
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="InfoPanelIconLabel" type="Label" parent="SimpleInfoPanelIconRank"]
+layout_mode = 0
+offset_left = 46.08
+offset_top = 5.12
+offset_right = 105.92
+offset_bottom = 20.352
+mouse_filter = 2
+text = "等级："
+theme_override_font_sizes/font_size = 11
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="InfoPanelIconValue" type="Label" parent="SimpleInfoPanelIconRank"]
+layout_mode = 0
+offset_left = 52.48
+offset_top = 24.192
+offset_right = 96
+offset_bottom = 39.424
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 11
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="SimpleInfoPanelIconFood" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1024
+offset_bottom = 768
+visible = false
+
+[node name="InfoPanelIconBackdrop" type="TextureRect" parent="SimpleInfoPanelIconFood"]
+layout_mode = 0
+offset_left = 5.12
+offset_top = 1.28
+offset_right = 46.08
+offset_bottom = 42.24
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+metadata/fdf_texture = "InfoPanelIconFood"
+
+[node name="InfoPanelIconLevel" type="Label" parent="SimpleInfoPanelIconFood"]
+layout_mode = 0
+offset_left = 13.28
+offset_top = 25.376
+offset_right = 59.36
+offset_bottom = 41.504
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="InfoPanelIconLabel" type="Label" parent="SimpleInfoPanelIconFood"]
+layout_mode = 0
+offset_left = 46.08
+offset_top = 5.12
+offset_right = 105.92
+offset_bottom = 20.352
+mouse_filter = 2
+text = "食物："
+theme_override_font_sizes/font_size = 11
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="InfoPanelIconValue" type="Label" parent="SimpleInfoPanelIconFood"]
+layout_mode = 0
+offset_left = 52.48
+offset_top = 24.192
+offset_right = 96
+offset_bottom = 39.424
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 11
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="SimpleInfoPanelIconGold" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1024
+offset_bottom = 768
+visible = false
+
+[node name="InfoPanelIconBackdrop" type="TextureRect" parent="SimpleInfoPanelIconGold"]
+layout_mode = 0
+offset_left = 5.12
+offset_top = 1.28
+offset_right = 46.08
+offset_bottom = 42.24
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+metadata/fdf_texture = "InfoPanelIconGold"
+
+[node name="InfoPanelIconLevel" type="Label" parent="SimpleInfoPanelIconGold"]
+layout_mode = 0
+offset_left = 13.28
+offset_top = 25.376
+offset_right = 59.36
+offset_bottom = 41.504
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="InfoPanelIconLabel" type="Label" parent="SimpleInfoPanelIconGold"]
+layout_mode = 0
+offset_left = 46.08
+offset_top = 5.12
+offset_right = 105.92
+offset_bottom = 20.352
+mouse_filter = 2
+text = "黄金："
+theme_override_font_sizes/font_size = 11
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="InfoPanelIconValue" type="Label" parent="SimpleInfoPanelIconGold"]
+layout_mode = 0
+offset_left = 52.48
+offset_top = 24.192
+offset_right = 96
+offset_bottom = 39.424
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 11
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="SimpleInfoPanelIconHero" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1024
+offset_bottom = 768
+visible = false
+
+[node name="InfoPanelIconHeroIcon" type="TextureRect" parent="SimpleInfoPanelIconHero"]
+layout_mode = 0
+offset_left = 5.12
+offset_top = 363.52
+offset_right = 46.08
+offset_bottom = 404.48
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+metadata/fdf_texture = "HeroStrengthIcon"
+
+[node name="SimpleInfoPanelIconHeroText" type="Control" parent="SimpleInfoPanelIconHero"]
+layout_mode = 0
+offset_left = 512
+offset_top = 768
+offset_right = 512
+offset_bottom = 768
+
+[node name="InfoPanelIconHeroStrengthLabel" type="Label" parent="SimpleInfoPanelIconHero/SimpleInfoPanelIconHeroText"]
+layout_mode = 0
+offset_left = 0
+offset_top = 3.84
+offset_right = 83.776
+offset_bottom = 19.072
+mouse_filter = 2
+text = "力量："
+theme_override_font_sizes/font_size = 11
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="InfoPanelIconHeroStrengthValue" type="Label" parent="SimpleInfoPanelIconHero/SimpleInfoPanelIconHeroText"]
+layout_mode = 0
+offset_left = 6.4
+offset_top = 19.072
+offset_right = 49.92
+offset_bottom = 34.304
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 11
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="InfoPanelIconHeroAgilityLabel" type="Label" parent="SimpleInfoPanelIconHero/SimpleInfoPanelIconHeroText"]
+layout_mode = 0
+offset_left = 0
+offset_top = 39.424
+offset_right = 77.792
+offset_bottom = 54.656
+mouse_filter = 2
+text = "敏捷度："
+theme_override_font_sizes/font_size = 11
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="InfoPanelIconHeroAgilityValue" type="Label" parent="SimpleInfoPanelIconHero/SimpleInfoPanelIconHeroText"]
+layout_mode = 0
+offset_left = 6.4
+offset_top = 54.656
+offset_right = 49.92
+offset_bottom = 69.888
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 11
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="InfoPanelIconHeroIntellectLabel" type="Label" parent="SimpleInfoPanelIconHero/SimpleInfoPanelIconHeroText"]
+layout_mode = 0
+offset_left = 0
+offset_top = 75.008
+offset_right = 89.76
+offset_bottom = 90.24
+mouse_filter = 2
+text = "智力："
+theme_override_font_sizes/font_size = 11
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="InfoPanelIconHeroIntellectValue" type="Label" parent="SimpleInfoPanelIconHero/SimpleInfoPanelIconHeroText"]
+layout_mode = 0
+offset_left = 6.4
+offset_top = 90.24
+offset_right = 49.92
+offset_bottom = 105.472
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 11
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="SimpleInfoPanelIconAlly" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 80
+visible = false
+
+[node name="InfoPanelIconAllyTitle" type="Label" parent="SimpleInfoPanelIconAlly"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 83.776
+offset_bottom = 15.232
+mouse_filter = 2
+text = "资源 (%s)"
+theme_override_font_sizes/font_size = 11
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="InfoPanelIconAllyGoldIcon" type="TextureRect" parent="SimpleInfoPanelIconAlly"]
+layout_mode = 0
+offset_left = 0
+offset_top = 11.52
+offset_right = 17.92
+offset_bottom = 29.44
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+metadata/fdf_texture = "GoldIcon"
+
+[node name="InfoPanelIconAllyGoldValue" type="Label" parent="SimpleInfoPanelIconAlly"]
+layout_mode = 0
+offset_left = 24.32
+offset_top = 12.864
+offset_right = 67.84
+offset_bottom = 28.096
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 11
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="InfoPanelIconAllyWoodIcon" type="TextureRect" parent="SimpleInfoPanelIconAlly"]
+layout_mode = 0
+offset_left = 0
+offset_top = 29.44
+offset_right = 17.92
+offset_bottom = 47.36
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+metadata/fdf_texture = "LumberIcon"
+
+[node name="InfoPanelIconAllyWoodValue" type="Label" parent="SimpleInfoPanelIconAlly"]
+layout_mode = 0
+offset_left = 24.32
+offset_top = 30.784
+offset_right = 67.84
+offset_bottom = 46.016
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 11
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="InfoPanelIconAllyFoodIcon" type="TextureRect" parent="SimpleInfoPanelIconAlly"]
+layout_mode = 0
+offset_left = 0
+offset_top = 47.36
+offset_right = 17.92
+offset_bottom = 65.28
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+metadata/fdf_texture = "SupplyIcon"
+
+[node name="InfoPanelIconAllyFoodValue" type="Label" parent="SimpleInfoPanelIconAlly"]
+layout_mode = 0
+offset_left = 24.32
+offset_top = 48.704
+offset_right = 67.84
+offset_bottom = 63.936
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 11
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="InfoPanelIconAllyUpkeep" type="Label" parent="SimpleInfoPanelIconAlly"]
+layout_mode = 0
+offset_left = 24.32
+offset_top = 70.336
+offset_right = 60.224
+offset_bottom = 85.568
+mouse_filter = 2
+text = "Upkeep"
+theme_override_font_sizes/font_size = 11
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true

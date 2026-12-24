@@ -1,0 +1,250 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="FontFile" path="res://extract/Fonts/FRIZQT__.TTF" id="1_font"]
+
+[ext_resource type="Texture2D" path="res://extract/UI/Widgets/Glues/icon-file-melee.png" id="tex_0"]
+
+[ext_resource type="Texture2D" path="res://extract/UI/Widgets/BattleNet/Chaticons/bnet-blizzard.png" id="tex_1"]
+
+[ext_resource type="Texture2D" path="res://extract/UI/Widgets/Glues/SinglePlayerSkirmish-MinimapCover3.png" id="tex_2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0"]
+texture = ExtResource("tex_0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
+texture = ExtResource("tex_1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("tex_2")
+
+[node name="MapInfoPaneView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MapInfoPane" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+
+[node name="MaxPlayersIcon" type="Panel" parent="MapInfoPane"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 24
+offset_bottom = 24
+theme_override_styles/panel = SubResource("StyleBoxTexture_0")
+
+[node name="MaxPlayersValue" type="Label" parent="MapInfoPane/MaxPlayersIcon"]
+layout_mode = 0
+offset_left = -11.04
+offset_top = 3.936
+offset_right = 35.04
+offset_bottom = 20.064
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="MapNameValue" type="Label" parent="MapInfoPane"]
+layout_mode = 0
+offset_left = 27.2
+offset_top = 0.352
+offset_right = 93.76
+offset_bottom = 23.648
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="AuthIcon" type="Panel" parent="MapInfoPane"]
+layout_mode = 0
+offset_left = 96.96
+offset_top = 0
+offset_right = 120.96
+offset_bottom = 24
+theme_override_styles/panel = SubResource("StyleBoxTexture_1")
+
+[node name="MinimapImage" type="TextureRect" parent="MapInfoPane"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 168
+offset_bottom = 168
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="MinimapImageBackdrop" type="Panel" parent="MapInfoPane"]
+layout_mode = 0
+offset_left = -33.2
+offset_top = -36.112
+offset_right = 201.2
+offset_bottom = 198.288
+theme_override_styles/panel = SubResource("StyleBoxTexture_2")
+
+[node name="SuggestedPlayersLabel" type="Label" parent="MapInfoPane"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 210.496
+offset_bottom = 23.296
+mouse_filter = 2
+text = "建议的玩家："
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 2
+clip_text = true
+
+[node name="SuggestedPlayersValue" type="Label" parent="MapInfoPane"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 66.56
+offset_bottom = 23.296
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 2
+vertical_alignment = 2
+clip_text = true
+
+[node name="MapSizeLabel" type="Label" parent="MapInfoPane"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 128.128
+offset_bottom = 23.296
+mouse_filter = 2
+text = "地图大小："
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 2
+clip_text = true
+
+[node name="MapSizeValue" type="Label" parent="MapInfoPane"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 66.56
+offset_bottom = 23.296
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 2
+vertical_alignment = 2
+clip_text = true
+
+[node name="MapTilesetLabel" type="Label" parent="MapInfoPane"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 118.976
+offset_bottom = 23.296
+mouse_filter = 2
+text = "地形："
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 2
+clip_text = true
+
+[node name="MapTilesetValue" type="Label" parent="MapInfoPane"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 66.56
+offset_bottom = 23.296
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 2
+vertical_alignment = 2
+clip_text = true
+
+[node name="MapDescLabel" type="Label" parent="MapInfoPane"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 128.128
+offset_bottom = 23.296
+mouse_filter = 2
+text = "地图介绍："
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="MapDescValue" type="Label" parent="MapInfoPane"]
+layout_mode = 0
+offset_left = 35.904
+offset_top = 25.856
+offset_right = 92.224
+offset_bottom = 45.568
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true

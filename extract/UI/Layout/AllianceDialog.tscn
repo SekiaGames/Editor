@@ -1,0 +1,393 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="FontFile" path="res://extract/Fonts/FRIZQT__.TTF" id="1_font"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[node name="AllianceDialogView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AllianceDialog" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 737.28
+offset_bottom = 614.4
+
+[node name="AllianceBackdrop" type="Panel" parent="AllianceDialog"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuBackground"
+
+[node name="AllianceTitle" type="Label" parent="AllianceDialog"]
+layout_mode = 0
+offset_left = 43.2
+offset_top = 38.4
+offset_right = 138.24
+offset_bottom = 65.28
+mouse_filter = 2
+text = "联盟"
+theme_override_font_sizes/font_size = 19
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="ResourceTradingTitle" type="Label" parent="AllianceDialog"]
+layout_mode = 0
+offset_left = 525.12
+offset_top = 38.4
+offset_right = 694.08
+offset_bottom = 65.28
+mouse_filter = 2
+text = "交换资源"
+theme_override_font_sizes/font_size = 19
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="PlayersHeader" type="Label" parent="AllianceDialog"]
+layout_mode = 0
+offset_left = 46.4
+offset_top = 77.92
+offset_right = 100.608
+offset_bottom = 97.632
+mouse_filter = 2
+text = "玩家"
+theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="AllyHeader" type="Label" parent="AllianceDialog"]
+layout_mode = 0
+offset_left = 351.488
+offset_top = 77.92
+offset_right = 399.488
+offset_bottom = 97.632
+mouse_filter = 2
+text = "联盟"
+theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="VisionHeader" type="Label" parent="AllianceDialog"]
+layout_mode = 0
+offset_left = 403.328
+offset_top = 77.92
+offset_right = 451.328
+offset_bottom = 97.632
+mouse_filter = 2
+text = "共享视野"
+theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="UnitsHeader" type="Label" parent="AllianceDialog"]
+layout_mode = 0
+offset_left = 455.168
+offset_top = 77.92
+offset_right = 503.168
+offset_bottom = 97.632
+mouse_filter = 2
+text = "共享单位"
+theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="GoldHeader" type="Label" parent="AllianceDialog"]
+layout_mode = 0
+offset_left = 564.224
+offset_top = 77.92
+offset_right = 612.224
+offset_bottom = 97.632
+mouse_filter = 2
+text = "黄金"
+theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="LumberHeader" type="Label" parent="AllianceDialog"]
+layout_mode = 0
+offset_left = 636.544
+offset_top = 77.92
+offset_right = 686.464
+offset_bottom = 97.632
+mouse_filter = 2
+text = "木材"
+theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="AllianceAcceptButton" type="Button" parent="AllianceDialog"]
+layout_mode = 0
+offset_left = 198.4
+offset_top = 531.2
+offset_right = 364.8
+offset_bottom = 576
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="ButtonBackdropTemplate" type="Panel" parent="AllianceDialog/AllianceAcceptButton"]
+layout_mode = 0
+offset_left = -198.4
+offset_top = -531.2
+offset_right = -198.4
+offset_bottom = -531.2
+metadata/fdf_backdrop = "EscMenuButtonBackground"
+
+[node name="ButtonPushedBackdropTemplate" type="Panel" parent="AllianceDialog/AllianceAcceptButton"]
+layout_mode = 0
+offset_left = -198.4
+offset_top = -531.2
+offset_right = -198.4
+offset_bottom = -531.2
+metadata/fdf_backdrop = "EscMenuButtonPushedBackground"
+
+[node name="ButtonDisabledBackdropTemplate" type="Panel" parent="AllianceDialog/AllianceAcceptButton"]
+layout_mode = 0
+offset_left = -198.4
+offset_top = -531.2
+offset_right = -198.4
+offset_bottom = -531.2
+metadata/fdf_backdrop = "EscMenuButtonDisabledBackground"
+
+[node name="ButtonDisabledPushedBackdropTemplate" type="Panel" parent="AllianceDialog/AllianceAcceptButton"]
+layout_mode = 0
+offset_left = -198.4
+offset_top = -531.2
+offset_right = -198.4
+offset_bottom = -531.2
+metadata/fdf_backdrop = "EscMenuButtonDisabledPushedBackground"
+
+[node name="ButtonMouseOverHighlightTemplate" type="ColorRect" parent="AllianceDialog/AllianceAcceptButton"]
+layout_mode = 0
+offset_left = -198.4
+offset_top = -531.2
+offset_right = -198.4
+offset_bottom = -531.2
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="AllianceAcceptButtonText" type="Label" parent="AllianceDialog/AllianceAcceptButton"]
+layout_mode = 0
+offset_left = -198.4
+offset_top = -531.2
+offset_right = -143.488
+offset_bottom = -507.904
+mouse_filter = 2
+text = "接受"
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="AllianceCancelButton" type="Button" parent="AllianceDialog"]
+layout_mode = 0
+offset_left = 371.2
+offset_top = 531.2
+offset_right = 537.6
+offset_bottom = 576
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="ButtonBackdropTemplate" type="Panel" parent="AllianceDialog/AllianceCancelButton"]
+layout_mode = 0
+offset_left = -371.2
+offset_top = -531.2
+offset_right = -371.2
+offset_bottom = -531.2
+metadata/fdf_backdrop = "EscMenuButtonBackground"
+
+[node name="ButtonPushedBackdropTemplate" type="Panel" parent="AllianceDialog/AllianceCancelButton"]
+layout_mode = 0
+offset_left = -371.2
+offset_top = -531.2
+offset_right = -371.2
+offset_bottom = -531.2
+metadata/fdf_backdrop = "EscMenuButtonPushedBackground"
+
+[node name="ButtonDisabledBackdropTemplate" type="Panel" parent="AllianceDialog/AllianceCancelButton"]
+layout_mode = 0
+offset_left = -371.2
+offset_top = -531.2
+offset_right = -371.2
+offset_bottom = -531.2
+metadata/fdf_backdrop = "EscMenuButtonDisabledBackground"
+
+[node name="ButtonDisabledPushedBackdropTemplate" type="Panel" parent="AllianceDialog/AllianceCancelButton"]
+layout_mode = 0
+offset_left = -371.2
+offset_top = -531.2
+offset_right = -371.2
+offset_bottom = -531.2
+metadata/fdf_backdrop = "EscMenuButtonDisabledPushedBackground"
+
+[node name="ButtonMouseOverHighlightTemplate" type="ColorRect" parent="AllianceDialog/AllianceCancelButton"]
+layout_mode = 0
+offset_left = -371.2
+offset_top = -531.2
+offset_right = -371.2
+offset_bottom = -531.2
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="AllianceCancelButtonText" type="Label" parent="AllianceDialog/AllianceCancelButton"]
+layout_mode = 0
+offset_left = -371.2
+offset_top = -531.2
+offset_right = -316.288
+offset_bottom = -507.904
+mouse_filter = 2
+text = "取消"
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="AlliedVictoryCheckBox" type="Button" parent="AllianceDialog"]
+layout_mode = 0
+offset_left = 280.48
+offset_top = 495.68
+offset_right = 311.2
+offset_bottom = 526.4
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="EscMenuCheckBoxBackdrop" type="Panel" parent="AllianceDialog/AlliedVictoryCheckBox"]
+layout_mode = 0
+offset_left = -280.48
+offset_top = -495.68
+offset_right = -280.48
+offset_bottom = -495.68
+metadata/fdf_backdrop = "EscMenuCheckBoxBackground"
+
+[node name="EscMenuDisabledCheckBoxBackdrop" type="Panel" parent="AllianceDialog/AlliedVictoryCheckBox"]
+layout_mode = 0
+offset_left = -280.48
+offset_top = -495.68
+offset_right = -280.48
+offset_bottom = -495.68
+metadata/fdf_backdrop = "EscMenuDisabledCheckBoxBackground"
+
+[node name="EscMenuCheckBoxPushedBackdrop" type="Panel" parent="AllianceDialog/AlliedVictoryCheckBox"]
+layout_mode = 0
+offset_left = -280.48
+offset_top = -495.68
+offset_right = -280.48
+offset_bottom = -495.68
+metadata/fdf_backdrop = "EscMenuCheckBoxPushedBackground"
+
+[node name="EscMenuCheckHighlightTemplate" type="ColorRect" parent="AllianceDialog/AlliedVictoryCheckBox"]
+layout_mode = 0
+offset_left = -280.48
+offset_top = -495.68
+offset_right = -280.48
+offset_bottom = -495.68
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="EscMenuDisabledCheckHighlightTemplate" type="ColorRect" parent="AllianceDialog/AlliedVictoryCheckBox"]
+layout_mode = 0
+offset_left = -280.48
+offset_top = -495.68
+offset_right = -280.48
+offset_bottom = -495.68
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="AlliedVictoryLabel" type="Label" parent="AllianceDialog"]
+layout_mode = 0
+offset_left = 324
+offset_top = 497.6
+offset_right = 471.84
+offset_bottom = 524.48
+mouse_filter = 2
+text = "联盟胜利"
+theme_override_font_sizes/font_size = 19
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true

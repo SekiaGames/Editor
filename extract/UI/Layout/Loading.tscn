@@ -1,0 +1,282 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="FontFile" path="res://extract/Fonts/FRIZQT__.TTF" id="1_font"]
+
+[ext_resource type="Texture2D" path="res://extract/UI/Widgets/Glues/Loading-NameBackground.png" id="tex_0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0"]
+texture = ExtResource("tex_0")
+
+[node name="LoadingView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Loading" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1024
+offset_bottom = 768
+
+[node name="LoadingBackground" type="TextureRect" parent="Loading"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1024
+offset_bottom = 768
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="LoadingBar" type="TextureRect" parent="Loading"]
+layout_mode = 0
+offset_left = 0
+offset_top = 764.8
+offset_right = 0
+offset_bottom = 764.8
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="LoadingBarText" type="Label" parent="Loading/LoadingBar"]
+layout_mode = 0
+offset_left = 443.36
+offset_top = -93.056
+offset_right = 580.64
+offset_bottom = -69.76
+mouse_filter = 2
+text = "装载中"
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="LoadingCustomPanel" type="Control" parent="Loading"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+
+[node name="LoadingTitleText" type="Label" parent="Loading/LoadingCustomPanel"]
+layout_mode = 0
+offset_left = 531.2
+offset_top = 377.6
+offset_right = 992
+offset_bottom = 404.48
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 19
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="LoadingSubtitleText" type="Label" parent="Loading/LoadingCustomPanel"]
+layout_mode = 0
+offset_left = 531.2
+offset_top = 408.32
+offset_right = 992
+offset_bottom = 451.328
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 31
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="LoadingText" type="Label" parent="Loading/LoadingCustomPanel"]
+layout_mode = 0
+offset_left = 531.2
+offset_top = 464.128
+offset_right = 992
+offset_bottom = 487.424
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="LoadingMeleePanel" type="Control" parent="Loading"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+
+[node name="MinimapImage" type="TextureRect" parent="Loading/LoadingMeleePanel"]
+layout_mode = 0
+offset_left = 72.8
+offset_top = 227.2
+offset_right = 277.6
+offset_bottom = 432
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="LoadingMeleeMapName" type="Label" parent="Loading/LoadingMeleePanel"]
+layout_mode = 0
+offset_left = 136.8
+offset_top = 187.2
+offset_right = 213.6
+offset_bottom = 214.08
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 19
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="LoadingMeleeGameTypeLabel" type="Label" parent="Loading/LoadingMeleePanel"]
+layout_mode = 0
+offset_left = 72.8
+offset_top = 445.12
+offset_right = 277.6
+offset_bottom = 468.416
+mouse_filter = 2
+text = "游戏种类："
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="LoadingMeleeGameTypeValue" type="Label" parent="Loading/LoadingMeleePanel"]
+layout_mode = 0
+offset_left = 72.8
+offset_top = 470.976
+offset_right = 277.6
+offset_bottom = 494.272
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="LoadingMeleePlayerContainer" type="Control" parent="Loading/LoadingMeleePanel"]
+layout_mode = 0
+offset_left = 307.2
+offset_top = 329.6
+offset_right = 636.8
+offset_bottom = 329.6
+
+[node name="LoadingPlayerSlot" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 327.68
+offset_bottom = 40.96
+visible = false
+
+[node name="LoadingPlayerSlotReadyHighlight" type="ColorRect" parent="LoadingPlayerSlot"]
+layout_mode = 0
+offset_left = 24.576
+offset_top = 7.68
+offset_right = 303.616
+offset_bottom = 33.28
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="LoadingPlayerSlotBackdrop" type="Panel" parent="LoadingPlayerSlot"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 327.68
+offset_bottom = 40.96
+theme_override_styles/panel = SubResource("StyleBoxTexture_0")
+
+[node name="LoadingPlayerSlotLevel" type="Label" parent="LoadingPlayerSlot/LoadingPlayerSlotBackdrop"]
+layout_mode = 0
+offset_left = 30.72
+offset_top = 10.624
+offset_right = 51.2
+offset_bottom = 30.336
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="LoadingPlayerSlotName" type="Label" parent="LoadingPlayerSlot/LoadingPlayerSlotBackdrop"]
+layout_mode = 0
+offset_left = 30.72
+offset_top = 8.832
+offset_right = 97.28
+offset_bottom = 32.128
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="LoadingPlayerSlotRace" type="Label" parent="LoadingPlayerSlot/LoadingPlayerSlotBackdrop"]
+layout_mode = 0
+offset_left = 230.4
+offset_top = 8.832
+offset_right = 296.96
+offset_bottom = 32.128
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true

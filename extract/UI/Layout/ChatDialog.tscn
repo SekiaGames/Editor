@@ -1,0 +1,592 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="FontFile" path="res://extract/Fonts/FRIZQT__.TTF" id="1_font"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[node name="ChatDialogView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ChatDialog" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 491.52
+offset_bottom = 552.96
+
+[node name="ChatBackdrop" type="Panel" parent="ChatDialog"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 491.52
+offset_bottom = 552.96
+metadata/fdf_backdrop = "EscMenuBackground"
+
+[node name="ChatTitle" type="Label" parent="ChatDialog"]
+layout_mode = 0
+offset_left = 198.24
+offset_top = 38.4
+offset_right = 293.28
+offset_bottom = 65.28
+mouse_filter = 2
+text = "消息"
+theme_override_font_sizes/font_size = 19
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="ChatPlayerRadioButton" type="Button" parent="ChatDialog"]
+layout_mode = 0
+offset_left = 44.8
+offset_top = 90.08
+offset_right = 65.28
+offset_bottom = 110.56
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="EscMenuRadioButtonBackdrop" type="Panel" parent="ChatDialog/ChatPlayerRadioButton"]
+layout_mode = 0
+offset_left = -44.8
+offset_top = -90.08
+offset_right = -44.8
+offset_bottom = -90.08
+metadata/fdf_backdrop = "EscMenuRadioButtonBackground"
+
+[node name="EscMenuRadioButtonDisabledBackdrop" type="Panel" parent="ChatDialog/ChatPlayerRadioButton"]
+layout_mode = 0
+offset_left = -44.8
+offset_top = -90.08
+offset_right = -44.8
+offset_bottom = -90.08
+metadata/fdf_backdrop = "EscMenuRadioButtonDisabledBackground"
+
+[node name="EscMenuRadioButtonPushedBackdrop" type="Panel" parent="ChatDialog/ChatPlayerRadioButton"]
+layout_mode = 0
+offset_left = -44.8
+offset_top = -90.08
+offset_right = -44.8
+offset_bottom = -90.08
+metadata/fdf_backdrop = "EscMenuRadioButtonPushedBackground"
+
+[node name="EscMenuRadioButtonHighlightTemplate" type="ColorRect" parent="ChatDialog/ChatPlayerRadioButton"]
+layout_mode = 0
+offset_left = -44.8
+offset_top = -90.08
+offset_right = -44.8
+offset_bottom = -90.08
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="EscMenuDisabledRadioButtonHighlightTemplate" type="ColorRect" parent="ChatDialog/ChatPlayerRadioButton"]
+layout_mode = 0
+offset_left = -44.8
+offset_top = -90.08
+offset_right = -44.8
+offset_bottom = -90.08
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="ChatAlliesRadioButton" type="Button" parent="ChatDialog"]
+layout_mode = 0
+offset_left = 44.8
+offset_top = 125.92
+offset_right = 65.28
+offset_bottom = 146.4
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="EscMenuRadioButtonBackdrop" type="Panel" parent="ChatDialog/ChatAlliesRadioButton"]
+layout_mode = 0
+offset_left = -44.8
+offset_top = -125.92
+offset_right = -44.8
+offset_bottom = -125.92
+metadata/fdf_backdrop = "EscMenuRadioButtonBackground"
+
+[node name="EscMenuRadioButtonDisabledBackdrop" type="Panel" parent="ChatDialog/ChatAlliesRadioButton"]
+layout_mode = 0
+offset_left = -44.8
+offset_top = -125.92
+offset_right = -44.8
+offset_bottom = -125.92
+metadata/fdf_backdrop = "EscMenuRadioButtonDisabledBackground"
+
+[node name="EscMenuRadioButtonPushedBackdrop" type="Panel" parent="ChatDialog/ChatAlliesRadioButton"]
+layout_mode = 0
+offset_left = -44.8
+offset_top = -125.92
+offset_right = -44.8
+offset_bottom = -125.92
+metadata/fdf_backdrop = "EscMenuRadioButtonPushedBackground"
+
+[node name="EscMenuRadioButtonHighlightTemplate" type="ColorRect" parent="ChatDialog/ChatAlliesRadioButton"]
+layout_mode = 0
+offset_left = -44.8
+offset_top = -125.92
+offset_right = -44.8
+offset_bottom = -125.92
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="EscMenuDisabledRadioButtonHighlightTemplate" type="ColorRect" parent="ChatDialog/ChatAlliesRadioButton"]
+layout_mode = 0
+offset_left = -44.8
+offset_top = -125.92
+offset_right = -44.8
+offset_bottom = -125.92
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="ChatObserversRadioButton" type="Button" parent="ChatDialog"]
+layout_mode = 0
+offset_left = 44.8
+offset_top = 148.96
+offset_right = 65.28
+offset_bottom = 169.44
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="EscMenuRadioButtonBackdrop" type="Panel" parent="ChatDialog/ChatObserversRadioButton"]
+layout_mode = 0
+offset_left = -44.8
+offset_top = -148.96
+offset_right = -44.8
+offset_bottom = -148.96
+metadata/fdf_backdrop = "EscMenuRadioButtonBackground"
+
+[node name="EscMenuRadioButtonDisabledBackdrop" type="Panel" parent="ChatDialog/ChatObserversRadioButton"]
+layout_mode = 0
+offset_left = -44.8
+offset_top = -148.96
+offset_right = -44.8
+offset_bottom = -148.96
+metadata/fdf_backdrop = "EscMenuRadioButtonDisabledBackground"
+
+[node name="EscMenuRadioButtonPushedBackdrop" type="Panel" parent="ChatDialog/ChatObserversRadioButton"]
+layout_mode = 0
+offset_left = -44.8
+offset_top = -148.96
+offset_right = -44.8
+offset_bottom = -148.96
+metadata/fdf_backdrop = "EscMenuRadioButtonPushedBackground"
+
+[node name="EscMenuRadioButtonHighlightTemplate" type="ColorRect" parent="ChatDialog/ChatObserversRadioButton"]
+layout_mode = 0
+offset_left = -44.8
+offset_top = -148.96
+offset_right = -44.8
+offset_bottom = -148.96
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="EscMenuDisabledRadioButtonHighlightTemplate" type="ColorRect" parent="ChatDialog/ChatObserversRadioButton"]
+layout_mode = 0
+offset_left = -44.8
+offset_top = -148.96
+offset_right = -44.8
+offset_bottom = -148.96
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="ChatEveryoneRadioButton" type="Button" parent="ChatDialog"]
+layout_mode = 0
+offset_left = 44.8
+offset_top = 172
+offset_right = 65.28
+offset_bottom = 192.48
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="EscMenuRadioButtonBackdrop" type="Panel" parent="ChatDialog/ChatEveryoneRadioButton"]
+layout_mode = 0
+offset_left = -44.8
+offset_top = -172
+offset_right = -44.8
+offset_bottom = -172
+metadata/fdf_backdrop = "EscMenuRadioButtonBackground"
+
+[node name="EscMenuRadioButtonDisabledBackdrop" type="Panel" parent="ChatDialog/ChatEveryoneRadioButton"]
+layout_mode = 0
+offset_left = -44.8
+offset_top = -172
+offset_right = -44.8
+offset_bottom = -172
+metadata/fdf_backdrop = "EscMenuRadioButtonDisabledBackground"
+
+[node name="EscMenuRadioButtonPushedBackdrop" type="Panel" parent="ChatDialog/ChatEveryoneRadioButton"]
+layout_mode = 0
+offset_left = -44.8
+offset_top = -172
+offset_right = -44.8
+offset_bottom = -172
+metadata/fdf_backdrop = "EscMenuRadioButtonPushedBackground"
+
+[node name="EscMenuRadioButtonHighlightTemplate" type="ColorRect" parent="ChatDialog/ChatEveryoneRadioButton"]
+layout_mode = 0
+offset_left = -44.8
+offset_top = -172
+offset_right = -44.8
+offset_bottom = -172
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="EscMenuDisabledRadioButtonHighlightTemplate" type="ColorRect" parent="ChatDialog/ChatEveryoneRadioButton"]
+layout_mode = 0
+offset_left = -44.8
+offset_top = -172
+offset_right = -44.8
+offset_bottom = -172
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="ChatPlayerLabel" type="Label" parent="ChatDialog"]
+layout_mode = 0
+offset_left = 71.68
+offset_top = 90.464
+offset_right = 226.56
+offset_bottom = 110.176
+mouse_filter = 2
+text = "发送给玩家："
+theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="ChatAlliesLabel" type="Label" parent="ChatDialog"]
+layout_mode = 0
+offset_left = 71.68
+offset_top = 126.304
+offset_right = 180.096
+offset_bottom = 146.016
+mouse_filter = 2
+text = "发送给盟军"
+theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="ChatObserversLabel" type="Label" parent="ChatDialog"]
+layout_mode = 0
+offset_left = 71.68
+offset_top = 149.344
+offset_right = 203.328
+offset_bottom = 169.056
+mouse_filter = 2
+text = "发送给观察者"
+theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="ChatEveryoneLabel" type="Label" parent="ChatDialog"]
+layout_mode = 0
+offset_left = 71.68
+offset_top = 172.384
+offset_right = 195.584
+offset_bottom = 192.096
+mouse_filter = 2
+text = "发送给任何人"
+theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="ChatPlayerMenu" type="Control" parent="ChatDialog"]
+layout_mode = 0
+offset_left = 200.64
+offset_top = 78.72
+offset_right = 451.84
+offset_bottom = 117.12
+
+[node name="EscMenuPopupMenuBackdropTemplate" type="Panel" parent="ChatDialog/ChatPlayerMenu"]
+layout_mode = 0
+offset_left = -200.64
+offset_top = -78.72
+offset_right = -200.64
+offset_bottom = -78.72
+metadata/fdf_backdrop = "EscMenuButtonBackground"
+
+[node name="EscMenuPopupMenuDisabledBackdropTemplate" type="Panel" parent="ChatDialog/ChatPlayerMenu"]
+layout_mode = 0
+offset_left = -200.64
+offset_top = -78.72
+offset_right = -200.64
+offset_bottom = -78.72
+metadata/fdf_backdrop = "EscMenuButtonDisabledBackground"
+
+[node name="PopupMenuTitleTemplate" type="Button" parent="ChatDialog/ChatPlayerMenu"]
+layout_mode = 0
+offset_left = -200.64
+offset_top = -78.72
+offset_right = -200.64
+offset_bottom = -78.72
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="EscMenuPopupMenuTitleTextTemplate" type="Label" parent="ChatDialog/ChatPlayerMenu/PopupMenuTitleTemplate"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 51.2
+offset_bottom = 0
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 13
+theme_override_fonts/font = ExtResource("1_font")
+horizontal_alignment = 0
+vertical_alignment = 0
+clip_text = true
+
+[node name="PopupMenuArrowTemplate" type="Button" parent="ChatDialog/ChatPlayerMenu"]
+layout_mode = 0
+offset_left = -200.64
+offset_top = -78.72
+offset_right = -186.56
+offset_bottom = -64.64
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="EscMenuPopupMenuArrowBackdropTemplate" type="Panel" parent="ChatDialog/ChatPlayerMenu/PopupMenuArrowTemplate"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuPopupMenuArrow"
+
+[node name="PopupMenuMenuTemplate" type="Control" parent="ChatDialog/ChatPlayerMenu"]
+layout_mode = 0
+offset_left = -200.64
+offset_top = -78.72
+offset_right = -200.64
+offset_bottom = -40.32
+
+[node name="EscMenuPopupMenuMenuBackdropTemplate" type="Panel" parent="ChatDialog/ChatPlayerMenu/PopupMenuMenuTemplate"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuEditBoxBackground"
+
+[node name="ChatAcceptButton" type="Button" parent="ChatDialog"]
+layout_mode = 0
+offset_left = 162.56
+offset_top = 469.76
+offset_right = 328.96
+offset_bottom = 514.56
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="ButtonBackdropTemplate" type="Panel" parent="ChatDialog/ChatAcceptButton"]
+layout_mode = 0
+offset_left = -162.56
+offset_top = -469.76
+offset_right = -162.56
+offset_bottom = -469.76
+metadata/fdf_backdrop = "EscMenuButtonBackground"
+
+[node name="ButtonPushedBackdropTemplate" type="Panel" parent="ChatDialog/ChatAcceptButton"]
+layout_mode = 0
+offset_left = -162.56
+offset_top = -469.76
+offset_right = -162.56
+offset_bottom = -469.76
+metadata/fdf_backdrop = "EscMenuButtonPushedBackground"
+
+[node name="ButtonDisabledBackdropTemplate" type="Panel" parent="ChatDialog/ChatAcceptButton"]
+layout_mode = 0
+offset_left = -162.56
+offset_top = -469.76
+offset_right = -162.56
+offset_bottom = -469.76
+metadata/fdf_backdrop = "EscMenuButtonDisabledBackground"
+
+[node name="ButtonDisabledPushedBackdropTemplate" type="Panel" parent="ChatDialog/ChatAcceptButton"]
+layout_mode = 0
+offset_left = -162.56
+offset_top = -469.76
+offset_right = -162.56
+offset_bottom = -469.76
+metadata/fdf_backdrop = "EscMenuButtonDisabledPushedBackground"
+
+[node name="ButtonMouseOverHighlightTemplate" type="ColorRect" parent="ChatDialog/ChatAcceptButton"]
+layout_mode = 0
+offset_left = -162.56
+offset_top = -469.76
+offset_right = -162.56
+offset_bottom = -469.76
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="ChatAcceptButtonText" type="Label" parent="ChatDialog/ChatAcceptButton"]
+layout_mode = 0
+offset_left = -162.56
+offset_top = -469.76
+offset_right = -144.256
+offset_bottom = -446.464
+mouse_filter = 2
+text = "确定"
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="ChatHistoryDisplayBackdrop" type="Panel" parent="ChatDialog"]
+layout_mode = 0
+offset_left = 40.96
+offset_top = 218.56
+offset_right = 450.56
+offset_bottom = 407.36
+metadata/fdf_backdrop = "EscMenuEditBoxBackground"
+
+[node name="ChatHistoryDisplay" type="Control" parent="ChatDialog/ChatHistoryDisplayBackdrop"]
+layout_mode = 0
+offset_left = 9.28
+offset_top = 10.4
+offset_right = 401.92
+offset_bottom = 180
+
+[node name="ChatHistoryScrollBar" type="Control" parent="ChatDialog/ChatHistoryDisplayBackdrop/ChatHistoryDisplay"]
+layout_mode = 0
+offset_left = -50.24
+offset_top = -228.96
+offset_right = -34.88
+offset_bottom = -228.96
+
+[node name="EscMenuScrollBarBackdrop" type="Panel" parent="ChatDialog/ChatHistoryDisplayBackdrop/ChatHistoryDisplay/ChatHistoryScrollBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuSliderBackground"
+
+[node name="EscMenuScrollThumbButton" type="Button" parent="ChatDialog/ChatHistoryDisplayBackdrop/ChatHistoryDisplay/ChatHistoryScrollBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 20.48
+offset_bottom = 20.48
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="EscMenuScrollThumbButtonBackdrop" type="Panel" parent="ChatDialog/ChatHistoryDisplayBackdrop/ChatHistoryDisplay/ChatHistoryScrollBar/EscMenuScrollThumbButton"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuSliderThumbButton"
+
+[node name="ChatHistoryLabel" type="Label" parent="ChatDialog"]
+layout_mode = 0
+offset_left = 40.96
+offset_top = 192.448
+offset_right = 133.888
+offset_bottom = 212.16
+mouse_filter = 2
+text = "聊天纪录"
+theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="ChatInfoText" type="Label" parent="ChatDialog"]
+layout_mode = 0
+offset_left = 40.96
+offset_top = 417.92
+offset_right = 450.56
+offset_bottom = 437.632
+mouse_filter = 2
+text = "你可以在聊天对话框中，输入/squelch后面跟着其它玩家的名字。(举例：/squelch Arthas)"
+theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true

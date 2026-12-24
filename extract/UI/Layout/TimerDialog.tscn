@@ -1,0 +1,65 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="FontFile" path="res://extract/Fonts/FRIZQT__.TTF" id="1_font"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[node name="TimerDialogView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TimerDialog" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 217.6
+offset_bottom = 38.4
+
+[node name="TimerDialogBackdrop" type="Panel" parent="TimerDialog"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 217.6
+offset_bottom = 38.4
+metadata/fdf_backdrop = "EscMenuEditBoxBackground"
+
+[node name="TimerDialogValue" type="Label" parent="TimerDialog"]
+layout_mode = 0
+offset_left = 128
+offset_top = 9.344
+offset_right = 204.8
+offset_bottom = 29.056
+mouse_filter = 2
+text = "00:00:00"
+theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="TimerDialogTitle" type="Label" parent="TimerDialog"]
+layout_mode = 0
+offset_left = 12.8
+offset_top = 9.344
+offset_right = 183.168
+offset_bottom = 29.056
+mouse_filter = 2
+text = "剩余"
+theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true

@@ -1,0 +1,110 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="FontFile" path="res://extract/Fonts/FRIZQT__.TTF" id="1_font"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[node name="ResourceBarView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ResourceBarFrame" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 433
+offset_bottom = 27.904
+
+[node name="TextureRect" type="TextureRect" parent="ResourceBarFrame"]
+layout_mode = 0
+offset_left = 0
+offset_top = 4
+offset_right = 21
+offset_bottom = 25
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+metadata/fdf_texture = "GoldIcon"
+
+[node name="ResourceBarGoldText" type="Label" parent="ResourceBarFrame"]
+layout_mode = 0
+offset_left = 30.512
+offset_top = 4
+offset_right = 94
+offset_bottom = 25
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 13
+theme_override_fonts/font = ExtResource("1_font")
+horizontal_alignment = 2
+vertical_alignment = 0
+clip_text = true
+
+[node name="TextureRect2" type="TextureRect" parent="ResourceBarFrame"]
+layout_mode = 0
+offset_left = 110
+offset_top = 4
+offset_right = 131
+offset_bottom = 25
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+metadata/fdf_texture = "LumberIcon"
+
+[node name="ResourceBarLumberText" type="Label" parent="ResourceBarFrame"]
+layout_mode = 0
+offset_left = 141.512
+offset_top = 4
+offset_right = 205
+offset_bottom = 25
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 13
+theme_override_fonts/font = ExtResource("1_font")
+horizontal_alignment = 2
+vertical_alignment = 0
+clip_text = true
+
+[node name="TextureRect3" type="TextureRect" parent="ResourceBarFrame"]
+layout_mode = 0
+offset_left = 221
+offset_top = 4
+offset_right = 242
+offset_bottom = 25
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+metadata/fdf_texture = "SupplyIcon"
+
+[node name="ResourceBarSupplyText" type="Label" parent="ResourceBarFrame"]
+layout_mode = 0
+offset_left = 252.512
+offset_top = 4
+offset_right = 316
+offset_bottom = 25
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 13
+theme_override_fonts/font = ExtResource("1_font")
+horizontal_alignment = 2
+vertical_alignment = 0
+clip_text = true
+
+[node name="ResourceBarUpkeepText" type="Label" parent="ResourceBarFrame"]
+layout_mode = 0
+offset_left = 332
+offset_top = 4
+offset_right = 429
+offset_bottom = 25
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 13
+theme_override_fonts/font = ExtResource("1_font")
+horizontal_alignment = 1
+vertical_alignment = 0
+clip_text = true

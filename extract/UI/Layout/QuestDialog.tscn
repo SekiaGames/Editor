@@ -1,0 +1,756 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="FontFile" path="res://extract/Fonts/FRIZQT__.TTF" id="1_font"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[node name="QuestDialogView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="QuestCheckBox" type="Button" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 30.72
+offset_bottom = 30.72
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="EscMenuCheckBoxBackdrop" type="Panel" parent="QuestCheckBox"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuCheckBoxBackground"
+
+[node name="EscMenuDisabledCheckBoxBackdrop" type="Panel" parent="QuestCheckBox"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuDisabledCheckBoxBackground"
+
+[node name="EscMenuCheckBoxPushedBackdrop" type="Panel" parent="QuestCheckBox"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuCheckBoxPushedBackground"
+
+[node name="EscMenuCheckHighlightTemplate" type="ColorRect" parent="QuestCheckBox"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="EscMenuDisabledCheckHighlightTemplate" type="ColorRect" parent="QuestCheckBox"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="QuestDialog" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 614.4
+offset_bottom = 536
+visible = false
+
+[node name="QuestBackdrop" type="Panel" parent="QuestDialog"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 614.4
+offset_bottom = 536
+metadata/fdf_backdrop = "EscMenuBackground"
+
+[node name="QuestTitleValue" type="Label" parent="QuestDialog"]
+layout_mode = 0
+offset_left = 279.04
+offset_top = 38.4
+offset_right = 335.36
+offset_bottom = 58.112
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="QuestSubtitleValue" type="Label" parent="QuestDialog"]
+layout_mode = 0
+offset_left = 268.8
+offset_top = 60.672
+offset_right = 345.6
+offset_bottom = 87.552
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 19
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="QuestMainTitle" type="Label" parent="QuestDialog"]
+layout_mode = 0
+offset_left = 42.24
+offset_top = 82.88
+offset_right = 298.24
+offset_bottom = 109.76
+mouse_filter = 2
+text = "主要任务"
+theme_override_font_sizes/font_size = 19
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="QuestMainContainer" type="Control" parent="QuestDialog"]
+layout_mode = 0
+offset_left = 38.4
+offset_top = 112.32
+offset_right = 307.2
+offset_bottom = 253.12
+
+[node name="QuestOptionalTitle" type="Label" parent="QuestDialog"]
+layout_mode = 0
+offset_left = 313.6
+offset_top = 82.88
+offset_right = 569.6
+offset_bottom = 109.76
+mouse_filter = 2
+text = "可选任务"
+theme_override_font_sizes/font_size = 19
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="QuestOptionalContainer" type="Control" parent="QuestDialog"]
+layout_mode = 0
+offset_left = 311.04
+offset_top = 112.32
+offset_right = 579.84
+offset_bottom = 253.12
+
+[node name="QuestDisplayBackdrop" type="Panel" parent="QuestDialog"]
+layout_mode = 0
+offset_left = 39.68
+offset_top = 272.32
+offset_right = 573.44
+offset_bottom = 464.32
+metadata/fdf_backdrop = "EscMenuEditBoxBackground"
+
+[node name="QuestDetailsTitle" type="Label" parent="QuestDialog/QuestDisplayBackdrop"]
+layout_mode = 0
+offset_left = 2.56
+offset_top = -22.016
+offset_right = 322.56
+offset_bottom = 1.28
+mouse_filter = 2
+text = "A Quest"
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="QuestItemListContainer" type="Control" parent="QuestDialog/QuestDisplayBackdrop"]
+layout_mode = 0
+offset_left = 2.56
+offset_top = 17.92
+offset_right = 501.76
+offset_bottom = 90.88
+
+[node name="QuestDisplay" type="Control" parent="QuestDialog/QuestDisplayBackdrop"]
+layout_mode = 0
+offset_left = 520.96
+offset_top = 166.4
+offset_right = 520.96
+offset_bottom = 166.4
+
+[node name="QuestDisplayScrollBar" type="Control" parent="QuestDialog/QuestDisplayBackdrop/QuestDisplay"]
+layout_mode = 0
+offset_left = 3.84
+offset_top = 0
+offset_right = 19.2
+offset_bottom = 0
+
+[node name="EscMenuScrollBarBackdrop" type="Panel" parent="QuestDialog/QuestDisplayBackdrop/QuestDisplay/QuestDisplayScrollBar"]
+layout_mode = 0
+offset_left = -564.48
+offset_top = -438.72
+offset_right = -564.48
+offset_bottom = -438.72
+metadata/fdf_backdrop = "EscMenuSliderBackground"
+
+[node name="EscMenuScrollThumbButton" type="Button" parent="QuestDialog/QuestDisplayBackdrop/QuestDisplay/QuestDisplayScrollBar"]
+layout_mode = 0
+offset_left = -564.48
+offset_top = -438.72
+offset_right = -544
+offset_bottom = -418.24
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="EscMenuScrollThumbButtonBackdrop" type="Panel" parent="QuestDialog/QuestDisplayBackdrop/QuestDisplay/QuestDisplayScrollBar/EscMenuScrollThumbButton"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuSliderThumbButton"
+
+[node name="QuestAcceptButton" type="Button" parent="QuestDialog"]
+layout_mode = 0
+offset_left = 211.2
+offset_top = 459.2
+offset_right = 403.2
+offset_bottom = 497.6
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="ButtonBackdropTemplate" type="Panel" parent="QuestDialog/QuestAcceptButton"]
+layout_mode = 0
+offset_left = -211.2
+offset_top = -459.2
+offset_right = -211.2
+offset_bottom = -459.2
+metadata/fdf_backdrop = "EscMenuButtonBackground"
+
+[node name="ButtonPushedBackdropTemplate" type="Panel" parent="QuestDialog/QuestAcceptButton"]
+layout_mode = 0
+offset_left = -211.2
+offset_top = -459.2
+offset_right = -211.2
+offset_bottom = -459.2
+metadata/fdf_backdrop = "EscMenuButtonPushedBackground"
+
+[node name="ButtonDisabledBackdropTemplate" type="Panel" parent="QuestDialog/QuestAcceptButton"]
+layout_mode = 0
+offset_left = -211.2
+offset_top = -459.2
+offset_right = -211.2
+offset_bottom = -459.2
+metadata/fdf_backdrop = "EscMenuButtonDisabledBackground"
+
+[node name="ButtonDisabledPushedBackdropTemplate" type="Panel" parent="QuestDialog/QuestAcceptButton"]
+layout_mode = 0
+offset_left = -211.2
+offset_top = -459.2
+offset_right = -211.2
+offset_bottom = -459.2
+metadata/fdf_backdrop = "EscMenuButtonDisabledPushedBackground"
+
+[node name="ButtonMouseOverHighlightTemplate" type="ColorRect" parent="QuestDialog/QuestAcceptButton"]
+layout_mode = 0
+offset_left = -211.2
+offset_top = -459.2
+offset_right = -211.2
+offset_bottom = -459.2
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="QuestAcceptButtonText" type="Label" parent="QuestDialog/QuestAcceptButton"]
+layout_mode = 0
+offset_left = -211.2
+offset_top = -459.2
+offset_right = -110.528
+offset_bottom = -435.904
+mouse_filter = 2
+text = "确定"
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="QuestListItem" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 102.4
+offset_bottom = 42.24
+visible = false
+
+[node name="QuestListItemIconContainer" type="Panel" parent="QuestListItem"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 44.8
+offset_bottom = 44.8
+metadata/fdf_backdrop = "EscMenuBackground"
+
+[node name="QuestListItemBorder" type="Panel" parent="QuestListItem/QuestListItemIconContainer"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 44.8
+offset_bottom = 44.8
+metadata/fdf_backdrop = "EscMenuBlankBackground"
+
+[node name="QuestListItemButton" type="Button" parent="QuestListItem"]
+layout_mode = 0
+offset_left = -131.84
+offset_top = -34.56
+offset_right = 98.56
+offset_bottom = 42.24
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="ButtonBackdropTemplate" type="Panel" parent="QuestListItem/QuestListItemButton"]
+layout_mode = 0
+offset_left = 131.84
+offset_top = 34.56
+offset_right = 131.84
+offset_bottom = 34.56
+metadata/fdf_backdrop = "QuestDialogNormalBackground"
+
+[node name="ButtonPushedBackdropTemplate" type="Panel" parent="QuestListItem/QuestListItemButton"]
+layout_mode = 0
+offset_left = 131.84
+offset_top = 34.56
+offset_right = 131.84
+offset_bottom = 34.56
+metadata/fdf_backdrop = "QuestDialogCompletedBackground"
+
+[node name="ButtonDisabledBackdropTemplate" type="Panel" parent="QuestListItem/QuestListItemButton"]
+layout_mode = 0
+offset_left = 131.84
+offset_top = 34.56
+offset_right = 131.84
+offset_bottom = 34.56
+metadata/fdf_backdrop = "EscMenuEditBoxBackground"
+
+[node name="ButtonDisabledPushedBackdropTemplate" type="Panel" parent="QuestListItem/QuestListItemButton"]
+layout_mode = 0
+offset_left = 131.84
+offset_top = 34.56
+offset_right = 131.84
+offset_bottom = 34.56
+metadata/fdf_backdrop = "QuestDialogFailedBackground"
+
+[node name="ButtonMouseOverHighlightTemplate" type="ColorRect" parent="QuestListItem/QuestListItemButton"]
+layout_mode = 0
+offset_left = 131.84
+offset_top = 34.56
+offset_right = 131.84
+offset_bottom = 34.56
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="QuestListItemFailedHighlight" type="ColorRect" parent="QuestListItem/QuestListItemButton"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 230.4
+offset_bottom = 76.8
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="QuestListItemCompletedHighlight" type="ColorRect" parent="QuestListItem/QuestListItemButton"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 230.4
+offset_bottom = 76.8
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="QuestListItemSelectedHighlight" type="ColorRect" parent="QuestListItem/QuestListItemButton"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 230.4
+offset_bottom = 76.8
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="QuestListItemComplete" type="Label" parent="QuestListItem"]
+layout_mode = 0
+offset_left = -116.48
+offset_top = 19.712
+offset_right = -39.68
+offset_bottom = 35.84
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="QuestListItemTitle" type="Label" parent="QuestListItem"]
+layout_mode = 0
+offset_left = -129.28
+offset_top = -7.808
+offset_right = 35.456
+offset_bottom = 15.488
+mouse_filter = 2
+text = "QuestListItemTitle"
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="QuestItemListItem" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 192
+offset_bottom = 15.36
+visible = false
+
+[node name="QuestItemListItemTitle" type="Label" parent="QuestItemListItem"]
+layout_mode = 0
+offset_left = -11.904
+offset_top = -3.968
+offset_right = 189.44
+offset_bottom = 19.328
+mouse_filter = 2
+text = "QuestItemListItemTitle"
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="QuestCheckBox2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 15.36
+offset_bottom = 15.36
+visible = false
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="EscMenuCheckBoxBackdrop" type="Panel" parent="QuestCheckBox2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuCheckBoxBackground"
+
+[node name="EscMenuDisabledCheckBoxBackdrop" type="Panel" parent="QuestCheckBox2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuDisabledCheckBoxBackground"
+
+[node name="EscMenuCheckBoxPushedBackdrop" type="Panel" parent="QuestCheckBox2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuCheckBoxPushedBackground"
+
+[node name="EscMenuCheckHighlightTemplate" type="ColorRect" parent="QuestCheckBox2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="EscMenuDisabledCheckHighlightTemplate" type="ColorRect" parent="QuestCheckBox2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="QuestCheckBox3" type="Button" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 15.36
+offset_bottom = 15.36
+visible = false
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="EscMenuCheckBoxBackdrop" type="Panel" parent="QuestCheckBox3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuCheckBoxBackground"
+
+[node name="EscMenuDisabledCheckBoxBackdrop" type="Panel" parent="QuestCheckBox3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuDisabledCheckBoxBackground"
+
+[node name="EscMenuCheckBoxPushedBackdrop" type="Panel" parent="QuestCheckBox3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuCheckBoxPushedBackground"
+
+[node name="EscMenuCheckHighlightTemplate" type="ColorRect" parent="QuestCheckBox3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="EscMenuDisabledCheckHighlightTemplate" type="ColorRect" parent="QuestCheckBox3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="QuestMainListScrollBar" type="Control" parent="."]
+layout_mode = 0
+offset_left = 1015.04
+offset_top = 0
+offset_right = 1030.4
+offset_bottom = 0
+visible = false
+
+[node name="EscMenuScrollBarBackdrop" type="Panel" parent="QuestMainListScrollBar"]
+layout_mode = 0
+offset_left = -1015.04
+offset_top = 0
+offset_right = -1015.04
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuSliderBackground"
+
+[node name="EscMenuScrollThumbButton" type="Button" parent="QuestMainListScrollBar"]
+layout_mode = 0
+offset_left = -1015.04
+offset_top = 0
+offset_right = -994.56
+offset_bottom = 20.48
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="EscMenuScrollThumbButtonBackdrop" type="Panel" parent="QuestMainListScrollBar/EscMenuScrollThumbButton"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuSliderThumbButton"
+
+[node name="QuestOptionalListScrollBar" type="Control" parent="."]
+layout_mode = 0
+offset_left = 1015.04
+offset_top = 0
+offset_right = 1030.4
+offset_bottom = 0
+visible = false
+
+[node name="EscMenuScrollBarBackdrop" type="Panel" parent="QuestOptionalListScrollBar"]
+layout_mode = 0
+offset_left = -1015.04
+offset_top = 0
+offset_right = -1015.04
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuSliderBackground"
+
+[node name="EscMenuScrollThumbButton" type="Button" parent="QuestOptionalListScrollBar"]
+layout_mode = 0
+offset_left = -1015.04
+offset_top = 0
+offset_right = -994.56
+offset_bottom = 20.48
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="EscMenuScrollThumbButtonBackdrop" type="Panel" parent="QuestOptionalListScrollBar/EscMenuScrollThumbButton"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuSliderThumbButton"
+
+[node name="QuestItemListScrollBar" type="Control" parent="."]
+layout_mode = 0
+offset_left = 1015.04
+offset_top = 0
+offset_right = 1030.4
+offset_bottom = 0
+visible = false
+
+[node name="EscMenuScrollBarBackdrop" type="Panel" parent="QuestItemListScrollBar"]
+layout_mode = 0
+offset_left = -1015.04
+offset_top = 0
+offset_right = -1015.04
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuSliderBackground"
+
+[node name="EscMenuScrollThumbButton" type="Button" parent="QuestItemListScrollBar"]
+layout_mode = 0
+offset_left = -1015.04
+offset_top = 0
+offset_right = -994.56
+offset_bottom = 20.48
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="EscMenuScrollThumbButtonBackdrop" type="Panel" parent="QuestItemListScrollBar/EscMenuScrollThumbButton"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuSliderThumbButton"
+
+[node name="QuestConditionListScrollBar" type="Control" parent="."]
+layout_mode = 0
+offset_left = 1015.04
+offset_top = 0
+offset_right = 1030.4
+offset_bottom = 0
+visible = false
+
+[node name="EscMenuScrollBarBackdrop" type="Panel" parent="QuestConditionListScrollBar"]
+layout_mode = 0
+offset_left = -1015.04
+offset_top = 0
+offset_right = -1015.04
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuSliderBackground"
+
+[node name="EscMenuScrollThumbButton" type="Button" parent="QuestConditionListScrollBar"]
+layout_mode = 0
+offset_left = -1015.04
+offset_top = 0
+offset_right = -994.56
+offset_bottom = 20.48
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="EscMenuScrollThumbButtonBackdrop" type="Panel" parent="QuestConditionListScrollBar/EscMenuScrollThumbButton"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuSliderThumbButton"

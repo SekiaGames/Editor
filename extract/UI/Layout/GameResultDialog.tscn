@@ -1,0 +1,266 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="FontFile" path="res://extract/Fonts/FRIZQT__.TTF" id="1_font"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[node name="GameResultDialogView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GameResultDialog" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 430.08
+offset_bottom = 245.76
+
+[node name="GameResultBackdrop" type="Panel" parent="GameResultDialog"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuBackground"
+
+[node name="GameResultText" type="Label" parent="GameResultDialog"]
+layout_mode = 0
+offset_left = 176.64
+offset_top = 38.4
+offset_right = 253.44
+offset_bottom = 65.28
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 19
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="GameResultContinueButton" type="Button" parent="GameResultDialog"]
+layout_mode = 0
+offset_left = 69.12
+offset_top = 67.84
+offset_right = 360.96
+offset_bottom = 112.64
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="ButtonBackdropTemplate" type="Panel" parent="GameResultDialog/GameResultContinueButton"]
+layout_mode = 0
+offset_left = -69.12
+offset_top = -67.84
+offset_right = -69.12
+offset_bottom = -67.84
+metadata/fdf_backdrop = "EscMenuButtonBackground"
+
+[node name="ButtonPushedBackdropTemplate" type="Panel" parent="GameResultDialog/GameResultContinueButton"]
+layout_mode = 0
+offset_left = -69.12
+offset_top = -67.84
+offset_right = -69.12
+offset_bottom = -67.84
+metadata/fdf_backdrop = "EscMenuButtonPushedBackground"
+
+[node name="ButtonDisabledBackdropTemplate" type="Panel" parent="GameResultDialog/GameResultContinueButton"]
+layout_mode = 0
+offset_left = -69.12
+offset_top = -67.84
+offset_right = -69.12
+offset_bottom = -67.84
+metadata/fdf_backdrop = "EscMenuButtonDisabledBackground"
+
+[node name="ButtonDisabledPushedBackdropTemplate" type="Panel" parent="GameResultDialog/GameResultContinueButton"]
+layout_mode = 0
+offset_left = -69.12
+offset_top = -67.84
+offset_right = -69.12
+offset_bottom = -67.84
+metadata/fdf_backdrop = "EscMenuButtonDisabledPushedBackground"
+
+[node name="ButtonMouseOverHighlightTemplate" type="ColorRect" parent="GameResultDialog/GameResultContinueButton"]
+layout_mode = 0
+offset_left = -69.12
+offset_top = -67.84
+offset_right = -69.12
+offset_bottom = -67.84
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="GameResultContinueButtonText" type="Label" parent="GameResultDialog/GameResultContinueButton"]
+layout_mode = 0
+offset_left = -69.12
+offset_top = -67.84
+offset_right = 77.312
+offset_bottom = -44.544
+mouse_filter = 2
+text = "继续游戏"
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="GameResultRestartButton" type="Button" parent="GameResultDialog"]
+layout_mode = 0
+offset_left = 69.12
+offset_top = 115.2
+offset_right = 360.96
+offset_bottom = 160
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="ButtonBackdropTemplate" type="Panel" parent="GameResultDialog/GameResultRestartButton"]
+layout_mode = 0
+offset_left = -69.12
+offset_top = -115.2
+offset_right = -69.12
+offset_bottom = -115.2
+metadata/fdf_backdrop = "EscMenuButtonBackground"
+
+[node name="ButtonPushedBackdropTemplate" type="Panel" parent="GameResultDialog/GameResultRestartButton"]
+layout_mode = 0
+offset_left = -69.12
+offset_top = -115.2
+offset_right = -69.12
+offset_bottom = -115.2
+metadata/fdf_backdrop = "EscMenuButtonPushedBackground"
+
+[node name="ButtonDisabledBackdropTemplate" type="Panel" parent="GameResultDialog/GameResultRestartButton"]
+layout_mode = 0
+offset_left = -69.12
+offset_top = -115.2
+offset_right = -69.12
+offset_bottom = -115.2
+metadata/fdf_backdrop = "EscMenuButtonDisabledBackground"
+
+[node name="ButtonDisabledPushedBackdropTemplate" type="Panel" parent="GameResultDialog/GameResultRestartButton"]
+layout_mode = 0
+offset_left = -69.12
+offset_top = -115.2
+offset_right = -69.12
+offset_bottom = -115.2
+metadata/fdf_backdrop = "EscMenuButtonDisabledPushedBackground"
+
+[node name="ButtonMouseOverHighlightTemplate" type="ColorRect" parent="GameResultDialog/GameResultRestartButton"]
+layout_mode = 0
+offset_left = -69.12
+offset_top = -115.2
+offset_right = -69.12
+offset_bottom = -115.2
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="GameResultRestartButtonText" type="Label" parent="GameResultDialog/GameResultRestartButton"]
+layout_mode = 0
+offset_left = -69.12
+offset_top = -115.2
+offset_right = 68.16
+offset_bottom = -91.904
+mouse_filter = 2
+text = "RESTART_MISSION"
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="GameResultQuitButton" type="Button" parent="GameResultDialog"]
+layout_mode = 0
+offset_left = 69.12
+offset_top = 162.56
+offset_right = 360.96
+offset_bottom = 207.36
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="ButtonBackdropTemplate" type="Panel" parent="GameResultDialog/GameResultQuitButton"]
+layout_mode = 0
+offset_left = -69.12
+offset_top = -162.56
+offset_right = -69.12
+offset_bottom = -162.56
+metadata/fdf_backdrop = "EscMenuButtonBackground"
+
+[node name="ButtonPushedBackdropTemplate" type="Panel" parent="GameResultDialog/GameResultQuitButton"]
+layout_mode = 0
+offset_left = -69.12
+offset_top = -162.56
+offset_right = -69.12
+offset_bottom = -162.56
+metadata/fdf_backdrop = "EscMenuButtonPushedBackground"
+
+[node name="ButtonDisabledBackdropTemplate" type="Panel" parent="GameResultDialog/GameResultQuitButton"]
+layout_mode = 0
+offset_left = -69.12
+offset_top = -162.56
+offset_right = -69.12
+offset_bottom = -162.56
+metadata/fdf_backdrop = "EscMenuButtonDisabledBackground"
+
+[node name="ButtonDisabledPushedBackdropTemplate" type="Panel" parent="GameResultDialog/GameResultQuitButton"]
+layout_mode = 0
+offset_left = -69.12
+offset_top = -162.56
+offset_right = -69.12
+offset_bottom = -162.56
+metadata/fdf_backdrop = "EscMenuButtonDisabledPushedBackground"
+
+[node name="ButtonMouseOverHighlightTemplate" type="ColorRect" parent="GameResultDialog/GameResultQuitButton"]
+layout_mode = 0
+offset_left = -69.12
+offset_top = -162.56
+offset_right = -69.12
+offset_bottom = -162.56
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="GameResultQuitButtonText" type="Label" parent="GameResultDialog/GameResultQuitButton"]
+layout_mode = 0
+offset_left = -69.12
+offset_top = -162.56
+offset_right = 40.704
+offset_bottom = -139.264
+mouse_filter = 2
+text = "退出任务"
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true

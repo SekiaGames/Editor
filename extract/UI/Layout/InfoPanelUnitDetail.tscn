@@ -1,0 +1,404 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="FontFile" path="res://extract/Fonts/FRIZQT__.TTF" id="1_font"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[node name="InfoPanelUnitDetailView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="InfoPanelUnitDetail" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1024
+offset_bottom = 768
+
+[node name="NameValue" type="Label" parent="InfoPanelUnitDetail"]
+layout_mode = 0
+offset_left = 478.72
+offset_top = 0
+offset_right = 545.28
+offset_bottom = 23.296
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="HeroLevelBar" type="TextureRect" parent="InfoPanelUnitDetail"]
+layout_mode = 0
+offset_left = 512
+offset_top = 18.4
+offset_right = 512
+offset_bottom = 18.4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="UnitStatsPanel" type="Control" parent="InfoPanelUnitDetail"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+
+[node name="ProgressIndicator" type="TextureRect" parent="InfoPanelUnitDetail/UnitStatsPanel"]
+layout_mode = 0
+offset_left = 512
+offset_top = 18.4
+offset_right = 512
+offset_bottom = 18.4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="ClassValue" type="Label" parent="InfoPanelUnitDetail/UnitStatsPanel"]
+layout_mode = 0
+offset_left = 488.96
+offset_top = 30.496
+offset_right = 535.04
+offset_bottom = 46.624
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="DefenseLabel" type="Label" parent="InfoPanelUnitDetail/UnitStatsPanel"]
+layout_mode = 0
+offset_left = 2.4
+offset_top = 45.6
+offset_right = 72.096
+offset_bottom = 61.728
+mouse_filter = 2
+text = "护甲："
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="DefenseValue" type="Label" parent="InfoPanelUnitDetail/UnitStatsPanel"]
+layout_mode = 0
+offset_left = 61.6
+offset_top = 45.6
+offset_right = 107.68
+offset_bottom = 61.728
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="AttackLabel1" type="Label" parent="InfoPanelUnitDetail/UnitStatsPanel"]
+layout_mode = 0
+offset_left = 2.4
+offset_top = 63.008
+offset_right = 78.432
+offset_bottom = 79.136
+mouse_filter = 2
+text = "攻击力："
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="AttackValue1" type="Label" parent="InfoPanelUnitDetail/UnitStatsPanel"]
+layout_mode = 0
+offset_left = 61.6
+offset_top = 63.008
+offset_right = 107.68
+offset_bottom = 79.136
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="AttackLabel2" type="Label" parent="InfoPanelUnitDetail/UnitStatsPanel"]
+layout_mode = 0
+offset_left = 2.4
+offset_top = 80.416
+offset_right = 78.432
+offset_bottom = 96.544
+mouse_filter = 2
+text = "攻击力："
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="AttackValue2" type="Label" parent="InfoPanelUnitDetail/UnitStatsPanel"]
+layout_mode = 0
+offset_left = 61.6
+offset_top = 80.416
+offset_right = 107.68
+offset_bottom = 96.544
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="SpeedTitle" type="Label" parent="InfoPanelUnitDetail/UnitStatsPanel"]
+layout_mode = 0
+offset_left = 130.4
+offset_top = 45.6
+offset_right = 200.096
+offset_bottom = 61.728
+mouse_filter = 2
+text = "速度："
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="SpeedValue" type="Label" parent="InfoPanelUnitDetail/UnitStatsPanel"]
+layout_mode = 0
+offset_left = 180
+offset_top = 45.6
+offset_right = 226.08
+offset_bottom = 61.728
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="RangeTitle1" type="Label" parent="InfoPanelUnitDetail/UnitStatsPanel"]
+layout_mode = 0
+offset_left = 130.4
+offset_top = 63.008
+offset_right = 200.096
+offset_bottom = 79.136
+mouse_filter = 2
+text = "范围："
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="RangeValue1" type="Label" parent="InfoPanelUnitDetail/UnitStatsPanel"]
+layout_mode = 0
+offset_left = 180
+offset_top = 63.008
+offset_right = 226.08
+offset_bottom = 79.136
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="RangeTitle2" type="Label" parent="InfoPanelUnitDetail/UnitStatsPanel"]
+layout_mode = 0
+offset_left = 130.4
+offset_top = 80.416
+offset_right = 200.096
+offset_bottom = 96.544
+mouse_filter = 2
+text = "范围："
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="RangeValue2" type="Label" parent="InfoPanelUnitDetail/UnitStatsPanel"]
+layout_mode = 0
+offset_left = 180
+offset_top = 80.416
+offset_right = 226.08
+offset_bottom = 96.544
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="IconBackdrop1" type="Panel" parent="InfoPanelUnitDetail/UnitStatsPanel"]
+layout_mode = 0
+offset_left = 0
+offset_top = 723.84
+offset_right = 40.96
+offset_bottom = 764.8
+metadata/fdf_backdrop = "HeroStrengthIcon"
+
+[node name="IconValue1" type="Label" parent="InfoPanelUnitDetail/UnitStatsPanel/IconBackdrop1"]
+layout_mode = 0
+offset_left = 8.16
+offset_top = 24.096
+offset_right = 54.24
+offset_bottom = 40.224
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="IconBackdrop2" type="Panel" parent="InfoPanelUnitDetail/UnitStatsPanel"]
+layout_mode = 0
+offset_left = 43.96
+offset_top = 723.84
+offset_right = 84.92
+offset_bottom = 764.8
+metadata/fdf_backdrop = "HeroAgilityIcon"
+
+[node name="IconValue2" type="Label" parent="InfoPanelUnitDetail/UnitStatsPanel/IconBackdrop2"]
+layout_mode = 0
+offset_left = 8.16
+offset_top = 24.096
+offset_right = 54.24
+offset_bottom = 40.224
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="IconBackdrop3" type="Panel" parent="InfoPanelUnitDetail/UnitStatsPanel"]
+layout_mode = 0
+offset_left = 87.92
+offset_top = 723.84
+offset_right = 128.88
+offset_bottom = 764.8
+metadata/fdf_backdrop = "HeroIntelligenceIcon"
+
+[node name="IconValue3" type="Label" parent="InfoPanelUnitDetail/UnitStatsPanel/IconBackdrop3"]
+layout_mode = 0
+offset_left = 8.16
+offset_top = 24.096
+offset_right = 54.24
+offset_bottom = 40.224
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="IconBackdrop4" type="Panel" parent="InfoPanelUnitDetail/UnitStatsPanel"]
+layout_mode = 0
+offset_left = 131.88
+offset_top = 723.84
+offset_right = 172.84
+offset_bottom = 764.8
+metadata/fdf_backdrop = "HeroIntelligenceIcon"
+
+[node name="IconValue4" type="Label" parent="InfoPanelUnitDetail/UnitStatsPanel/IconBackdrop4"]
+layout_mode = 0
+offset_left = 8.16
+offset_top = 24.096
+offset_right = 54.24
+offset_bottom = 40.224
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true

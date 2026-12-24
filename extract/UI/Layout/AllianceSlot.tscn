@@ -1,0 +1,274 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="FontFile" path="res://extract/Fonts/FRIZQT__.TTF" id="1_font"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[node name="AllianceSlotView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AllianceSlot" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 675.84
+offset_bottom = 30.72
+
+[node name="ColorBackdrop" type="Panel" parent="AllianceSlot"]
+layout_mode = 0
+offset_left = 19.2
+offset_top = 5.12
+offset_right = 39.68
+offset_bottom = 25.6
+
+[node name="ColorBorder" type="Panel" parent="AllianceSlot/ColorBackdrop"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 20.48
+offset_bottom = 20.48
+metadata/fdf_backdrop = "EscMenuCheckBoxBackground"
+
+[node name="PlayerNameLabel" type="Label" parent="AllianceSlot"]
+layout_mode = 0
+offset_left = 47.68
+offset_top = 1.92
+offset_right = 124.48
+offset_bottom = 28.8
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 19
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.99, 0.827, 0.0705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="AllyCheckBox" type="Button" parent="AllianceSlot"]
+layout_mode = 0
+offset_left = 321.28
+offset_top = 0
+offset_right = 352
+offset_bottom = 30.72
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="EscMenuCheckBoxBackdrop" type="Panel" parent="AllianceSlot/AllyCheckBox"]
+layout_mode = 0
+offset_left = -321.28
+offset_top = 0
+offset_right = -321.28
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuCheckBoxBackground"
+
+[node name="EscMenuDisabledCheckBoxBackdrop" type="Panel" parent="AllianceSlot/AllyCheckBox"]
+layout_mode = 0
+offset_left = -321.28
+offset_top = 0
+offset_right = -321.28
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuDisabledCheckBoxBackground"
+
+[node name="EscMenuCheckBoxPushedBackdrop" type="Panel" parent="AllianceSlot/AllyCheckBox"]
+layout_mode = 0
+offset_left = -321.28
+offset_top = 0
+offset_right = -321.28
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuCheckBoxPushedBackground"
+
+[node name="EscMenuCheckHighlightTemplate" type="ColorRect" parent="AllianceSlot/AllyCheckBox"]
+layout_mode = 0
+offset_left = -321.28
+offset_top = 0
+offset_right = -321.28
+offset_bottom = 0
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="EscMenuDisabledCheckHighlightTemplate" type="ColorRect" parent="AllianceSlot/AllyCheckBox"]
+layout_mode = 0
+offset_left = -321.28
+offset_top = 0
+offset_right = -321.28
+offset_bottom = 0
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="VisionCheckBox" type="Button" parent="AllianceSlot"]
+layout_mode = 0
+offset_left = 372.8
+offset_top = 0
+offset_right = 403.52
+offset_bottom = 30.72
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="EscMenuCheckBoxBackdrop" type="Panel" parent="AllianceSlot/VisionCheckBox"]
+layout_mode = 0
+offset_left = -372.8
+offset_top = 0
+offset_right = -372.8
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuCheckBoxBackground"
+
+[node name="EscMenuDisabledCheckBoxBackdrop" type="Panel" parent="AllianceSlot/VisionCheckBox"]
+layout_mode = 0
+offset_left = -372.8
+offset_top = 0
+offset_right = -372.8
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuDisabledCheckBoxBackground"
+
+[node name="EscMenuCheckBoxPushedBackdrop" type="Panel" parent="AllianceSlot/VisionCheckBox"]
+layout_mode = 0
+offset_left = -372.8
+offset_top = 0
+offset_right = -372.8
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuCheckBoxPushedBackground"
+
+[node name="EscMenuCheckHighlightTemplate" type="ColorRect" parent="AllianceSlot/VisionCheckBox"]
+layout_mode = 0
+offset_left = -372.8
+offset_top = 0
+offset_right = -372.8
+offset_bottom = 0
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="EscMenuDisabledCheckHighlightTemplate" type="ColorRect" parent="AllianceSlot/VisionCheckBox"]
+layout_mode = 0
+offset_left = -372.8
+offset_top = 0
+offset_right = -372.8
+offset_bottom = 0
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="UnitsCheckBox" type="Button" parent="AllianceSlot"]
+layout_mode = 0
+offset_left = 424.32
+offset_top = 0
+offset_right = 455.04
+offset_bottom = 30.72
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="EscMenuCheckBoxBackdrop" type="Panel" parent="AllianceSlot/UnitsCheckBox"]
+layout_mode = 0
+offset_left = -424.32
+offset_top = 0
+offset_right = -424.32
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuCheckBoxBackground"
+
+[node name="EscMenuDisabledCheckBoxBackdrop" type="Panel" parent="AllianceSlot/UnitsCheckBox"]
+layout_mode = 0
+offset_left = -424.32
+offset_top = 0
+offset_right = -424.32
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuDisabledCheckBoxBackground"
+
+[node name="EscMenuCheckBoxPushedBackdrop" type="Panel" parent="AllianceSlot/UnitsCheckBox"]
+layout_mode = 0
+offset_left = -424.32
+offset_top = 0
+offset_right = -424.32
+offset_bottom = 0
+metadata/fdf_backdrop = "EscMenuCheckBoxPushedBackground"
+
+[node name="EscMenuCheckHighlightTemplate" type="ColorRect" parent="AllianceSlot/UnitsCheckBox"]
+layout_mode = 0
+offset_left = -424.32
+offset_top = 0
+offset_right = -424.32
+offset_bottom = 0
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="EscMenuDisabledCheckHighlightTemplate" type="ColorRect" parent="AllianceSlot/UnitsCheckBox"]
+layout_mode = 0
+offset_left = -424.32
+offset_top = 0
+offset_right = -424.32
+offset_bottom = 0
+visible = false
+color = Color(0, 1, 0, 0.5)
+
+[node name="GoldBackdrop" type="Panel" parent="AllianceSlot"]
+layout_mode = 0
+offset_left = 520.64
+offset_top = 0
+offset_right = 582.08
+offset_bottom = 30.72
+metadata/fdf_backdrop = "AllianceGold"
+
+[node name="GoldText" type="Label" parent="AllianceSlot/GoldBackdrop"]
+layout_mode = 0
+offset_left = -8.96
+offset_top = 1.28
+offset_right = 52.48
+offset_bottom = 32
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="LumberBackdrop" type="Panel" parent="AllianceSlot"]
+layout_mode = 0
+offset_left = 594.88
+offset_top = 0
+offset_right = 656.32
+offset_bottom = 30.72
+metadata/fdf_backdrop = "AllianceLumber"
+
+[node name="LumberText" type="Label" parent="AllianceSlot/LumberBackdrop"]
+layout_mode = 0
+offset_left = -8.96
+offset_top = 1.28
+offset_right = 52.48
+offset_bottom = 32
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
